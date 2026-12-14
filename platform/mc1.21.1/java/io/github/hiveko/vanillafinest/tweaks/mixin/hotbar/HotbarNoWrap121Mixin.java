@@ -2,6 +2,7 @@ package io.github.hiveko.vanillafinest.tweaks.mixin.hotbar;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import io.github.hiveko.vanillafinest.tweaks.HotbarScroll;
 import io.github.hiveko.vanillafinest.tweaks.Tweaks;
 import net.minecraft.client.MouseHandler;
 import net.minecraft.world.entity.player.Inventory;
@@ -22,7 +23,11 @@ public abstract class HotbarNoWrap121Mixin {
             original.call(inventory, delta);
             return;
         }
-        int last = Inventory.getSelectionSize() - 1;
-        inventory.selected = Math.max(0, Math.min(last, inventory.selected - (int) Math.signum(delta)));
+        // the original call runs Axiom's builder tool slot check (Axiom hooks Inventory.swapPaint on 1.21.1)
+        inventory.selected = HotbarScroll.next(inventory.selected, (int) Math.signum(delta), Inventory.getSelectionSize(),
+                () -> {
+                    original.call(inventory, delta);
+                    return inventory.selected;
+                });
     }
 }

@@ -18,6 +18,8 @@ import net.minecraft.world.inventory.RecipeBookType;
  *       recipe; Backspace goes back;</li>
  *   <li>{@code keep_flying_on_ground}: in creative mode, touching the ground does not end flying;</li>
  *   <li>{@code no_hotbar_wrap}: scrolling the hotbar stops at the first and last slot;</li>
+ *   <li>{@code hotbar_axiom_slot}: with Axiom and {@code no_hotbar_wrap}, the scroll goes on from slot 9 into Axiom's
+ *       builder tool slot and stops there ({@link HotbarScroll});</li>
  *   <li>{@code no_experimental_warnings}: no warning screens about experimental settings when creating or opening
  *       a world.</li>
  * </ul>
@@ -33,6 +35,7 @@ public final class Tweaks {
     public static final String GHOST_INGREDIENT_RECIPES = "ghost_ingredient_recipes";
     public static final String KEEP_FLYING_ON_GROUND = "keep_flying_on_ground";
     public static final String NO_HOTBAR_WRAP = "no_hotbar_wrap";
+    public static final String HOTBAR_AXIOM_SLOT = "hotbar_axiom_slot";
     public static final String NO_EXPERIMENTAL_WARNINGS = "no_experimental_warnings";
 
     private static volatile boolean keepSearches;
@@ -41,6 +44,7 @@ public final class Tweaks {
     private static volatile boolean ghostIngredientRecipes;
     private static volatile boolean keepFlyingOnGround;
     private static volatile boolean noHotbarWrap;
+    private static volatile boolean hotbarAxiomSlot;
     private static volatile boolean noExperimentalWarnings;
     private static volatile boolean loaded;
 
@@ -81,6 +85,11 @@ public final class Tweaks {
         return noHotbarWrap;
     }
 
+    public static boolean hotbarAxiomSlot() {
+        ensureLoaded();
+        return hotbarAxiomSlot;
+    }
+
     public static boolean noExperimentalWarnings() {
         ensureLoaded();
         return noExperimentalWarnings;
@@ -94,7 +103,7 @@ public final class Tweaks {
 
     /** All switches, in the order they are written to the settings file. */
     public static final java.util.List<String> KEYS = java.util.List.of(KEEP_SEARCHES, HIDE_OWN_EFFECT_PARTICLES,
-            STRIP_LOGS_ONLY_WITH_SHIFT, GHOST_INGREDIENT_RECIPES, KEEP_FLYING_ON_GROUND, NO_HOTBAR_WRAP,
+            STRIP_LOGS_ONLY_WITH_SHIFT, GHOST_INGREDIENT_RECIPES, KEEP_FLYING_ON_GROUND, NO_HOTBAR_WRAP, HOTBAR_AXIOM_SLOT,
             NO_EXPERIMENTAL_WARNINGS);
 
     /** Reads the switches from the settings file again. */
@@ -106,6 +115,7 @@ public final class Tweaks {
         ghostIngredientRecipes = read(GHOST_INGREDIENT_RECIPES);
         keepFlyingOnGround = read(KEEP_FLYING_ON_GROUND);
         noHotbarWrap = read(NO_HOTBAR_WRAP);
+        hotbarAxiomSlot = read(HOTBAR_AXIOM_SLOT);
         noExperimentalWarnings = read(NO_EXPERIMENTAL_WARNINGS);
         loaded = true;
         if (!keepSearches) {

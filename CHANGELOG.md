@@ -11,7 +11,8 @@ there, so they can be used without the modpack.
 - **Log stripping only with Shift** (`strip_logs_only_with_shift`).
 - **Ghost ingredients show their recipe** (`ghost_ingredient_recipes`), Backspace goes back; not on 1.21.1.
 - **Flying goes on when you touch the ground** in creative (`keep_flying_on_ground`).
-- **No hotbar wrap** (`no_hotbar_wrap`); bundles still wrap.
+- **No hotbar wrap** (`no_hotbar_wrap`); bundles still wrap. With Axiom, the scroll goes on from slot 9 into Axiom's
+  builder tool slot and stops there (`hotbar_axiom_slot`).
 - **No experimental settings warnings** (`no_experimental_warnings`).
 - Each tweak stays off when a mod that does the same is installed: Client Tweaks, A Minor Convenience, Disable
   Hotbar Wrap, Yeetus Experimentus.
