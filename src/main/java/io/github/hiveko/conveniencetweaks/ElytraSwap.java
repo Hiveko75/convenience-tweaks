@@ -2,12 +2,18 @@ package io.github.hiveko.conveniencetweaks;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
 
 /**
  * Elytra swap: a jump in the air while wearing something other than an elytra puts on the best elytra from the
@@ -17,9 +23,11 @@ import net.minecraft.world.item.ItemStack;
  * <p>
  * The swap uses the same clicks as the player's own inventory (one click with a hotbar item, three with an item in
  * the inventory), so servers see normal inventory clicks. Nothing happens while another container is open or an item
- * is held on the cursor. "Best" elytra: the one with the most durability left that will not break on the next use;
- * best chestplate: the most armour plus armour toughness. Per tick this costs a few checks only while a swap is
- * pending; the inventory is searched only at the jump and at the landing.
+ * is held on the cursor. The best item is picked by the same scores as JJElytraSwap: an elytra by 3 x Mending + 1 +
+ * Unbreaking (elytras that would break on the next use are skipped, and on a tie the one with more durability left
+ * wins), a chestplate by armour + armour toughness + 2 x Protection + 0.5 x Mending + 0.08 x Unbreaking + 0.25 for a
+ * custom name. Per tick this costs a few checks only while a swap is pending; the inventory is searched only at the
+ * jump and at the landing.
  */
 public final class ElytraSwap {
     /** The chest armour slot in the player's inventory menu (armour slots: head, chest, legs, feet). */
@@ -42,13 +50,15 @@ public final class ElytraSwap {
         }
         if (GameCompat.isGlider(player.getItemBySlot(EquipmentSlot.CHEST), false)) return;
         Inventory inv = player.getInventory();
-        int best = -1, bestLeft = -1;
+        int best = -1, bestScore = -1, bestLeft = -1;
         for (int i = 0; i < INVENTORY_SLOTS; i++) {
             ItemStack s = inv.getItem(i);
             if (!GameCompat.isGlider(s, true)) continue;
+            int score = 3 * level(player, Enchantments.MENDING, s) + 1 + level(player, Enchantments.UNBREAKING, s);
             int left = s.isDamageableItem() ? s.getMaxDamage() - s.getDamageValue() : Integer.MAX_VALUE;
-            if (left > bestLeft) {
+            if (score > bestScore || (score == bestScore && left > bestLeft)) {
                 best = i;
+                bestScore = score;
                 bestLeft = left;
             }
         }
@@ -73,16 +83,16 @@ public final class ElytraSwap {
         if (!canClick(player)) return; // try again when the inventory is free
         Inventory inv = player.getInventory();
         int best = -1;
-        double bestArmour = -1;
+        double bestScore = -1;
         for (int i = 0; i < INVENTORY_SLOTS; i++) {
             ItemStack s = inv.getItem(i);
             if (s.isEmpty() || GameCompat.isGlider(s, false) || player.getEquipmentSlotForItem(s) != EquipmentSlot.CHEST) {
                 continue;
             }
-            double armour = armour(s);
-            if (armour > bestArmour) {
+            double score = chestplateScore(player, s);
+            if (score > bestScore) {
                 best = i;
-                bestArmour = armour;
+                bestScore = score;
             }
         }
         if (best >= 0) swap(mc, player, best);
@@ -105,13 +115,24 @@ public final class ElytraSwap {
         }
     }
 
-    private static double armour(ItemStack stack) {
+    /** Armour + toughness + 2 x Protection + 0.5 x Mending + 0.08 x Unbreaking + 0.25 for a custom name. */
+    private static double chestplateScore(LocalPlayer player, ItemStack stack) {
         double[] sum = {0};
         stack.forEachModifier(EquipmentSlot.CHEST, (attribute, modifier) -> {
             if (attribute.equals(Attributes.ARMOR) || attribute.equals(Attributes.ARMOR_TOUGHNESS)) {
                 sum[0] += modifier.amount();
             }
         });
-        return sum[0];
+        return sum[0] + 2 * level(player, Enchantments.PROTECTION, stack)
+                + 0.5 * level(player, Enchantments.MENDING, stack)
+                + 0.08 * level(player, Enchantments.UNBREAKING, stack)
+                + (stack.has(DataComponents.CUSTOM_NAME) ? 0.25 : 0);
+    }
+
+    /** The level of an enchantment on the item, 0 when the world does not know the enchantment. */
+    private static int level(LocalPlayer player, ResourceKey<Enchantment> key, ItemStack stack) {
+        return player.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(key)
+                .map(holder -> EnchantmentHelper.getItemEnchantmentLevel(holder, stack))
+                .orElse(0);
     }
 }
