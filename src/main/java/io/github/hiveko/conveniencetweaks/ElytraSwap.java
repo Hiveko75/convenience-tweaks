@@ -17,7 +17,9 @@ import net.minecraft.world.item.enchantment.Enchantments;
 
 /**
  * Elytra swap: a jump in the air while wearing something other than an elytra puts on the best elytra from the
- * inventory, just before the game checks whether gliding can start, so the same jump starts the glide. After a swap,
+ * inventory, just before the game checks whether gliding can start, so the same jump starts the glide. A worn-out
+ * elytra in the chest slot (one that would break on the next use, so the game stops the glide) is replaced the same
+ * way at the next jump in the air; whether the chestplate comes back at the landing stays as it was. After a swap,
  * the first tick the player stands on the ground or is in water or lava without gliding puts the best chestplate back.
  * An elytra the player put on by hand is never taken off.
  * <p>
@@ -48,7 +50,9 @@ public final class ElytraSwap {
                 || !canClick(player)) {
             return;
         }
-        if (GameCompat.isGlider(player.getItemBySlot(EquipmentSlot.CHEST), false)) return;
+        ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
+        boolean wornOut = GameCompat.isGlider(chest, false) && !GameCompat.isGlider(chest, true);
+        if (GameCompat.isGlider(chest, false) && !wornOut) return; // a usable elytra is already on
         Inventory inv = player.getInventory();
         int best = -1, bestScore = -1, bestLeft = -1;
         for (int i = 0; i < INVENTORY_SLOTS; i++) {
@@ -64,7 +68,8 @@ public final class ElytraSwap {
         }
         if (best < 0) return;
         swap(mc, player, best);
-        swappedFor = player;
+        // replacing a worn-out elytra keeps the landing as it was: the chestplate comes back only after our own swap
+        if (!wornOut) swappedFor = player;
     }
 
     /** Called at the end of every client tick: puts the chestplate back after a swap once the player has landed. */

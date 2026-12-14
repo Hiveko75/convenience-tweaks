@@ -15,7 +15,8 @@ there, so they can be used without the modpack.
   builder tool slot and stops there (`hotbar_axiom_slot`).
 - **No experimental settings warnings** (`no_experimental_warnings`).
 - **Elytra swap** (`elytra_swap`): a jump in the air puts on the best elytra from the inventory in place of the
-  chestplate, so the same jump starts the glide; landing puts the best chestplate back (scored as in JJElytraSwap: enchantments count). A key switches it on and
+  chestplate, so the same jump starts the glide; landing puts the best chestplate back (scored as in JJElytraSwap: enchantments count). A worn-out elytra
+  is replaced at the next jump in the air. A key switches it on and
   off.
 - **Clean name tags** (`clean_name_tags`): name tags without their dark background.
 - **Keys** in Controls, Miscellaneous, all without a key at first: hide all name tags, show your own name tag in
