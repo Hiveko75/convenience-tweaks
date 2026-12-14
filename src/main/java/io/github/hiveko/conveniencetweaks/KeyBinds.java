@@ -9,8 +9,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 
 /**
- * The mod's keys, in the game's Controls menu under Miscellaneous: hide all name tags (F9), show your own name tag in
- * third person (F10), hide the boss bar and switch the elytra swap on or off (both unbound). Each press flips a state
+ * The mod's keys, in the game's Controls menu under Miscellaneous: hide all name tags, show your own name tag in
+ * third person, hide the boss bar and switch the elytra swap on or off. All four are unbound at first, so they never
+ * clash with another mod's key; a modpack sets them (Vanilla Finest: Left Alt + F9 and Left Alt + F10 for the first
+ * two, through Multi Key Bindings' modifiers). Each press flips a state
  * in the settings file and shows the new state above the hotbar. They are added to the game's key list when the
  * options are loaded ({@code OptionsKeysMixin}) and read once per tick ({@code ClientTickMixin}). The name tag keys
  * are left out when Toggle Nametags is installed, the elytra key when JJElytraSwap is, so the same key never does
@@ -20,8 +22,8 @@ public final class KeyBinds {
     public static final String JJ_ELYTRA_SWAP = "jjelytraswap";
     public static final String TOGGLE_NAMETAGS = "togglenametags";
 
-    /** GLFW key codes: F9, F10, and -1 for no key. */
-    private static final int F9 = 298, F10 = 299, NONE = -1;
+    /** No key (GLFW's unknown key). */
+    private static final int NONE = -1;
 
     private static KeyMapping hideNameTags;
     private static KeyMapping ownNameTag;
@@ -37,8 +39,8 @@ public final class KeyBinds {
             FabricLoader loader = FabricLoader.getInstance();
             List<KeyMapping> list = new ArrayList<>();
             if (!loader.isModLoaded(TOGGLE_NAMETAGS)) {
-                hideNameTags = GameCompat.key("key.convenience-tweaks.hide_name_tags", F9);
-                ownNameTag = GameCompat.key("key.convenience-tweaks.own_name_tag", F10);
+                hideNameTags = GameCompat.key("key.convenience-tweaks.hide_name_tags", NONE);
+                ownNameTag = GameCompat.key("key.convenience-tweaks.own_name_tag", NONE);
                 hideBossBar = GameCompat.key("key.convenience-tweaks.hide_boss_bar", NONE);
                 list.add(hideNameTags);
                 list.add(ownNameTag);

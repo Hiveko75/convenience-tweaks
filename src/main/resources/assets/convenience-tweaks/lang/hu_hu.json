@@ -20,7 +20,7 @@
   "convenience-tweaks.option.elytra_swap": "Kitinszárnycsere",
   "convenience-tweaks.option.elytra_swap.tooltip": "Ha a levegőben ugrasz, a felszerelésed legjobb kitinszárnya kerül a mellvért helyére, és rögtön siklani kezdesz. Landoláskor a legjobb mellvért kerül vissza. A kézzel felvett kitinszárnyat nem veszi le. Az Irányításban egy billentyűvel ki- és bekapcsolható (alapból nincs billentyűje).",
   "convenience-tweaks.option.clean_name_tags": "Névtábla háttér nélkül",
-  "convenience-tweaks.option.clean_name_tags.tooltip": "A névtáblák sötét háttér nélkül, csak a szöveggel látszanak. Az Irányításban billentyűvel elrejtheted az összes névtáblát (F9), mutathatod a saját névtábládat külső nézetben (F10), és elrejtheted a főellenségcsíkot.",
+  "convenience-tweaks.option.clean_name_tags.tooltip": "A névtáblák sötét háttér nélkül, csak a szöveggel látszanak. Az Irányításban billentyűvel elrejtheted az összes névtáblát, mutathatod a saját névtábládat külső nézetben, és elrejtheted a főellenségcsíkot (alapból nincs billentyűjük).",
   "convenience-tweaks.unavailable.other_mod": "Kikapcsolva: a(z) %s telepítve van, és ugyanezt csinálja.",
   "convenience-tweaks.unavailable.version": "Ebben a Minecraft-verzióban nem érhető el.",
   "convenience-tweaks.unavailable.axiom": "Axiom kell hozzá.",

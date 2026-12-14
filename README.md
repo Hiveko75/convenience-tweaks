@@ -31,14 +31,16 @@ the game's own buttons, so it looks the same as Minecraft's options. Texts in En
 
 ## Keys
 
-In Controls, under Miscellaneous. Each press switches a state and shows it above the hotbar; the states are kept in
+In Controls, under Miscellaneous, all without a key at first so they never clash with another mod's key (the
+Vanilla Finest packs set Left Alt + F9 and Left Alt + F10 for the first two through Multi Key Bindings). Each press
+switches a state and shows it above the hotbar; the states are kept in
 `config/convenience-tweaks.properties` (`name_tags_hidden`, `own_name_tag_shown`, `boss_bar_hidden`, all off at
 first).
 
 | Key | Default | What it does |
 |---|---|---|
-| Hide name tags | F9 | No name tags at all, for players, named mobs and armour stands. Fewer name tags also means less to draw. |
-| Show own name tag | F10 | Your own name tag above your head in third person (the game never shows it). Not in first person and not with the HUD hidden (F1). |
+| Hide name tags | none | No name tags at all, for players, named mobs and armour stands. Fewer name tags also means less to draw. |
+| Show own name tag | none | Your own name tag above your head in third person (the game never shows it). Not in first person and not with the HUD hidden (F1). |
 | Hide boss bar | none | The boss bars at the top of the screen are not drawn. |
 | Elytra swap on/off | none | Switches `elytra_swap`, as the settings screen does. |
 

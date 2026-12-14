@@ -18,8 +18,8 @@ there, so they can be used without the modpack.
   chestplate, so the same jump starts the glide; landing puts the best chestplate back (scored as in JJElytraSwap: enchantments count). A key switches it on and
   off.
 - **Clean name tags** (`clean_name_tags`): name tags without their dark background.
-- **Keys** in Controls, Miscellaneous: hide all name tags (F9), show your own name tag in third person (F10), hide
-  the boss bar, elytra swap on/off (the last two unbound). Their states are kept in the settings file.
+- **Keys** in Controls, Miscellaneous, all without a key at first: hide all name tags, show your own name tag in
+  third person, hide the boss bar, elytra swap on/off. Their states are kept in the settings file.
 - Each tweak stays off when a mod that does the same is installed: Client Tweaks, A Minor Convenience, Disable
   Hotbar Wrap, Yeetus Experimentus, JJElytraSwap, Toggle Nametags.
 - **Settings screen** from Mod Menu's Configure button: an on/off button per switch with its explanation as a
