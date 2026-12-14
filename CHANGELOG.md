@@ -14,8 +14,13 @@ there, so they can be used without the modpack.
 - **No hotbar wrap** (`no_hotbar_wrap`); bundles still wrap. With Axiom, the scroll goes on from slot 9 into Axiom's
   builder tool slot and stops there (`hotbar_axiom_slot`).
 - **No experimental settings warnings** (`no_experimental_warnings`).
+- **Elytra swap** (`elytra_swap`): a jump in the air puts on the best elytra from the inventory in place of the
+  chestplate, so the same jump starts the glide; landing puts the best chestplate back. A key switches it on and off.
+- **Clean name tags** (`clean_name_tags`): name tags without their dark background.
+- **Keys** in Controls, Miscellaneous: hide all name tags (F9), show your own name tag in third person (F10), hide
+  the boss bar, elytra swap on/off (the last two unbound). Their states are kept in the settings file.
 - Each tweak stays off when a mod that does the same is installed: Client Tweaks, A Minor Convenience, Disable
-  Hotbar Wrap, Yeetus Experimentus.
+  Hotbar Wrap, Yeetus Experimentus, JJElytraSwap, Toggle Nametags.
 - **Settings screen** from Mod Menu's Configure button: an on/off button per switch with its explanation as a
   tooltip; switches that cannot work in this game are greyed out with the reason. English and Hungarian.
 - For Minecraft 26.4, 26.3, 26.2, 26.1.2, 1.21.11 and 1.21.1.

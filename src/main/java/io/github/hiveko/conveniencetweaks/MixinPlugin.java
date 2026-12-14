@@ -11,7 +11,8 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 /**
  * Leaves a tweak's mixins out when a mod that does the same is installed, so the two never hook the same place:
  * Client Tweaks (searches, own particles, log stripping, ghost ingredients), A Minor Convenience (flying on the
- * ground), Disable Hotbar Wrap and Yeetus Experimentus.
+ * ground), Disable Hotbar Wrap, Yeetus Experimentus, JJElytraSwap (elytra swap) and Toggle Nametags (name tags and
+ * boss bar).
  */
 public class MixinPlugin implements IMixinConfigPlugin {
     @Override
@@ -30,6 +31,8 @@ public class MixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.contains(".mixin.flight.")) return !loader.isModLoaded("a-minor-convenience");
         if (mixinClassName.contains(".mixin.hotbar.")) return !loader.isModLoaded("disablehotbarwrap");
         if (mixinClassName.contains(".mixin.experimental.")) return !loader.isModLoaded("yeetusexperimentus");
+        if (mixinClassName.contains(".mixin.elytra.")) return !loader.isModLoaded(KeyBinds.JJ_ELYTRA_SWAP);
+        if (mixinClassName.contains(".mixin.nametags.")) return !loader.isModLoaded(KeyBinds.TOGGLE_NAMETAGS);
         return true;
     }
 

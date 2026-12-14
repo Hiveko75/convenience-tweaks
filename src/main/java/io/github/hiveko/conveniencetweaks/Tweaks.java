@@ -23,12 +23,18 @@ import net.minecraft.world.inventory.RecipeBookType;
  *   <li>{@code hotbar_axiom_slot}: with Axiom and {@code no_hotbar_wrap}, the scroll goes on from slot 9 into Axiom's
  *       builder tool slot and stops there ({@link HotbarScroll});</li>
  *   <li>{@code no_experimental_warnings}: no warning screens about experimental settings when creating or opening
- *       a world.</li>
+ *       a world;</li>
+ *   <li>{@code elytra_swap}: jumping in the air puts on the best elytra from the inventory in place of the chestplate,
+ *       and landing puts the best chestplate back ({@link ElytraSwap}); a key switches it on and off;</li>
+ *   <li>{@code clean_name_tags}: name tags are drawn without their dark background.</li>
  * </ul>
+ * Three states are switched with keys and kept in the same file, all off at first: {@code name_tags_hidden} (no
+ * name tags at all), {@code own_name_tag_shown} (your own name tag in third person) and {@code boss_bar_hidden}
+ * ({@link KeyBinds}).
  * The switches are read once and kept in memory, so the checks in the game cost one field read. The first four are
  * left off when Client Tweaks is installed, which has the same tweaks; each of the others is left off when the mod it
- * replaces is installed: A Minor Convenience ("Seamless creative flight"), Disable Hotbar Wrap and Yeetus Experimentus
- * ({@code MixinPlugin}).
+ * replaces is installed: A Minor Convenience ("Seamless creative flight"), Disable Hotbar Wrap, Yeetus Experimentus,
+ * JJElytraSwap and Toggle Nametags ({@code MixinPlugin}, {@link KeyBinds}).
  */
 public final class Tweaks {
     public static final String KEEP_SEARCHES = "keep_searches";
@@ -39,6 +45,12 @@ public final class Tweaks {
     public static final String NO_HOTBAR_WRAP = "no_hotbar_wrap";
     public static final String HOTBAR_AXIOM_SLOT = "hotbar_axiom_slot";
     public static final String NO_EXPERIMENTAL_WARNINGS = "no_experimental_warnings";
+    public static final String ELYTRA_SWAP = "elytra_swap";
+    public static final String CLEAN_NAME_TAGS = "clean_name_tags";
+    /** States switched with keys, not on the settings screen; off when missing from the file. */
+    public static final String NAME_TAGS_HIDDEN = "name_tags_hidden";
+    public static final String OWN_NAME_TAG_SHOWN = "own_name_tag_shown";
+    public static final String BOSS_BAR_HIDDEN = "boss_bar_hidden";
 
     private static volatile boolean keepSearches;
     private static volatile boolean hideOwnEffectParticles;
@@ -48,6 +60,11 @@ public final class Tweaks {
     private static volatile boolean noHotbarWrap;
     private static volatile boolean hotbarAxiomSlot;
     private static volatile boolean noExperimentalWarnings;
+    private static volatile boolean elytraSwap;
+    private static volatile boolean cleanNameTags;
+    private static volatile boolean nameTagsHidden;
+    private static volatile boolean ownNameTagShown;
+    private static volatile boolean bossBarHidden;
     private static volatile boolean loaded;
 
     /** The last creative search, kept while the game runs. */
@@ -97,6 +114,31 @@ public final class Tweaks {
         return noExperimentalWarnings;
     }
 
+    public static boolean elytraSwap() {
+        ensureLoaded();
+        return elytraSwap;
+    }
+
+    public static boolean cleanNameTags() {
+        ensureLoaded();
+        return cleanNameTags;
+    }
+
+    public static boolean nameTagsHidden() {
+        ensureLoaded();
+        return nameTagsHidden;
+    }
+
+    public static boolean ownNameTagShown() {
+        ensureLoaded();
+        return ownNameTagShown;
+    }
+
+    public static boolean bossBarHidden() {
+        ensureLoaded();
+        return bossBarHidden;
+    }
+
     /** The current value of a switch, by its key. */
     public static boolean isOn(String key) {
         return switch (key) {
@@ -108,6 +150,11 @@ public final class Tweaks {
             case NO_HOTBAR_WRAP -> noHotbarWrap();
             case HOTBAR_AXIOM_SLOT -> hotbarAxiomSlot();
             case NO_EXPERIMENTAL_WARNINGS -> noExperimentalWarnings();
+            case ELYTRA_SWAP -> elytraSwap();
+            case CLEAN_NAME_TAGS -> cleanNameTags();
+            case NAME_TAGS_HIDDEN -> nameTagsHidden();
+            case OWN_NAME_TAG_SHOWN -> ownNameTagShown();
+            case BOSS_BAR_HIDDEN -> bossBarHidden();
             default -> false;
         };
     }
@@ -125,6 +172,8 @@ public final class Tweaks {
             case NO_HOTBAR_WRAP, HOTBAR_AXIOM_SLOT ->
                     loader.isModLoaded("disablehotbarwrap") ? "Disable Hotbar Wrap" : null;
             case NO_EXPERIMENTAL_WARNINGS -> loader.isModLoaded("yeetusexperimentus") ? "Yeetus Experimentus" : null;
+            case ELYTRA_SWAP -> loader.isModLoaded(KeyBinds.JJ_ELYTRA_SWAP) ? "JJElytraSwap" : null;
+            case CLEAN_NAME_TAGS -> loader.isModLoaded(KeyBinds.TOGGLE_NAMETAGS) ? "Toggle Nametags" : null;
             default -> null;
         };
         if (other != null) return Component.translatable("convenience-tweaks.unavailable.other_mod", other);
@@ -150,7 +199,11 @@ public final class Tweaks {
     /** All switches, in the order they are written to the settings file. */
     public static final java.util.List<String> KEYS = java.util.List.of(KEEP_SEARCHES, HIDE_OWN_EFFECT_PARTICLES,
             STRIP_LOGS_ONLY_WITH_SHIFT, GHOST_INGREDIENT_RECIPES, KEEP_FLYING_ON_GROUND, NO_HOTBAR_WRAP, HOTBAR_AXIOM_SLOT,
-            NO_EXPERIMENTAL_WARNINGS);
+            NO_EXPERIMENTAL_WARNINGS, ELYTRA_SWAP, CLEAN_NAME_TAGS);
+
+    /** The key-switched states, written after the switches. */
+    public static final java.util.List<String> STATES = java.util.List.of(NAME_TAGS_HIDDEN, OWN_NAME_TAG_SHOWN,
+            BOSS_BAR_HIDDEN);
 
     /** Reads the switches from the settings file again. */
     public static synchronized void reload() {
@@ -163,6 +216,11 @@ public final class Tweaks {
         noHotbarWrap = read(NO_HOTBAR_WRAP);
         hotbarAxiomSlot = read(HOTBAR_AXIOM_SLOT);
         noExperimentalWarnings = read(NO_EXPERIMENTAL_WARNINGS);
+        elytraSwap = read(ELYTRA_SWAP);
+        cleanNameTags = read(CLEAN_NAME_TAGS);
+        nameTagsHidden = readState(NAME_TAGS_HIDDEN);
+        ownNameTagShown = readState(OWN_NAME_TAG_SHOWN);
+        bossBarHidden = readState(BOSS_BAR_HIDDEN);
         loaded = true;
         if (!keepSearches) {
             creativeSearch = "";
@@ -178,5 +236,9 @@ public final class Tweaks {
 
     private static boolean read(String key) {
         return !"false".equalsIgnoreCase(TweaksSettings.get(key, "true").trim());
+    }
+
+    private static boolean readState(String key) {
+        return "true".equalsIgnoreCase(TweaksSettings.get(key, "false").trim());
     }
 }

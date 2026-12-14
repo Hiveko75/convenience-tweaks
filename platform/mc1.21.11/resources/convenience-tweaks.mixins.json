@@ -17,10 +17,16 @@
     "clienttweaks.RecipePlaceInvoker",
     "clienttweaks.RecipeSearchMixin",
     "clienttweaks.StripLogsMixin",
+    "elytra.ElytraJumpMixin",
     "experimental.ExperimentalPacksWarningMixin",
     "experimental.ExperimentalWorldWarningMixin",
     "flight.KeepFlyingMixin",
-    "hotbar.HotbarNoWrapMixin"
+    "hotbar.HotbarNoWrapMixin",
+    "keys.ClientTickMixin",
+    "keys.OptionsKeysMixin",
+    "nametags.BossBarRenderMixin",
+    "nametags.NameTagBackgroundMixin",
+    "nametags.NameTagShowMixin"
   ],
   "injectors": {
     "defaultRequire": 1

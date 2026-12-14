@@ -78,8 +78,13 @@ public final class TweaksSettings {
                 for (String k : Tweaks.KEYS) {
                     if (p.containsKey(k)) w.write(k + "=" + p.getProperty(k).trim() + "\n");
                 }
+                for (String k : Tweaks.STATES) {
+                    if (p.containsKey(k)) w.write(k + "=" + p.getProperty(k).trim() + "\n");
+                }
                 for (String k : p.stringPropertyNames()) {
-                    if (!Tweaks.KEYS.contains(k)) w.write(k + "=" + p.getProperty(k).trim() + "\n");
+                    if (!Tweaks.KEYS.contains(k) && !Tweaks.STATES.contains(k)) {
+                        w.write(k + "=" + p.getProperty(k).trim() + "\n");
+                    }
                 }
             }
         } catch (IOException e) {

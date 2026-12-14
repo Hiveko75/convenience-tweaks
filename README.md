@@ -6,7 +6,7 @@ No other mod is needed besides Fabric Loader.
 
 ## The tweaks
 
-All eight are on. Each can be switched on or off on the settings screen, which Mod Menu's Configure button opens
+All ten are on. Each can be switched on or off on the settings screen, which Mod Menu's Configure button opens
 (Mod Menu is optional; without it there is no button). A change there counts at once. The switches are also in
 `config/convenience-tweaks.properties`, written with every switch the first time the game starts; a change made in
 the file by hand counts after a restart.
@@ -26,6 +26,21 @@ the game's own buttons, so it looks the same as Minecraft's options. Texts in En
 | `no_hotbar_wrap` | Scrolling the mouse wheel past the first or last hotbar slot stops there instead of jumping to the other end. Choosing an item in a bundle with the wheel still wraps. |
 | `hotbar_axiom_slot` | With Axiom installed and `no_hotbar_wrap` on: scrolling right from slot 9 goes into Axiom's builder tool slot (right of the hotbar) and stops there; scrolling left goes back to slot 9. From slot 1 to the left the scroll stops at slot 1 instead of jumping to Axiom's slot. A tool that uses the wheel, and Axiom's flight speed on the wheel, still get it. Off: the hotbar stops at slot 9 and Axiom's slot is only reached by its own key. |
 | `no_experimental_warnings` | No warning screens about experimental settings: choosing experimental data packs when creating a world, creating such a world and opening one. The backup question for worlds of the old "Customized" type stays. |
+| `elytra_swap` | Jump in the air while wearing a chestplate (or nothing) on the chest, and the best elytra from your hotbar or inventory goes on in its place, just before the game checks whether you can glide, so the same jump starts the glide. When you land on the ground or in water, the best chestplate goes back on. An elytra you put on yourself is never taken off. Best elytra: the most durability left, and not one that would break on the next use; best chestplate: the most armour plus toughness. Nothing happens while another container is open or you hold an item on the cursor, or while you fly in creative, swim, ride or have Levitation. The swap uses normal inventory clicks, so it works on servers too. |
+| `clean_name_tags` | Name tags are drawn without their dark background, only the text. Chat and text displays keep the game's text background setting. |
+
+## Keys
+
+In Controls, under Miscellaneous. Each press switches a state and shows it above the hotbar; the states are kept in
+`config/convenience-tweaks.properties` (`name_tags_hidden`, `own_name_tag_shown`, `boss_bar_hidden`, all off at
+first).
+
+| Key | Default | What it does |
+|---|---|---|
+| Hide name tags | F9 | No name tags at all, for players, named mobs and armour stands. Fewer name tags also means less to draw. |
+| Show own name tag | F10 | Your own name tag above your head in third person (the game never shows it). Not in first person and not with the HUD hidden (F1). |
+| Hide boss bar | none | The boss bars at the top of the screen are not drawn. |
+| Elytra swap on/off | none | Switches `elytra_swap`, as the settings screen does. |
 
 ## Together with other mods
 
@@ -34,17 +49,22 @@ A tweak stays off when a mod that does the same is installed, so the two never h
 - Client Tweaks: the first four (searches, own particles, log stripping, ghost ingredients);
 - A Minor Convenience ("Seamless creative flight"): flying on the ground;
 - Disable Hotbar Wrap: the hotbar scroll (and with it the Axiom slot switch);
-- Yeetus Experimentus: the experimental settings warnings.
+- Yeetus Experimentus: the experimental settings warnings;
+- JJElytraSwap: the elytra swap and its key;
+- Toggle Nametags: clean name tags, the name tag and boss bar keys.
 
-The ideas for the first four come from Client Tweaks by BlayTheNinth; the code is written here on its own.
+The ideas for the first four come from Client Tweaks by BlayTheNinth, the elytra swap from JJElytraSwap by
+JumperOnJava and the name tag keys from Toggle Nametags by Greek; the code is written here on its own.
 
 ## Cost in the game
 
 The switches are read once and kept in memory. The checks run only when their action happens: a search, a click in
 the recipe book, a right click with an axe on a block, a mouse wheel turn over the hotbar, creating or opening a
-world. Two run more often and are a few field reads each: hiding your own effect particles (when the game spawns
-one of those particles) and flying on the ground (when the game asks whether your own player stands on the ground,
-and only while you fly in creative).
+world. Some run more often and are a few field reads each: hiding your own effect particles (when the game spawns
+one of those particles), flying on the ground (when the game asks whether your own player stands on the ground,
+and only while you fly in creative), the name tag checks (once per entity that has a name tag, per frame) and the
+keys (once per tick). The elytra swap searches the inventory (36 slots) only at the jump and at the landing; in
+between it checks a few things per tick, and only while a swap is waiting for the landing.
 
 ## Axiom's builder tool slot
 
@@ -64,6 +84,15 @@ blocks, from 26.3 the item's block transformer component. 26.4's recipe book upd
 itself and finds the slot under the mouse through a slot widget, so 26.4 has its own two mixins. On 1.21.1 the
 hotbar scroll goes through the inventory (`swapPaint`), from 1.21.11 through a shared scroll helper, so 1.21.1 has
 its own hotbar mixin, and its own search mixins for the older mouse events.
+
+The elytra swap: from 1.21.11 a jump in the air calls `tryToStartFallFlying`, on 1.21.1 the game reads the chest
+slot for an elytra instead, so 1.21.1 hooks that read; an elytra is any item with the glider component from 1.21.11,
+the elytra item on 1.21.1. Inventory clicks are `handleInventoryMouseClick` up to 1.21.11 and `handleContainerInput`
+on 26.x. The name tags: 1.21.1 decides and draws them in `EntityRenderer.render`; 1.21.11 and 26.1.2 decide in
+`extractRenderState`, 26.2 and newer in `extractNameTags`; the background opacity is read in a different place in
+each of 1.21.1, 1.21.11, 26.1.2 and 26.2+ (the last three through the name tag feature renderer or the submit
+collection). The boss bar is `render` on 1.21.x and `extractRenderState` on 26.x. What differs sits in
+`GameCompat` and the mixins of each `platform/mc<version>/` folder.
 
 ## Building
 

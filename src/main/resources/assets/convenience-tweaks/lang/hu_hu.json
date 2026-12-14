@@ -1,6 +1,6 @@
 {
   "convenience-tweaks.title": "Convenience Tweaks",
-  "modmenu.descriptionTranslation.convenience-tweaks": "Apró játékmenet-finomítások, mindegyik külön kapcsolóval: a keresők megtartják a szöveget, nem látszanak a saját bájitalrészecskék belső nézetben, rönk hántolása csak Shifttel, a szellem-hozzávalók receptje egy kattintással, kreatívban a repülés nem áll le a talajon, nincs körbefordulás az eszköztárban, nincs figyelmeztetés a kísérleti beállításokról.",
+  "modmenu.descriptionTranslation.convenience-tweaks": "Apró játékmenet-finomítások, mindegyik külön kapcsolóval: a keresők megtartják a szöveget, nem látszanak a saját bájitalrészecskék belső nézetben, rönk hántolása csak Shifttel, a szellem-hozzávalók receptje egy kattintással, kreatívban a repülés nem áll le a talajon, nincs körbefordulás az eszköztárban, nincs figyelmeztetés a kísérleti beállításokról, kitinszárnycsere ugráskor a levegőben, névtáblák háttér nélkül. Billentyűk a névtáblák és a főellenségcsík elrejtéséhez és a saját névtábla mutatásához.",
   "convenience-tweaks.option.keep_searches": "Keresések megtartása",
   "convenience-tweaks.option.keep_searches.tooltip": "A kreatív felszerelés és a receptkönyvek keresője a játék bezárásáig megtartja a beírt szöveget. Jobb kattintással kiürítheted a mezőt.",
   "convenience-tweaks.option.hide_own_effect_particles": "Saját részecskék rejtve",
@@ -17,8 +17,24 @@
   "convenience-tweaks.option.hotbar_axiom_slot.tooltip": "Axiommal: a 9. helyről jobbra görgetve az Axiom építőeszköz-helyére lépsz, és ott megáll; balra görgetve visszakerülsz a 9. helyre.",
   "convenience-tweaks.option.no_experimental_warnings": "Nincs kísérleti üzenet",
   "convenience-tweaks.option.no_experimental_warnings.tooltip": "Nem jelenik meg figyelmeztetés a kísérleti beállításokról, amikor ilyen adatcsomagot választasz, ilyen világot hozol létre vagy nyitsz meg.",
+  "convenience-tweaks.option.elytra_swap": "Kitinszárnycsere",
+  "convenience-tweaks.option.elytra_swap.tooltip": "Ha a levegőben ugrasz, a felszerelésed legjobb kitinszárnya kerül a mellvért helyére, és rögtön siklani kezdesz. Landoláskor a legjobb mellvért kerül vissza. A kézzel felvett kitinszárnyat nem veszi le. Az Irányításban egy billentyűvel ki- és bekapcsolható (alapból nincs billentyűje).",
+  "convenience-tweaks.option.clean_name_tags": "Névtábla háttér nélkül",
+  "convenience-tweaks.option.clean_name_tags.tooltip": "A névtáblák sötét háttér nélkül, csak a szöveggel látszanak. Az Irányításban billentyűvel elrejtheted az összes névtáblát (F9), mutathatod a saját névtábládat külső nézetben (F10), és elrejtheted a főellenségcsíkot.",
   "convenience-tweaks.unavailable.other_mod": "Kikapcsolva: a(z) %s telepítve van, és ugyanezt csinálja.",
   "convenience-tweaks.unavailable.version": "Ebben a Minecraft-verzióban nem érhető el.",
   "convenience-tweaks.unavailable.axiom": "Axiom kell hozzá.",
-  "convenience-tweaks.unavailable.needs": "Csak bekapcsolt „%s” mellett működik."
+  "convenience-tweaks.unavailable.needs": "Csak bekapcsolt „%s” mellett működik.",
+  "key.convenience-tweaks.hide_name_tags": "Névtáblák elrejtése",
+  "key.convenience-tweaks.own_name_tag": "Saját névtábla mutatása",
+  "key.convenience-tweaks.hide_boss_bar": "Főellenségcsík elrejtése",
+  "key.convenience-tweaks.elytra_swap": "Kitinszárnycsere ki/be",
+  "convenience-tweaks.message.name_tags_hidden.on": "Névtáblák elrejtve",
+  "convenience-tweaks.message.name_tags_hidden.off": "Névtáblák láthatók",
+  "convenience-tweaks.message.own_name_tag_shown.on": "A névtáblád látható",
+  "convenience-tweaks.message.own_name_tag_shown.off": "A névtáblád rejtve",
+  "convenience-tweaks.message.boss_bar_hidden.on": "Főellenségcsík elrejtve",
+  "convenience-tweaks.message.boss_bar_hidden.off": "Főellenségcsík látható",
+  "convenience-tweaks.message.elytra_swap.on": "Kitinszárnycsere bekapcsolva",
+  "convenience-tweaks.message.elytra_swap.off": "Kitinszárnycsere kikapcsolva"
 }

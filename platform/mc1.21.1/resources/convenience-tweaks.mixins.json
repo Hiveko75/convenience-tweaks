@@ -10,10 +10,16 @@
     "clienttweaks.OwnEffectParticlesMixin",
     "clienttweaks.RecipeSearch121Mixin",
     "clienttweaks.StripLogsMixin",
+    "elytra.ElytraJump121Mixin",
     "experimental.ExperimentalPacksWarningMixin",
     "experimental.ExperimentalWorldWarningMixin",
     "flight.KeepFlyingMixin",
-    "hotbar.HotbarNoWrap121Mixin"
+    "hotbar.HotbarNoWrap121Mixin",
+    "keys.ClientTickMixin",
+    "keys.OptionsKeysMixin",
+    "nametags.BossBarRenderMixin",
+    "nametags.NameTagBackground121Mixin",
+    "nametags.NameTagShow121Mixin"
   ],
   "injectors": {
     "defaultRequire": 1

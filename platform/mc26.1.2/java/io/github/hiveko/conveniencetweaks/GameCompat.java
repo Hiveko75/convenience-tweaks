@@ -1,0 +1,39 @@
+package io.github.hiveko.conveniencetweaks;
+
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.item.ItemStack;
+
+/** What differs between Minecraft versions for the elytra swap, the keys and the name tags (this one: 26.1.2). */
+public final class GameCompat {
+    private GameCompat() {}
+
+    /** A key in the Controls menu's Miscellaneous section; {@code code} is a GLFW key code, -1 for none. */
+    public static KeyMapping key(String name, int code) {
+        return new KeyMapping(name, code, KeyMapping.Category.MISC);
+    }
+
+    /** Whether the item lets you glide in the chest slot; with {@code usable}, only if it will not break on use. */
+    public static boolean isGlider(ItemStack stack, boolean usable) {
+        return stack.has(DataComponents.GLIDER) && (!usable || !stack.nextDamageWillBreak());
+    }
+
+    /** One click in a container, like the player's own: a pickup click, or a swap with hotbar slot {@code button}. */
+    public static void click(Minecraft mc, Player player, int containerId, int slot, int button, boolean swap) {
+        mc.gameMode.handleContainerInput(containerId, slot, button, swap ? ContainerInput.SWAP : ContainerInput.PICKUP, player);
+    }
+
+    /** A short message above the hotbar. */
+    public static void message(Player player, Component text) {
+        player.sendOverlayMessage(text);
+    }
+
+    /** Whether the HUD is hidden (F1). */
+    public static boolean hudHidden(Minecraft mc) {
+        return mc.options.hideGui;
+    }
+}

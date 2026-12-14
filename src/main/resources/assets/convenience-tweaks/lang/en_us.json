@@ -1,6 +1,6 @@
 {
   "convenience-tweaks.title": "Convenience Tweaks",
-  "modmenu.descriptionTranslation.convenience-tweaks": "Small gameplay tweaks, each with its own switch: searches that keep their text, no own potion particles in first person, log stripping only with Shift, ghost ingredients that show their recipe, flying on in creative when you touch the ground, no hotbar wrap, no experimental settings warnings.",
+  "modmenu.descriptionTranslation.convenience-tweaks": "Small gameplay tweaks, each with its own switch: searches that keep their text, no own potion particles in first person, log stripping only with Shift, ghost ingredients that show their recipe, flying on in creative when you touch the ground, no hotbar wrap, no experimental settings warnings, elytra swap when you jump in the air, name tags without background. Keys to hide name tags or the boss bar and to show your own name tag.",
   "convenience-tweaks.option.keep_searches": "Keep searches",
   "convenience-tweaks.option.keep_searches.tooltip": "The creative inventory's search and each recipe book's search keep their text until the game closes. Right-click the search field to empty it.",
   "convenience-tweaks.option.hide_own_effect_particles": "Hide own particles",
@@ -17,8 +17,24 @@
   "convenience-tweaks.option.hotbar_axiom_slot.tooltip": "With Axiom: scrolling right from slot 9 goes into Axiom's builder tool slot and stops there; scrolling left goes back to slot 9.",
   "convenience-tweaks.option.no_experimental_warnings": "No experimental popup",
   "convenience-tweaks.option.no_experimental_warnings.tooltip": "No warning screens about experimental settings when you choose such data packs, create such a world or open one.",
+  "convenience-tweaks.option.elytra_swap": "Elytra swap",
+  "convenience-tweaks.option.elytra_swap.tooltip": "Jump in the air and the best elytra in your inventory takes the chestplate's place, so you start gliding at once. When you land, the best chestplate goes back on. An elytra you put on yourself stays on. A key in Controls switches it on and off (unbound at first).",
+  "convenience-tweaks.option.clean_name_tags": "Clean name tags",
+  "convenience-tweaks.option.clean_name_tags.tooltip": "Name tags are drawn without their dark background, only the text. Keys in Controls hide all name tags (F9), show your own name tag in third person (F10) and hide the boss bar.",
   "convenience-tweaks.unavailable.other_mod": "Off: %s is installed and does the same.",
   "convenience-tweaks.unavailable.version": "Not available in this Minecraft version.",
   "convenience-tweaks.unavailable.axiom": "Needs Axiom.",
-  "convenience-tweaks.unavailable.needs": "Works only with \"%s\" on."
+  "convenience-tweaks.unavailable.needs": "Works only with \"%s\" on.",
+  "key.convenience-tweaks.hide_name_tags": "Hide name tags",
+  "key.convenience-tweaks.own_name_tag": "Show own name tag",
+  "key.convenience-tweaks.hide_boss_bar": "Hide boss bar",
+  "key.convenience-tweaks.elytra_swap": "Elytra swap on/off",
+  "convenience-tweaks.message.name_tags_hidden.on": "Name tags hidden",
+  "convenience-tweaks.message.name_tags_hidden.off": "Name tags shown",
+  "convenience-tweaks.message.own_name_tag_shown.on": "Your name tag is shown",
+  "convenience-tweaks.message.own_name_tag_shown.off": "Your name tag is hidden",
+  "convenience-tweaks.message.boss_bar_hidden.on": "Boss bar hidden",
+  "convenience-tweaks.message.boss_bar_hidden.off": "Boss bar shown",
+  "convenience-tweaks.message.elytra_swap.on": "Elytra swap on",
+  "convenience-tweaks.message.elytra_swap.off": "Elytra swap off"
 }
