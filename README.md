@@ -1,4 +1,4 @@
-# Vanilla Finest Tweaks
+# Convenience Tweaks
 
 Small gameplay tweaks for Minecraft (Fabric, client side), each with its own switch. Made for the Vanilla Finest
 modpacks and released on its own as well. Versions: 26.4, 26.3, 26.2, 26.1.2, 1.21.11 and 1.21.1, one jar each.
@@ -6,7 +6,7 @@ No other mod is needed besides Fabric Loader.
 
 ## The tweaks
 
-All eight are on. Each can be switched off in `config/vanilla-finest-tweaks.properties`: the file is written with
+All eight are on. Each can be switched off in `config/convenience-tweaks.properties`: the file is written with
 every switch the first time the game starts; set a line to `false` and restart the game.
 
 | Switch | What it does |

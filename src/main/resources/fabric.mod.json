@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "vanilla-finest-tweaks",
+  "id": "convenience-tweaks",
   "version": "${version}",
-  "name": "Vanilla Finest Tweaks",
+  "name": "Convenience Tweaks",
   "description": "Small gameplay tweaks, each with its own switch: searches that keep their text, no own potion particles in first person, log stripping only with Shift, ghost ingredients that show their recipe, flying on in creative when you touch the ground, no hotbar wrap, no experimental settings warnings.",
   "authors": ["Hiveko"],
   "contact": {
@@ -13,7 +13,7 @@
   "environment": "client",
   "mixins": [
     {
-      "config": "vanilla-finest-tweaks.mixins.json",
+      "config": "convenience-tweaks.mixins.json",
       "environment": "client"
     }
   ],
