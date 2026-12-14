@@ -3,7 +3,7 @@
   "id": "convenience-tweaks",
   "version": "${version}",
   "name": "Convenience Tweaks",
-  "description": "Small gameplay tweaks, each with its own switch: searches that keep their text, no own potion particles in first person, log stripping only with Shift, ghost ingredients that show their recipe, flying on in creative when you touch the ground, no hotbar wrap, no experimental settings warnings, elytra swap when you jump in the air, name tags without background; keys to hide name tags or the boss bar and to show your own name tag.",
+  "description": "Small gameplay tweaks, each with its own switch: searches that keep their text, no own potion particles in first person, log stripping only with Shift, ghost ingredients that show their recipe, flying on in creative when you touch the ground, no hotbar wrap, no experimental settings warnings, elytra swap when you jump in the air, name tags without background; keys to hide name tags and to show your own name tag.",
   "authors": ["Hiveko"],
   "contact": {
     "sources": "https://github.com/Hiveko75/convenience-tweaks",

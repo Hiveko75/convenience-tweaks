@@ -17,7 +17,7 @@ import net.minecraft.world.inventory.RecipeBookType;
  *   <li>{@code strip_logs_only_with_shift}: an axe strips a log (or wood, stem, hyphae, bamboo block) only while
  *       Shift is held;</li>
  *   <li>{@code ghost_ingredient_recipes}: clicking a missing ("ghost") ingredient in the crafting grid shows its
- *       recipe; Backspace goes back;</li>
+ *       recipe; a key (Backspace at first) goes back;</li>
  *   <li>{@code keep_flying_on_ground}: in creative mode, touching the ground does not end flying;</li>
  *   <li>{@code no_hotbar_wrap}: scrolling the hotbar stops at the first and last slot;</li>
  *   <li>{@code hotbar_axiom_slot}: with Axiom and {@code no_hotbar_wrap}, the scroll goes on from slot 9 into Axiom's
@@ -28,9 +28,8 @@ import net.minecraft.world.inventory.RecipeBookType;
  *       and landing puts the best chestplate back ({@link ElytraSwap}); a key switches it on and off;</li>
  *   <li>{@code clean_name_tags}: name tags are drawn without their dark background.</li>
  * </ul>
- * Three states are switched with keys and kept in the same file, all off at first: {@code name_tags_hidden} (no
- * name tags at all), {@code own_name_tag_shown} (your own name tag in third person) and {@code boss_bar_hidden}
- * ({@link KeyBinds}).
+ * Two states are switched with keys and kept in the same file, both off at first: {@code name_tags_hidden} (no
+ * name tags at all) and {@code own_name_tag_shown} (your own name tag in third person) ({@link KeyBinds}).
  * The switches are read once and kept in memory, so the checks in the game cost one field read. The first four are
  * left off when Client Tweaks is installed, which has the same tweaks; each of the others is left off when the mod it
  * replaces is installed: A Minor Convenience ("Seamless creative flight"), Disable Hotbar Wrap, Yeetus Experimentus,
@@ -50,7 +49,6 @@ public final class Tweaks {
     /** States switched with keys, not on the settings screen; off when missing from the file. */
     public static final String NAME_TAGS_HIDDEN = "name_tags_hidden";
     public static final String OWN_NAME_TAG_SHOWN = "own_name_tag_shown";
-    public static final String BOSS_BAR_HIDDEN = "boss_bar_hidden";
 
     private static volatile boolean keepSearches;
     private static volatile boolean hideOwnEffectParticles;
@@ -64,7 +62,6 @@ public final class Tweaks {
     private static volatile boolean cleanNameTags;
     private static volatile boolean nameTagsHidden;
     private static volatile boolean ownNameTagShown;
-    private static volatile boolean bossBarHidden;
     private static volatile boolean loaded;
 
     /** The last creative search, kept while the game runs. */
@@ -134,11 +131,6 @@ public final class Tweaks {
         return ownNameTagShown;
     }
 
-    public static boolean bossBarHidden() {
-        ensureLoaded();
-        return bossBarHidden;
-    }
-
     /** The current value of a switch, by its key. */
     public static boolean isOn(String key) {
         return switch (key) {
@@ -154,7 +146,6 @@ public final class Tweaks {
             case CLEAN_NAME_TAGS -> cleanNameTags();
             case NAME_TAGS_HIDDEN -> nameTagsHidden();
             case OWN_NAME_TAG_SHOWN -> ownNameTagShown();
-            case BOSS_BAR_HIDDEN -> bossBarHidden();
             default -> false;
         };
     }
@@ -202,8 +193,7 @@ public final class Tweaks {
             NO_EXPERIMENTAL_WARNINGS, ELYTRA_SWAP, CLEAN_NAME_TAGS);
 
     /** The key-switched states, written after the switches. */
-    public static final java.util.List<String> STATES = java.util.List.of(NAME_TAGS_HIDDEN, OWN_NAME_TAG_SHOWN,
-            BOSS_BAR_HIDDEN);
+    public static final java.util.List<String> STATES = java.util.List.of(NAME_TAGS_HIDDEN, OWN_NAME_TAG_SHOWN);
 
     /** Reads the switches from the settings file again. */
     public static synchronized void reload() {
@@ -220,7 +210,6 @@ public final class Tweaks {
         cleanNameTags = read(CLEAN_NAME_TAGS);
         nameTagsHidden = readState(NAME_TAGS_HIDDEN);
         ownNameTagShown = readState(OWN_NAME_TAG_SHOWN);
-        bossBarHidden = readState(BOSS_BAR_HIDDEN);
         loaded = true;
         if (!keepSearches) {
             creativeSearch = "";

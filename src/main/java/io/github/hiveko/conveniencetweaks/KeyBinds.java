@@ -3,32 +3,38 @@ package io.github.hiveko.conveniencetweaks;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 
 /**
- * The mod's keys, in the game's Controls menu under Miscellaneous: hide all name tags, show your own name tag in
- * third person, hide the boss bar and switch the elytra swap on or off. All four are unbound at first, so they never
- * clash with another mod's key; a modpack sets them (Vanilla Finest: Left Alt + F9 and Left Alt + F10 for the first
- * two, through Multi Key Bindings' modifiers). Each press flips a state
- * in the settings file and shows the new state above the hotbar. They are added to the game's key list when the
- * options are loaded ({@code OptionsKeysMixin}) and read once per tick ({@code ClientTickMixin}). The name tag keys
- * are left out when Toggle Nametags is installed, the elytra key when JJElytraSwap is, so the same key never does
- * a thing twice.
+ * The mod's keys, in the game's Controls menu in their own "Convenience Tweaks" section, all changeable there:
+ * <ul>
+ *   <li>hide all name tags and show your own name tag in third person (no key at first; the Vanilla Finest packs set
+ *       Left Alt + F9 and Left Alt + F10 through Multi Key Bindings' modifiers);</li>
+ *   <li>switch the elytra swap on or off (no key at first);</li>
+ *   <li>back to the previous recipe after a ghost ingredient click (Backspace at first; read by the ghost ingredient
+ *       mixins in the crafting screen, only on versions with ghost ingredients).</li>
+ * </ul>
+ * The first three flip a state in the settings file and show the new state above the hotbar. The keys are added to
+ * the game's key list when the options are loaded ({@code OptionsKeysMixin}) and read once per tick
+ * ({@code ClientTickMixin}). A key is left out when the mod whose part it belongs to is replaced by an installed mod
+ * (Toggle Nametags, JJElytraSwap, Client Tweaks), so the same key never does a thing twice.
  */
 public final class KeyBinds {
     public static final String JJ_ELYTRA_SWAP = "jjelytraswap";
     public static final String TOGGLE_NAMETAGS = "togglenametags";
+    public static final String CLIENT_TWEAKS = "clienttweaks";
 
     /** No key (GLFW's unknown key). */
     private static final int NONE = -1;
 
     private static KeyMapping hideNameTags;
     private static KeyMapping ownNameTag;
-    private static KeyMapping hideBossBar;
     private static KeyMapping elytraSwap;
+    private static KeyMapping ghostBack;
     private static List<KeyMapping> all;
 
     private KeyBinds() {}
@@ -41,18 +47,25 @@ public final class KeyBinds {
             if (!loader.isModLoaded(TOGGLE_NAMETAGS)) {
                 hideNameTags = GameCompat.key("key.convenience-tweaks.hide_name_tags", NONE);
                 ownNameTag = GameCompat.key("key.convenience-tweaks.own_name_tag", NONE);
-                hideBossBar = GameCompat.key("key.convenience-tweaks.hide_boss_bar", NONE);
                 list.add(hideNameTags);
                 list.add(ownNameTag);
-                list.add(hideBossBar);
             }
             if (!loader.isModLoaded(JJ_ELYTRA_SWAP)) {
                 elytraSwap = GameCompat.key("key.convenience-tweaks.elytra_swap", NONE);
                 list.add(elytraSwap);
             }
+            if (ScreenCompat.GHOST_INGREDIENTS && !loader.isModLoaded(CLIENT_TWEAKS)) {
+                ghostBack = GameCompat.key("key.convenience-tweaks.ghost_back", InputConstants.KEY_BACKSPACE);
+                list.add(ghostBack);
+            }
             all = List.copyOf(list);
         }
         return all;
+    }
+
+    /** The key that goes back after a ghost ingredient click, or null when that tweak has no key here. */
+    public static KeyMapping ghostBack() {
+        return ghostBack;
     }
 
     /** Called at the end of every client tick: handles the key presses of this tick. */
@@ -60,9 +73,8 @@ public final class KeyBinds {
         if (all == null || mc.player == null) return;
         if (hideNameTags != null && hideNameTags.consumeClick()) flip(mc, Tweaks.NAME_TAGS_HIDDEN);
         if (ownNameTag != null && ownNameTag.consumeClick()) flip(mc, Tweaks.OWN_NAME_TAG_SHOWN);
-        if (hideBossBar != null && hideBossBar.consumeClick()) flip(mc, Tweaks.BOSS_BAR_HIDDEN);
         if (elytraSwap != null && elytraSwap.consumeClick()) flip(mc, Tweaks.ELYTRA_SWAP);
-        // a key pressed several times within one tick counts once
+        // a key pressed several times within one tick counts once; the ghost key is read in the crafting screen
         for (KeyMapping k : all) {
             while (k.consumeClick()) {
                 // drop the extra presses

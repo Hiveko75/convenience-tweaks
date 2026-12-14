@@ -24,7 +24,6 @@
     "hotbar.HotbarNoWrapMixin",
     "keys.ClientTickMixin",
     "keys.OptionsKeysMixin",
-    "nametags.BossBarMixin",
     "nametags.NameTagBackgroundMixin",
     "nametags.NameTagShowMixin"
   ],

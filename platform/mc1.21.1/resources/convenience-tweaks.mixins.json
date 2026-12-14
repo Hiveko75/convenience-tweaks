@@ -16,8 +16,8 @@
     "flight.KeepFlyingMixin",
     "hotbar.HotbarNoWrap121Mixin",
     "keys.ClientTickMixin",
+    "keys.KeyMappingAccessor",
     "keys.OptionsKeysMixin",
-    "nametags.BossBarRenderMixin",
     "nametags.NameTagBackground121Mixin",
     "nametags.NameTagShow121Mixin"
   ],

@@ -5,7 +5,9 @@ import java.util.Deque;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import io.github.hiveko.conveniencetweaks.GhostIngredients;
+import io.github.hiveko.conveniencetweaks.KeyBinds;
 import io.github.hiveko.conveniencetweaks.Tweaks;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
@@ -21,9 +23,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Ghost ingredient recipes (1.21.11 to 26.3): a left click on a missing ingredient in the crafting grid places that
- * ingredient's recipe, the same as clicking it in the recipe book (Shift places as many as possible). Backspace goes
- * back to the recipe before, while the recipe book's search field is not being typed in. The way back is kept per
- * screen, so it starts empty each time a crafting screen opens. 26.4 has its own version.
+ * ingredient's recipe, the same as clicking it in the recipe book (Shift places as many as possible). The "back" key
+ * ({@code KeyBinds.ghostBack}, Backspace at first, changeable in Controls) goes back to the recipe before, while the
+ * recipe book's search field is not being typed in. The way back is kept per screen, so it starts empty each time a
+ * crafting screen opens. 26.4 has its own version.
  */
 @Mixin(AbstractRecipeBookScreen.class)
 public abstract class GhostIngredientsMixin {
@@ -54,7 +57,8 @@ public abstract class GhostIngredientsMixin {
 
     @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
     private void convenienceTweaks$back(KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
-        if (!Tweaks.ghostIngredientRecipes() || event.key() != InputConstants.KEY_BACKSPACE
+        KeyMapping back = KeyBinds.ghostBack();
+        if (!Tweaks.ghostIngredientRecipes() || back == null || !back.matches(event)
                 || convenienceTweaks$history.isEmpty()) {
             return;
         }
@@ -64,7 +68,7 @@ public abstract class GhostIngredientsMixin {
         }
         EditBox search = ((RecipeBookComponentAccessor) book).convenienceTweaks$searchBox();
         if (search != null && search.isFocused()) {
-            return; // Backspace edits the search text
+            return; // the key (Backspace at first) edits the search text
         }
         GhostIngredients.Found previous = GhostIngredients.find(book, convenienceTweaks$history.pop());
         if (previous != null) {

@@ -13,9 +13,19 @@ import net.minecraft.world.item.Items;
 public final class GameCompat {
     private GameCompat() {}
 
-    /** A key in the Controls menu's Miscellaneous section; {@code code} is a GLFW key code, -1 for none. */
+    /** The mod's own section in the Controls menu. */
+    private static final String CATEGORY = "key.categories.convenience-tweaks";
+
+    /**
+     * A key in the Controls menu's "Convenience Tweaks" section; {@code code} is a GLFW key code, -1 for none. 1.21.1
+     * sorts the sections by a fixed table, so the section is added to the end of it once.
+     */
     public static KeyMapping key(String name, int code) {
-        return new KeyMapping(name, code, KeyMapping.CATEGORY_MISC);
+        java.util.Map<String, Integer> order = io.github.hiveko.conveniencetweaks.mixin.keys.KeyMappingAccessor.convenienceTweaks$sortOrder();
+        if (!order.containsKey(CATEGORY)) {
+            order.put(CATEGORY, order.values().stream().mapToInt(Integer::intValue).max().orElse(0) + 1);
+        }
+        return new KeyMapping(name, code, CATEGORY);
     }
 
     /** Whether the item lets you glide in the chest slot; with {@code usable}, only if it will not break on use. */

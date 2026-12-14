@@ -5,7 +5,9 @@ import java.util.Deque;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import io.github.hiveko.conveniencetweaks.GhostIngredients;
+import io.github.hiveko.conveniencetweaks.KeyBinds;
 import io.github.hiveko.conveniencetweaks.Tweaks;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.inventory.SlotWidget;
@@ -53,7 +55,8 @@ public abstract class GhostIngredients264Mixin {
 
     @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
     private void convenienceTweaks$back(KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
-        if (!Tweaks.ghostIngredientRecipes() || event.key() != InputConstants.KEY_BACKSPACE
+        KeyMapping back = KeyBinds.ghostBack();
+        if (!Tweaks.ghostIngredientRecipes() || back == null || !back.matches(event)
                 || convenienceTweaks$history.isEmpty()) {
             return;
         }
@@ -63,7 +66,7 @@ public abstract class GhostIngredients264Mixin {
         }
         EditBox search = ((RecipeBookComponentAccessor) book).convenienceTweaks$searchBox();
         if (search != null && search.isFocused()) {
-            return; // Backspace edits the search text
+            return; // the key (Backspace at first) edits the search text
         }
         GhostIngredients.Found previous = GhostIngredients.find(book, convenienceTweaks$history.pop());
         if (previous != null) {

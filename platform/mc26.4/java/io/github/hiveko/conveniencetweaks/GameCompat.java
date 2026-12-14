@@ -12,9 +12,16 @@ import net.minecraft.world.item.ItemStack;
 public final class GameCompat {
     private GameCompat() {}
 
-    /** A key in the Controls menu's Miscellaneous section; {@code code} is a GLFW key code, -1 for none. */
-    public static KeyMapping key(String name, int code) {
-        return new KeyMapping(name, code, KeyMapping.Category.MISC);
+    /** The mod's own section in the Controls menu (title: key.category.convenience-tweaks.keys). */
+    private static KeyMapping.Category category;
+
+    /** A key in the Controls menu's "Convenience Tweaks" section; {@code code} is a GLFW key code, -1 for none. */
+    public static synchronized KeyMapping key(String name, int code) {
+        if (category == null) {
+            category = KeyMapping.Category.register(
+                    net.minecraft.resources.Identifier.fromNamespaceAndPath("convenience-tweaks", "keys"));
+        }
+        return new KeyMapping(name, code, category);
     }
 
     /** Whether the item lets you glide in the chest slot; with {@code usable}, only if it will not break on use. */

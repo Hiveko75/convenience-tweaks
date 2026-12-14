@@ -21,7 +21,7 @@ the game's own buttons, so it looks the same as Minecraft's options. Texts in En
 | `keep_searches` | The creative inventory's search and each recipe book's search (crafting, furnace, blast furnace, smoker) keep their text until the game closes. A right click on the search field empties it. |
 | `hide_own_effect_particles` | Your own potion effect particles are not drawn while you look through your own eyes (first person). Others, and you in third person, still show them. |
 | `strip_logs_only_with_shift` | An axe strips a log, wood, stem, hyphae or bamboo block only while Shift is held. Scraping and unwaxing copper are not affected. Works on servers too. |
-| `ghost_ingredient_recipes` | When a recipe is missing ingredients, clicking a missing ("ghost") ingredient in the crafting grid places that ingredient's recipe, like clicking it in the recipe book (Shift: as many as possible). Backspace goes back. Only recipes of the open recipe book are used, and one you can craft now is preferred. Not on 1.21.1 (its recipe book has no ghost slots). |
+| `ghost_ingredient_recipes` | When a recipe is missing ingredients, clicking a missing ("ghost") ingredient in the crafting grid places that ingredient's recipe, like clicking it in the recipe book (Shift: as many as possible). The "Ghost ingredients: back" key (Backspace at first) goes back. Only recipes of the open recipe book are used, and one you can craft now is preferred. Not on 1.21.1 (its recipe book has no ghost slots). |
 | `keep_flying_on_ground` | In creative mode, touching the ground does not end flying, as in Bedrock Edition; you fly along the floor at flying speed until you double jump. Only your own player on your side is changed, so it works on servers too. |
 | `no_hotbar_wrap` | Scrolling the mouse wheel past the first or last hotbar slot stops there instead of jumping to the other end. Choosing an item in a bundle with the wheel still wraps. |
 | `hotbar_axiom_slot` | With Axiom installed and `no_hotbar_wrap` on: scrolling right from slot 9 goes into Axiom's builder tool slot (right of the hotbar) and stops there; scrolling left goes back to slot 9. From slot 1 to the left the scroll stops at slot 1 instead of jumping to Axiom's slot. A tool that uses the wheel, and Axiom's flight speed on the wheel, still get it. Off: the hotbar stops at slot 9 and Axiom's slot is only reached by its own key. |
@@ -31,18 +31,18 @@ the game's own buttons, so it looks the same as Minecraft's options. Texts in En
 
 ## Keys
 
-In Controls, under Miscellaneous, all without a key at first so they never clash with another mod's key (the
-Vanilla Finest packs set Left Alt + F9 and Left Alt + F10 for the first two through Multi Key Bindings). Each press
-switches a state and shows it above the hotbar; the states are kept in
-`config/convenience-tweaks.properties` (`name_tags_hidden`, `own_name_tag_shown`, `boss_bar_hidden`, all off at
+In Controls, in their own "Convenience Tweaks" section, all changeable there. The first three start without a key so
+they never clash with another mod's key (the Vanilla Finest packs set Left Alt + F9 and Left Alt + F10 for the name
+tag keys through Multi Key Bindings). A press of one of them switches a state and shows it above the hotbar; the
+states are kept in `config/convenience-tweaks.properties` (`name_tags_hidden`, `own_name_tag_shown`, both off at
 first).
 
 | Key | Default | What it does |
 |---|---|---|
 | Hide name tags | none | No name tags at all, for players, named mobs and armour stands. Fewer name tags also means less to draw. |
 | Show own name tag | none | Your own name tag above your head in third person (the game never shows it). Not in first person and not with the HUD hidden (F1). |
-| Hide boss bar | none | The boss bars at the top of the screen are not drawn. |
 | Elytra swap on/off | none | Switches `elytra_swap`, as the settings screen does. |
+| Ghost ingredients: back | Backspace | In a crafting screen after a ghost ingredient click: back to the recipe before. Not while the recipe book's search field is being typed in. Not on 1.21.1. |
 
 ## Together with other mods
 
@@ -53,7 +53,7 @@ A tweak stays off when a mod that does the same is installed, so the two never h
 - Disable Hotbar Wrap: the hotbar scroll (and with it the Axiom slot switch);
 - Yeetus Experimentus: the experimental settings warnings;
 - JJElytraSwap: the elytra swap and its key;
-- Toggle Nametags: clean name tags, the name tag and boss bar keys.
+- Toggle Nametags: clean name tags and the name tag keys.
 
 The ideas for the first four come from Client Tweaks by BlayTheNinth, the elytra swap from JJElytraSwap by
 JumperOnJava and the name tag keys from Toggle Nametags by Greek; the code is written here on its own.
@@ -93,7 +93,8 @@ the elytra item on 1.21.1. Inventory clicks are `handleInventoryMouseClick` up t
 on 26.x. The name tags: 1.21.1 decides and draws them in `EntityRenderer.render`; 1.21.11 and 26.1.2 decide in
 `extractRenderState`, 26.2 and newer in `extractNameTags`; the background opacity is read in a different place in
 each of 1.21.1, 1.21.11, 26.1.2 and 26.2+ (the last three through the name tag feature renderer or the submit
-collection). The boss bar is `render` on 1.21.x and `extractRenderState` on 26.x. What differs sits in
+collection). The keys' own Controls section is registered as a category from 1.21.11 on; 1.21.1 sorts sections by a
+fixed table, so the section is added to that table. What differs sits in
 `GameCompat` and the mixins of each `platform/mc<version>/` folder.
 
 ## Building

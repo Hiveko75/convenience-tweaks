@@ -9,7 +9,8 @@ there, so they can be used without the modpack.
   the field.
 - **No own potion particles in first person** (`hide_own_effect_particles`).
 - **Log stripping only with Shift** (`strip_logs_only_with_shift`).
-- **Ghost ingredients show their recipe** (`ghost_ingredient_recipes`), Backspace goes back; not on 1.21.1.
+- **Ghost ingredients show their recipe** (`ghost_ingredient_recipes`), a key (Backspace at first) goes back; not
+  on 1.21.1.
 - **Flying goes on when you touch the ground** in creative (`keep_flying_on_ground`).
 - **No hotbar wrap** (`no_hotbar_wrap`); bundles still wrap. With Axiom, the scroll goes on from slot 9 into Axiom's
   builder tool slot and stops there (`hotbar_axiom_slot`).
@@ -19,8 +20,9 @@ there, so they can be used without the modpack.
   is replaced at the next jump in the air. A key switches it on and
   off.
 - **Clean name tags** (`clean_name_tags`): name tags without their dark background.
-- **Keys** in Controls, Miscellaneous, all without a key at first: hide all name tags, show your own name tag in
-  third person, hide the boss bar, elytra swap on/off. Their states are kept in the settings file.
+- **Keys** in Controls, in their own "Convenience Tweaks" section: hide all name tags, show your own name tag in
+  third person, elytra swap on/off (no key at first), ghost ingredients back (Backspace at first). The states are
+  kept in the settings file.
 - Each tweak stays off when a mod that does the same is installed: Client Tweaks, A Minor Convenience, Disable
   Hotbar Wrap, Yeetus Experimentus, JJElytraSwap, Toggle Nametags.
 - **Settings screen** from Mod Menu's Configure button: an on/off button per switch with its explanation as a
