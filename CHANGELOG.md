@@ -1,0 +1,18 @@
+# Changelog
+
+## 1.0.0
+
+First release. The tweaks were first written for Vanilla Finest Helper and moved here before they were released
+there, so they can be used without the modpack.
+
+- **Searches keep their text** (`keep_searches`): the creative inventory and the recipe books; right click empties
+  the field.
+- **No own potion particles in first person** (`hide_own_effect_particles`).
+- **Log stripping only with Shift** (`strip_logs_only_with_shift`).
+- **Ghost ingredients show their recipe** (`ghost_ingredient_recipes`), Backspace goes back; not on 1.21.1.
+- **Flying goes on when you touch the ground** in creative (`keep_flying_on_ground`).
+- **No hotbar wrap** (`no_hotbar_wrap`); bundles still wrap.
+- **No experimental settings warnings** (`no_experimental_warnings`).
+- Each tweak stays off when a mod that does the same is installed: Client Tweaks, A Minor Convenience, Disable
+  Hotbar Wrap, Yeetus Experimentus.
+- For Minecraft 26.4, 26.3, 26.2, 26.1.2, 1.21.11 and 1.21.1.

@@ -1,0 +1,28 @@
+{
+  "required": false,
+  "package": "io.github.hiveko.vanillafinest.tweaks.mixin",
+  "plugin": "io.github.hiveko.vanillafinest.tweaks.MixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "clienttweaks.AbstractRecipeBookScreenAccessor",
+    "clienttweaks.AxeItemAccessor",
+    "clienttweaks.CreativeSearchClickMixin",
+    "clienttweaks.CreativeSearchKeepMixin",
+    "clienttweaks.GhostIngredientsMixin",
+    "clienttweaks.GhostSlotAccessor",
+    "clienttweaks.GhostSlotsAccessor",
+    "clienttweaks.HoveredSlotAccessor",
+    "clienttweaks.OwnEffectParticlesMixin",
+    "clienttweaks.RecipeBookComponentAccessor",
+    "clienttweaks.RecipePlaceInvoker",
+    "clienttweaks.RecipeSearchMixin",
+    "clienttweaks.StripLogsMixin",
+    "experimental.ExperimentalPacksWarningMixin",
+    "experimental.ExperimentalWorldWarningMixin",
+    "flight.KeepFlyingMixin",
+    "hotbar.HotbarNoWrapMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

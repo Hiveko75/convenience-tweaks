@@ -1,0 +1,21 @@
+{
+  "required": false,
+  "package": "io.github.hiveko.vanillafinest.tweaks.mixin",
+  "plugin": "io.github.hiveko.vanillafinest.tweaks.MixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "clienttweaks.AxeItemAccessor",
+    "clienttweaks.CreativeSearchClick121Mixin",
+    "clienttweaks.CreativeSearchKeepMixin",
+    "clienttweaks.OwnEffectParticlesMixin",
+    "clienttweaks.RecipeSearch121Mixin",
+    "clienttweaks.StripLogsMixin",
+    "experimental.ExperimentalPacksWarningMixin",
+    "experimental.ExperimentalWorldWarningMixin",
+    "flight.KeepFlyingMixin",
+    "hotbar.HotbarNoWrap121Mixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
