@@ -19,10 +19,20 @@ sourceSets.main {
     resources.srcDirs = [new File(root, 'src/main/resources'), new File(root, 'platform/mc1.21.11/resources')]
 }
 
+repositories {
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    // Mod Menu's API for the Configure button (Modrinth version Tyk71iSw; not bundled)
+    modCompileOnly("maven.modrinth:modmenu:Tyk71iSw") { transitive = false }
 }
 
 processResources {

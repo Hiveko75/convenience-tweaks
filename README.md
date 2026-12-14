@@ -6,8 +6,15 @@ No other mod is needed besides Fabric Loader.
 
 ## The tweaks
 
-All eight are on. Each can be switched off in `config/convenience-tweaks.properties`: the file is written with
-every switch the first time the game starts; set a line to `false` and restart the game.
+All eight are on. Each can be switched on or off on the settings screen, which Mod Menu's Configure button opens
+(Mod Menu is optional; without it there is no button). A change there counts at once. The switches are also in
+`config/convenience-tweaks.properties`, written with every switch the first time the game starts; a change made in
+the file by hand counts after a restart.
+
+On the settings screen a switch is greyed out, with the reason in its tooltip, when its tweak cannot work in this
+game: another mod that does the same is installed, the Minecraft version lacks what it needs (ghost ingredients on
+1.21.1), or it needs Axiom or another switch (the Axiom slot needs Axiom and `no_hotbar_wrap`). The screen uses only
+the game's own buttons, so it looks the same as Minecraft's options. Texts in English and Hungarian.
 
 | Switch | What it does |
 |---|---|

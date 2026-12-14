@@ -3,6 +3,8 @@ package io.github.hiveko.conveniencetweaks;
 import java.util.EnumMap;
 import java.util.Map;
 
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.RecipeBookType;
 
 /**
@@ -93,6 +95,50 @@ public final class Tweaks {
     public static boolean noExperimentalWarnings() {
         ensureLoaded();
         return noExperimentalWarnings;
+    }
+
+    /** The current value of a switch, by its key. */
+    public static boolean isOn(String key) {
+        return switch (key) {
+            case KEEP_SEARCHES -> keepSearches();
+            case HIDE_OWN_EFFECT_PARTICLES -> hideOwnEffectParticles();
+            case STRIP_LOGS_ONLY_WITH_SHIFT -> stripLogsOnlyWithShift();
+            case GHOST_INGREDIENT_RECIPES -> ghostIngredientRecipes();
+            case KEEP_FLYING_ON_GROUND -> keepFlyingOnGround();
+            case NO_HOTBAR_WRAP -> noHotbarWrap();
+            case HOTBAR_AXIOM_SLOT -> hotbarAxiomSlot();
+            case NO_EXPERIMENTAL_WARNINGS -> noExperimentalWarnings();
+            default -> false;
+        };
+    }
+
+    /**
+     * Why a switch has no effect in this game, or null when it works: another mod does the same (its mixins are
+     * left out, {@code MixinPlugin}), this Minecraft version lacks what it needs, or it needs Axiom or another switch.
+     */
+    public static Component unavailable(String key) {
+        FabricLoader loader = FabricLoader.getInstance();
+        String other = switch (key) {
+            case KEEP_SEARCHES, HIDE_OWN_EFFECT_PARTICLES, STRIP_LOGS_ONLY_WITH_SHIFT, GHOST_INGREDIENT_RECIPES ->
+                    loader.isModLoaded("clienttweaks") ? "Client Tweaks" : null;
+            case KEEP_FLYING_ON_GROUND -> loader.isModLoaded("a-minor-convenience") ? "A Minor Convenience" : null;
+            case NO_HOTBAR_WRAP, HOTBAR_AXIOM_SLOT ->
+                    loader.isModLoaded("disablehotbarwrap") ? "Disable Hotbar Wrap" : null;
+            case NO_EXPERIMENTAL_WARNINGS -> loader.isModLoaded("yeetusexperimentus") ? "Yeetus Experimentus" : null;
+            default -> null;
+        };
+        if (other != null) return Component.translatable("convenience-tweaks.unavailable.other_mod", other);
+        if (GHOST_INGREDIENT_RECIPES.equals(key) && !io.github.hiveko.conveniencetweaks.ScreenCompat.GHOST_INGREDIENTS) {
+            return Component.translatable("convenience-tweaks.unavailable.version");
+        }
+        if (HOTBAR_AXIOM_SLOT.equals(key)) {
+            if (!loader.isModLoaded("axiom")) return Component.translatable("convenience-tweaks.unavailable.axiom");
+            if (!noHotbarWrap()) {
+                return Component.translatable("convenience-tweaks.unavailable.needs",
+                        Component.translatable("convenience-tweaks.option." + NO_HOTBAR_WRAP));
+            }
+        }
+        return null;
     }
 
     /** Sets a switch, writes it to the settings file and uses it at once. */

@@ -19,9 +19,19 @@ sourceSets.main {
     resources.srcDirs += ["platform/mc${mc}/resources"]
 }
 
+repositories {
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:${v.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${v.loader_version}"
+    // Mod Menu's API for the Configure button; not bundled, the button only appears with Mod Menu
+    compileOnly(v.modmenu) { transitive = false }
 }
 
 processResources {
