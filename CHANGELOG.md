@@ -26,5 +26,7 @@ there, so they can be used without the modpack.
 - Each tweak stays off when a mod that does the same is installed: Client Tweaks, A Minor Convenience, Disable
   Hotbar Wrap, Yeetus Experimentus, JJElytraSwap, Toggle Nametags.
 - **Settings screen** from Mod Menu's Configure button: an on/off button per switch with its explanation as a
-  tooltip; switches that cannot work in this game are greyed out with the reason. English and Hungarian.
+  tooltip; switches that cannot work in this game are greyed out with the reason. English, Hungarian and 15 more
+  languages (German, French, Spanish, Brazilian Portuguese, Italian, Polish, Czech, Dutch, Russian, Ukrainian,
+  Turkish, Japanese, Korean, Chinese simplified and traditional); not checked by native speakers.
 - For Minecraft 26.4, 26.3, 26.2, 26.1.2, 1.21.11 and 1.21.1.

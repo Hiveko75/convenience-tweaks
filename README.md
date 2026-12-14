@@ -14,7 +14,9 @@ the file by hand counts after a restart.
 On the settings screen a switch is greyed out, with the reason in its tooltip, when its tweak cannot work in this
 game: another mod that does the same is installed, the Minecraft version lacks what it needs (ghost ingredients on
 1.21.1), or it needs Axiom or another switch (the Axiom slot needs Axiom and `no_hotbar_wrap`). The screen uses only
-the game's own buttons, so it looks the same as Minecraft's options. Texts in English and Hungarian.
+the game's own buttons, so it looks the same as Minecraft's options. Texts in English, Hungarian, German, French,
+Spanish, Brazilian Portuguese, Italian, Polish, Czech, Dutch, Russian, Ukrainian, Turkish, Japanese, Korean and
+Chinese (simplified and traditional), with the game's own words for its things in each language.
 
 | Switch | What it does |
 |---|---|
