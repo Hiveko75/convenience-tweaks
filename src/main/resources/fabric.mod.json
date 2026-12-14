@@ -6,8 +6,8 @@
   "description": "Small gameplay tweaks, each with its own switch: searches that keep their text, no own potion particles in first person, log stripping only with Shift, ghost ingredients that show their recipe, flying on in creative when you touch the ground, no hotbar wrap, no experimental settings warnings.",
   "authors": ["Hiveko"],
   "contact": {
-    "sources": "https://github.com/Hiveko75/vanilla-finest-tweaks",
-    "issues": "https://github.com/Hiveko75/vanilla-finest-tweaks/issues"
+    "sources": "https://github.com/Hiveko75/convenience-tweaks",
+    "issues": "https://github.com/Hiveko75/convenience-tweaks/issues"
   },
   "license": "ARR",
   "environment": "client",
