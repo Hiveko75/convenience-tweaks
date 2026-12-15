@@ -55,4 +55,10 @@ public final class GameCompat {
     public static boolean canReach(Player player, net.minecraft.core.BlockPos pos) {
         return player.canInteractWithBlock(pos, 1.0);
     }
+
+    /** The menu button click (pitch 1, volume 0.25), played on the game's thread (silent screenshots). */
+    public static void playClick(Minecraft mc) {
+        mc.execute(() -> mc.getSoundManager().play(
+                net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1.0F)));
+    }
 }

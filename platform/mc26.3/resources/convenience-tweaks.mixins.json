@@ -27,7 +27,8 @@
     "keys.ClientTickMixin",
     "keys.OptionsKeysMixin",
     "nametags.NameTagBackgroundMixin",
-    "nametags.NameTagShowLateMixin"
+    "nametags.NameTagShowLateMixin",
+    "screenshot.SilentScreenshotsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

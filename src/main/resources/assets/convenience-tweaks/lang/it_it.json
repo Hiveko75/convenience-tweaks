@@ -23,6 +23,8 @@
   "convenience-tweaks.option.elytra_swap.tooltip": "Salta a mezz'aria e le elitre migliori del tuo inventario prendono il posto della corazza, così plani subito. Atterrando torna la corazza migliore. Le elitre che indossi da solo restano. Le elitre consumate vengono sostituite al salto successivo a mezz'aria. Un tasto lo attiva e disattiva (Comandi, Convenience Tweaks; all'inizio nessuno).",
   "convenience-tweaks.option.clean_name_tags": "Nomi senza sfondo",
   "convenience-tweaks.option.clean_name_tags.tooltip": "Le targhette dei nomi sono disegnate senza lo sfondo scuro, solo il testo. Dei tasti nascondono tutte le targhette dei nomi e mostrano la tua in terza persona (Comandi, Convenience Tweaks; all'inizio nessuno).",
+  "convenience-tweaks.option.silent_screenshots": "Screenshot silenziosi",
+  "convenience-tweaks.option.silent_screenshots.tooltip": "Salvare uno screenshot non scrive più un messaggio in chat. Lo conferma invece il clic dei pulsanti del menu, e il messaggio con il nome del file finisce nel registro del gioco. Se il salvataggio non riesce, l'errore compare ancora in chat.",
   "convenience-tweaks.option.longer_chat_history": "Cronologia chat lunga",
   "convenience-tweaks.option.longer_chat_history.tooltip": "La chat conserva le ultime 1000 righe invece di 100, e la freccia su risale fino ai tuoi ultimi 1000 messaggi inviati. Come prima, la chat si svuota quando esci da un mondo o da un server.",
   "convenience-tweaks.option.longer_command_history": "Più comandi salvati",

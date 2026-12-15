@@ -23,6 +23,8 @@
   "convenience-tweaks.option.elytra_swap.tooltip": "空中でジャンプすると、インベントリで一番良いエリトラがチェストプレートと入れ替わり、すぐに滑空を始めます。着地すると一番良いチェストプレートに戻ります。自分で着たエリトラはそのままです。すり減ったエリトラは次に空中でジャンプしたときに交換します。キーでオン・オフできます(操作設定、Convenience Tweaks。最初はキーなし)。",
   "convenience-tweaks.option.clean_name_tags": "背景なしのネームタグ",
   "convenience-tweaks.option.clean_name_tags.tooltip": "ネームタグを暗い背景なしで、文字だけ表示します。キーですべてのネームタグを隠したり、三人称視点で自分のネームタグを表示したりできます(操作設定、Convenience Tweaks。最初はキーなし)。",
+  "convenience-tweaks.option.silent_screenshots": "スクショ通知なし",
+  "convenience-tweaks.option.silent_screenshots.tooltip": "スクリーンショットを保存しても、チャットにメッセージが出なくなります。代わりにメニューボタンのクリック音で知らせ、ファイル名入りのメッセージはゲームのログに書き込まれます。保存に失敗した場合は、これまでどおりチャットにエラーが表示されます。",
   "convenience-tweaks.option.longer_chat_history": "長いチャット履歴",
   "convenience-tweaks.option.longer_chat_history.tooltip": "チャットに残る行が100行から1000行になり、上矢印キーで最近送信した1000件のメッセージまでさかのぼれます。これまでどおり、ワールドやサーバーから出るとチャットは消去されます。",
   "convenience-tweaks.option.longer_command_history": "コマンド履歴を増やす",

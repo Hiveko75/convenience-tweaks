@@ -23,6 +23,8 @@
   "convenience-tweaks.option.elytra_swap.tooltip": "Springst du in der Luft, ersetzen die besten Elytren aus deinem Inventar den Harnisch, und du gleitest sofort los. Bei der Landung kommt der beste Harnisch zurück. Selbst angelegte Elytren bleiben an. Abgenutzte Elytren werden beim nächsten Sprung in der Luft ersetzt. Eine Taste schaltet es ein und aus (Steuerung, Convenience Tweaks; anfangs keine).",
   "convenience-tweaks.option.clean_name_tags": "Namen ohne Hintergrund",
   "convenience-tweaks.option.clean_name_tags.tooltip": "Namensschilder werden ohne ihren dunklen Hintergrund gezeichnet, nur der Text. Tasten blenden alle Namensschilder aus und zeigen dein eigenes in der Außenansicht (Steuerung, Convenience Tweaks; anfangs keine).",
+  "convenience-tweaks.option.silent_screenshots": "Leise Bildschirmfotos",
+  "convenience-tweaks.option.silent_screenshots.tooltip": "Ein gespeichertes Bildschirmfoto schreibt keine Nachricht mehr in den Chat. Stattdessen bestätigt es das Klickgeräusch der Menüknöpfe, und die Nachricht mit dem Dateinamen landet im Spielprotokoll. Schlägt das Speichern fehl, erscheint der Fehler weiterhin im Chat.",
   "convenience-tweaks.option.longer_chat_history": "Längerer Chatverlauf",
   "convenience-tweaks.option.longer_chat_history.tooltip": "Der Chat behält die letzten 1000 Zeilen statt 100, und die Pfeiltaste nach oben reicht bis zu deinen letzten 1000 gesendeten Nachrichten zurück. Wie bisher wird der Chat geleert, wenn du eine Welt oder einen Server verlässt.",
   "convenience-tweaks.option.longer_command_history": "Mehr Befehle merken",

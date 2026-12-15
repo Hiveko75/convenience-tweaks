@@ -23,6 +23,8 @@
   "convenience-tweaks.option.elytra_swap.tooltip": "Vyskoč ve vzduchu a nejlepší krovky z inventáře zaujmou místo brnění, takže hned plachtíš. Po přistání se vrátí nejlepší brnění. Krovky, které si nasadíš sám, zůstanou. Opotřebované krovky se vymění při dalším skoku ve vzduchu. Klávesa výměnu zapíná a vypíná (Ovládání, Convenience Tweaks; zpočátku žádná).",
   "convenience-tweaks.option.clean_name_tags": "Jmenovky bez pozadí",
   "convenience-tweaks.option.clean_name_tags.tooltip": "Jmenovky se vykreslují bez tmavého pozadí, jen text. Klávesy skryjí všechny jmenovky a ukážou tvou vlastní z pohledu třetí osoby (Ovládání, Convenience Tweaks; zpočátku žádné).",
+  "convenience-tweaks.option.silent_screenshots": "Tiché snímky",
+  "convenience-tweaks.option.silent_screenshots.tooltip": "Uložení snímku obrazovky už nevypíše zprávu do chatu. Místo toho ho potvrdí cvaknutí tlačítka v nabídce a zpráva s názvem souboru se zapíše do protokolu hry. Pokud se uložení nepovede, chyba se v chatu zobrazí jako dřív.",
   "convenience-tweaks.option.longer_chat_history": "Delší historie chatu",
   "convenience-tweaks.option.longer_chat_history.tooltip": "Chat si pamatuje posledních 1000 řádků místo 100 a šipka nahoru sahá až k tvým posledním 1000 odeslaným zprávám. Jako dosud se chat vyprázdní, když opustíš svět nebo server.",
   "convenience-tweaks.option.longer_command_history": "Uložené příkazy",

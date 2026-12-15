@@ -23,6 +23,8 @@
   "convenience-tweaks.option.elytra_swap.tooltip": "Havada zıpla, envanterindeki en iyi elitra göğüslüğün yerini alsın ve hemen süzülmeye başla. İnince en iyi göğüslük geri gelir. Kendin giydiğin elitra yerinde kalır. Aşınmış elitra havadaki bir sonraki zıplayışında değiştirilir. Bir tuş bunu açıp kapatır (Kontroller, Convenience Tweaks; başta tuş yok).",
   "convenience-tweaks.option.clean_name_tags": "Sade ad etiketleri",
   "convenience-tweaks.option.clean_name_tags.tooltip": "Ad etiketleri koyu arka planı olmadan, yalnızca metin olarak çizilir. Tuşlar tüm ad etiketlerini gizler ve üçüncü şahıs görünümünde kendi etiketini gösterir (Kontroller, Convenience Tweaks; başta tuş yok).",
+  "convenience-tweaks.option.silent_screenshots": "Sessiz ekran alma",
+  "convenience-tweaks.option.silent_screenshots.tooltip": "Kaydedilen ekran görüntüsü artık sohbete mesaj yazmaz. Bunun yerine menü düğmesinin tıklama sesi onaylar, dosya adını içeren mesaj da oyunun günlüğüne gider. Kaydetme başarısız olursa hata yine sohbette görünür.",
   "convenience-tweaks.option.longer_chat_history": "Uzun sohbet geçmişi",
   "convenience-tweaks.option.longer_chat_history.tooltip": "Sohbet 100 yerine son 1000 satırı tutar, yukarı ok da gönderdiğin son 1000 mesaja kadar geri gider. Eskisi gibi, bir dünyadan veya sunucudan çıkınca sohbet temizlenir.",
   "convenience-tweaks.option.longer_command_history": "Uzun komut geçmişi",

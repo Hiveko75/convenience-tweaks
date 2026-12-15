@@ -23,6 +23,8 @@
   "convenience-tweaks.option.elytra_swap.tooltip": "在空中跳躍時，物品欄中最好的鞘翅會替換胸甲，你會立即開始滑翔。落地後換回最好的胸甲。你自己穿上的鞘翅不會被換下。磨損的鞘翅會在你下次空中跳躍時被替換。可用按鍵開關（按鍵設定，Convenience Tweaks；預設無按鍵）。",
   "convenience-tweaks.option.clean_name_tags": "無背景名稱標籤",
   "convenience-tweaks.option.clean_name_tags.tooltip": "名稱標籤不再繪製深色背景，只顯示文字。可用按鍵隱藏所有名稱標籤，或在第三人稱視角下顯示你自己的名稱標籤（按鍵設定，Convenience Tweaks；預設無按鍵）。",
+  "convenience-tweaks.option.silent_screenshots": "靜默截圖",
+  "convenience-tweaks.option.silent_screenshots.tooltip": "儲存截圖後不再在聊天欄中顯示訊息，而是用選單按鈕的點擊聲提示，帶檔名的訊息會寫入遊戲記錄檔。如果儲存失敗，錯誤仍會顯示在聊天欄中。",
   "convenience-tweaks.option.longer_chat_history": "更長聊天紀錄",
   "convenience-tweaks.option.longer_chat_history.tooltip": "聊天欄保留最近1000行而不是100行，上方向鍵可以翻到你最近送出的1000則訊息。和以前一樣，離開世界或伺服器時聊天會被清空。",
   "convenience-tweaks.option.longer_command_history": "儲存更多指令",

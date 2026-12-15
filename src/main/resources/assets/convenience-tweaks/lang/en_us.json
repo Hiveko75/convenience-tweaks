@@ -23,6 +23,8 @@
   "convenience-tweaks.option.elytra_swap.tooltip": "Jump in the air and the best elytra in your inventory takes the chestplate's place, so you start gliding at once. When you land, the best chestplate goes back on. An elytra you put on yourself stays on. A worn-out elytra is replaced at your next jump in the air. A key switches it on and off (Controls, Convenience Tweaks; no key at first).",
   "convenience-tweaks.option.clean_name_tags": "Clean name tags",
   "convenience-tweaks.option.clean_name_tags.tooltip": "Name tags are drawn without their dark background, only the text. Keys hide all name tags and show your own name tag in third person (Controls, Convenience Tweaks; no keys at first).",
+  "convenience-tweaks.option.silent_screenshots": "Silent screenshots",
+  "convenience-tweaks.option.silent_screenshots.tooltip": "Saving a screenshot no longer writes a message in the chat. The menu click sound confirms it instead, and the message with the file name goes to the game log. If saving fails, the error still shows in the chat.",
   "convenience-tweaks.option.longer_chat_history": "Longer chat history",
   "convenience-tweaks.option.longer_chat_history.tooltip": "The chat keeps the last 1,000 lines instead of 100, and the up arrow reaches back to your last 1,000 sent messages. As before, the chat is emptied when you leave a world or server.",
   "convenience-tweaks.option.longer_command_history": "More saved commands",

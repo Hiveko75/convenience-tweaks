@@ -23,6 +23,8 @@
   "convenience-tweaks.option.elytra_swap.tooltip": "Ha a levegőben ugrasz, a felszerelésed legjobb kitinszárnya kerül a mellvért helyére, és rögtön siklani kezdesz. Landoláskor a legjobb mellvért kerül vissza. A kézzel felvett kitinszárnyat nem veszi le. Az elkopott kitinszárnyat a következő ugrásodnál a levegőben kicseréli. Billentyűvel ki- és bekapcsolható (Irányítás, Convenience Tweaks; alapból nincs billentyűje).",
   "convenience-tweaks.option.clean_name_tags": "Névtábla háttér nélkül",
   "convenience-tweaks.option.clean_name_tags.tooltip": "A névtáblák sötét háttér nélkül, csak a szöveggel látszanak. Billentyűvel elrejtheted az összes névtáblát, és mutathatod a saját névtábládat külső nézetben (Irányítás, Convenience Tweaks; alapból nincs billentyűjük).",
+  "convenience-tweaks.option.silent_screenshots": "Csendes képernyőkép",
+  "convenience-tweaks.option.silent_screenshots.tooltip": "A képernyőkép mentése után nem jelenik meg üzenet a csevegésben. Helyette a menügomb kattanása jelzi, a fájlnevet tartalmazó üzenet pedig a játék naplójába kerül. Ha a mentés nem sikerül, a hiba továbbra is megjelenik a csevegésben.",
   "convenience-tweaks.option.longer_chat_history": "Hosszabb csevegésnapló",
   "convenience-tweaks.option.longer_chat_history.tooltip": "A csevegés az utolsó 1000 sort őrzi meg 100 helyett, és a felfelé nyíllal az utolsó 1000 elküldött üzenetedig lapozhatsz vissza. Világ vagy szerver elhagyásakor ugyanúgy kiürül, mint eddig.",
   "convenience-tweaks.option.longer_command_history": "Több mentett parancs",

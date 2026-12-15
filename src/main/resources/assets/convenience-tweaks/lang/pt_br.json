@@ -23,6 +23,8 @@
   "convenience-tweaks.option.elytra_swap.tooltip": "Pule no ar e os melhores élitros do seu inventário tomam o lugar do peitoral, e você plana na hora. Ao pousar, o melhor peitoral volta. Élitros que você mesmo vestiu continuam. Élitros gastos são trocados no próximo pulo no ar. Uma tecla liga e desliga (Controles, Convenience Tweaks; no início sem tecla).",
   "convenience-tweaks.option.clean_name_tags": "Nomes sem fundo",
   "convenience-tweaks.option.clean_name_tags.tooltip": "As etiquetas de nome aparecem sem o fundo escuro, só o texto. Teclas escondem todas as etiquetas de nome e mostram a sua em terceira pessoa (Controles, Convenience Tweaks; no início sem teclas).",
+  "convenience-tweaks.option.silent_screenshots": "Capturas silenciosas",
+  "convenience-tweaks.option.silent_screenshots.tooltip": "Salvar uma captura de tela não escreve mais uma mensagem no chat. Em vez disso, o clique dos botões do menu confirma, e a mensagem com o nome do arquivo vai para o registro do jogo. Se o salvamento falhar, o erro continua aparecendo no chat.",
   "convenience-tweaks.option.longer_chat_history": "Chat mais longo",
   "convenience-tweaks.option.longer_chat_history.tooltip": "O chat guarda as últimas 1000 linhas em vez de 100, e a seta para cima volta até as suas últimas 1000 mensagens enviadas. Como antes, o chat é limpo quando você sai de um mundo ou servidor.",
   "convenience-tweaks.option.longer_command_history": "Mais comandos salvos",

@@ -23,6 +23,8 @@
   "convenience-tweaks.option.elytra_swap.tooltip": "Sautez en l'air et les meilleurs élytres de votre inventaire prennent la place du plastron : vous planez tout de suite. À l'atterrissage, le meilleur plastron revient. Des élytres mis vous-même restent en place. Des élytres usés sont remplacés au prochain saut en l'air. Une touche l'active et le désactive (Contrôles, Convenience Tweaks ; aucune au départ).",
   "convenience-tweaks.option.clean_name_tags": "Noms sans fond",
   "convenience-tweaks.option.clean_name_tags.tooltip": "Les étiquettes de nom s'affichent sans leur fond sombre, seulement le texte. Des touches masquent toutes les étiquettes de nom et affichent la vôtre à la troisième personne (Contrôles, Convenience Tweaks ; aucune au départ).",
+  "convenience-tweaks.option.silent_screenshots": "Captures discrètes",
+  "convenience-tweaks.option.silent_screenshots.tooltip": "Enregistrer une capture d'écran n'écrit plus de message dans le chat. Le clic des boutons de menu la confirme à la place, et le message avec le nom du fichier va dans le journal du jeu. Si l'enregistrement échoue, l'erreur s'affiche toujours dans le chat.",
   "convenience-tweaks.option.longer_chat_history": "Chat plus long",
   "convenience-tweaks.option.longer_chat_history.tooltip": "Le chat garde les 1000 dernières lignes au lieu de 100, et la flèche du haut remonte jusqu'à tes 1000 derniers messages envoyés. Comme avant, le chat est vidé quand tu quittes un monde ou un serveur.",
   "convenience-tweaks.option.longer_command_history": "Commandes mémorisées",

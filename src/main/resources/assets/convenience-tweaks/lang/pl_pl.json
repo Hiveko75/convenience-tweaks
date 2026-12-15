@@ -23,6 +23,8 @@
   "convenience-tweaks.option.elytra_swap.tooltip": "Skocz w powietrzu, a najlepsze elytry z ekwipunku zajmą miejsce napierśnika i od razu zaczniesz szybować. Po wylądowaniu wraca najlepszy napierśnik. Elytry założone przez ciebie zostają. Zużyte elytry są wymieniane przy następnym skoku w powietrzu. Klawisz włącza i wyłącza zamianę (Sterowanie, Convenience Tweaks; na początku brak).",
   "convenience-tweaks.option.clean_name_tags": "Nazwy bez tła",
   "convenience-tweaks.option.clean_name_tags.tooltip": "Plakietki z nazwami są rysowane bez ciemnego tła, sam tekst. Klawisze ukrywają wszystkie plakietki z nazwami i pokazują twoją w widoku z trzeciej osoby (Sterowanie, Convenience Tweaks; na początku brak).",
+  "convenience-tweaks.option.silent_screenshots": "Ciche zrzuty ekranu",
+  "convenience-tweaks.option.silent_screenshots.tooltip": "Zapisanie zrzutu ekranu nie wypisuje już wiadomości na czacie. Zamiast tego potwierdza je dźwięk kliknięcia przycisku menu, a wiadomość z nazwą pliku trafia do dziennika gry. Jeśli zapis się nie powiedzie, błąd nadal pojawi się na czacie.",
   "convenience-tweaks.option.longer_chat_history": "Długa historia czatu",
   "convenience-tweaks.option.longer_chat_history.tooltip": "Czat zachowuje ostatnie 1000 wierszy zamiast 100, a strzałka w górę sięga do 1000 ostatnio wysłanych wiadomości. Jak dotąd czat jest czyszczony po wyjściu ze świata lub serwera.",
   "convenience-tweaks.option.longer_command_history": "Zapisane polecenia",

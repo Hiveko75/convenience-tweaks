@@ -22,7 +22,8 @@
     "keys.KeyMappingAccessor",
     "keys.OptionsKeysMixin",
     "nametags.NameTagBackground121Mixin",
-    "nametags.NameTagShow121Mixin"
+    "nametags.NameTagShow121Mixin",
+    "screenshot.SilentScreenshotsMixin"
   ],
   "injectors": {
     "defaultRequire": 1
