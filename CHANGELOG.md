@@ -23,6 +23,8 @@ there, so they can be used without the modpack.
   is replaced at the next jump in the air. A key switches it on and
   off.
 - **Clean name tags** (`clean_name_tags`): name tags without their dark background.
+- **Hotbar keys** (`key_overlay`): each hotbar slot shows its key, small, at top left (default) or top right, or
+  not at all; labels are the same in every language and only rebuilt when a key changes.
 - **Locator on XP bar** (`locator_on_xp_bar`): the XP bar stays when waypoints are around, with the locator's
   dots (or Head Tracker's heads) drawn on it and on the horse jump bar, under the level number. Not in 1.21.1.
 - **Silent screenshots** (`silent_screenshots`): a saved screenshot plays the menu click instead of writing a chat
@@ -39,10 +41,11 @@ there, so they can be used without the modpack.
   kept in the settings file.
 - Each tweak stays off when a mod that does the same is installed: Client Tweaks, A Minor Convenience, Disable
   Hotbar Wrap, Yeetus Experimentus, JJElytraSwap, Toggle Nametags, More Chat History (chat history only), Silent
-  Screenshots and Essential (silent screenshots), DualBar, Remember My Txt, Double Doors and Open Together (double
+  Screenshots and Essential (silent screenshots), DualBar, Remember My Txt, Key Overlay, Double Doors and Open Together (double
   doors).
-- **Settings screen** from Mod Menu's Configure button: an on/off button per switch with its explanation as a
-  tooltip; switches that cannot work in this game are greyed out with the reason. English, Hungarian and 15 more
+- **Settings screen** from Mod Menu's Configure button: an on/off button per switch (hotbar keys cycles through
+  off, top left and top right) with its explanation as a tooltip; switches that cannot work in this game are greyed
+  out with the reason. On short screens the rows close up so all of them fit above Done. English, Hungarian and 15 more
   languages (German, French, Spanish, Brazilian Portuguese, Italian, Polish, Czech, Dutch, Russian, Ukrainian,
   Turkish, Japanese, Korean, Chinese simplified and traditional); not checked by native speakers.
 - For Minecraft 26.4, 26.3, 26.2, 26.1.2, 1.21.11 and 1.21.1.

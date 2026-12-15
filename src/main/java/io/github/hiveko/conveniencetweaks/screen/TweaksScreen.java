@@ -26,36 +26,42 @@ public class TweaksScreen extends Screen {
 
     @Override
     protected void init() {
+        // On short screens (below 260; the automatic GUI scale gives 240 to 259 on some common resolutions) the title
+        // and the first row move up, and the rows close up from 24 to as little as 21 (buttons are 20 high), so that
+        // 9 rows still end above Done at the smallest height, 240: last row 22 to 210, Done from 214.
+        boolean shortScreen = height < 260;
         int titleW = font.width(title);
-        addRenderableWidget(new StringWidget((width - titleW) / 2, 15, titleW, 9, title, font));
+        addRenderableWidget(new StringWidget((width - titleW) / 2, shortScreen ? 8 : 15, titleW, 9, title, font));
 
         int colW = 155, gap = 10;
         int left = width / 2 - colW - gap / 2, right = width / 2 + gap / 2;
         int rows = (Tweaks.KEYS.size() + 1) / 2;
-        // 24 between rows, less (down to 21, buttons are 20 high) when the rows would run into Done on a short
-        // screen: 8 rows at the smallest scaled height (240) end at 203, Done starts at 212
-        int rowH = Math.max(21, Math.min(24, (height - 68) / rows));
-        // the buttons centred between the title and Done, from 36 down at most
-        int top = Math.max(36, (height - rows * rowH - 30) / 2);
+        int minTop = shortScreen ? 22 : 36;
+        int rowH = Math.max(21, Math.min(24, (height - minTop - 32) / rows));
+        // the buttons centred between the title and Done, from minTop down at most
+        int top = Math.max(minTop, (height - rows * rowH - 30) / 2);
         for (int i = 0; i < Tweaks.KEYS.size(); i++) {
             String key = Tweaks.KEYS.get(i);
             int x = i % 2 == 0 ? left : right, y = top + (i / 2) * rowH;
             Component why = Tweaks.unavailable(key);
             boolean on = Tweaks.isOn(key);
             var button = Button.builder(label(key, on), b -> {
-                Tweaks.set(key, !Tweaks.isOn(key));
+                if (Tweaks.isChoice(key)) Tweaks.cycle(key);
+                else Tweaks.set(key, !Tweaks.isOn(key));
                 rebuildWidgets(); // other switches may depend on this one (the Axiom slot on no hotbar wrap)
             }).bounds(x, y, colW, 20).tooltip(Tooltip.create(tooltip(key, why))).build();
             button.active = why == null;
             addRenderableWidget(button);
         }
         addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> onClose())
-                .bounds(width / 2 - 100, Math.min(height - 28, top + rows * rowH + 8), 200, 20).build());
+                .bounds(width / 2 - 100, Math.min(height - 26, top + rows * rowH + 6), 200, 20).build());
     }
 
     private static Component label(String key, boolean on) {
-        return CommonComponents.optionNameValue(Component.translatable("convenience-tweaks.option." + key),
-                on ? CommonComponents.OPTION_ON : CommonComponents.OPTION_OFF);
+        Component value = on ? CommonComponents.OPTION_ON : CommonComponents.OPTION_OFF;
+        // a setting with several values shows its value's name, "off" as the game's own OFF
+        if (Tweaks.isChoice(key) && on) value = Component.translatable("convenience-tweaks.value." + Tweaks.value(key));
+        return CommonComponents.optionNameValue(Component.translatable("convenience-tweaks.option." + key), value);
     }
 
     private static Component tooltip(String key, Component why) {

@@ -29,6 +29,8 @@ import net.minecraft.world.inventory.RecipeBookType;
  *   <li>{@code elytra_swap}: jumping in the air puts on the best elytra from the inventory in place of the chestplate,
  *       and landing puts the best chestplate back ({@link ElytraSwap}); a key switches it on and off;</li>
  *   <li>{@code clean_name_tags}: name tags are drawn without their dark background;</li>
+ *   <li>{@code key_overlay}: the hotbar slots show the key that selects them, in their top left or top right
+ *       corner, or not at all ({@code off}, {@code top_left}, {@code top_right}; {@link HotbarKeyLabels});</li>
  *   <li>{@code locator_on_xp_bar}: the XP bar stays when waypoints exist, with the locator (waypoint dots, or Head
  *       Tracker's heads) drawn on it and on the jump bar, under the level number ({@code mixin.xpbar}; not in
  *       1.21.1, which has no locator bar);</li>
@@ -46,7 +48,7 @@ import net.minecraft.world.inventory.RecipeBookType;
  * The switches are read once and kept in memory, so the checks in the game cost one field read. The first four are
  * left off when Client Tweaks is installed, which has the same tweaks; each of the others is left off when the mod it
  * replaces is installed: A Minor Convenience ("Seamless creative flight"), Disable Hotbar Wrap, Yeetus Experimentus,
- * JJElytraSwap, Toggle Nametags, More Chat History, Silent Screenshots or Essential, DualBar, Remember My Txt, and double doors with
+ * JJElytraSwap, Toggle Nametags, More Chat History, Silent Screenshots or Essential, DualBar, Remember My Txt, Key Overlay, and double doors with
  * Double Doors or Open Together ({@code MixinPlugin}, {@link KeyBinds}).
  */
 public final class Tweaks {
@@ -61,7 +63,10 @@ public final class Tweaks {
     public static final String NO_EXPERIMENTAL_WARNINGS = "no_experimental_warnings";
     public static final String ELYTRA_SWAP = "elytra_swap";
     public static final String CLEAN_NAME_TAGS = "clean_name_tags";
+    public static final String KEY_OVERLAY = "key_overlay";
     public static final String LOCATOR_ON_XP_BAR = "locator_on_xp_bar";
+    /** The values of {@code key_overlay}, in the order the settings button cycles through them. */
+    public static final java.util.List<String> KEY_OVERLAY_VALUES = java.util.List.of("off", "top_left", "top_right");
     public static final String SILENT_SCREENSHOTS = "silent_screenshots";
     public static final String LONGER_CHAT_HISTORY = "longer_chat_history";
     public static final String LONGER_COMMAND_HISTORY = "longer_command_history";
@@ -91,6 +96,7 @@ public final class Tweaks {
     private static volatile boolean noExperimentalWarnings;
     private static volatile boolean elytraSwap;
     private static volatile boolean cleanNameTags;
+    private static volatile String keyOverlay = "top_left";
     private static volatile boolean locatorOnXpBar;
     private static volatile boolean silentScreenshots;
     private static volatile boolean longerChatHistory;
@@ -162,6 +168,38 @@ public final class Tweaks {
         return cleanNameTags;
     }
 
+    /** Where the hotbar key labels go: "off", "top_left" or "top_right". */
+    public static String keyOverlay() {
+        ensureLoaded();
+        return keyOverlay;
+    }
+
+    /** Whether a setting has more than two values (a button that cycles through them, not an on/off switch). */
+    public static boolean isChoice(String key) {
+        return KEY_OVERLAY.equals(key);
+    }
+
+    /** The current value of a setting with several values. */
+    public static String value(String key) {
+        return KEY_OVERLAY.equals(key) ? keyOverlay() : Boolean.toString(isOn(key));
+    }
+
+    /** Moves a setting with several values to the next one and writes it to the settings file. */
+    public static void cycle(String key) {
+        if (!KEY_OVERLAY.equals(key)) {
+            set(key, !isOn(key));
+            return;
+        }
+        int next = (KEY_OVERLAY_VALUES.indexOf(keyOverlay()) + 1) % KEY_OVERLAY_VALUES.size();
+        TweaksSettings.set(KEY_OVERLAY, KEY_OVERLAY_VALUES.get(next));
+        reload();
+    }
+
+    /** What a setting is written as when it is missing from the settings file. */
+    static String defaultValue(String key) {
+        return KEY_OVERLAY.equals(key) ? "top_left" : "true";
+    }
+
     public static boolean locatorOnXpBar() {
         ensureLoaded();
         return locatorOnXpBar;
@@ -226,6 +264,7 @@ public final class Tweaks {
             case NO_EXPERIMENTAL_WARNINGS -> noExperimentalWarnings();
             case ELYTRA_SWAP -> elytraSwap();
             case CLEAN_NAME_TAGS -> cleanNameTags();
+            case KEY_OVERLAY -> !"off".equals(keyOverlay());
             case LOCATOR_ON_XP_BAR -> locatorOnXpBar();
             case SILENT_SCREENSHOTS -> silentScreenshots();
             case LONGER_CHAT_HISTORY -> longerChatHistory();
@@ -254,6 +293,7 @@ public final class Tweaks {
             case NO_EXPERIMENTAL_WARNINGS -> loader.isModLoaded("yeetusexperimentus") ? "Yeetus Experimentus" : null;
             case ELYTRA_SWAP -> loader.isModLoaded(KeyBinds.JJ_ELYTRA_SWAP) ? "JJElytraSwap" : null;
             case CLEAN_NAME_TAGS -> loader.isModLoaded(KeyBinds.TOGGLE_NAMETAGS) ? "Toggle Nametags" : null;
+            case KEY_OVERLAY -> loader.isModLoaded(KEY_OVERLAY_MOD) ? "Key Overlay" : null;
             case LOCATOR_ON_XP_BAR -> loader.isModLoaded(DUALBAR) ? "DualBar" : null;
             case SILENT_SCREENSHOTS -> loader.isModLoaded(SILENT_SCREENSHOTS_MOD) ? "Silent Screenshots"
                     : essentialLoaded() ? "Essential" : null;
@@ -286,6 +326,8 @@ public final class Tweaks {
     public static final String SILENT_SCREENSHOTS_MOD = "silentscreenshots";
     /** Mod id of Remember My Txt, which keeps the same lines; keep unused options stays off with it. */
     public static final String REMEMBER_MY_TXT = "remember-my-txt";
+    /** Mod id of Key Overlay, which draws the same labels; key overlay stays off with it. */
+    public static final String KEY_OVERLAY_MOD = "keyoverlay";
     /** Mod id of DualBar, which does what locator on XP bar does; the tweak stays off with it. */
     public static final String DUALBAR = "dualbar";
 
@@ -311,7 +353,7 @@ public final class Tweaks {
     /** All switches, in the order they are written to the settings file. */
     public static final java.util.List<String> KEYS = java.util.List.of(KEEP_SEARCHES, HIDE_OWN_EFFECT_PARTICLES,
             STRIP_LOGS_ONLY_WITH_SHIFT, DOUBLE_DOORS, GHOST_INGREDIENT_RECIPES, KEEP_FLYING_ON_GROUND, NO_HOTBAR_WRAP,
-            HOTBAR_AXIOM_SLOT, NO_EXPERIMENTAL_WARNINGS, ELYTRA_SWAP, CLEAN_NAME_TAGS, LOCATOR_ON_XP_BAR, SILENT_SCREENSHOTS,
+            HOTBAR_AXIOM_SLOT, NO_EXPERIMENTAL_WARNINGS, ELYTRA_SWAP, CLEAN_NAME_TAGS, KEY_OVERLAY, LOCATOR_ON_XP_BAR, SILENT_SCREENSHOTS,
             LONGER_CHAT_HISTORY, LONGER_COMMAND_HISTORY, KEEP_UNUSED_OPTIONS);
 
     /** The key-switched states, written after the switches. */
@@ -331,6 +373,7 @@ public final class Tweaks {
         noExperimentalWarnings = read(NO_EXPERIMENTAL_WARNINGS);
         elytraSwap = read(ELYTRA_SWAP);
         cleanNameTags = read(CLEAN_NAME_TAGS);
+        keyOverlay = readKeyOverlay();
         locatorOnXpBar = read(LOCATOR_ON_XP_BAR);
         silentScreenshots = read(SILENT_SCREENSHOTS);
         longerChatHistory = read(LONGER_CHAT_HISTORY);
@@ -353,6 +396,13 @@ public final class Tweaks {
 
     private static boolean read(String key) {
         return !"false".equalsIgnoreCase(TweaksSettings.get(key, "true").trim());
+    }
+
+    /** {@code key_overlay}: off, top_left or top_right; a hand-written true or false counts as top_left or off. */
+    private static String readKeyOverlay() {
+        String v = TweaksSettings.get(KEY_OVERLAY, "top_left").trim().toLowerCase(java.util.Locale.ROOT);
+        if (v.equals("off") || v.equals("false")) return "off";
+        return v.equals("top_right") ? "top_right" : "top_left";
     }
 
     private static boolean readState(String key) {

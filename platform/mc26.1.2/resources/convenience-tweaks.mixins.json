@@ -25,6 +25,7 @@
     "experimental.ExperimentalWorldWarningMixin",
     "flight.KeepFlyingMixin",
     "hotbar.HotbarNoWrapMixin",
+    "keyoverlay.HotbarKeysMixin",
     "keys.ClientTickMixin",
     "keys.OptionsKeysMixin",
     "nametags.NameTagBackgroundMixin",

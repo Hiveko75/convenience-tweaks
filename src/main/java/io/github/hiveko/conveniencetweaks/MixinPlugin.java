@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
  * Client Tweaks (searches, own particles, log stripping, ghost ingredients), A Minor Convenience (flying on the
  * ground), Disable Hotbar Wrap, Yeetus Experimentus, JJElytraSwap (elytra swap), Toggle Nametags (name tags) and
  * More Chat History (the chat line limit; the command history tweak is not affected), Silent Screenshots or Essential
- * (silent screenshots), DualBar (locator on XP bar), Remember My Txt (keep unused options), and Double Doors or Open
+ * (silent screenshots), DualBar (locator on XP bar), Remember My Txt (keep unused options), Key Overlay (key overlay), and Double Doors or Open
  * Together (double doors: either would toggle the partner door a second time).
  */
 public class MixinPlugin implements IMixinConfigPlugin {
@@ -45,6 +45,7 @@ public class MixinPlugin implements IMixinConfigPlugin {
                     && !loader.isModLoaded("essential-container");
         }
         if (mixinClassName.contains(".mixin.xpbar.")) return !loader.isModLoaded(Tweaks.DUALBAR);
+        if (mixinClassName.contains(".mixin.keyoverlay.")) return !loader.isModLoaded(Tweaks.KEY_OVERLAY_MOD);
         if (mixinClassName.contains(".mixin.options.")) return !loader.isModLoaded(Tweaks.REMEMBER_MY_TXT);
         if (mixinClassName.endsWith(".mixin.chat.ChatHistoryMixin")) return !loader.isModLoaded(Tweaks.MORE_CHAT_HISTORY);
         return true;

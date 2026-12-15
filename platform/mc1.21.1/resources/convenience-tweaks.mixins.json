@@ -18,6 +18,7 @@
     "experimental.ExperimentalWorldWarningMixin",
     "flight.KeepFlyingMixin",
     "hotbar.HotbarNoWrap121Mixin",
+    "keyoverlay.HotbarKeysMixin",
     "keys.ClientTickMixin",
     "keys.KeyMappingAccessor",
     "keys.OptionsKeysMixin",

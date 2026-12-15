@@ -1,0 +1,93 @@
+package io.github.hiveko.conveniencetweaks;
+
+import java.util.Locale;
+
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+
+/**
+ * Key overlay ({@code key_overlay}): each hotbar slot shows the key that selects it, small, in its top left or top
+ * right corner. The look is fixed at what the Vanilla Finest packs set for Key Overlay: light grey (#CCCCCC), no
+ * shadow, no background, scale 0.7, two pixels outside the item on the chosen side and one pixel above it, on every
+ * slot including the selected one. A top right label ends where a top left one starts, mirrored around the item.
+ * <p>
+ * The labels come from the key itself, not from its translated name, so they are the same in every language: Space
+ * is SPC, the left and right Shift, Ctrl and Alt are LSH, RSH, LCT, RCT, LAL and RAL, Enter ENT, Escape ESC, Tab TAB,
+ * Caps Lock CAP, Backspace BSP, F keys F1 and so on, number pad keys their number, mouse buttons LMB, RMB, MMB or M4
+ * and up. Other keys show the game's name for them, cut to three characters. A label is made again only when the key
+ * of that slot changes ({@code KeyMapping.saveString}), so drawing costs nine short text draws per frame. Each
+ * version's {@code mixin.keyoverlay} hook draws them after the hotbar's items.
+ */
+public final class HotbarKeyLabels {
+    public static final int COLOUR = 0xFFCCCCCC;
+    public static final float SCALE = 0.7F;
+
+    private static final String[] KEYS = new String[9];
+    private static final String[] LABELS = new String[9];
+
+    private HotbarKeyLabels() {}
+
+    /** The label of a hotbar slot (0 to 8), or "" when its key is not bound. */
+    public static String label(Minecraft mc, int slot) {
+        KeyMapping key = mc.options.keyHotbarSlots[slot];
+        String saved = key.saveString();
+        if (!saved.equals(KEYS[slot])) {
+            KEYS[slot] = saved;
+            LABELS[slot] = make(key, saved);
+        }
+        return LABELS[slot];
+    }
+
+    /** Whether the labels go to the right corner (key_overlay = top_right). */
+    public static boolean right() {
+        return "top_right".equals(Tweaks.keyOverlay());
+    }
+
+    /** The left edge of a label: the hotbar is 182 wide and centred, the first item 3 in from its edge, 20 apart. */
+    public static int x(int guiWidth, int slot, int scaledTextWidth, boolean right) {
+        int item = (guiWidth - 182) / 2 + 3 + slot * 20;
+        return right ? item + 18 - scaledTextWidth : item - 2;
+    }
+
+    /** The top edge of a label: one pixel above the items, which sit 19 above the bottom of the screen. */
+    public static int y(int guiHeight) {
+        return guiHeight - 20 - 1;
+    }
+
+    private static String make(KeyMapping key, String saved) {
+        if (key.isUnbound()) return "";
+        switch (saved) {
+            case "key.keyboard.space": return "SPC";
+            case "key.keyboard.left.shift": return "LSH";
+            case "key.keyboard.right.shift": return "RSH";
+            case "key.keyboard.left.control": return "LCT";
+            case "key.keyboard.right.control": return "RCT";
+            case "key.keyboard.left.alt": return "LAL";
+            case "key.keyboard.right.alt": return "RAL";
+            case "key.keyboard.enter", "key.keyboard.keypad.enter": return "ENT";
+            case "key.keyboard.escape": return "ESC";
+            case "key.keyboard.tab": return "TAB";
+            case "key.keyboard.caps.lock": return "CAP";
+            case "key.keyboard.backspace": return "BSP";
+            case "key.mouse.left": return "LMB";
+            case "key.mouse.right": return "RMB";
+            case "key.mouse.middle": return "MMB";
+            default: break;
+        }
+        String rest;
+        if (saved.startsWith("key.keyboard.keypad.") && isNumber(rest = saved.substring(20))) return rest;
+        if (saved.startsWith("key.keyboard.f") && isNumber(rest = saved.substring(14))) return "F" + rest;
+        if (saved.startsWith("key.mouse.") && isNumber(rest = saved.substring(10))) return "M" + rest;
+        String name = key.getTranslatedKeyMessage().getString().strip();
+        if (name.codePointCount(0, name.length()) > 3) name = name.substring(0, name.offsetByCodePoints(0, 3));
+        return name.toUpperCase(Locale.ROOT);
+    }
+
+    private static boolean isNumber(String text) {
+        if (text.isEmpty()) return false;
+        for (int i = 0; i < text.length(); i++) {
+            if (!Character.isDigit(text.charAt(i))) return false;
+        }
+        return true;
+    }
+}
