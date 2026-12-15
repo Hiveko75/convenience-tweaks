@@ -7,6 +7,8 @@
   "convenience-tweaks.option.hide_own_effect_particles.tooltip": "Die Partikel deiner eigenen Trankeffekte werden in der Ego-Perspektive nicht gezeichnet. Andere Spieler und du in der Außenansicht zeigen sie weiterhin.",
   "convenience-tweaks.option.strip_logs_only_with_shift": "Entrinden nur mit Shift",
   "convenience-tweaks.option.strip_logs_only_with_shift.tooltip": "Eine Axt entrindet Stämme, Holz, Stiele, Hyphen und Bambusblöcke nur, solange Shift gedrückt ist. Abkratzen und Entwachsen von Kupfer bleiben unverändert.",
+  "convenience-tweaks.option.double_doors": "Doppeltüren",
+  "convenience-tweaks.option.double_doors.tooltip": "Öffnest oder schließt du eine Tür eines Paars von Hand, bewegt sich die andere mit. Dein Spiel schickt dafür einen gewöhnlichen zweiten Klick, deshalb klappt es auch auf Servern ohne diese Mod, und Redstone löst es nie aus. Kupfertüren bilden ein Paar, egal wie oxidiert oder gewachst. Manche Server mit Anti-Cheat-Plugins oder strengen Regeln mögen den zusätzlichen Klick vielleicht nicht.",
   "convenience-tweaks.option.ghost_ingredient_recipes": "Fehlende Zutaten",
   "convenience-tweaks.option.ghost_ingredient_recipes.tooltip": "Klicke auf eine fehlende (blasse) Zutat im Handwerksraster, um ihr Rezept einzusetzen, als hättest du es im Rezeptbuch angeklickt (Shift: so viele wie möglich). Die Taste „Zurück“ geht zurück (Steuerung, Convenience Tweaks; anfangs Rücktaste).",
   "convenience-tweaks.option.keep_flying_on_ground": "Fliegen am Boden",

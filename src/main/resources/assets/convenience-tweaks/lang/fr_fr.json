@@ -7,6 +7,8 @@
   "convenience-tweaks.option.hide_own_effect_particles.tooltip": "Les particules de vos propres effets de potion ne sont pas affichées à la première personne. Les autres joueurs, et vous à la troisième personne, les montrent toujours.",
   "convenience-tweaks.option.strip_logs_only_with_shift": "Écorcer avec Maj",
   "convenience-tweaks.option.strip_logs_only_with_shift.tooltip": "Une hache n'écorce une bûche, du bois, une tige, des hyphes ou un bloc de bambou que si Maj est enfoncée. Gratter et décirer le cuivre ne change pas.",
+  "convenience-tweaks.option.double_doors": "Portes doubles",
+  "convenience-tweaks.option.double_doors.tooltip": "Ouvrir ou fermer à la main une porte d'une paire ouvre ou ferme aussi l'autre. Ton jeu envoie pour elle un second clic ordinaire : cela marche donc aussi sur les serveurs sans ce mod, et la redstone ne le déclenche jamais. Les portes en cuivre vont ensemble, quelle que soit leur oxydation ou leur cire. Certains serveurs avec un anti-triche ou des règles strictes peuvent mal accueillir ce clic en plus.",
   "convenience-tweaks.option.ghost_ingredient_recipes": "Ingrédients manquants",
   "convenience-tweaks.option.ghost_ingredient_recipes.tooltip": "Cliquez sur un ingrédient manquant (pâle) dans la grille de fabrication pour placer sa recette, comme un clic dans le livre de recettes (Maj : autant que possible). La touche « Retour » revient en arrière (Contrôles, Convenience Tweaks ; Retour arrière au départ).",
   "convenience-tweaks.option.keep_flying_on_ground": "Voler au sol",

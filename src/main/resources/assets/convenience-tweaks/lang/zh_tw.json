@@ -7,6 +7,8 @@
   "convenience-tweaks.option.hide_own_effect_particles.tooltip": "第一人稱視角下不繪製你自己的藥水效果粒子。其他玩家以及第三人稱視角下的你仍會顯示。",
   "convenience-tweaks.option.strip_logs_only_with_shift": "按Shift才剝皮",
   "convenience-tweaks.option.strip_logs_only_with_shift.tooltip": "只有按住Shift時，斧頭才會為原木、木頭、蕈柄、菌絲或竹方塊剝皮。刮銅和除蠟不受影響。",
+  "convenience-tweaks.option.double_doors": "雙開門",
+  "convenience-tweaks.option.double_doors.tooltip": "用手打開或關上成對的門中的一扇時，另一扇也會跟著打開或關上。遊戲會為它送出一次普通的第二次點擊，所以在沒有此模組的伺服器上也能用，紅石永遠不會觸發它。銅門無論氧化程度或是否上蠟都能配對。少數裝有反作弊外掛或規則嚴格的伺服器可能不接受這次額外點擊。",
   "convenience-tweaks.option.ghost_ingredient_recipes": "缺少的材料",
   "convenience-tweaks.option.ghost_ingredient_recipes.tooltip": "點擊合成格中缺少的（半透明的）材料，就會放入它的配方，與在配方書中點擊相同（Shift：盡可能多）。「返回」鍵回到上一個配方（按鍵設定，Convenience Tweaks；預設為Backspace）。",
   "convenience-tweaks.option.keep_flying_on_ground": "貼地繼續飛行",

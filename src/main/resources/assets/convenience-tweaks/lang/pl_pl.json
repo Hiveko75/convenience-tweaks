@@ -7,6 +7,8 @@
   "convenience-tweaks.option.hide_own_effect_particles.tooltip": "Cząstki twoich własnych efektów mikstur nie są rysowane w widoku z pierwszej osoby. Inni gracze, a także ty w widoku z trzeciej osoby, nadal je pokazują.",
   "convenience-tweaks.option.strip_logs_only_with_shift": "Korowanie z Shiftem",
   "convenience-tweaks.option.strip_logs_only_with_shift.tooltip": "Siekiera koruje pień, drewno, łodygę, strzępki lub blok bambusu tylko przy wciśniętym Shifcie. Skrobanie i usuwanie wosku z miedzi się nie zmienia.",
+  "convenience-tweaks.option.double_doors": "Podwójne drzwi",
+  "convenience-tweaks.option.double_doors.tooltip": "Gdy ręcznie otworzysz lub zamkniesz jedne drzwi z pary, drugie zrobią to samo. Gra wysyła do nich zwykłe drugie kliknięcie, więc działa to także na serwerach bez tego moda, a czerwony kamień nigdy tego nie uruchamia. Miedziane drzwi łączą się w parę bez względu na utlenienie i woskowanie. Niektórym serwerom z anty-cheatem lub surowymi zasadami dodatkowe kliknięcie może się nie spodobać.",
   "convenience-tweaks.option.ghost_ingredient_recipes": "Brakujące składniki",
   "convenience-tweaks.option.ghost_ingredient_recipes.tooltip": "Kliknij brakujący (blady) składnik w siatce wytwarzania, aby wstawić jego przepis, jak po kliknięciu w księdze receptur (Shift: jak najwięcej). Klawisz „Wstecz” wraca do poprzedniego przepisu (Sterowanie, Convenience Tweaks; na początku Backspace).",
   "convenience-tweaks.option.keep_flying_on_ground": "Lot przy ziemi",

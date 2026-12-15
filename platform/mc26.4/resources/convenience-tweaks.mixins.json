@@ -18,6 +18,7 @@
     "clienttweaks.RecipePlace264Invoker",
     "clienttweaks.RecipeSearch264Mixin",
     "clienttweaks.StripLogsMixin",
+    "doors.DoubleDoorsMixin",
     "elytra.ElytraJumpMixin",
     "experimental.ExperimentalPacksWarningMixin",
     "experimental.ExperimentalWorldWarningMixin",

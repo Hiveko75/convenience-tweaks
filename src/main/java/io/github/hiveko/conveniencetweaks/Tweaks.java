@@ -16,6 +16,8 @@ import net.minecraft.world.inventory.RecipeBookType;
  *   <li>{@code hide_own_effect_particles}: your own potion effect particles are not drawn in first person;</li>
  *   <li>{@code strip_logs_only_with_shift}: an axe strips a log (or wood, stem, hyphae, bamboo block) only while
  *       Shift is held;</li>
+ *   <li>{@code double_doors}: opening or closing one door of a pair by hand also clicks the other door, from the
+ *       client, so it works on servers without the mod and never through redstone ({@link DoubleDoors});</li>
  *   <li>{@code ghost_ingredient_recipes}: clicking a missing ("ghost") ingredient in the crafting grid shows its
  *       recipe; a key (Backspace at first) goes back;</li>
  *   <li>{@code keep_flying_on_ground}: in creative mode, touching the ground does not end flying;</li>
@@ -37,12 +39,14 @@ import net.minecraft.world.inventory.RecipeBookType;
  * The switches are read once and kept in memory, so the checks in the game cost one field read. The first four are
  * left off when Client Tweaks is installed, which has the same tweaks; each of the others is left off when the mod it
  * replaces is installed: A Minor Convenience ("Seamless creative flight"), Disable Hotbar Wrap, Yeetus Experimentus,
- * JJElytraSwap, Toggle Nametags and More Chat History ({@code MixinPlugin}, {@link KeyBinds}).
+ * JJElytraSwap, Toggle Nametags and More Chat History, and double doors with Double Doors or Open Together
+ * ({@code MixinPlugin}, {@link KeyBinds}).
  */
 public final class Tweaks {
     public static final String KEEP_SEARCHES = "keep_searches";
     public static final String HIDE_OWN_EFFECT_PARTICLES = "hide_own_effect_particles";
     public static final String STRIP_LOGS_ONLY_WITH_SHIFT = "strip_logs_only_with_shift";
+    public static final String DOUBLE_DOORS = "double_doors";
     public static final String GHOST_INGREDIENT_RECIPES = "ghost_ingredient_recipes";
     public static final String KEEP_FLYING_ON_GROUND = "keep_flying_on_ground";
     public static final String NO_HOTBAR_WRAP = "no_hotbar_wrap";
@@ -69,6 +73,7 @@ public final class Tweaks {
     private static volatile boolean keepSearches;
     private static volatile boolean hideOwnEffectParticles;
     private static volatile boolean stripLogsOnlyWithShift;
+    private static volatile boolean doubleDoors;
     private static volatile boolean ghostIngredientRecipes;
     private static volatile boolean keepFlyingOnGround;
     private static volatile boolean noHotbarWrap;
@@ -102,6 +107,11 @@ public final class Tweaks {
     public static boolean stripLogsOnlyWithShift() {
         ensureLoaded();
         return stripLogsOnlyWithShift;
+    }
+
+    public static boolean doubleDoors() {
+        ensureLoaded();
+        return doubleDoors;
     }
 
     public static boolean ghostIngredientRecipes() {
@@ -180,6 +190,7 @@ public final class Tweaks {
             case KEEP_SEARCHES -> keepSearches();
             case HIDE_OWN_EFFECT_PARTICLES -> hideOwnEffectParticles();
             case STRIP_LOGS_ONLY_WITH_SHIFT -> stripLogsOnlyWithShift();
+            case DOUBLE_DOORS -> doubleDoors();
             case GHOST_INGREDIENT_RECIPES -> ghostIngredientRecipes();
             case KEEP_FLYING_ON_GROUND -> keepFlyingOnGround();
             case NO_HOTBAR_WRAP -> noHotbarWrap();
@@ -205,6 +216,8 @@ public final class Tweaks {
             case KEEP_SEARCHES, HIDE_OWN_EFFECT_PARTICLES, STRIP_LOGS_ONLY_WITH_SHIFT, GHOST_INGREDIENT_RECIPES ->
                     loader.isModLoaded("clienttweaks") ? "Client Tweaks" : null;
             case KEEP_FLYING_ON_GROUND -> loader.isModLoaded("a-minor-convenience") ? "A Minor Convenience" : null;
+            case DOUBLE_DOORS -> loader.isModLoaded(DOUBLE_DOORS_MOD) ? "Double Doors"
+                    : loader.isModLoaded(OPEN_TOGETHER) ? "Open Together" : null;
             case NO_HOTBAR_WRAP, HOTBAR_AXIOM_SLOT ->
                     loader.isModLoaded("disablehotbarwrap") ? "Disable Hotbar Wrap" : null;
             case NO_EXPERIMENTAL_WARNINGS -> loader.isModLoaded("yeetusexperimentus") ? "Yeetus Experimentus" : null;
@@ -227,6 +240,10 @@ public final class Tweaks {
         return null;
     }
 
+    /** Mod ids of Double Doors and Open Together, which also open the second door; double doors stays off with them. */
+    public static final String DOUBLE_DOORS_MOD = "doubledoors";
+    public static final String OPEN_TOGETHER = "opentogether";
+
     /** Mod id of More Chat History, which raises the same limits (to 16384); the chat tweak stays off with it. */
     public static final String MORE_CHAT_HISTORY = "morechathistory";
 
@@ -238,8 +255,8 @@ public final class Tweaks {
 
     /** All switches, in the order they are written to the settings file. */
     public static final java.util.List<String> KEYS = java.util.List.of(KEEP_SEARCHES, HIDE_OWN_EFFECT_PARTICLES,
-            STRIP_LOGS_ONLY_WITH_SHIFT, GHOST_INGREDIENT_RECIPES, KEEP_FLYING_ON_GROUND, NO_HOTBAR_WRAP, HOTBAR_AXIOM_SLOT,
-            NO_EXPERIMENTAL_WARNINGS, ELYTRA_SWAP, CLEAN_NAME_TAGS, LONGER_CHAT_HISTORY, LONGER_COMMAND_HISTORY);
+            STRIP_LOGS_ONLY_WITH_SHIFT, DOUBLE_DOORS, GHOST_INGREDIENT_RECIPES, KEEP_FLYING_ON_GROUND, NO_HOTBAR_WRAP,
+            HOTBAR_AXIOM_SLOT, NO_EXPERIMENTAL_WARNINGS, ELYTRA_SWAP, CLEAN_NAME_TAGS, LONGER_CHAT_HISTORY, LONGER_COMMAND_HISTORY);
 
     /** The key-switched states, written after the switches. */
     public static final java.util.List<String> STATES = java.util.List.of(NAME_TAGS_HIDDEN, OWN_NAME_TAG_SHOWN);
@@ -250,6 +267,7 @@ public final class Tweaks {
         keepSearches = read(KEEP_SEARCHES);
         hideOwnEffectParticles = read(HIDE_OWN_EFFECT_PARTICLES);
         stripLogsOnlyWithShift = read(STRIP_LOGS_ONLY_WITH_SHIFT);
+        doubleDoors = read(DOUBLE_DOORS);
         ghostIngredientRecipes = read(GHOST_INGREDIENT_RECIPES);
         keepFlyingOnGround = read(KEEP_FLYING_ON_GROUND);
         noHotbarWrap = read(NO_HOTBAR_WRAP);

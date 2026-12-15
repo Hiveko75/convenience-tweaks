@@ -19,6 +19,7 @@
     "clienttweaks.RecipePlaceInvoker",
     "clienttweaks.RecipeSearchMixin",
     "clienttweaks.StripLogsMixin",
+    "doors.DoubleDoorsMixin",
     "elytra.ElytraJumpMixin",
     "experimental.ExperimentalPacksWarningMixin",
     "experimental.ExperimentalWorldWarningMixin",

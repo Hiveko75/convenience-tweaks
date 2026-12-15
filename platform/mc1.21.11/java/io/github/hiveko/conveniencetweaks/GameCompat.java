@@ -43,4 +43,12 @@ public final class GameCompat {
     public static boolean hudHidden(Minecraft mc) {
         return mc.options.hideGui;
     }
+
+    /**
+     * Whether the player may click the block from where they stand, with the same one block margin the server allows
+     * (double doors: the partner door is clicked only when the server will accept it).
+     */
+    public static boolean canReach(Player player, net.minecraft.core.BlockPos pos) {
+        return player.isWithinBlockInteractionRange(pos, 1.0);
+    }
 }

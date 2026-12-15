@@ -7,6 +7,8 @@
   "convenience-tweaks.option.hide_own_effect_particles.tooltip": "Kendi iksir etkilerinin parçacıkları birinci şahıs görünümünde çizilmez. Diğer oyuncular ve üçüncü şahıs görünümünde sen, onları göstermeye devam eder.",
   "convenience-tweaks.option.strip_logs_only_with_shift": "Shift ile soyma",
   "convenience-tweaks.option.strip_logs_only_with_shift.tooltip": "Balta kütüğü, odunu, sapı, hifleri ya da bambu bloğunu yalnızca Shift basılıyken soyar. Bakırı kazımak ve cilasını çıkarmak değişmez.",
+  "convenience-tweaks.option.double_doors": "Çift kapılar",
+  "convenience-tweaks.option.double_doors.tooltip": "Bir kapı çiftinin bir kapısını elle açar ya da kapatırsan diğeri de onunla birlikte hareket eder. Oyunun onun için sıradan ikinci bir tıklama gönderir; bu yüzden bu modu olmayan sunucularda da çalışır ve kızıltaş onu hiçbir zaman tetiklemez. Bakır kapılar paslanma ya da cilalanmalarına bakılmaksızın çift oluşturur. Hile önleyicisi veya katı kuralları olan bazı sunucular fazladan tıklamayı hoş karşılamayabilir.",
   "convenience-tweaks.option.ghost_ingredient_recipes": "Eksik malzemeler",
   "convenience-tweaks.option.ghost_ingredient_recipes.tooltip": "Üretim ızgarasında eksik (soluk) bir malzemeye tıkla, tarifi yerine gelsin; tıpkı tarif kitabında tıklamış gibi (Shift: olabildiğince çok). \"Geri\" tuşu önceki tarife döner (Kontroller, Convenience Tweaks; başta Silme Tuşu).",
   "convenience-tweaks.option.keep_flying_on_ground": "Yerde de uçuş",

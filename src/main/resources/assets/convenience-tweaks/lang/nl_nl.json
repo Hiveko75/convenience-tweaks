@@ -7,6 +7,8 @@
   "convenience-tweaks.option.hide_own_effect_particles.tooltip": "De deeltjes van je eigen drankeffecten worden in de eerste persoon niet getekend. Andere spelers, en jij in de derde persoon, tonen ze nog wel.",
   "convenience-tweaks.option.strip_logs_only_with_shift": "Ontschorsen met Shift",
   "convenience-tweaks.option.strip_logs_only_with_shift.tooltip": "Een bijl ontschorst een stam, hout, steel, hyfen of bamboeblok alleen terwijl Shift is ingedrukt. Koper afschrapen en ontwassen verandert niet.",
+  "convenience-tweaks.option.double_doors": "Dubbele deuren",
+  "convenience-tweaks.option.double_doors.tooltip": "Open of sluit je met de hand één deur van een paar, dan gaat de andere mee. Je spel stuurt er een gewone tweede klik voor, dus het werkt ook op servers zonder deze mod, en redstone zet het nooit in gang. Koperen deuren vormen een paar, hoe geoxideerd of gewaxt ook. Sommige servers met anticheat of strenge regels vinden de extra klik misschien niet goed.",
   "convenience-tweaks.option.ghost_ingredient_recipes": "Ontbrekende items",
   "convenience-tweaks.option.ghost_ingredient_recipes.tooltip": "Klik op een ontbrekend (vaag) ingrediënt in het vervaardigingsraster om het recept ervan te plaatsen, alsof je het in het receptenboek aanklikt (Shift: zoveel mogelijk). De toets 'Terug' gaat terug (Besturing, Convenience Tweaks; eerst Backspace).",
   "convenience-tweaks.option.keep_flying_on_ground": "Vliegen op de grond",

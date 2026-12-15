@@ -9,6 +9,9 @@ there, so they can be used without the modpack.
   the field.
 - **No own potion particles in first person** (`hide_own_effect_particles`).
 - **Log stripping only with Shift** (`strip_logs_only_with_shift`).
+- **Double doors** (`double_doors`): opening or closing one door of a pair by hand also clicks the other door,
+  from your game, so it works on servers without the mod and never through redstone; copper doors pair whatever
+  their oxidation or wax.
 - **Ghost ingredients show their recipe** (`ghost_ingredient_recipes`), a key (Backspace at first) goes back; not
   on 1.21.1.
 - **Flying goes on when you touch the ground** in creative (`keep_flying_on_ground`).
@@ -29,7 +32,8 @@ there, so they can be used without the modpack.
   third person, elytra swap on/off (no key at first), ghost ingredients back (Backspace at first). The states are
   kept in the settings file.
 - Each tweak stays off when a mod that does the same is installed: Client Tweaks, A Minor Convenience, Disable
-  Hotbar Wrap, Yeetus Experimentus, JJElytraSwap, Toggle Nametags, More Chat History (chat history only).
+  Hotbar Wrap, Yeetus Experimentus, JJElytraSwap, Toggle Nametags, More Chat History (chat history only), Double
+  Doors and Open Together (double doors).
 - **Settings screen** from Mod Menu's Configure button: an on/off button per switch with its explanation as a
   tooltip; switches that cannot work in this game are greyed out with the reason. English, Hungarian and 15 more
   languages (German, French, Spanish, Brazilian Portuguese, Italian, Polish, Czech, Dutch, Russian, Ukrainian,

@@ -7,6 +7,8 @@
   "convenience-tweaks.option.hide_own_effect_particles.tooltip": "Частицы ваших собственных эффектов зелий не рисуются в виде от первого лица. У других игроков и у вас в виде от третьего лица они остаются.",
   "convenience-tweaks.option.strip_logs_only_with_shift": "Обтёсывание с Shift",
   "convenience-tweaks.option.strip_logs_only_with_shift.tooltip": "Топор обтёсывает бревно, древесину, стебель, гифы или блок бамбука, только пока зажат Shift. Соскабливание и снятие воска с меди не меняются.",
+  "convenience-tweaks.option.double_doors": "Двойные двери",
+  "convenience-tweaks.option.double_doors.tooltip": "Если вручную открыть или закрыть одну дверь из пары, вторая сделает то же самое. Игра отправляет для неё обычный второй щелчок, поэтому это работает и на серверах без этого мода, а редстоун никогда это не запускает. Медные двери составляют пару независимо от окисления и воска. Некоторым серверам с античитом или строгими правилами лишний щелчок может не понравиться.",
   "convenience-tweaks.option.ghost_ingredient_recipes": "Недостающее",
   "convenience-tweaks.option.ghost_ingredient_recipes.tooltip": "Щёлкните по недостающему (бледному) ингредиенту в сетке создания, чтобы подставить его рецепт, как при щелчке в книге рецептов (Shift: сколько возможно). Клавиша «Назад» возвращает к прежнему рецепту (Управление, Convenience Tweaks; сначала Backspace).",
   "convenience-tweaks.option.keep_flying_on_ground": "Полёт у земли",

@@ -7,6 +7,8 @@
   "convenience-tweaks.option.hide_own_effect_particles.tooltip": "Частинки ваших власних ефектів зілль не малюються у вигляді від першої особи. В інших гравців і у вас у вигляді від третьої особи вони лишаються.",
   "convenience-tweaks.option.strip_logs_only_with_shift": "Обтесування з Shift",
   "convenience-tweaks.option.strip_logs_only_with_shift.tooltip": "Сокира обтесує колоду, деревину, стебло, гіфи чи блок бамбука лише тоді, коли затиснуто Shift. Шкрябання й зняття воску з міді не змінюються.",
+  "convenience-tweaks.option.double_doors": "Подвійні двері",
+  "convenience-tweaks.option.double_doors.tooltip": "Якщо вручну відчинити або зачинити одні двері з пари, другі зроблять те саме. Гра надсилає для них звичайне друге клацання, тому це працює й на серверах без цього мода, а редстоун ніколи цього не запускає. Мідні двері утворюють пару незалежно від окиснення чи воску. Деяким серверам з античитом або суворими правилами зайве клацання може не сподобатися.",
   "convenience-tweaks.option.ghost_ingredient_recipes": "Відсутні предмети",
   "convenience-tweaks.option.ghost_ingredient_recipes.tooltip": "Клацніть по відсутньому (блідому) інгредієнту в сітці майстрування, щоб підставити його рецепт, наче ви клацнули в книзі рецептів (Shift: скільки можливо). Клавіша «Назад» повертає до попереднього рецепта (Керування, Convenience Tweaks; спершу Backspace).",
   "convenience-tweaks.option.keep_flying_on_ground": "Політ біля землі",

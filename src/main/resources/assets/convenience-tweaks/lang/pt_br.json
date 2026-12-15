@@ -7,6 +7,8 @@
   "convenience-tweaks.option.hide_own_effect_particles.tooltip": "As partículas dos seus próprios efeitos de poção não aparecem em primeira pessoa. Outros jogadores, e você em terceira pessoa, continuam mostrando.",
   "convenience-tweaks.option.strip_logs_only_with_shift": "Descascar com Shift",
   "convenience-tweaks.option.strip_logs_only_with_shift.tooltip": "Um machado descasca tronco, madeira, caule, hifas ou bloco de bambu só enquanto Shift está pressionado. Raspar e remover a cera do cobre não muda.",
+  "convenience-tweaks.option.double_doors": "Portas duplas",
+  "convenience-tweaks.option.double_doors.tooltip": "Abrir ou fechar à mão uma porta de um par também abre ou fecha a outra. Seu jogo envia um segundo clique comum para ela, então funciona também em servidores sem este mod, e redstone nunca aciona isso. Portas de cobre formam par independentemente da oxidação ou da cera. Alguns servidores com antitrapaça ou regras rígidas podem não gostar do clique extra.",
   "convenience-tweaks.option.ghost_ingredient_recipes": "Ingredientes faltando",
   "convenience-tweaks.option.ghost_ingredient_recipes.tooltip": "Clique em um ingrediente que falta (apagado) na grade de fabricação para colocar a receita dele, como um clique no livro de receitas (Shift: o máximo possível). A tecla \"Voltar\" volta atrás (Controles, Convenience Tweaks; no início Backspace).",
   "convenience-tweaks.option.keep_flying_on_ground": "Voar no chão",

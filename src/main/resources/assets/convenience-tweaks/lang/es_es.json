@@ -7,6 +7,8 @@
   "convenience-tweaks.option.hide_own_effect_particles.tooltip": "Las partículas de tus propios efectos de poción no se dibujan en primera persona. Los demás jugadores, y tú en tercera persona, las siguen mostrando.",
   "convenience-tweaks.option.strip_logs_only_with_shift": "Descortezar con Mayús",
   "convenience-tweaks.option.strip_logs_only_with_shift.tooltip": "Un hacha descorteza un tronco, madera, tallo, hifas o bloque de bambú solo mientras pulsas Mayús. Raspar y desencerar el cobre no cambia.",
+  "convenience-tweaks.option.double_doors": "Puertas dobles",
+  "convenience-tweaks.option.double_doors.tooltip": "Al abrir o cerrar a mano una puerta de un par, la otra también se abre o se cierra. Tu juego envía para ella un segundo clic normal, así que también funciona en servidores sin este mod, y la redstone nunca lo activa. Las puertas de cobre forman pareja sin importar su oxidación o su cera. Algunos servidores con antitrampas o normas estrictas pueden no aceptar el clic extra.",
   "convenience-tweaks.option.ghost_ingredient_recipes": "Ingredientes que faltan",
   "convenience-tweaks.option.ghost_ingredient_recipes.tooltip": "Haz clic en un ingrediente que falta (pálido) en la cuadrícula de fabricación para colocar su receta, como si hicieras clic en el libro de recetas (Mayús: tantas como sea posible). La tecla «Volver» vuelve atrás (Controles, Convenience Tweaks; al principio Retroceso).",
   "convenience-tweaks.option.keep_flying_on_ground": "Volar en el suelo",

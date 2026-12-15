@@ -7,6 +7,8 @@
   "convenience-tweaks.option.hide_own_effect_particles.tooltip": "自分のポーション効果のパーティクルを一人称視点では表示しません。ほかのプレイヤーや三人称視点の自分には表示されます。",
   "convenience-tweaks.option.strip_logs_only_with_shift": "皮はぎはShiftで",
   "convenience-tweaks.option.strip_logs_only_with_shift.tooltip": "斧で原木、木、幹、菌糸、竹ブロックの皮をはぐのはShiftを押している間だけです。銅の錆落としとワックス落としは変わりません。",
+  "convenience-tweaks.option.double_doors": "両開きドア",
+  "convenience-tweaks.option.double_doors.tooltip": "ペアのドアの片方を手で開け閉めすると、もう片方も一緒に動きます。ゲームがもう片方に通常の2回目のクリックを送るので、このModがないサーバーでも動き、レッドストーンでは決して動きません。銅のドアは酸化や蝋引きの状態に関係なくペアになります。チート対策プラグインや厳しいルールのあるサーバーでは、追加のクリックが嫌がられることがあります。",
   "convenience-tweaks.option.ghost_ingredient_recipes": "足りない材料",
   "convenience-tweaks.option.ghost_ingredient_recipes.tooltip": "クラフトの枠で足りない(薄く表示された)材料をクリックすると、レシピ本でクリックしたときと同じようにそのレシピを置きます(Shift: できるだけ多く)。「戻る」キーで前のレシピに戻ります(操作設定、Convenience Tweaks。最初はBackspace)。",
   "convenience-tweaks.option.keep_flying_on_ground": "地面でも飛行",

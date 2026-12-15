@@ -6,7 +6,7 @@ No other mod is needed besides Fabric Loader.
 
 ## The tweaks
 
-All twelve are on. Each can be switched on or off on the settings screen, which Mod Menu's Configure button opens
+All thirteen are on. Each can be switched on or off on the settings screen, which Mod Menu's Configure button opens
 (Mod Menu is optional; without it there is no button). A change there counts at once. The switches are also in
 `config/convenience-tweaks.properties`, written with every switch the first time the game starts; a change made in
 the file by hand counts after a restart.
@@ -23,6 +23,7 @@ Chinese (simplified and traditional), with the game's own words for its things i
 | `keep_searches` | The creative inventory's search and each recipe book's search (crafting, furnace, blast furnace, smoker) keep their text until the game closes. A right click on the search field empties it. |
 | `hide_own_effect_particles` | Your own potion effect particles are not drawn while you look through your own eyes (first person). Others, and you in third person, still show them. |
 | `strip_logs_only_with_shift` | An axe strips a log, wood, stem, hyphae or bamboo block only while Shift is held. Scraping and unwaxing copper are not affected. Works on servers too. |
+| `double_doors` | Opening or closing one door of a pair by hand also opens or closes the other one. The partner is the door on the side away from the hinge, the same door block (copper doors pair whatever their oxidation or wax), with the same facing and half, the hinge on the other side and the same state the clicked door had. Your game sends an ordinary second click for it, the same as clicking it yourself, so it works in singleplayer and on servers without this mod, and redstone never triggers it. It follows the game's own rules: iron doors don't open by hand, and sneaking with an item in hand uses the item. The second click is only sent when the server will accept it from where you stand. Servers with anti-cheat plugins may notice a click on a block you are not looking at, and some servers forbid mods that send extra actions; switch it off there. |
 | `ghost_ingredient_recipes` | When a recipe is missing ingredients, clicking a missing ("ghost") ingredient in the crafting grid places that ingredient's recipe, like clicking it in the recipe book (Shift: as many as possible). The "Ghost ingredients: back" key (Backspace at first) goes back. Only recipes of the open recipe book are used, and one you can craft now is preferred. Not on 1.21.1 (its recipe book has no ghost slots). |
 | `keep_flying_on_ground` | In creative mode, touching the ground does not end flying, as in Bedrock Edition; you fly along the floor at flying speed until you double jump. Only your own player on your side is changed, so it works on servers too. |
 | `no_hotbar_wrap` | Scrolling the mouse wheel past the first or last hotbar slot stops there instead of jumping to the other end. Choosing an item in a bundle with the wheel still wraps. |
@@ -58,6 +59,8 @@ A tweak stays off when a mod that does the same is installed, so the two never h
 - Yeetus Experimentus: the experimental settings warnings;
 - JJElytraSwap: the elytra swap and its key;
 - Toggle Nametags: clean name tags and the name tag keys;
+- Double Doors and Open Together: double doors (either would toggle the partner door a second time, so it would
+  end up where it started);
 - More Chat History: the longer chat history (it raises the same limits to 16,384). The command history switch works
   with it.
 
@@ -71,7 +74,8 @@ the recipe book, a right click with an axe on a block, a mouse wheel turn over t
 world. Some run more often and are a few field reads each: hiding your own effect particles (when the game spawns
 one of those particles), flying on the ground (when the game asks whether your own player stands on the ground,
 and only while you fly in creative), the name tag checks (once per entity that has a name tag, per frame) and the
-keys (once per tick). The chat limits are checked when a chat line or sent message is added, the command history
+keys (once per tick). Double doors looks at the block once before and once after each right click on a block, and only does more
+when that block is a door. The chat limits are checked when a chat line or sent message is added, the command history
 when you send a command. A full chat history of 1,000 lines takes more memory than 100 (not measured), but the game draws
 only the visible lines, so it costs no drawing time. The elytra swap searches the inventory (36 slots) only at the jump and at the landing; in
 between it checks a few things per tick, and only while a swap is waiting for the landing.

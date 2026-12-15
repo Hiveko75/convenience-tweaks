@@ -12,6 +12,7 @@
     "clienttweaks.OwnEffectParticlesMixin",
     "clienttweaks.RecipeSearch121Mixin",
     "clienttweaks.StripLogsMixin",
+    "doors.DoubleDoorsMixin",
     "elytra.ElytraJump121Mixin",
     "experimental.ExperimentalPacksWarningMixin",
     "experimental.ExperimentalWorldWarningMixin",

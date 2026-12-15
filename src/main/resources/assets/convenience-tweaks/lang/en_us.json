@@ -7,6 +7,8 @@
   "convenience-tweaks.option.hide_own_effect_particles.tooltip": "Your own potion effect particles are not drawn in first person. Other players, and you in third person, still show them.",
   "convenience-tweaks.option.strip_logs_only_with_shift": "Strip logs with Shift only",
   "convenience-tweaks.option.strip_logs_only_with_shift.tooltip": "An axe strips a log, wood, stem, hyphae or bamboo block only while Shift is held. Scraping and unwaxing copper are not affected.",
+  "convenience-tweaks.option.double_doors": "Double doors",
+  "convenience-tweaks.option.double_doors.tooltip": "Opening or closing one door of a pair by hand also opens or closes the other one. Your game sends an ordinary second click for it, so it works on servers without this mod too, and redstone never triggers it. Copper doors pair whatever their oxidation or wax. A few servers with anti-cheat plugins or strict rules may not like the extra click.",
   "convenience-tweaks.option.ghost_ingredient_recipes": "Ghost ingredients",
   "convenience-tweaks.option.ghost_ingredient_recipes.tooltip": "Click a missing (ghost) ingredient in the crafting grid to place its recipe, as if you clicked it in the recipe book (Shift: as many as possible). The \"Back\" key goes back (Controls, Convenience Tweaks; Backspace at first).",
   "convenience-tweaks.option.keep_flying_on_ground": "Keep flying on ground",

@@ -7,6 +7,8 @@
   "convenience-tweaks.option.hide_own_effect_particles.tooltip": "Le particelle dei tuoi effetti di pozione non vengono disegnate in prima persona. Gli altri giocatori, e tu in terza persona, le mostrano ancora.",
   "convenience-tweaks.option.strip_logs_only_with_shift": "Scortecciare con Maiusc",
   "convenience-tweaks.option.strip_logs_only_with_shift.tooltip": "Un'ascia scorteccia tronchi, legno, steli, ife o blocchi di bambù solo tenendo premuto Maiusc. Raschiare e togliere la cera dal rame non cambia.",
+  "convenience-tweaks.option.double_doors": "Porte doppie",
+  "convenience-tweaks.option.double_doors.tooltip": "Aprendo o chiudendo a mano una porta di una coppia, si apre o si chiude anche l'altra. Il gioco invia per lei un secondo clic normale, quindi funziona anche sui server senza questa mod, e la pietrarossa non lo attiva mai. Le porte di rame fanno coppia qualunque sia l'ossidazione o la cera. Alcuni server con anti-cheat o regole severe potrebbero non gradire il clic in più.",
   "convenience-tweaks.option.ghost_ingredient_recipes": "Ingredienti mancanti",
   "convenience-tweaks.option.ghost_ingredient_recipes.tooltip": "Fai clic su un ingrediente mancante (sbiadito) nella griglia di fabbricazione per metterne la ricetta, come un clic nel ricettario (Maiusc: il più possibile). Il tasto \"Indietro\" torna alla ricetta di prima (Comandi, Convenience Tweaks; all'inizio Backspace).",
   "convenience-tweaks.option.keep_flying_on_ground": "Volo a terra",
