@@ -36,6 +36,8 @@ import net.minecraft.world.inventory.RecipeBookType;
  *       1.21.1, which has no locator bar);</li>
  *   <li>{@code silent_screenshots}: a saved screenshot plays the menu click instead of writing a chat message; the
  *       message goes to the game log ({@link SilentScreenshots});</li>
+ *   <li>{@code stats_search}: a search box on the statistics screen filters its lists by name ({@link StatsSearch};
+ *       not in 1.21.1, whose statistics screen has no tabs);</li>
  *   <li>{@code longer_chat_history}: the chat keeps {@value #CHAT_HISTORY_LINES} lines instead of 100, and the up
  *       arrow reaches back as many sent messages;</li>
  *   <li>{@code keep_unused_options}: lines of options.txt that no installed mod reads are written back after every
@@ -48,7 +50,7 @@ import net.minecraft.world.inventory.RecipeBookType;
  * The switches are read once and kept in memory, so the checks in the game cost one field read. The first four are
  * left off when Client Tweaks is installed, which has the same tweaks; each of the others is left off when the mod it
  * replaces is installed: A Minor Convenience ("Seamless creative flight"), Disable Hotbar Wrap, Yeetus Experimentus,
- * JJElytraSwap, Toggle Nametags, More Chat History, Silent Screenshots or Essential, DualBar, Remember My Txt, Key Overlay, and double doors with
+ * JJElytraSwap, Toggle Nametags, More Chat History, Silent Screenshots or Essential, DualBar, Remember My Txt, Key Overlay, Search Stats, and double doors with
  * Double Doors or Open Together ({@code MixinPlugin}, {@link KeyBinds}).
  */
 public final class Tweaks {
@@ -68,6 +70,7 @@ public final class Tweaks {
     /** The values of {@code key_overlay}, in the order the settings button cycles through them. */
     public static final java.util.List<String> KEY_OVERLAY_VALUES = java.util.List.of("off", "top_left", "top_right");
     public static final String SILENT_SCREENSHOTS = "silent_screenshots";
+    public static final String STATS_SEARCH = "stats_search";
     public static final String LONGER_CHAT_HISTORY = "longer_chat_history";
     public static final String LONGER_COMMAND_HISTORY = "longer_command_history";
     public static final String KEEP_UNUSED_OPTIONS = "keep_unused_options";
@@ -99,6 +102,7 @@ public final class Tweaks {
     private static volatile String keyOverlay = "top_left";
     private static volatile boolean locatorOnXpBar;
     private static volatile boolean silentScreenshots;
+    private static volatile boolean statsSearch;
     private static volatile boolean longerChatHistory;
     private static volatile boolean longerCommandHistory;
     private static volatile boolean keepUnusedOptions;
@@ -210,6 +214,11 @@ public final class Tweaks {
         return silentScreenshots;
     }
 
+    public static boolean statsSearch() {
+        ensureLoaded();
+        return statsSearch;
+    }
+
     public static boolean longerChatHistory() {
         ensureLoaded();
         return longerChatHistory;
@@ -267,6 +276,7 @@ public final class Tweaks {
             case KEY_OVERLAY -> !"off".equals(keyOverlay());
             case LOCATOR_ON_XP_BAR -> locatorOnXpBar();
             case SILENT_SCREENSHOTS -> silentScreenshots();
+            case STATS_SEARCH -> statsSearch();
             case LONGER_CHAT_HISTORY -> longerChatHistory();
             case LONGER_COMMAND_HISTORY -> longerCommandHistory();
             case KEEP_UNUSED_OPTIONS -> keepUnusedOptions();
@@ -297,11 +307,15 @@ public final class Tweaks {
             case LOCATOR_ON_XP_BAR -> loader.isModLoaded(DUALBAR) ? "DualBar" : null;
             case SILENT_SCREENSHOTS -> loader.isModLoaded(SILENT_SCREENSHOTS_MOD) ? "Silent Screenshots"
                     : essentialLoaded() ? "Essential" : null;
+            case STATS_SEARCH -> loader.isModLoaded(SEARCH_STATS) ? "Search Stats" : null;
             case LONGER_CHAT_HISTORY -> loader.isModLoaded(MORE_CHAT_HISTORY) ? "More Chat History" : null;
             case KEEP_UNUSED_OPTIONS -> loader.isModLoaded(REMEMBER_MY_TXT) ? "Remember My Txt" : null;
             default -> null;
         };
         if (other != null) return Component.translatable("convenience-tweaks.unavailable.other_mod", other);
+        if (STATS_SEARCH.equals(key) && !GameCompat.STATS_TABS) {
+            return Component.translatable("convenience-tweaks.unavailable.version");
+        }
         if (LOCATOR_ON_XP_BAR.equals(key) && !GameCompat.LOCATOR_BAR) {
             return Component.translatable("convenience-tweaks.unavailable.version");
         }
@@ -326,6 +340,8 @@ public final class Tweaks {
     public static final String SILENT_SCREENSHOTS_MOD = "silentscreenshots";
     /** Mod id of Remember My Txt, which keeps the same lines; keep unused options stays off with it. */
     public static final String REMEMBER_MY_TXT = "remember-my-txt";
+    /** Mod id of Search Stats, which adds the same search box; search in statistics stays off with it. */
+    public static final String SEARCH_STATS = "searchstats";
     /** Mod id of Key Overlay, which draws the same labels; key overlay stays off with it. */
     public static final String KEY_OVERLAY_MOD = "keyoverlay";
     /** Mod id of DualBar, which does what locator on XP bar does; the tweak stays off with it. */
@@ -354,7 +370,7 @@ public final class Tweaks {
     public static final java.util.List<String> KEYS = java.util.List.of(KEEP_SEARCHES, HIDE_OWN_EFFECT_PARTICLES,
             STRIP_LOGS_ONLY_WITH_SHIFT, DOUBLE_DOORS, GHOST_INGREDIENT_RECIPES, KEEP_FLYING_ON_GROUND, NO_HOTBAR_WRAP,
             HOTBAR_AXIOM_SLOT, NO_EXPERIMENTAL_WARNINGS, ELYTRA_SWAP, CLEAN_NAME_TAGS, KEY_OVERLAY, LOCATOR_ON_XP_BAR, SILENT_SCREENSHOTS,
-            LONGER_CHAT_HISTORY, LONGER_COMMAND_HISTORY, KEEP_UNUSED_OPTIONS);
+            STATS_SEARCH, LONGER_CHAT_HISTORY, LONGER_COMMAND_HISTORY, KEEP_UNUSED_OPTIONS);
 
     /** The key-switched states, written after the switches. */
     public static final java.util.List<String> STATES = java.util.List.of(NAME_TAGS_HIDDEN, OWN_NAME_TAG_SHOWN);
@@ -376,6 +392,7 @@ public final class Tweaks {
         keyOverlay = readKeyOverlay();
         locatorOnXpBar = read(LOCATOR_ON_XP_BAR);
         silentScreenshots = read(SILENT_SCREENSHOTS);
+        statsSearch = read(STATS_SEARCH);
         longerChatHistory = read(LONGER_CHAT_HISTORY);
         longerCommandHistory = read(LONGER_COMMAND_HISTORY);
         keepUnusedOptions = read(KEEP_UNUSED_OPTIONS);

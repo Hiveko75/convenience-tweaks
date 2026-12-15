@@ -31,6 +31,13 @@
     "nametags.NameTagShowLateMixin",
     "options.KeepUnusedOptionsMixin",
     "screenshot.SilentScreenshotsMixin",
+    "stats.GeneralEntryAccessor",
+    "stats.GeneralListSearchMixin",
+    "stats.ItemListSearchMixin",
+    "stats.ItemRowAccessor",
+    "stats.MobListSearchMixin",
+    "stats.MobRowAccessor",
+    "stats.StatsScreenSearchMixin",
     "xpbar.LocatorOnXpBarMixin"
   ],
   "injectors": {

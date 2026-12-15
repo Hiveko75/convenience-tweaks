@@ -6,7 +6,7 @@ No other mod is needed besides Fabric Loader.
 
 ## The tweaks
 
-All seventeen are on (hotbar keys at top left). Each can be switched on or off on the settings screen, which Mod Menu's Configure button opens
+All eighteen are on (hotbar keys at top left). Each can be switched on or off on the settings screen, which Mod Menu's Configure button opens
 (Mod Menu is optional; without it there is no button). A change there counts at once. The switches are also in
 `config/convenience-tweaks.properties`, written with every switch the first time the game starts; a change made in
 the file by hand counts after a restart.
@@ -35,6 +35,7 @@ Chinese (simplified and traditional), with the game's own words for its things i
 | `locator_on_xp_bar` | When players or other waypoints are around, the game swaps the XP bar for the locator bar a few seconds after your XP last changed. With this switch the XP bar stays, and the locator's dots are drawn on it and on the horse jump bar, right after the bar itself and under the level number. Head Tracker's heads and compass letters come along, as Head Tracker changes the locator bar's own drawing, and so does its forced locator bar (in its border mode, which hides the bar, nothing is drawn on the XP bar either). In creative, which has no XP, the locator bar shows as usual. Not in 1.21.1, which has no locator bar. If Locator Heads' own "always show XP" option is on as well, the heads are drawn twice; use one of the two. |
 | `silent_screenshots` | Saving a screenshot (F2) no longer writes "Saved screenshot as ..." in the chat. The menu click sound confirms it instead, and the message with the file name goes to the game log (`logs/latest.log`, as `[Screenshot] ...`). Every other message, including a failed save, still shows in the chat. |
 | `keep_unused_options` | `options.txt` only keeps what the installed mods read: the keys and settings of a mod you remove for a while, or one that isn't in this edition, are gone after the next save. With this switch they are written back after every save. The options as the game loaded them (after its own upgrade of the file to the current version, so a renamed option isn't kept twice) are compared with the file it just wrote, and every line it left out is appended unchanged. A mod you remove for good leaves its lines behind; they do nothing. |
+| `stats_search` | A search box next to Done on the statistics screen (Done narrows from 200 to 150 to make room). Typing shows only the general statistics, items and mobs whose shown name contains the text, ignoring case. Each list keeps all of its rows from when the game built it and shows the matching ones, so the open tab stays, the item list's column header stays, and an active sort is applied again to what is shown. The text starts empty each time the screen opens and survives the game rebuilding the lists (when the statistics arrive, or on a resize). Not in 1.21.1, whose statistics screen is the older kind without tabs. |
 | `longer_chat_history` | The chat keeps the last 1,000 lines instead of 100 (the game counts the wrapped lines, so a few long server messages can push older chat out quickly), and the up arrow reaches back to your last 1,000 sent messages instead of 100. The chat stays in memory only and is emptied when you leave a world or server, as in the game. |
 | `longer_command_history` | The game saves your last 50 commands (lines starting with `/`) to `command_history.txt` in the game folder, so the up arrow finds them after a restart. With this switch it keeps up to 500. Login commands of offline-mode servers, which carry a password in plain text, are never saved: `/login`, `/l`, `/log`, `/register`, `/reg`, `/changepassword`, `/changepass`, `/unregister`, `/unreg`, also with a namespace (`/authme:login`) and in any letter case. Ones already in the file are left out when the game loads it, and the next saved command writes the file without them. Off: 50 commands, login commands saved as in the game. |
 
@@ -69,6 +70,7 @@ A tweak stays off when a mod that does the same is installed, so the two never h
   screenshots;
 - DualBar: locator on XP bar;
 - Key Overlay: hotbar keys;
+- Search Stats: statistics search;
 - Remember My Txt: keep unused options;
 - More Chat History: the longer chat history (it raises the same limits to 16,384). The command history switch works
   with it.

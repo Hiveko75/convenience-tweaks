@@ -12,6 +12,8 @@ import net.minecraft.world.item.ItemStack;
 public final class GameCompat {
     /** Whether this game version has the locator bar (1.21.6 and later); locator on XP bar needs it. */
     public static final boolean LOCATOR_BAR = true;
+    /** Whether the statistics screen has tabs (1.21.11 and later); search in statistics needs them. */
+    public static final boolean STATS_TABS = true;
 
     private GameCompat() {}
 
