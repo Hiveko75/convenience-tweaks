@@ -41,6 +41,8 @@
   "convenience-tweaks.option.longer_command_history.tooltip": "command_history.txt에 명령어를 50개 대신 최대 500개까지 저장하므로 재시작 후에도 위쪽 화살표로 찾을 수 있습니다. 비밀번호가 들어가는 서버 로그인 명령어(/login, /register 등)는 저장하지 않고, 파일에 이미 있는 것도 지웁니다.",
   "convenience-tweaks.option.keep_unused_options": "안 쓰는 설정 유지",
   "convenience-tweaks.option.keep_unused_options.tooltip": "options.txt에는 설치된 모드가 읽는 항목만 남기 때문에, 잠시 뺀 모드나 이 에디션에 없는 모드의 키와 설정은 다음 저장 때 사라집니다. 켜면 그 줄들을 저장할 때마다 다시 써 두므로, 모드를 다시 넣었을 때도 남아 있습니다.",
+  "convenience-tweaks.option.new_item_marks": "새 아이템 표시",
+  "convenience-tweaks.option.new_item_marks.tooltip": "아이템을 주우면 그 아이템이 들어간 인벤토리 칸에 작은 별이 표시되며, 핫바에도 보입니다. 아이템을 옮기거나 정리해도 별이 따라가고, 그 칸을 클릭하거나 핫바에서 선택하면 사라집니다. 크리에이티브 모드에서는 표시되지 않습니다.",
   "convenience-tweaks.unavailable.other_mod": "꺼짐: %s 모드가 설치되어 같은 일을 합니다.",
   "convenience-tweaks.unavailable.version": "이 Minecraft 버전에서는 쓸 수 없습니다.",
   "convenience-tweaks.unavailable.axiom": "Axiom이 필요합니다.",

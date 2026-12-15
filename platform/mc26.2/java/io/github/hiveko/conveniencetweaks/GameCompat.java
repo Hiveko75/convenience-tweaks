@@ -69,4 +69,19 @@ public final class GameCompat {
         for (String key : tag.keySet()) lines.put(key, tag.getStringOr(key, ""));
         return lines;
     }
+
+    /** The picked up entity's id in the game's "item picked up" message (new item marks). */
+    public static int takenItem(net.minecraft.network.protocol.game.ClientboundTakeItemEntityPacket packet) {
+        return packet.getItemId();
+    }
+
+    /** The id of the entity that picked it up (new item marks). */
+    public static int takenBy(net.minecraft.network.protocol.game.ClientboundTakeItemEntityPacket packet) {
+        return packet.getPlayerId();
+    }
+
+    /** The selected hotbar slot, 0 to 8 (new item marks). */
+    public static int selectedSlot(net.minecraft.world.entity.player.Inventory inventory) {
+        return inventory.getSelectedSlot();
+    }
 }

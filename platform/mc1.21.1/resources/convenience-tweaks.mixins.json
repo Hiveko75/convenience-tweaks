@@ -24,6 +24,9 @@
     "keys.OptionsKeysMixin",
     "nametags.NameTagBackground121Mixin",
     "nametags.NameTagShow121Mixin",
+    "newitems.NewItemHotbarMixin",
+    "newitems.NewItemPickupMixin",
+    "newitems.NewItemScreenMixin",
     "options.KeepUnusedOptionsMixin",
     "screenshot.SilentScreenshotsMixin"
   ],

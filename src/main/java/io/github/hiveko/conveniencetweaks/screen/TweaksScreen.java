@@ -27,8 +27,9 @@ public class TweaksScreen extends Screen {
     @Override
     protected void init() {
         // On short screens (below 260; the automatic GUI scale gives 240 to 259 on some common resolutions) the title
-        // and the first row move up, and the rows close up from 24 to as little as 21 (buttons are 20 high), so that
-        // 9 rows still end above Done at the smallest height, 240: last row 22 to 210, Done from 214.
+        // and the first row move up, and the rows close up from 24 to as little as 21 (buttons are 20 high). With an odd
+        // number of switches, Done takes the free place right of the last switch when it would not fit below the rows:
+        // 10 rows at the smallest height, 240, run from 22 to 231.
         boolean shortScreen = height < 260;
         int titleW = font.width(title);
         addRenderableWidget(new StringWidget((width - titleW) / 2, shortScreen ? 8 : 15, titleW, 9, title, font));
@@ -53,8 +54,14 @@ public class TweaksScreen extends Screen {
             button.active = why == null;
             addRenderableWidget(button);
         }
-        addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> onClose())
-                .bounds(width / 2 - 100, Math.min(height - 26, top + rows * rowH + 6), 200, 20).build());
+        int doneY = Math.min(height - 26, top + rows * rowH + 6);
+        var done = Button.builder(CommonComponents.GUI_DONE, b -> onClose());
+        if (doneY < top + rows * rowH + 2 && Tweaks.KEYS.size() % 2 == 1) {
+            done.bounds(right, top + (rows - 1) * rowH, colW, 20); // beside the last switch
+        } else {
+            done.bounds(width / 2 - 100, doneY, 200, 20);
+        }
+        addRenderableWidget(done.build());
     }
 
     private static Component label(String key, boolean on) {

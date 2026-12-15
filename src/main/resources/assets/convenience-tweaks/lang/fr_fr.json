@@ -41,6 +41,8 @@
   "convenience-tweaks.option.longer_command_history.tooltip": "Jusqu'à 500 de tes commandes sont gardées dans command_history.txt au lieu de 50 : la flèche du haut les retrouve aussi après un redémarrage. Les commandes de connexion des serveurs avec mot de passe (/login, /register et semblables) ne sont jamais enregistrées, et celles déjà dans le fichier sont retirées.",
   "convenience-tweaks.option.keep_unused_options": "Garder les options",
   "convenience-tweaks.option.keep_unused_options.tooltip": "options.txt ne garde que ce que lisent les mods installés : les touches et réglages d'un mod retiré pour un temps, ou absent de cette édition, sont perdus à la sauvegarde suivante. Avec cette option, ces lignes sont réécrites après chaque sauvegarde et sont toujours là quand le mod revient.",
+  "convenience-tweaks.option.new_item_marks": "Nouveaux objets",
+  "convenience-tweaks.option.new_item_marks.tooltip": "Quand vous ramassez un objet, une petite étoile marque la case de votre inventaire où il est arrivé, y compris dans la barre d'action. L'étoile suit l'objet s'il est déplacé ou trié, et disparaît quand vous cliquez sur la case ou la sélectionnez dans la barre d'action. Pas en mode Créatif.",
   "convenience-tweaks.unavailable.other_mod": "Désactivé : %s est installé et fait la même chose.",
   "convenience-tweaks.unavailable.version": "Indisponible dans cette version de Minecraft.",
   "convenience-tweaks.unavailable.axiom": "Nécessite Axiom.",

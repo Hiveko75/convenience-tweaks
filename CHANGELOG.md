@@ -34,6 +34,9 @@ there, so they can be used without the modpack.
 - **Statistics search** (`stats_search`): a search box next to Done on the statistics screen filters the General,
   Items and Mobs lists by name; the open tab and the item sorting stay. With Language Reload's Multilingual Search,
   names in the other selected languages match too. Not in 1.21.1.
+- **New item marks** (`new_item_marks`): a picked up item gets a small star in its inventory slot, in inventory
+  screens and on the hotbar, until you click the slot or select it. Unlike Highlighter, the star follows the item
+  when the inventory is sorted (ClientSort) or the item is moved.
 - **Longer chat history** (`longer_chat_history`): 1,000 chat lines and sent messages instead of 100, in memory
   only, emptied when you leave a world or server as in the game.
 - **More saved commands** (`longer_command_history`): up to 500 commands in `command_history.txt` instead of 50;
@@ -44,11 +47,12 @@ there, so they can be used without the modpack.
   kept in the settings file.
 - Each tweak stays off when a mod that does the same is installed: Client Tweaks, A Minor Convenience, Disable
   Hotbar Wrap, Yeetus Experimentus, JJElytraSwap, Toggle Nametags, More Chat History (chat history only), Silent
-  Screenshots and Essential (silent screenshots), DualBar, Remember My Txt, Key Overlay, Search Stats, Double Doors and Open Together (double
-  doors).
+  Screenshots and Essential (silent screenshots), DualBar, Remember My Txt, Key Overlay, Search Stats, Highlighter,
+  Double Doors and Open Together (double doors).
 - **Settings screen** from Mod Menu's Configure button: an on/off button per switch (hotbar keys cycles through
   off, top left and top right) with its explanation as a tooltip; switches that cannot work in this game are greyed
-  out with the reason. On short screens the rows close up so all of them fit above Done. English, Hungarian and 15 more
+  out with the reason. On short screens the rows close up, and Done moves next to the last switch when it would not
+  fit below them. English, Hungarian and 15 more
   languages (German, French, Spanish, Brazilian Portuguese, Italian, Polish, Czech, Dutch, Russian, Ukrainian,
   Turkish, Japanese, Korean, Chinese simplified and traditional); not checked by native speakers.
 - For Minecraft 26.4, 26.3, 26.2, 26.1.2, 1.21.11 and 1.21.1.

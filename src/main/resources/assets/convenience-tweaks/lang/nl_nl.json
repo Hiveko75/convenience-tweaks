@@ -41,6 +41,8 @@
   "convenience-tweaks.option.longer_command_history.tooltip": "Tot 500 van je commando's blijven in command_history.txt in plaats van 50, zodat de pijl omhoog ze ook na een herstart vindt. Inlogcommando's van servers met een wachtwoord (/login, /register en dergelijke) worden nooit opgeslagen, en de commando's die al in het bestand staan worden verwijderd.",
   "convenience-tweaks.option.keep_unused_options": "Opties bewaren",
   "convenience-tweaks.option.keep_unused_options.tooltip": "options.txt bewaart alleen wat de geïnstalleerde mods lezen, dus de toetsen en instellingen van een mod die je even weghaalt, of die in deze editie ontbreekt, gaan bij de volgende keer opslaan verloren. Staat dit aan, dan worden die regels na elke keer opslaan teruggeschreven en zijn ze er nog als de mod terugkomt.",
+  "convenience-tweaks.option.new_item_marks": "Nieuwe voorwerpen",
+  "convenience-tweaks.option.new_item_marks.tooltip": "Als je een voorwerp oppakt, markeert een klein sterretje het vak in je inventaris waar het terechtkwam, ook in de snelbalk. Het sterretje volgt het voorwerp als het verplaatst of gesorteerd wordt, en verdwijnt als je op het vak klikt of het in de snelbalk kiest. Niet in de creatieve modus.",
   "convenience-tweaks.unavailable.other_mod": "Uit: %s is geïnstalleerd en doet hetzelfde.",
   "convenience-tweaks.unavailable.version": "Niet beschikbaar in deze Minecraft-versie.",
   "convenience-tweaks.unavailable.axiom": "Vereist Axiom.",

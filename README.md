@@ -6,7 +6,7 @@ No other mod is needed besides Fabric Loader.
 
 ## The tweaks
 
-All eighteen are on (hotbar keys at top left). Each can be switched on or off on the settings screen, which Mod Menu's Configure button opens
+All nineteen are on (hotbar keys at top left). Each can be switched on or off on the settings screen, which Mod Menu's Configure button opens
 (Mod Menu is optional; without it there is no button). A change there counts at once. The switches are also in
 `config/convenience-tweaks.properties`, written with every switch the first time the game starts; a change made in
 the file by hand counts after a restart.
@@ -38,6 +38,7 @@ Chinese (simplified and traditional), with the game's own words for its things i
 | `stats_search` | A search box next to Done on the statistics screen (Done narrows from 200 to 150 to make room). Typing shows only the general statistics, items and mobs whose shown name contains the text, ignoring case. With Language Reload and its Multilingual Search option on (the option that makes the creative inventory and the recipe book search in every selected language), a row also matches by its name in each of the other selected languages. Each list keeps all of its rows from when the game built it and shows the matching ones, so the open tab stays, the item list's column header stays, and an active sort is applied again to what is shown. The text starts empty each time the screen opens and survives the game rebuilding the lists (when the statistics arrive, or on a resize). Not in 1.21.1, whose statistics screen is the older kind without tabs. |
 | `longer_chat_history` | The chat keeps the last 1,000 lines instead of 100 (the game counts the wrapped lines, so a few long server messages can push older chat out quickly), and the up arrow reaches back to your last 1,000 sent messages instead of 100. The chat stays in memory only and is emptied when you leave a world or server, as in the game. |
 | `longer_command_history` | The game saves your last 50 commands (lines starting with `/`) to `command_history.txt` in the game folder, so the up arrow finds them after a restart. With this switch it keeps up to 500. Login commands of offline-mode servers, which carry a password in plain text, are never saved: `/login`, `/l`, `/log`, `/register`, `/reg`, `/changepassword`, `/changepass`, `/unregister`, `/unreg`, also with a namespace (`/authme:login`) and in any letter case. Ones already in the file are left out when the game loads it, and the next saved command writes the file without them. Off: 50 commands, login commands saved as in the game. |
+| `new_item_marks` | When you pick up an item, a small gold star marks the inventory slot it went into, in inventory screens (chests and the like included) and on the hotbar, in the slot's top left corner, rising and sinking by a pixel. Clicking the slot (left or right button) or selecting it on the hotbar clears it. The star belongs to the item as well as to the slot: when the item is moved or sorted (by hand or by ClientSort), the star follows it to the slot it is now in, and while the item is on the cursor the star waits for it. Highlighter, which marks only a slot number, marks whatever item lands in that slot after sorting. Which slot gets the star: when the server says you picked something up, the count of that item in each slot is noted, and the slots where it grows in the next ticks get the star, so it works on servers too. Not shown in creative mode. The marks last until you leave the world or server. |
 
 ## Keys
 
@@ -71,6 +72,7 @@ A tweak stays off when a mod that does the same is installed, so the two never h
 - DualBar: locator on XP bar;
 - Key Overlay: hotbar keys;
 - Search Stats: statistics search;
+- Highlighter: new item marks;
 - Remember My Txt: keep unused options;
 - More Chat History: the longer chat history (it raises the same limits to 16,384). The command history switch works
   with it.
@@ -86,7 +88,8 @@ world. Some run more often and are a few field reads each: hiding your own effec
 one of those particles), flying on the ground (when the game asks whether your own player stands on the ground,
 and only while you fly in creative), the name tag checks (once per entity that has a name tag, per frame) and the
 keys (once per tick). Hotbar keys draws nine short labels per frame and nothing else (Key Overlay builds each label from the key's
-translated name every frame, with a dozen lower-case copies and two regular expressions per slot). Locator on XP bar
+translated name every frame, with a dozen lower-case copies and two regular expressions per slot). New item marks costs nothing while no slot is marked; with marks,
+36 slot checks per tick and one small star per marked slot on screen. Locator on XP bar
 draws the locator bar once more per frame, only while it is wanted on the XP or jump bar, with one
 locator bar kept for the whole session. Keep unused options reads `options.txt` back once after each save of the
 game's options. Double doors looks at the block once before and once after each right click on a block, and only does more

@@ -41,6 +41,8 @@
   "convenience-tweaks.option.longer_command_history.tooltip": "command_history.txtに保存されるコマンドが50件から最大500件になり、再起動後も上矢印キーで呼び出せます。パスワード付きのサーバーのログインコマンド(/login、/registerなど)は保存されず、すでにファイルにあるものも削除されます。",
   "convenience-tweaks.option.keep_unused_options": "未使用の設定を保持",
   "convenience-tweaks.option.keep_unused_options.tooltip": "options.txtには導入中のModが読む項目しか残らないため、しばらく外したModやこのエディションにないModのキーと設定は次の保存で消えてしまいます。オンにすると、それらの行を保存のたびに書き戻すので、Modを戻したときにも残っています。",
+  "convenience-tweaks.option.new_item_marks": "新しいアイテム",
+  "convenience-tweaks.option.new_item_marks.tooltip": "アイテムを拾うと、それが入ったインベントリのスロットに小さな星が付きます。ホットバーにも表示されます。アイテムを移動したり整理したりしても星はアイテムについていき、スロットをクリックするかホットバーで選ぶと消えます。クリエイティブモードでは表示されません。",
   "convenience-tweaks.unavailable.other_mod": "オフ: %s が入っていて、同じことをします。",
   "convenience-tweaks.unavailable.version": "このMinecraftのバージョンでは使えません。",
   "convenience-tweaks.unavailable.axiom": "Axiomが必要です。",

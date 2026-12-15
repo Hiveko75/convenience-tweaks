@@ -41,6 +41,8 @@
   "convenience-tweaks.option.longer_command_history.tooltip": "Do 500 twoich poleceń zostaje w pliku command_history.txt zamiast 50, więc strzałka w górę znajdzie je także po ponownym uruchomieniu. Polecenia logowania na serwerach z hasłem (/login, /register i podobne) nigdy nie są zapisywane, a te już zapisane w pliku są usuwane.",
   "convenience-tweaks.option.keep_unused_options": "Zachowaj opcje",
   "convenience-tweaks.option.keep_unused_options.tooltip": "options.txt zachowuje tylko to, co czytają zainstalowane mody, więc klawisze i ustawienia moda usuniętego na jakiś czas albo nieobecnego w tej edycji giną przy następnym zapisie. Po włączeniu te wiersze są dopisywane po każdym zapisie i czekają, aż mod wróci.",
+  "convenience-tweaks.option.new_item_marks": "Nowe przedmioty",
+  "convenience-tweaks.option.new_item_marks.tooltip": "Gdy podniesiesz przedmiot, mała gwiazdka oznacza pole ekwipunku, do którego trafił, także na pasku szybkiego wyboru. Gwiazdka podąża za przedmiotem, gdy zostanie przeniesiony lub posortowany, i znika, gdy klikniesz pole albo wybierzesz je na pasku szybkiego wyboru. Nie w trybie kreatywnym.",
   "convenience-tweaks.unavailable.other_mod": "Wyłączone: zainstalowano %s, który robi to samo.",
   "convenience-tweaks.unavailable.version": "Niedostępne w tej wersji Minecrafta.",
   "convenience-tweaks.unavailable.axiom": "Wymaga Axiomu.",

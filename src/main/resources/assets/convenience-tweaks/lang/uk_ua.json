@@ -41,6 +41,8 @@
   "convenience-tweaks.option.longer_command_history.tooltip": "У command_history.txt зберігається до 500 ваших команд замість 50, тож стрілка вгору знаходить їх і після перезапуску. Команди входу на серверах із паролем (/login, /register і подібні) ніколи не зберігаються, а вже записані у файлі видаляються.",
   "convenience-tweaks.option.keep_unused_options": "Зберігати опції",
   "convenience-tweaks.option.keep_unused_options.tooltip": "options.txt зберігає лише те, що читають встановлені моди, тож клавіші й налаштування мода, який ви на час прибрали або якого немає в цій збірці, губляться під час наступного збереження. Якщо увімкнено, ці рядки дописуються назад після кожного збереження й лишаються, коли мод повернеться.",
+  "convenience-tweaks.option.new_item_marks": "Нові предмети",
+  "convenience-tweaks.option.new_item_marks.tooltip": "Коли ви підбираєте предмет, маленька зірочка позначає комірку інвентаря, куди він потрапив, зокрема на панелі швидкого доступу. Зірочка йде за предметом, якщо його перекласти чи відсортувати, і зникає, коли ви натискаєте на комірку або вибираєте її на панелі швидкого доступу. Не в творчому режимі.",
   "convenience-tweaks.unavailable.other_mod": "Вимкнено: встановлено %s, він робить те саме.",
   "convenience-tweaks.unavailable.version": "Недоступно в цій версії Minecraft.",
   "convenience-tweaks.unavailable.axiom": "Потрібен Axiom.",

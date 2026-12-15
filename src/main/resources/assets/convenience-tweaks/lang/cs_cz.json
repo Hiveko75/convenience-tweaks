@@ -41,6 +41,8 @@
   "convenience-tweaks.option.longer_command_history.tooltip": "Až 500 tvých příkazů zůstává v souboru command_history.txt místo 50, takže je šipka nahoru najde i po restartu. Přihlašovací příkazy serverů s heslem (/login, /register a podobné) se nikdy neukládají a ty, které už v souboru jsou, se odstraní.",
   "convenience-tweaks.option.keep_unused_options": "Zachovat nastavení",
   "convenience-tweaks.option.keep_unused_options.tooltip": "options.txt si drží jen to, co čtou nainstalované mody, takže klávesy a nastavení modu, který na čas odebereš nebo který v této edici chybí, se při dalším uložení ztratí. Se zapnutou volbou se tyto řádky po každém uložení zapíšou zpět a zůstanou tam, až se mod vrátí.",
+  "convenience-tweaks.option.new_item_marks": "Nové předměty",
+  "convenience-tweaks.option.new_item_marks.tooltip": "Když sebereš předmět, malá hvězdička označí pole inventáře, kam se dostal, i na rychlé liště. Hvězdička předmět následuje, když ho přesuneš nebo seřadíš, a zmizí, když na pole klikneš nebo ho vybereš na rychlé liště. Ne v kreativním režimu.",
   "convenience-tweaks.unavailable.other_mod": "Vypnuto: je nainstalován %s, který dělá totéž.",
   "convenience-tweaks.unavailable.version": "V této verzi Minecraftu není k dispozici.",
   "convenience-tweaks.unavailable.axiom": "Vyžaduje Axiom.",
