@@ -11,7 +11,8 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 /**
  * Leaves a tweak's mixins out when a mod that does the same is installed, so the two never hook the same place:
  * Client Tweaks (searches, own particles, log stripping, ghost ingredients), A Minor Convenience (flying on the
- * ground), Disable Hotbar Wrap, Yeetus Experimentus, JJElytraSwap (elytra swap) and Toggle Nametags (name tags).
+ * ground), Disable Hotbar Wrap, Yeetus Experimentus, JJElytraSwap (elytra swap), Toggle Nametags (name tags) and
+ * More Chat History (the chat line limit; the command history tweak is not affected).
  */
 public class MixinPlugin implements IMixinConfigPlugin {
     @Override
@@ -32,6 +33,7 @@ public class MixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.contains(".mixin.experimental.")) return !loader.isModLoaded("yeetusexperimentus");
         if (mixinClassName.contains(".mixin.elytra.")) return !loader.isModLoaded(KeyBinds.JJ_ELYTRA_SWAP);
         if (mixinClassName.contains(".mixin.nametags.")) return !loader.isModLoaded(KeyBinds.TOGGLE_NAMETAGS);
+        if (mixinClassName.endsWith(".mixin.chat.ChatHistoryMixin")) return !loader.isModLoaded(Tweaks.MORE_CHAT_HISTORY);
         return true;
     }
 

@@ -20,11 +20,16 @@ there, so they can be used without the modpack.
   is replaced at the next jump in the air. A key switches it on and
   off.
 - **Clean name tags** (`clean_name_tags`): name tags without their dark background.
+- **Longer chat history** (`longer_chat_history`): 1,000 chat lines and sent messages instead of 100, in memory
+  only, emptied when you leave a world or server as in the game.
+- **More saved commands** (`longer_command_history`): up to 500 commands in `command_history.txt` instead of 50;
+  server login commands with passwords (`/login`, `/register` and the like) are never saved, and old ones are
+  dropped from the file.
 - **Keys** in Controls, in their own "Convenience Tweaks" section: hide all name tags, show your own name tag in
   third person, elytra swap on/off (no key at first), ghost ingredients back (Backspace at first). The states are
   kept in the settings file.
 - Each tweak stays off when a mod that does the same is installed: Client Tweaks, A Minor Convenience, Disable
-  Hotbar Wrap, Yeetus Experimentus, JJElytraSwap, Toggle Nametags.
+  Hotbar Wrap, Yeetus Experimentus, JJElytraSwap, Toggle Nametags, More Chat History (chat history only).
 - **Settings screen** from Mod Menu's Configure button: an on/off button per switch with its explanation as a
   tooltip; switches that cannot work in this game are greyed out with the reason. English, Hungarian and 15 more
   languages (German, French, Spanish, Brazilian Portuguese, Italian, Polish, Czech, Dutch, Russian, Ukrainian,

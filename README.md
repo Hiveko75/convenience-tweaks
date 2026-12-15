@@ -6,7 +6,7 @@ No other mod is needed besides Fabric Loader.
 
 ## The tweaks
 
-All ten are on. Each can be switched on or off on the settings screen, which Mod Menu's Configure button opens
+All twelve are on. Each can be switched on or off on the settings screen, which Mod Menu's Configure button opens
 (Mod Menu is optional; without it there is no button). A change there counts at once. The switches are also in
 `config/convenience-tweaks.properties`, written with every switch the first time the game starts; a change made in
 the file by hand counts after a restart.
@@ -30,6 +30,8 @@ Chinese (simplified and traditional), with the game's own words for its things i
 | `no_experimental_warnings` | No warning screens about experimental settings: choosing experimental data packs when creating a world, creating such a world and opening one. The backup question for worlds of the old "Customized" type stays. |
 | `elytra_swap` | Jump in the air while wearing a chestplate (or nothing) on the chest, and the best elytra from your hotbar or inventory goes on in its place, just before the game checks whether you can glide, so the same jump starts the glide. When you land on the ground or in water, the best chestplate goes back on. An elytra you put on yourself is never taken off. If the elytra you wear wears out in flight (the game stops the glide at the last durability point), the next jump in the air swaps in the best usable one from your inventory and glides on. The best item is picked by the same scores as JJElytraSwap: an elytra by 3 × Mending + 1 + Unbreaking (an elytra that would break on the next use is skipped, and on a tie the one with more durability left wins), a chestplate by armour + toughness + 2 × Protection + 0.5 × Mending + 0.08 × Unbreaking + 0.25 for a custom name. Nothing happens while another container is open or you hold an item on the cursor, or while you fly in creative, swim, ride or have Levitation. The swap uses normal inventory clicks, so it works on servers too. |
 | `clean_name_tags` | Name tags are drawn without their dark background, only the text. Chat and text displays keep the game's text background setting. |
+| `longer_chat_history` | The chat keeps the last 1,000 lines instead of 100 (the game counts the wrapped lines, so a few long server messages can push older chat out quickly), and the up arrow reaches back to your last 1,000 sent messages instead of 100. The chat stays in memory only and is emptied when you leave a world or server, as in the game. |
+| `longer_command_history` | The game saves your last 50 commands (lines starting with `/`) to `command_history.txt` in the game folder, so the up arrow finds them after a restart. With this switch it keeps up to 500. Login commands of offline-mode servers, which carry a password in plain text, are never saved: `/login`, `/l`, `/log`, `/register`, `/reg`, `/changepassword`, `/changepass`, `/unregister`, `/unreg`, also with a namespace (`/authme:login`) and in any letter case. Ones already in the file are left out when the game loads it, and the next saved command writes the file without them. Off: 50 commands, login commands saved as in the game. |
 
 ## Keys
 
@@ -55,7 +57,9 @@ A tweak stays off when a mod that does the same is installed, so the two never h
 - Disable Hotbar Wrap: the hotbar scroll (and with it the Axiom slot switch);
 - Yeetus Experimentus: the experimental settings warnings;
 - JJElytraSwap: the elytra swap and its key;
-- Toggle Nametags: clean name tags and the name tag keys.
+- Toggle Nametags: clean name tags and the name tag keys;
+- More Chat History: the longer chat history (it raises the same limits to 16,384). The command history switch works
+  with it.
 
 The ideas for the first four come from Client Tweaks by BlayTheNinth, the elytra swap from JJElytraSwap by
 JumperOnJava and the name tag keys from Toggle Nametags by Greek; the code is written here on its own.
@@ -67,7 +71,9 @@ the recipe book, a right click with an axe on a block, a mouse wheel turn over t
 world. Some run more often and are a few field reads each: hiding your own effect particles (when the game spawns
 one of those particles), flying on the ground (when the game asks whether your own player stands on the ground,
 and only while you fly in creative), the name tag checks (once per entity that has a name tag, per frame) and the
-keys (once per tick). The elytra swap searches the inventory (36 slots) only at the jump and at the landing; in
+keys (once per tick). The chat limits are checked when a chat line or sent message is added, the command history
+when you send a command. A full chat history of 1,000 lines takes more memory than 100 (not measured), but the game draws
+only the visible lines, so it costs no drawing time. The elytra swap searches the inventory (36 slots) only at the jump and at the landing; in
 between it checks a few things per tick, and only while a swap is waiting for the landing.
 
 ## Axiom's builder tool slot

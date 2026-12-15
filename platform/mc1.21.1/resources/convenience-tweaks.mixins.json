@@ -4,6 +4,8 @@
   "plugin": "io.github.hiveko.conveniencetweaks.MixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "chat.ChatHistoryMixin",
+    "chat.CommandHistoryMixin",
     "clienttweaks.AxeItemAccessor",
     "clienttweaks.CreativeSearchClick121Mixin",
     "clienttweaks.CreativeSearchKeepMixin",

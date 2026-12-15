@@ -26,14 +26,18 @@ import net.minecraft.world.inventory.RecipeBookType;
  *       a world;</li>
  *   <li>{@code elytra_swap}: jumping in the air puts on the best elytra from the inventory in place of the chestplate,
  *       and landing puts the best chestplate back ({@link ElytraSwap}); a key switches it on and off;</li>
- *   <li>{@code clean_name_tags}: name tags are drawn without their dark background.</li>
+ *   <li>{@code clean_name_tags}: name tags are drawn without their dark background;</li>
+ *   <li>{@code longer_chat_history}: the chat keeps {@value #CHAT_HISTORY_LINES} lines instead of 100, and the up
+ *       arrow reaches back as many sent messages;</li>
+ *   <li>{@code longer_command_history}: up to {@value #SAVED_COMMANDS} commands are kept in command_history.txt
+ *       instead of 50, and server login commands are never saved there ({@link #isLoginCommand}).</li>
  * </ul>
  * Two states are switched with keys and kept in the same file, both off at first: {@code name_tags_hidden} (no
  * name tags at all) and {@code own_name_tag_shown} (your own name tag in third person) ({@link KeyBinds}).
  * The switches are read once and kept in memory, so the checks in the game cost one field read. The first four are
  * left off when Client Tweaks is installed, which has the same tweaks; each of the others is left off when the mod it
  * replaces is installed: A Minor Convenience ("Seamless creative flight"), Disable Hotbar Wrap, Yeetus Experimentus,
- * JJElytraSwap and Toggle Nametags ({@code MixinPlugin}, {@link KeyBinds}).
+ * JJElytraSwap, Toggle Nametags and More Chat History ({@code MixinPlugin}, {@link KeyBinds}).
  */
 public final class Tweaks {
     public static final String KEEP_SEARCHES = "keep_searches";
@@ -46,6 +50,18 @@ public final class Tweaks {
     public static final String NO_EXPERIMENTAL_WARNINGS = "no_experimental_warnings";
     public static final String ELYTRA_SWAP = "elytra_swap";
     public static final String CLEAN_NAME_TAGS = "clean_name_tags";
+    public static final String LONGER_CHAT_HISTORY = "longer_chat_history";
+    public static final String LONGER_COMMAND_HISTORY = "longer_command_history";
+    /** Chat lines (and sent messages) kept with {@code longer_chat_history}; the game keeps 100. */
+    public static final int CHAT_HISTORY_LINES = 1000;
+    /** Commands kept in command_history.txt with {@code longer_command_history}; the game keeps 50. */
+    public static final int SAVED_COMMANDS = 500;
+    /**
+     * First words of the commands that login plugins of offline-mode servers use (AuthMe and the like) and that
+     * carry a password; with {@code longer_command_history} they are not written to command_history.txt.
+     */
+    private static final java.util.Set<String> LOGIN_COMMANDS = java.util.Set.of("login", "l", "log", "register",
+            "reg", "changepassword", "changepass", "unregister", "unreg");
     /** States switched with keys, not on the settings screen; off when missing from the file. */
     public static final String NAME_TAGS_HIDDEN = "name_tags_hidden";
     public static final String OWN_NAME_TAG_SHOWN = "own_name_tag_shown";
@@ -60,6 +76,8 @@ public final class Tweaks {
     private static volatile boolean noExperimentalWarnings;
     private static volatile boolean elytraSwap;
     private static volatile boolean cleanNameTags;
+    private static volatile boolean longerChatHistory;
+    private static volatile boolean longerCommandHistory;
     private static volatile boolean nameTagsHidden;
     private static volatile boolean ownNameTagShown;
     private static volatile boolean loaded;
@@ -121,6 +139,31 @@ public final class Tweaks {
         return cleanNameTags;
     }
 
+    public static boolean longerChatHistory() {
+        ensureLoaded();
+        return longerChatHistory;
+    }
+
+    public static boolean longerCommandHistory() {
+        ensureLoaded();
+        return longerCommandHistory;
+    }
+
+    /**
+     * Whether a sent chat line is a login plugin command: "/login ...", "/register ...", also with a namespace
+     * ("/authme:login ..."), in any letter case. The line is checked as the game passes it to its command history,
+     * with the slash.
+     */
+    public static boolean isLoginCommand(String line) {
+        if (line == null || !line.startsWith("/")) return false;
+        String first = line.substring(1).strip();
+        int space = first.indexOf(' ');
+        if (space >= 0) first = first.substring(0, space);
+        int colon = first.indexOf(':');
+        if (colon >= 0) first = first.substring(colon + 1);
+        return LOGIN_COMMANDS.contains(first.toLowerCase(java.util.Locale.ROOT));
+    }
+
     public static boolean nameTagsHidden() {
         ensureLoaded();
         return nameTagsHidden;
@@ -144,6 +187,8 @@ public final class Tweaks {
             case NO_EXPERIMENTAL_WARNINGS -> noExperimentalWarnings();
             case ELYTRA_SWAP -> elytraSwap();
             case CLEAN_NAME_TAGS -> cleanNameTags();
+            case LONGER_CHAT_HISTORY -> longerChatHistory();
+            case LONGER_COMMAND_HISTORY -> longerCommandHistory();
             case NAME_TAGS_HIDDEN -> nameTagsHidden();
             case OWN_NAME_TAG_SHOWN -> ownNameTagShown();
             default -> false;
@@ -165,6 +210,7 @@ public final class Tweaks {
             case NO_EXPERIMENTAL_WARNINGS -> loader.isModLoaded("yeetusexperimentus") ? "Yeetus Experimentus" : null;
             case ELYTRA_SWAP -> loader.isModLoaded(KeyBinds.JJ_ELYTRA_SWAP) ? "JJElytraSwap" : null;
             case CLEAN_NAME_TAGS -> loader.isModLoaded(KeyBinds.TOGGLE_NAMETAGS) ? "Toggle Nametags" : null;
+            case LONGER_CHAT_HISTORY -> loader.isModLoaded(MORE_CHAT_HISTORY) ? "More Chat History" : null;
             default -> null;
         };
         if (other != null) return Component.translatable("convenience-tweaks.unavailable.other_mod", other);
@@ -181,6 +227,9 @@ public final class Tweaks {
         return null;
     }
 
+    /** Mod id of More Chat History, which raises the same limits (to 16384); the chat tweak stays off with it. */
+    public static final String MORE_CHAT_HISTORY = "morechathistory";
+
     /** Sets a switch, writes it to the settings file and uses it at once. */
     public static void set(String key, boolean on) {
         TweaksSettings.set(key, Boolean.toString(on));
@@ -190,7 +239,7 @@ public final class Tweaks {
     /** All switches, in the order they are written to the settings file. */
     public static final java.util.List<String> KEYS = java.util.List.of(KEEP_SEARCHES, HIDE_OWN_EFFECT_PARTICLES,
             STRIP_LOGS_ONLY_WITH_SHIFT, GHOST_INGREDIENT_RECIPES, KEEP_FLYING_ON_GROUND, NO_HOTBAR_WRAP, HOTBAR_AXIOM_SLOT,
-            NO_EXPERIMENTAL_WARNINGS, ELYTRA_SWAP, CLEAN_NAME_TAGS);
+            NO_EXPERIMENTAL_WARNINGS, ELYTRA_SWAP, CLEAN_NAME_TAGS, LONGER_CHAT_HISTORY, LONGER_COMMAND_HISTORY);
 
     /** The key-switched states, written after the switches. */
     public static final java.util.List<String> STATES = java.util.List.of(NAME_TAGS_HIDDEN, OWN_NAME_TAG_SHOWN);
@@ -208,6 +257,8 @@ public final class Tweaks {
         noExperimentalWarnings = read(NO_EXPERIMENTAL_WARNINGS);
         elytraSwap = read(ELYTRA_SWAP);
         cleanNameTags = read(CLEAN_NAME_TAGS);
+        longerChatHistory = read(LONGER_CHAT_HISTORY);
+        longerCommandHistory = read(LONGER_COMMAND_HISTORY);
         nameTagsHidden = readState(NAME_TAGS_HIDDEN);
         ownNameTagShown = readState(OWN_NAME_TAG_SHOWN);
         loaded = true;
