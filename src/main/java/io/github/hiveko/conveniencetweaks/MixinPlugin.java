@@ -12,8 +12,9 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
  * Leaves a tweak's mixins out when a mod that does the same is installed, so the two never hook the same place:
  * Client Tweaks (searches, own particles, log stripping, ghost ingredients), A Minor Convenience (flying on the
  * ground), Disable Hotbar Wrap, Yeetus Experimentus, JJElytraSwap (elytra swap), Toggle Nametags (name tags) and
- * More Chat History (the chat line limit; the command history tweak is not affected), Silent Screenshots (silent
- * screenshots), and Double Doors or Open Together (double doors: either would toggle the partner door a second time).
+ * More Chat History (the chat line limit; the command history tweak is not affected), Silent Screenshots or Essential
+ * (silent screenshots), DualBar (locator on XP bar), Remember My Txt (keep unused options), and Double Doors or Open
+ * Together (double doors: either would toggle the partner door a second time).
  */
 public class MixinPlugin implements IMixinConfigPlugin {
     @Override
@@ -37,7 +38,14 @@ public class MixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.contains(".mixin.doors.")) {
             return !loader.isModLoaded(Tweaks.DOUBLE_DOORS_MOD) && !loader.isModLoaded(Tweaks.OPEN_TOGETHER);
         }
-        if (mixinClassName.contains(".mixin.screenshot.")) return !loader.isModLoaded(Tweaks.SILENT_SCREENSHOTS_MOD);
+        if (mixinClassName.contains(".mixin.screenshot.")) {
+            // Essential checked here, not through Tweaks.essentialLoaded(): calling into Tweaks would load that class,
+            // and the game classes it touches, before the mixins are applied (constants are inlined and safe).
+            return !loader.isModLoaded(Tweaks.SILENT_SCREENSHOTS_MOD) && !loader.isModLoaded("essential")
+                    && !loader.isModLoaded("essential-container");
+        }
+        if (mixinClassName.contains(".mixin.xpbar.")) return !loader.isModLoaded(Tweaks.DUALBAR);
+        if (mixinClassName.contains(".mixin.options.")) return !loader.isModLoaded(Tweaks.REMEMBER_MY_TXT);
         if (mixinClassName.endsWith(".mixin.chat.ChatHistoryMixin")) return !loader.isModLoaded(Tweaks.MORE_CHAT_HISTORY);
         return true;
     }

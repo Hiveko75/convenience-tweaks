@@ -29,10 +29,15 @@ import net.minecraft.world.inventory.RecipeBookType;
  *   <li>{@code elytra_swap}: jumping in the air puts on the best elytra from the inventory in place of the chestplate,
  *       and landing puts the best chestplate back ({@link ElytraSwap}); a key switches it on and off;</li>
  *   <li>{@code clean_name_tags}: name tags are drawn without their dark background;</li>
+ *   <li>{@code locator_on_xp_bar}: the XP bar stays when waypoints exist, with the locator (waypoint dots, or Head
+ *       Tracker's heads) drawn on it and on the jump bar, under the level number ({@code mixin.xpbar}; not in
+ *       1.21.1, which has no locator bar);</li>
  *   <li>{@code silent_screenshots}: a saved screenshot plays the menu click instead of writing a chat message; the
  *       message goes to the game log ({@link SilentScreenshots});</li>
  *   <li>{@code longer_chat_history}: the chat keeps {@value #CHAT_HISTORY_LINES} lines instead of 100, and the up
  *       arrow reaches back as many sent messages;</li>
+ *   <li>{@code keep_unused_options}: lines of options.txt that no installed mod reads are written back after every
+ *       save ({@link UnusedOptions});</li>
  *   <li>{@code longer_command_history}: up to {@value #SAVED_COMMANDS} commands are kept in command_history.txt
  *       instead of 50, and server login commands are never saved there ({@link #isLoginCommand}).</li>
  * </ul>
@@ -41,8 +46,8 @@ import net.minecraft.world.inventory.RecipeBookType;
  * The switches are read once and kept in memory, so the checks in the game cost one field read. The first four are
  * left off when Client Tweaks is installed, which has the same tweaks; each of the others is left off when the mod it
  * replaces is installed: A Minor Convenience ("Seamless creative flight"), Disable Hotbar Wrap, Yeetus Experimentus,
- * JJElytraSwap, Toggle Nametags, More Chat History and Silent Screenshots, and double doors with Double Doors or
- * Open Together ({@code MixinPlugin}, {@link KeyBinds}).
+ * JJElytraSwap, Toggle Nametags, More Chat History, Silent Screenshots or Essential, DualBar, Remember My Txt, and double doors with
+ * Double Doors or Open Together ({@code MixinPlugin}, {@link KeyBinds}).
  */
 public final class Tweaks {
     public static final String KEEP_SEARCHES = "keep_searches";
@@ -56,9 +61,11 @@ public final class Tweaks {
     public static final String NO_EXPERIMENTAL_WARNINGS = "no_experimental_warnings";
     public static final String ELYTRA_SWAP = "elytra_swap";
     public static final String CLEAN_NAME_TAGS = "clean_name_tags";
+    public static final String LOCATOR_ON_XP_BAR = "locator_on_xp_bar";
     public static final String SILENT_SCREENSHOTS = "silent_screenshots";
     public static final String LONGER_CHAT_HISTORY = "longer_chat_history";
     public static final String LONGER_COMMAND_HISTORY = "longer_command_history";
+    public static final String KEEP_UNUSED_OPTIONS = "keep_unused_options";
     /** Chat lines (and sent messages) kept with {@code longer_chat_history}; the game keeps 100. */
     public static final int CHAT_HISTORY_LINES = 1000;
     /** Commands kept in command_history.txt with {@code longer_command_history}; the game keeps 50. */
@@ -84,9 +91,11 @@ public final class Tweaks {
     private static volatile boolean noExperimentalWarnings;
     private static volatile boolean elytraSwap;
     private static volatile boolean cleanNameTags;
+    private static volatile boolean locatorOnXpBar;
     private static volatile boolean silentScreenshots;
     private static volatile boolean longerChatHistory;
     private static volatile boolean longerCommandHistory;
+    private static volatile boolean keepUnusedOptions;
     private static volatile boolean nameTagsHidden;
     private static volatile boolean ownNameTagShown;
     private static volatile boolean loaded;
@@ -153,6 +162,11 @@ public final class Tweaks {
         return cleanNameTags;
     }
 
+    public static boolean locatorOnXpBar() {
+        ensureLoaded();
+        return locatorOnXpBar;
+    }
+
     public static boolean silentScreenshots() {
         ensureLoaded();
         return silentScreenshots;
@@ -161,6 +175,11 @@ public final class Tweaks {
     public static boolean longerChatHistory() {
         ensureLoaded();
         return longerChatHistory;
+    }
+
+    public static boolean keepUnusedOptions() {
+        ensureLoaded();
+        return keepUnusedOptions;
     }
 
     public static boolean longerCommandHistory() {
@@ -207,9 +226,11 @@ public final class Tweaks {
             case NO_EXPERIMENTAL_WARNINGS -> noExperimentalWarnings();
             case ELYTRA_SWAP -> elytraSwap();
             case CLEAN_NAME_TAGS -> cleanNameTags();
+            case LOCATOR_ON_XP_BAR -> locatorOnXpBar();
             case SILENT_SCREENSHOTS -> silentScreenshots();
             case LONGER_CHAT_HISTORY -> longerChatHistory();
             case LONGER_COMMAND_HISTORY -> longerCommandHistory();
+            case KEEP_UNUSED_OPTIONS -> keepUnusedOptions();
             case NAME_TAGS_HIDDEN -> nameTagsHidden();
             case OWN_NAME_TAG_SHOWN -> ownNameTagShown();
             default -> false;
@@ -233,11 +254,17 @@ public final class Tweaks {
             case NO_EXPERIMENTAL_WARNINGS -> loader.isModLoaded("yeetusexperimentus") ? "Yeetus Experimentus" : null;
             case ELYTRA_SWAP -> loader.isModLoaded(KeyBinds.JJ_ELYTRA_SWAP) ? "JJElytraSwap" : null;
             case CLEAN_NAME_TAGS -> loader.isModLoaded(KeyBinds.TOGGLE_NAMETAGS) ? "Toggle Nametags" : null;
-            case SILENT_SCREENSHOTS -> loader.isModLoaded(SILENT_SCREENSHOTS_MOD) ? "Silent Screenshots" : null;
+            case LOCATOR_ON_XP_BAR -> loader.isModLoaded(DUALBAR) ? "DualBar" : null;
+            case SILENT_SCREENSHOTS -> loader.isModLoaded(SILENT_SCREENSHOTS_MOD) ? "Silent Screenshots"
+                    : essentialLoaded() ? "Essential" : null;
             case LONGER_CHAT_HISTORY -> loader.isModLoaded(MORE_CHAT_HISTORY) ? "More Chat History" : null;
+            case KEEP_UNUSED_OPTIONS -> loader.isModLoaded(REMEMBER_MY_TXT) ? "Remember My Txt" : null;
             default -> null;
         };
         if (other != null) return Component.translatable("convenience-tweaks.unavailable.other_mod", other);
+        if (LOCATOR_ON_XP_BAR.equals(key) && !GameCompat.LOCATOR_BAR) {
+            return Component.translatable("convenience-tweaks.unavailable.version");
+        }
         if (GHOST_INGREDIENT_RECIPES.equals(key) && !io.github.hiveko.conveniencetweaks.ScreenCompat.GHOST_INGREDIENTS) {
             return Component.translatable("convenience-tweaks.unavailable.version");
         }
@@ -257,6 +284,20 @@ public final class Tweaks {
 
     /** Mod id of Silent Screenshots, which hides the same message; silent screenshots stays off with it. */
     public static final String SILENT_SCREENSHOTS_MOD = "silentscreenshots";
+    /** Mod id of Remember My Txt, which keeps the same lines; keep unused options stays off with it. */
+    public static final String REMEMBER_MY_TXT = "remember-my-txt";
+    /** Mod id of DualBar, which does what locator on XP bar does; the tweak stays off with it. */
+    public static final String DUALBAR = "dualbar";
+
+    /**
+     * Whether Essential is installed. It has its own screenshot sound, preview and message settings, so silent
+     * screenshots stays off with it. Essential's jar is a container ({@code essential-container}) that loads the mod
+     * itself ({@code essential}); both are checked, as the inner one may not be known yet when mixins are chosen.
+     */
+    public static boolean essentialLoaded() {
+        FabricLoader loader = FabricLoader.getInstance();
+        return loader.isModLoaded("essential") || loader.isModLoaded("essential-container");
+    }
 
     /** Mod id of More Chat History, which raises the same limits (to 16384); the chat tweak stays off with it. */
     public static final String MORE_CHAT_HISTORY = "morechathistory";
@@ -270,8 +311,8 @@ public final class Tweaks {
     /** All switches, in the order they are written to the settings file. */
     public static final java.util.List<String> KEYS = java.util.List.of(KEEP_SEARCHES, HIDE_OWN_EFFECT_PARTICLES,
             STRIP_LOGS_ONLY_WITH_SHIFT, DOUBLE_DOORS, GHOST_INGREDIENT_RECIPES, KEEP_FLYING_ON_GROUND, NO_HOTBAR_WRAP,
-            HOTBAR_AXIOM_SLOT, NO_EXPERIMENTAL_WARNINGS, ELYTRA_SWAP, CLEAN_NAME_TAGS, SILENT_SCREENSHOTS, LONGER_CHAT_HISTORY,
-            LONGER_COMMAND_HISTORY);
+            HOTBAR_AXIOM_SLOT, NO_EXPERIMENTAL_WARNINGS, ELYTRA_SWAP, CLEAN_NAME_TAGS, LOCATOR_ON_XP_BAR, SILENT_SCREENSHOTS,
+            LONGER_CHAT_HISTORY, LONGER_COMMAND_HISTORY, KEEP_UNUSED_OPTIONS);
 
     /** The key-switched states, written after the switches. */
     public static final java.util.List<String> STATES = java.util.List.of(NAME_TAGS_HIDDEN, OWN_NAME_TAG_SHOWN);
@@ -290,9 +331,11 @@ public final class Tweaks {
         noExperimentalWarnings = read(NO_EXPERIMENTAL_WARNINGS);
         elytraSwap = read(ELYTRA_SWAP);
         cleanNameTags = read(CLEAN_NAME_TAGS);
+        locatorOnXpBar = read(LOCATOR_ON_XP_BAR);
         silentScreenshots = read(SILENT_SCREENSHOTS);
         longerChatHistory = read(LONGER_CHAT_HISTORY);
         longerCommandHistory = read(LONGER_COMMAND_HISTORY);
+        keepUnusedOptions = read(KEEP_UNUSED_OPTIONS);
         nameTagsHidden = readState(NAME_TAGS_HIDDEN);
         ownNameTagShown = readState(OWN_NAME_TAG_SHOWN);
         loaded = true;

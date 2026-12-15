@@ -15,6 +15,8 @@ public final class GameCompat {
 
     /** The mod's own section in the Controls menu. */
     private static final String CATEGORY = "key.categories.convenience-tweaks";
+    /** Whether this game version has the locator bar (1.21.6 and later); locator on XP bar needs it. */
+    public static final boolean LOCATOR_BAR = false;
 
     /**
      * A key in the Controls menu's "Convenience Tweaks" section; {@code code} is a GLFW key code, -1 for none. 1.21.1
@@ -60,5 +62,12 @@ public final class GameCompat {
     public static void playClick(Minecraft mc) {
         mc.execute(() -> mc.getSoundManager().play(
                 net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1.0F)));
+    }
+
+    /** The options as the game loaded them from options.txt, key to text (keep unused options). */
+    public static java.util.Map<String, String> optionLines(net.minecraft.nbt.CompoundTag tag) {
+        java.util.Map<String, String> lines = new java.util.LinkedHashMap<>();
+        for (String key : tag.getAllKeys()) lines.put(key, tag.getString(key));
+        return lines;
     }
 }

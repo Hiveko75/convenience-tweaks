@@ -10,6 +10,9 @@ import net.minecraft.world.item.ItemStack;
 
 /** What differs between Minecraft versions for the elytra swap, the keys and the name tags (this one: 26.1.2). */
 public final class GameCompat {
+    /** Whether this game version has the locator bar (1.21.6 and later); locator on XP bar needs it. */
+    public static final boolean LOCATOR_BAR = true;
+
     private GameCompat() {}
 
     /** The mod's own section in the Controls menu (title: key.category.convenience-tweaks.keys). */
@@ -56,5 +59,12 @@ public final class GameCompat {
     public static void playClick(Minecraft mc) {
         mc.execute(() -> mc.getSoundManager().play(
                 net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1.0F)));
+    }
+
+    /** The options as the game loaded them from options.txt, key to text (keep unused options). */
+    public static java.util.Map<String, String> optionLines(net.minecraft.nbt.CompoundTag tag) {
+        java.util.Map<String, String> lines = new java.util.LinkedHashMap<>();
+        for (String key : tag.keySet()) lines.put(key, tag.getStringOr(key, ""));
+        return lines;
     }
 }

@@ -6,7 +6,7 @@ No other mod is needed besides Fabric Loader.
 
 ## The tweaks
 
-All fourteen are on. Each can be switched on or off on the settings screen, which Mod Menu's Configure button opens
+All sixteen are on. Each can be switched on or off on the settings screen, which Mod Menu's Configure button opens
 (Mod Menu is optional; without it there is no button). A change there counts at once. The switches are also in
 `config/convenience-tweaks.properties`, written with every switch the first time the game starts; a change made in
 the file by hand counts after a restart.
@@ -31,7 +31,9 @@ Chinese (simplified and traditional), with the game's own words for its things i
 | `no_experimental_warnings` | No warning screens about experimental settings: choosing experimental data packs when creating a world, creating such a world and opening one. The backup question for worlds of the old "Customized" type stays. |
 | `elytra_swap` | Jump in the air while wearing a chestplate (or nothing) on the chest, and the best elytra from your hotbar or inventory goes on in its place, just before the game checks whether you can glide, so the same jump starts the glide. When you land on the ground or in water, the best chestplate goes back on. An elytra you put on yourself is never taken off. If the elytra you wear wears out in flight (the game stops the glide at the last durability point), the next jump in the air swaps in the best usable one from your inventory and glides on. The best item is picked by the same scores as JJElytraSwap: an elytra by 3 × Mending + 1 + Unbreaking (an elytra that would break on the next use is skipped, and on a tie the one with more durability left wins), a chestplate by armour + toughness + 2 × Protection + 0.5 × Mending + 0.08 × Unbreaking + 0.25 for a custom name. Nothing happens while another container is open or you hold an item on the cursor, or while you fly in creative, swim, ride or have Levitation. The swap uses normal inventory clicks, so it works on servers too. |
 | `clean_name_tags` | Name tags are drawn without their dark background, only the text. Chat and text displays keep the game's text background setting. |
+| `locator_on_xp_bar` | When players or other waypoints are around, the game swaps the XP bar for the locator bar a few seconds after your XP last changed. With this switch the XP bar stays, and the locator's dots are drawn on it and on the horse jump bar, right after the bar itself and under the level number. Head Tracker's heads and compass letters come along, as Head Tracker changes the locator bar's own drawing, and so does its forced locator bar (in its border mode, which hides the bar, nothing is drawn on the XP bar either). In creative, which has no XP, the locator bar shows as usual. Not in 1.21.1, which has no locator bar. If Locator Heads' own "always show XP" option is on as well, the heads are drawn twice; use one of the two. |
 | `silent_screenshots` | Saving a screenshot (F2) no longer writes "Saved screenshot as ..." in the chat. The menu click sound confirms it instead, and the message with the file name goes to the game log (`logs/latest.log`, as `[Screenshot] ...`). Every other message, including a failed save, still shows in the chat. |
+| `keep_unused_options` | `options.txt` only keeps what the installed mods read: the keys and settings of a mod you remove for a while, or one that isn't in this edition, are gone after the next save. With this switch they are written back after every save. The options as the game loaded them (after its own upgrade of the file to the current version, so a renamed option isn't kept twice) are compared with the file it just wrote, and every line it left out is appended unchanged. A mod you remove for good leaves its lines behind; they do nothing. |
 | `longer_chat_history` | The chat keeps the last 1,000 lines instead of 100 (the game counts the wrapped lines, so a few long server messages can push older chat out quickly), and the up arrow reaches back to your last 1,000 sent messages instead of 100. The chat stays in memory only and is emptied when you leave a world or server, as in the game. |
 | `longer_command_history` | The game saves your last 50 commands (lines starting with `/`) to `command_history.txt` in the game folder, so the up arrow finds them after a restart. With this switch it keeps up to 500. Login commands of offline-mode servers, which carry a password in plain text, are never saved: `/login`, `/l`, `/log`, `/register`, `/reg`, `/changepassword`, `/changepass`, `/unregister`, `/unreg`, also with a namespace (`/authme:login`) and in any letter case. Ones already in the file are left out when the game loads it, and the next saved command writes the file without them. Off: 50 commands, login commands saved as in the game. |
 
@@ -62,7 +64,10 @@ A tweak stays off when a mod that does the same is installed, so the two never h
 - Toggle Nametags: clean name tags and the name tag keys;
 - Double Doors and Open Together: double doors (either would toggle the partner door a second time, so it would
   end up where it started);
-- Silent Screenshots: silent screenshots;
+- Silent Screenshots and Essential (which has its own screenshot sound, preview and message settings): silent
+  screenshots;
+- DualBar: locator on XP bar;
+- Remember My Txt: keep unused options;
 - More Chat History: the longer chat history (it raises the same limits to 16,384). The command history switch works
   with it.
 
@@ -76,7 +81,9 @@ the recipe book, a right click with an axe on a block, a mouse wheel turn over t
 world. Some run more often and are a few field reads each: hiding your own effect particles (when the game spawns
 one of those particles), flying on the ground (when the game asks whether your own player stands on the ground,
 and only while you fly in creative), the name tag checks (once per entity that has a name tag, per frame) and the
-keys (once per tick). Double doors looks at the block once before and once after each right click on a block, and only does more
+keys (once per tick). Locator on XP bar draws the locator bar once more per frame, only while it is wanted on the XP or jump bar, with one
+locator bar kept for the whole session. Keep unused options reads `options.txt` back once after each save of the
+game's options. Double doors looks at the block once before and once after each right click on a block, and only does more
 when that block is a door. The chat limits are checked when a chat line or sent message is added, the command history
 when you send a command. A full chat history of 1,000 lines takes more memory than 100 (not measured), but the game draws
 only the visible lines, so it costs no drawing time. The elytra swap searches the inventory (36 slots) only at the jump and at the landing; in

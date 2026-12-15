@@ -23,6 +23,7 @@
     "keys.OptionsKeysMixin",
     "nametags.NameTagBackground121Mixin",
     "nametags.NameTagShow121Mixin",
+    "options.KeepUnusedOptionsMixin",
     "screenshot.SilentScreenshotsMixin"
   ],
   "injectors": {

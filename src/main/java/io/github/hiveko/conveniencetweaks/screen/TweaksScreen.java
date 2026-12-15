@@ -29,9 +29,12 @@ public class TweaksScreen extends Screen {
         int titleW = font.width(title);
         addRenderableWidget(new StringWidget((width - titleW) / 2, 15, titleW, 9, title, font));
 
-        int colW = 155, gap = 10, rowH = 24;
+        int colW = 155, gap = 10;
         int left = width / 2 - colW - gap / 2, right = width / 2 + gap / 2;
         int rows = (Tweaks.KEYS.size() + 1) / 2;
+        // 24 between rows, less (down to 21, buttons are 20 high) when the rows would run into Done on a short
+        // screen: 8 rows at the smallest scaled height (240) end at 203, Done starts at 212
+        int rowH = Math.max(21, Math.min(24, (height - 68) / rows));
         // the buttons centred between the title and Done, from 36 down at most
         int top = Math.max(36, (height - rows * rowH - 30) / 2);
         for (int i = 0; i < Tweaks.KEYS.size(); i++) {

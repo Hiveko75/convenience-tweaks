@@ -29,7 +29,9 @@
     "keys.OptionsKeysMixin",
     "nametags.NameTagBackgroundMixin",
     "nametags.NameTagShowMixin",
-    "screenshot.SilentScreenshotsMixin"
+    "options.KeepUnusedOptionsMixin",
+    "screenshot.SilentScreenshotsMixin",
+    "xpbar.LocatorOnXpBarMixin"
   ],
   "injectors": {
     "defaultRequire": 1

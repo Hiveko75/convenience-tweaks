@@ -23,8 +23,12 @@ there, so they can be used without the modpack.
   is replaced at the next jump in the air. A key switches it on and
   off.
 - **Clean name tags** (`clean_name_tags`): name tags without their dark background.
+- **Locator on XP bar** (`locator_on_xp_bar`): the XP bar stays when waypoints are around, with the locator's
+  dots (or Head Tracker's heads) drawn on it and on the horse jump bar, under the level number. Not in 1.21.1.
 - **Silent screenshots** (`silent_screenshots`): a saved screenshot plays the menu click instead of writing a chat
   message; the message goes to the game log, and a failed save still shows in the chat.
+- **Keep unused options** (`keep_unused_options`): lines of `options.txt` that no installed mod reads are
+  written back after every save, so a mod's keys and settings survive while it is removed.
 - **Longer chat history** (`longer_chat_history`): 1,000 chat lines and sent messages instead of 100, in memory
   only, emptied when you leave a world or server as in the game.
 - **More saved commands** (`longer_command_history`): up to 500 commands in `command_history.txt` instead of 50;
@@ -35,7 +39,8 @@ there, so they can be used without the modpack.
   kept in the settings file.
 - Each tweak stays off when a mod that does the same is installed: Client Tweaks, A Minor Convenience, Disable
   Hotbar Wrap, Yeetus Experimentus, JJElytraSwap, Toggle Nametags, More Chat History (chat history only), Silent
-  Screenshots, Double Doors and Open Together (double doors).
+  Screenshots and Essential (silent screenshots), DualBar, Remember My Txt, Double Doors and Open Together (double
+  doors).
 - **Settings screen** from Mod Menu's Configure button: an on/off button per switch with its explanation as a
   tooltip; switches that cannot work in this game are greyed out with the reason. English, Hungarian and 15 more
   languages (German, French, Spanish, Brazilian Portuguese, Italian, Polish, Czech, Dutch, Russian, Ukrainian,
