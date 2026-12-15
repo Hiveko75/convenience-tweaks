@@ -41,7 +41,7 @@ first).
 
 | Key | Default | What it does |
 |---|---|---|
-| Hide name tags | none | No name tags at all, for players, named mobs and armour stands. Fewer name tags also means less to draw. |
+| Hide name tags | none | No name tags at all, for players, named mobs and armour stands, and your own too, even with "Show own name tag" on. Fewer name tags also means less to draw. |
 | Show own name tag | none | Your own name tag above your head in third person (the game never shows it). Not in first person and not with the HUD hidden (F1). |
 | Elytra swap on/off | none | Switches `elytra_swap`, as the settings screen does. |
 | Ghost ingredients: back | Backspace | In a crafting screen after a ghost ingredient click: back to the recipe before. Not while the recipe book's search field is being typed in. Not on 1.21.1. |
