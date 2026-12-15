@@ -35,6 +35,6 @@
   "convenience-tweaks.message.name_tags_hidden.off": "Névtáblák láthatók",
   "convenience-tweaks.message.own_name_tag_shown.on": "A névtáblád látható",
   "convenience-tweaks.message.own_name_tag_shown.off": "A névtáblád rejtve",
-  "convenience-tweaks.message.elytra_swap.on": "Kitinszárnycsere bekapcsolva",
-  "convenience-tweaks.message.elytra_swap.off": "Kitinszárnycsere kikapcsolva"
+  "convenience-tweaks.message.elytra_swap.on": "Kitinszárnycsere: BE",
+  "convenience-tweaks.message.elytra_swap.off": "Kitinszárnycsere: KI"
 }
