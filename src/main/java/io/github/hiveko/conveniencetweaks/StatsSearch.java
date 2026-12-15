@@ -5,13 +5,17 @@ import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
 
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
+
 /**
  * Search in statistics ({@code stats_search}): a search box next to Done on the statistics screen filters its three
- * lists (General, Items, Mobs) by the names shown in them, ignoring case. Each list keeps all of its rows from when
- * the game built it and shows the matching ones ({@code mixin.stats}); the open tab and the item list's sort order
- * stay as they are. The text is kept while the screen is open (also when the game rebuilds the lists, for example
- * after a resize) and starts empty each time the screen is opened. Not in 1.21.1, whose statistics screen is the older
- * kind without tabs ({@link GameCompat#STATS_TABS}).
+ * lists (General, Items, Mobs) by the names shown in them, ignoring case. Each list keeps all of its rows from when the
+ * game built it and shows the matching ones ({@code mixin.stats}); the open tab and the item list's sort order stay as
+ * they are. The text is kept while the screen is open (also when the game rebuilds the lists, for example after a
+ * resize) and starts empty each time the screen is opened. With Language Reload's multilingual search, a row also
+ * matches by its name in the other selected languages ({@link SearchLanguages}). Not in 1.21.1, whose statistics screen
+ * is the older kind without tabs ({@link GameCompat#STATS_TABS}).
  */
 public final class StatsSearch {
     /** A statistics list that can show only the rows whose name contains the search text. */
@@ -29,6 +33,7 @@ public final class StatsSearch {
     public static void reset() {
         query = "";
         LISTS.clear();
+        SearchLanguages.recheck();
     }
 
     public static String query() {
@@ -50,9 +55,48 @@ public final class StatsSearch {
         }
     }
 
-    /** Whether a shown name contains the search text, ignoring case and spaces around the text. */
-    public static boolean matches(String name, String query) {
+    /** Whether there is no search text to filter by, so every row is shown. */
+    public static boolean isBlank(String query) {
+        return query.isBlank();
+    }
+
+    /**
+     * The text a row is searched by, worked out once per row: its name as shown and, with Language Reload's
+     * multilingual search, its name in each of the other selected languages, one per line. A name that isn't a plain
+     * translated text (one key, no appended parts) is searched only as shown.
+     */
+    public static String searchText(Component shown) {
+        String text = shown.getString();
+        if (!(shown.getContents() instanceof TranslatableContents translatable) || !shown.getSiblings().isEmpty()) {
+            return text;
+        }
+        StringBuilder result = new StringBuilder(text);
+        for (Map<String, String> language : SearchLanguages.others()) {
+            String other = translate(translatable, language);
+            if (other != null && !other.equals(text)) result.append('\n').append(other);
+        }
+        return result.toString();
+    }
+
+    private static String translate(TranslatableContents translatable, Map<String, String> language) {
+        String template = language.get(translatable.getKey());
+        if (template == null) return null;
+        Object[] args = translatable.getArgs();
+        if (args.length == 0) return template;
+        Object[] strings = new Object[args.length];
+        for (int i = 0; i < args.length; i++) {
+            strings[i] = args[i] instanceof Component component ? component.getString() : String.valueOf(args[i]);
+        }
+        try {
+            return String.format(Locale.ROOT, template, strings);
+        } catch (RuntimeException e) {
+            return template;
+        }
+    }
+
+    /** Whether a row's search text contains the search text, ignoring case and spaces around the text. */
+    public static boolean matches(String text, String query) {
         String q = query.strip().toLowerCase(Locale.ROOT);
-        return q.isEmpty() || (name != null && name.toLowerCase(Locale.ROOT).contains(q));
+        return q.isEmpty() || (text != null && text.toLowerCase(Locale.ROOT).contains(q));
     }
 }

@@ -20,10 +20,10 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Search in statistics: the Items list, by the items' names (worked out once per row, on the first search). The
- * column header row with the sort buttons always stays. When a column is sorted, the shown rows are sorted again the
- * way the game sorts them. The rows are kept as the game built them; a search shows the matching ones with
- * {@code replaceEntries} and scrolls back to the top ({@link StatsSearch}).
+ * Search in statistics: the Items list, by the items' names (worked out once per row, on the first search). The column
+ * header row with the sort buttons always stays. When a column is sorted, the shown rows are sorted again the way the
+ * game sorts them. The rows are kept as the game built them; a search shows the matching ones with {@code
+ * replaceEntries} and scrolls back to the top ({@link StatsSearch}).
  */
 @Mixin(targets = "net.minecraft.client.gui.screens.achievement.StatsScreen$ItemStatisticsList")
 public abstract class ItemListSearchMixin implements StatsSearch.SearchableList {
@@ -55,12 +55,12 @@ public abstract class ItemListSearchMixin implements StatsSearch.SearchableList 
     public void convenienceTweaks$applySearch(String query) {
         List<Object> shown = new ArrayList<>();
         for (Object row : convenienceTweaks$allRows) {
-            if (!(row instanceof ItemRowAccessor item)) {
-                shown.add(row); // the column header
+            if (!(row instanceof ItemRowAccessor item) || StatsSearch.isBlank(query)) {
+                shown.add(row); // the column header, or every row when there is no search text
                 continue;
             }
             String name = convenienceTweaks$names.computeIfAbsent(row,
-                    r -> new ItemStack(item.convenienceTweaks$item()).getHoverName().getString());
+                    r -> StatsSearch.searchText(new ItemStack(item.convenienceTweaks$item()).getHoverName()));
             if (StatsSearch.matches(name, query)) shown.add(row);
         }
         convenienceTweaks$show(shown);

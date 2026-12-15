@@ -32,7 +32,8 @@ there, so they can be used without the modpack.
 - **Keep unused options** (`keep_unused_options`): lines of `options.txt` that no installed mod reads are
   written back after every save, so a mod's keys and settings survive while it is removed.
 - **Statistics search** (`stats_search`): a search box next to Done on the statistics screen filters the General,
-  Items and Mobs lists by name; the open tab and the item sorting stay. Not in 1.21.1.
+  Items and Mobs lists by name; the open tab and the item sorting stay. With Language Reload's Multilingual Search,
+  names in the other selected languages match too. Not in 1.21.1.
 - **Longer chat history** (`longer_chat_history`): 1,000 chat lines and sent messages instead of 100, in memory
   only, emptied when you leave a world or server as in the game.
 - **More saved commands** (`longer_command_history`): up to 500 commands in `command_history.txt` instead of 50;
