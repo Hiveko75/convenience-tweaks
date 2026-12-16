@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.2 (not released)
+## 1.0.2 (16 Dec)
 
 - **Fix: the game crashed at start next to Essential** (26.2, 26.3 and 26.4 builds). The name tag keys changed the
   name tag check inside the method that draws name tags. Essential changes that method too, and then this change
