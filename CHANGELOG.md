@@ -1,6 +1,13 @@
 # Changelog
 
-## 1.0.1 (not released)
+## 1.0.2 (not released)
+
+- **Fix: the game crashed at start next to Essential** (26.2, 26.3 and 26.4 builds). The name tag keys changed the
+  name tag check inside the method that draws name tags. Essential changes that method too, and then this change
+  found nothing to attach to, which stopped the game. The keys now change the answer of each renderer's own
+  name tag check instead, so they no longer touch that method. They work the same as before.
+
+## 1.0.1 (16 Dec)
 
 - **Fewer, wider checks for other mods.** A tweak now stays off only where running it next to another mod would go
   wrong, and the check covers more mods that do the same:
