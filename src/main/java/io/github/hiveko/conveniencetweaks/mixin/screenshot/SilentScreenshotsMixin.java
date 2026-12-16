@@ -14,8 +14,8 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
  * Silent screenshots: the F2 key calls {@code Screenshot.grab(File, RenderTarget, Consumer)} in every supported
  * version (from 26.2 through {@code grab(Minecraft, boolean)}); its last argument receives the chat messages about
  * the screenshot. This wraps it at the start of the method ({@link SilentScreenshots#wrap}). The method has the same
- * signature in all versions, unlike the lambdas inside it that build the message. Not applied when Silent
- * Screenshots is installed ({@code MixinPlugin}).
+ * signature in all versions, unlike the lambdas inside it that build the message. Not applied when Essential is
+ * installed ({@code Overlaps}).
  */
 @Mixin(Screenshot.class)
 public abstract class SilentScreenshotsMixin {

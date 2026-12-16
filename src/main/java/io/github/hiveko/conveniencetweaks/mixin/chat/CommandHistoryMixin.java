@@ -2,6 +2,7 @@ package io.github.hiveko.conveniencetweaks.mixin.chat;
 
 import java.nio.file.Path;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import io.github.hiveko.conveniencetweaks.Tweaks;
 import net.minecraft.client.CommandHistory;
 import net.minecraft.util.ArrayListDeque;
@@ -9,9 +10,7 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
@@ -45,8 +44,8 @@ public abstract class CommandHistoryMixin {
         }
     }
 
-    @ModifyConstant(method = "addCommand", constant = @Constant(intValue = 50))
+    @ModifyExpressionValue(method = "addCommand", at = @At(value = "CONSTANT", args = "intValue=50"))
     private int convenienceTweaks$savedCommandsLimit(int limit) {
-        return Tweaks.longerCommandHistory() ? Tweaks.SAVED_COMMANDS : limit;
+        return Tweaks.longerCommandHistory() ? Math.max(limit, Tweaks.SAVED_COMMANDS) : limit;
     }
 }

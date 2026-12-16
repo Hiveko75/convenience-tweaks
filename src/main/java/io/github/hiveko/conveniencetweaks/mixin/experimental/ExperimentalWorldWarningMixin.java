@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
  * No experimental warnings, creating and opening worlds: the game asks before it creates a world with
  * experimental settings, and offers a backup before it opens one. With the switch on, the world's settings count as
  * stable in both checks, so the world is created or opened at once. The backup question for worlds made with the
- * old "Customized" world type stays. Not applied when Yeetus Experimentus is installed ({@code MixinPlugin}).
+ * old "Customized" world type stays.
  */
 @Mixin(WorldOpenFlows.class)
 public abstract class ExperimentalWorldWarningMixin {

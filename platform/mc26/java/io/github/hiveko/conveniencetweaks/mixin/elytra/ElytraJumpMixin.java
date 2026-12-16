@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /**
  * Elytra swap: puts the elytra on right before the game, after a jump in the air, checks whether gliding can start
  * ({@code LocalPlayer.aiStep} calls {@code tryToStartFallFlying} only then). 1.21.11 and 26.x; 1.21.1 has its own
- * mixin. Not applied when JJElytraSwap is installed ({@code MixinPlugin}).
+ * mixin. Not applied when a mod that clashes with it is installed ({@code Overlaps}).
  */
 @Mixin(LocalPlayer.class)
 public abstract class ElytraJumpMixin {

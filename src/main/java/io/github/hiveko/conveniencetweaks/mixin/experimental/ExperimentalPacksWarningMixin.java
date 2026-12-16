@@ -8,8 +8,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 /**
  * No experimental warnings, world creation screen: choosing data packs that turn on experimental features does not
- * ask for confirmation first ({@code tryApplyNewDataPacks}'s "ask" argument is false). Not applied when Yeetus
- * Experimentus is installed ({@code MixinPlugin}).
+ * ask for confirmation first ({@code tryApplyNewDataPacks}'s "ask" argument is false).
  */
 @Mixin(CreateWorldScreen.class)
 public abstract class ExperimentalPacksWarningMixin {

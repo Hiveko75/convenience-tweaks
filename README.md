@@ -12,7 +12,7 @@ All nineteen are on (hotbar keys at top left). Each can be switched on or off on
 the file by hand counts after a restart.
 
 On the settings screen a switch is greyed out, with the reason in its tooltip, when its tweak cannot work in this
-game: another mod that does the same is installed, the Minecraft version lacks what it needs (ghost ingredients on
+game: a mod that clashes with it is installed (see "Together with other mods"), the Minecraft version lacks what it needs (ghost ingredients on
 1.21.1), or it needs Axiom or another switch (the Axiom slot needs Axiom and `no_hotbar_wrap`). The screen uses only
 the game's own buttons, so it looks the same as Minecraft's options. Texts in English, Hungarian, German, French,
 Spanish, Brazilian Portuguese, Italian, Polish, Czech, Dutch, Russian, Ukrainian, Turkish, Japanese, Korean and
@@ -57,25 +57,29 @@ first).
 
 ## Together with other mods
 
-A tweak stays off when a mod that does the same is installed, so the two never hook the same place:
+A tweak stays off while a mod is installed that would clash with it, that is, where running both would go wrong.
+These are checked by mod id (read from each mod's own files on 16 Dec 2026; a few ids are shared by several mods):
 
-- Client Tweaks: the first four (searches, own particles, log stripping, ghost ingredients);
-- A Minor Convenience ("Seamless creative flight"): flying on the ground;
-- Disable Hotbar Wrap: the hotbar scroll (and with it the Axiom slot switch);
-- Yeetus Experimentus: the experimental settings warnings;
-- JJElytraSwap: the elytra swap and its key;
-- Toggle Nametags: clean name tags and the name tag keys;
-- Double Doors and Open Together: double doors (either would toggle the partner door a second time, so it would
-  end up where it started);
-- Silent Screenshots and Essential (which has its own screenshot sound, preview and message settings): silent
-  screenshots;
-- DualBar: locator on XP bar;
-- Key Overlay: hotbar keys;
-- Search Stats: statistics search;
-- Highlighter: new item marks;
-- Remember My Txt: keep unused options;
-- More Chat History: the longer chat history (it raises the same limits to 16,384). The command history switch works
-  with it.
+- Double doors: Double Doors (several mods use the id `doubledoors`), Open Together, Double Doors Lite, Smooth Double
+  Doors, Assorted Double Doors, Connected Doors, Connected Doors Continued, and the mod versions of KS Double Doors
+  and the Double Doors data pack. Each opens the partner door too, so it would be toggled a second time and end up
+  where it started. A double door data pack on a server can't be seen from here: switch the tweak off there.
+- Elytra swap (and its key): JJElytraSwap, Auto Elytra (several mods use the id `autoelytra`), Quick Elytra,
+  ElytraWEEE and Legit Elytra Swap. Two automatic swaps on the same jump or landing click the same slots and undo
+  each other.
+- Locator on XP bar: DualBar, XDBar, Always On Locator Bar, Dont Disrupt My Locator Bar, Toggleable Locator, Locator
+  Compass, RPG Locator Bar and Locator Bar (reworked). Each changes when the XP bar or the locator bar shows, or
+  draws the dots itself, so the dots would be drawn twice or the two mods would pick different bars.
+- Hotbar keys: Key Overlay and Keyboard Layers (its hotbar key overlay); two labels on the same slot.
+- New item marks: Highlighter; two marks on the same slot.
+- Statistics search: Search Stats; two search boxes on the same screen.
+- Silent screenshots: Essential, which has its own screenshot sound, preview and message settings.
+
+Every other tweak runs alongside a mod that does the same, as the result is the same either way: Client Tweaks (the
+first four tweaks; if both handle a ghost ingredient click or the back key, the same recipe is placed twice, with
+the same result), A Minor Convenience, Disable Hotbar Wrap, Yeetus Experimentus, Toggle Nametags, Silent
+Screenshots, Remember My Txt. The longer chat and command history chain with More Chat History, Longer Chat History
+and Chat Patches, which change the same limits in the same way: the higher limit wins.
 
 The ideas for the first four come from Client Tweaks by BlayTheNinth, the elytra swap from JJElytraSwap by
 JumperOnJava and the name tag keys from Toggle Nametags by Greek; the code is written here on its own.

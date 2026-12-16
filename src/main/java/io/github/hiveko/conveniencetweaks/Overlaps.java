@@ -1,0 +1,73 @@
+package io.github.hiveko.conveniencetweaks;
+
+import java.util.List;
+import java.util.Map;
+
+import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.loader.api.ModContainer;
+
+/**
+ * Mods that do the same as a tweak in a way that clashes when both run, so the tweak stays off while one of them is
+ * installed (its mixins are left out by {@code MixinPlugin}, its switch is greyed out by {@code Tweaks.unavailable}).
+ * Only tweaks that go wrong twice are listed:
+ * <ul>
+ *   <li>double doors: a second mod toggles the partner door again, so it ends up where it started;</li>
+ *   <li>elytra swap: two automatic swaps on the same jump or landing click the same slots and undo each other;</li>
+ *   <li>locator on XP bar: two mods deciding between the XP bar and the locator bar draw the dots twice or fight over
+ *       which bar shows;</li>
+ *   <li>key overlay and new item marks: two labels or marks drawn on the same slot;</li>
+ *   <li>search in statistics: two search boxes on the same screen;</li>
+ *   <li>silent screenshots: Essential has its own screenshot sound, preview and message settings.</li>
+ * </ul>
+ * Tweaks that only do the same thing twice (no hotbar wrap, flying on the ground, the experimental warnings, name
+ * tags, the Client Tweaks features, keep unused options, longer chat history, Silent Screenshots) run alongside the
+ * other mod. Mod ids were read from each mod's fabric.mod.json (16 Dec 2026); several mods share the id
+ * {@code doubledoors} or {@code autoelytra}. The shown name is taken from the installed mod itself.
+ * <p>
+ * Uses no game classes: {@code MixinPlugin} calls it before the mixins are applied.
+ */
+public final class Overlaps {
+    public static final String DOORS = "double_doors";
+    public static final String ELYTRA = "elytra_swap";
+    public static final String XP_BAR = "locator_on_xp_bar";
+    public static final String KEYS = "key_overlay";
+    public static final String NEW_ITEMS = "new_item_marks";
+    public static final String STATS = "stats_search";
+    public static final String SCREENSHOTS = "silent_screenshots";
+
+    private static final Map<String, List<String>> MODS = Map.of(
+            DOORS, List.of("doubledoors", "opentogether", "doubledoorslite", "smooth-double-doors",
+                    "assorteddoubledoors", "connected-doors", "connected-doors-continued", "mr_ks_doubledoors",
+                    "mr_double_doorsdp"),
+            ELYTRA, List.of("jjelytraswap", "autoelytra", "quickelytra", "elytraweee", "legitelytraswap"),
+            XP_BAR, List.of("dualbar", "xdbar", "always-on-locator-bar", "dontdisruptmylocatorbar", "toggleableradar",
+                    "locator_compass", "rpglocatorbar", "locatorbar"),
+            KEYS, List.of("keyoverlay", "keyboardoverlays"),
+            NEW_ITEMS, List.of("highlighter"),
+            STATS, List.of("searchstats"),
+            // Essential's jar is a container (essential-container) that loads the mod itself (essential); both are
+            // checked, as the inner one may not be known yet when mixins are chosen
+            SCREENSHOTS, List.of("essential", "essential-container"));
+
+    private Overlaps() {}
+
+    /** The mod id of an installed mod that clashes with this tweak, or null when there is none. */
+    public static String installed(String tweak) {
+        List<String> ids = MODS.get(tweak);
+        if (ids == null) return null;
+        FabricLoader loader = FabricLoader.getInstance();
+        for (String id : ids) {
+            if (loader.isModLoaded(id)) return id;
+        }
+        return null;
+    }
+
+    /** The name of an installed mod that clashes with this tweak, as that mod gives it, or null when there is none. */
+    public static String installedName(String tweak) {
+        String id = installed(tweak);
+        if (id == null) return null;
+        if (id.startsWith("essential")) return "Essential";
+        return FabricLoader.getInstance().getModContainer(id)
+                .map(ModContainer::getMetadata).map(m -> m.getName()).filter(n -> !n.isBlank()).orElse(id);
+    }
+}

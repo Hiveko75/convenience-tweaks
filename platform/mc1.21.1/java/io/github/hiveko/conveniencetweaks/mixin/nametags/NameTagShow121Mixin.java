@@ -10,8 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 /**
  * Hide name tags and show your own name tag (keys), 1.21.1: changes the game's answer to "show this entity's name?"
- * in {@code EntityRenderer.render}, where every renderer asks it ({@link NameTags#show}). Not applied when Toggle
- * Nametags is installed.
+ * in {@code EntityRenderer.render}, where every renderer asks it ({@link NameTags#show}).
  */
 @Mixin(EntityRenderer.class)
 public abstract class NameTagShow121Mixin {

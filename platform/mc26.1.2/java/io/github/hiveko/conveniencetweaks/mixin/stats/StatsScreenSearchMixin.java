@@ -21,8 +21,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /**
  * Search in statistics: the screen starts with no search text, and its footer gets a search box to the left of
  * Done (both 150 wide, 8 apart, where Done alone was 200). The game adds the footer's widgets to the screen itself
- * after this. Typing filters the lists ({@link StatsSearch}). Not applied when Search Stats is installed
- * ({@code MixinPlugin}).
+ * after this. Typing filters the lists ({@link StatsSearch}). Not applied when a mod that clashes with it is installed
+ * ({@code Overlaps}).
  */
 @Mixin(StatsScreen.class)
 public abstract class StatsScreenSearchMixin extends Screen {

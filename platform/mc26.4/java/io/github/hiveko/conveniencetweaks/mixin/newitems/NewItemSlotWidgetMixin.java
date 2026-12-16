@@ -12,8 +12,8 @@ import org.spongepowered.asm.mixin.injection.At;
 
 /**
  * New item marks in container screens (26.4, where slots are widgets): a marked inventory slot gets the star in its top
- * left corner, drawn right after the slot's count ({@link NewItemMarks}). Not applied when Highlighter is installed
- * ({@code MixinPlugin}).
+ * left corner, drawn right after the slot's count ({@link NewItemMarks}). Not applied when a mod that clashes with it
+ * is installed ({@code Overlaps}).
  */
 @Mixin(SlotWidget.class)
 public abstract class NewItemSlotWidgetMixin {

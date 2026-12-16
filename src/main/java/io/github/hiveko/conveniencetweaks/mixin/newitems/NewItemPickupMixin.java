@@ -10,7 +10,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * New item marks: the server's "item picked up" message, before the game removes the item entity, so its item can
- * still be read ({@link NewItemMarks#pickedUp}). Not applied when Highlighter is installed ({@code MixinPlugin}).
+ * still be read ({@link NewItemMarks#pickedUp}). Not applied when a mod that clashes with it is installed ({@code
+ * Overlaps}).
  */
 @Mixin(ClientPacketListener.class)
 public abstract class NewItemPickupMixin {

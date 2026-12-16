@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.0.1 (not released)
+
+- **Fewer, wider checks for other mods.** A tweak now stays off only where running it next to another mod would go
+  wrong, and the check covers more mods that do the same:
+  - double doors: also Double Doors Lite, Smooth Double Doors, Assorted Double Doors, Connected Doors, Connected
+    Doors Continued and the mod versions of KS Double Doors and the Double Doors data pack;
+  - elytra swap: also Auto Elytra, Quick Elytra, ElytraWEEE and Legit Elytra Swap;
+  - locator on XP bar: also XDBar, Always On Locator Bar, Dont Disrupt My Locator Bar, Toggleable Locator, Locator
+    Compass, RPG Locator Bar and Locator Bar (reworked);
+  - hotbar keys: also Keyboard Layers.
+  The settings screen shows the name the other mod gives itself.
+- The tweaks that only do the same thing twice no longer switch themselves off: the four Client Tweaks ones, flying
+  on the ground, no hotbar wrap, no experimental warnings, clean name tags and the name tag keys, keep unused
+  options, and silent screenshots next to Silent Screenshots (it still stays off with Essential).
+- **Longer chat and command history** use a hook that chains with More Chat History, Longer Chat History and Chat
+  Patches instead of clashing with them; the higher limit wins, so they no longer switch off with More Chat History.
+
 ## 1.0.0
 
 First release. The tweaks were first written for Vanilla Finest Helper and moved here before they were released

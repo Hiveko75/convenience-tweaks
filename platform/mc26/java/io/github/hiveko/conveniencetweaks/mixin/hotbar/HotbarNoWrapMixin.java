@@ -12,8 +12,8 @@ import org.spongepowered.asm.mixin.injection.At;
 /**
  * No hotbar wrap: scrolling the mouse wheel past the first or last hotbar slot stops there instead of jumping to
  * the other end. Only the hotbar's scroll in {@code MouseHandler.onScroll} is changed; the game uses the same helper
- * for picking an item in a bundle, which still wraps. Not applied when Disable Hotbar Wrap is installed
- * ({@code MixinPlugin}). 1.21.1 has its own mixin (its hotbar scroll is {@code Inventory.swapPaint}).
+ * for picking an item in a bundle, which still wraps. 1.21.1 has its own mixin (its hotbar scroll is {@code
+ * Inventory.swapPaint}).
  * <p>
  * Axiom wraps the same call for its builder tool slot. The higher priority puts this wrapper outside Axiom's, so
  * {@link HotbarScroll} sees Axiom's slot before and after Axiom's step and can stop there.

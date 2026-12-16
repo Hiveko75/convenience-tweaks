@@ -13,8 +13,7 @@ import org.spongepowered.asm.mixin.Mixin;
  * flying. The game ends flying when the player touches the ground (end of {@code LocalPlayer.aiStep}), and on the
  * ground it moves with walking speed instead of flying speed; both read {@code onGround()}, so with this flying
  * goes on along the floor until you switch it off (double jump). Only your own player on your side is changed, the
- * same thing A Minor Convenience's "Seamless creative flight" does for every player. Not applied when that mod is
- * installed ({@code MixinPlugin}).
+ * same thing A Minor Convenience's "Seamless creative flight" does for every player.
  */
 @Mixin(LocalPlayer.class)
 public abstract class KeepFlyingMixin extends Entity {

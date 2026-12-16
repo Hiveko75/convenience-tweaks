@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
@@ -20,14 +19,10 @@ import net.minecraft.network.chat.Component;
  * </ul>
  * The first three flip a state in the settings file and show the new state above the hotbar. The keys are added to
  * the game's key list when the options are loaded ({@code OptionsKeysMixin}) and read once per tick
- * ({@code ClientTickMixin}). A key is left out when the mod whose part it belongs to is replaced by an installed mod
- * (Toggle Nametags, JJElytraSwap, Client Tweaks), so the same key never does a thing twice.
+ * ({@code ClientTickMixin}). The elytra swap key is left out while a mod that clashes with the elytra swap is
+ * installed ({@link Overlaps}), as the swap itself is then off.
  */
 public final class KeyBinds {
-    public static final String JJ_ELYTRA_SWAP = "jjelytraswap";
-    public static final String TOGGLE_NAMETAGS = "togglenametags";
-    public static final String CLIENT_TWEAKS = "clienttweaks";
-
     /** No key (GLFW's unknown key). */
     private static final int NONE = -1;
 
@@ -42,19 +37,16 @@ public final class KeyBinds {
     /** The keys to add to the game's list, created the first time they are asked for. */
     public static synchronized List<KeyMapping> mappings() {
         if (all == null) {
-            FabricLoader loader = FabricLoader.getInstance();
             List<KeyMapping> list = new ArrayList<>();
-            if (!loader.isModLoaded(TOGGLE_NAMETAGS)) {
-                hideNameTags = GameCompat.key("key.convenience-tweaks.hide_name_tags", NONE);
-                ownNameTag = GameCompat.key("key.convenience-tweaks.own_name_tag", NONE);
-                list.add(hideNameTags);
-                list.add(ownNameTag);
-            }
-            if (!loader.isModLoaded(JJ_ELYTRA_SWAP)) {
+            hideNameTags = GameCompat.key("key.convenience-tweaks.hide_name_tags", NONE);
+            ownNameTag = GameCompat.key("key.convenience-tweaks.own_name_tag", NONE);
+            list.add(hideNameTags);
+            list.add(ownNameTag);
+            if (Overlaps.installed(Overlaps.ELYTRA) == null) {
                 elytraSwap = GameCompat.key("key.convenience-tweaks.elytra_swap", NONE);
                 list.add(elytraSwap);
             }
-            if (ScreenCompat.GHOST_INGREDIENTS && !loader.isModLoaded(CLIENT_TWEAKS)) {
+            if (ScreenCompat.GHOST_INGREDIENTS) {
                 ghostBack = GameCompat.key("key.convenience-tweaks.ghost_back", InputConstants.KEY_BACKSPACE);
                 list.add(ghostBack);
             }

@@ -21,8 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * Keep unused options: notes the options as {@code load} has them after the game's version upgrade ({@code dataFix}),
  * and after {@code save} writes back the ones the save left out ({@link UnusedOptions}). The names are the same in
  * every supported version; reading the loaded values differs ({@link GameCompat#optionLines}). The switch is read at
- * save time, not at load, so the game's options are loaded before Convenience Tweaks' own settings are needed. Not
- * applied when Remember My Txt is installed ({@code MixinPlugin}).
+ * save time, not at load, so the game's options are loaded before Convenience Tweaks' own settings are needed.
  */
 @Mixin(Options.class)
 public abstract class KeepUnusedOptionsMixin {

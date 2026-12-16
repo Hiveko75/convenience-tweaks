@@ -28,8 +28,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * </ul>
  * Whether the locator is wanted follows the game's own decision: the "prefer jump?" and "prefer XP?" questions are
  * only asked inside its "waypoints exist" branch, after Head Tracker has had its say there (it can force waypoints on,
- * or off in its border mode). The two bars keep their own drawing untouched. Not applied when DualBar is installed
- * ({@code MixinPlugin}).
+ * or off in its border mode). The two bars keep their own drawing untouched. Not applied when a mod that clashes with
+ * it is installed ({@code Overlaps}).
  */
 @Mixin(Gui.class)
 public abstract class LocatorOnXpBarMixin {

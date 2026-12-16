@@ -13,8 +13,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * Key overlay: after the hotbar's items are drawn ({@code extractItemHotbar}), each slot gets the label of the key that
- * selects it, small, in its top left or top right corner ({@link HotbarKeyLabels}). Not applied when Key
- * Overlay is installed ({@code MixinPlugin}).
+ * selects it, small, in its top left or top right corner ({@link HotbarKeyLabels}). Not applied when a mod that clashes
+ * with it is installed ({@code Overlaps}).
  */
 @Mixin(Gui.class)
 public abstract class HotbarKeysMixin {

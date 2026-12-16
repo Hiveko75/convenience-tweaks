@@ -11,8 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 /**
  * No hotbar wrap on 1.21.1: here the mouse wheel moves the hotbar selection through {@code Inventory.swapPaint},
- * which wraps around; with the switch on the selection stops at the first and last slot instead. Not applied when
- * Disable Hotbar Wrap is installed ({@code MixinPlugin}).
+ * which wraps around; with the switch on the selection stops at the first and last slot instead.
  */
 @Mixin(MouseHandler.class)
 public abstract class HotbarNoWrap121Mixin {

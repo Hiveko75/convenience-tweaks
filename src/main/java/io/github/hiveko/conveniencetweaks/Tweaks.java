@@ -50,12 +50,10 @@ import net.minecraft.world.inventory.RecipeBookType;
  * </ul>
  * Two states are switched with keys and kept in the same file, both off at first: {@code name_tags_hidden} (no
  * name tags at all) and {@code own_name_tag_shown} (your own name tag in third person) ({@link KeyBinds}).
- * The switches are read once and kept in memory, so the checks in the game cost one field read. The first four are
- * left off when Client Tweaks is installed, which has the same tweaks; each of the others is left off when the mod it
- * replaces is installed: A Minor Convenience ("Seamless creative flight"), Disable Hotbar Wrap, Yeetus Experimentus,
- * JJElytraSwap, Toggle Nametags, More Chat History, Silent Screenshots or Essential, DualBar, Remember My Txt, Key
- * Overlay, Search Stats, Highlighter, and double doors with
- * Double Doors or Open Together ({@code MixinPlugin}, {@link KeyBinds}).
+ * The switches are read once and kept in memory, so the checks in the game cost one field read. Double doors, the
+ * elytra swap, locator on XP bar, key overlay, new item marks, search in statistics and silent screenshots are left
+ * off while a mod that clashes with them is installed ({@link Overlaps}); the other tweaks run whatever else is
+ * installed.
  */
 public final class Tweaks {
     public static final String KEEP_SEARCHES = "keep_searches";
@@ -304,27 +302,7 @@ public final class Tweaks {
      */
     public static Component unavailable(String key) {
         FabricLoader loader = FabricLoader.getInstance();
-        String other = switch (key) {
-            case KEEP_SEARCHES, HIDE_OWN_EFFECT_PARTICLES, STRIP_LOGS_ONLY_WITH_SHIFT, GHOST_INGREDIENT_RECIPES ->
-                    loader.isModLoaded("clienttweaks") ? "Client Tweaks" : null;
-            case KEEP_FLYING_ON_GROUND -> loader.isModLoaded("a-minor-convenience") ? "A Minor Convenience" : null;
-            case DOUBLE_DOORS -> loader.isModLoaded(DOUBLE_DOORS_MOD) ? "Double Doors"
-                    : loader.isModLoaded(OPEN_TOGETHER) ? "Open Together" : null;
-            case NO_HOTBAR_WRAP, HOTBAR_AXIOM_SLOT ->
-                    loader.isModLoaded("disablehotbarwrap") ? "Disable Hotbar Wrap" : null;
-            case NO_EXPERIMENTAL_WARNINGS -> loader.isModLoaded("yeetusexperimentus") ? "Yeetus Experimentus" : null;
-            case ELYTRA_SWAP -> loader.isModLoaded(KeyBinds.JJ_ELYTRA_SWAP) ? "JJElytraSwap" : null;
-            case CLEAN_NAME_TAGS -> loader.isModLoaded(KeyBinds.TOGGLE_NAMETAGS) ? "Toggle Nametags" : null;
-            case KEY_OVERLAY -> loader.isModLoaded(KEY_OVERLAY_MOD) ? "Key Overlay" : null;
-            case LOCATOR_ON_XP_BAR -> loader.isModLoaded(DUALBAR) ? "DualBar" : null;
-            case SILENT_SCREENSHOTS -> loader.isModLoaded(SILENT_SCREENSHOTS_MOD) ? "Silent Screenshots"
-                    : essentialLoaded() ? "Essential" : null;
-            case STATS_SEARCH -> loader.isModLoaded(SEARCH_STATS) ? "Search Stats" : null;
-            case LONGER_CHAT_HISTORY -> loader.isModLoaded(MORE_CHAT_HISTORY) ? "More Chat History" : null;
-            case KEEP_UNUSED_OPTIONS -> loader.isModLoaded(REMEMBER_MY_TXT) ? "Remember My Txt" : null;
-            case NEW_ITEM_MARKS -> loader.isModLoaded(HIGHLIGHTER) ? "Highlighter" : null;
-            default -> null;
-        };
+        String other = Overlaps.installedName(key);
         if (other != null) return Component.translatable("convenience-tweaks.unavailable.other_mod", other);
         if (STATS_SEARCH.equals(key) && !GameCompat.STATS_TABS) {
             return Component.translatable("convenience-tweaks.unavailable.version");
@@ -344,36 +322,6 @@ public final class Tweaks {
         }
         return null;
     }
-
-    /** Mod ids of Double Doors and Open Together, which also open the second door; double doors stays off with them. */
-    public static final String DOUBLE_DOORS_MOD = "doubledoors";
-    public static final String OPEN_TOGETHER = "opentogether";
-
-    /** Mod id of Silent Screenshots, which hides the same message; silent screenshots stays off with it. */
-    public static final String SILENT_SCREENSHOTS_MOD = "silentscreenshots";
-    /** Mod id of Remember My Txt, which keeps the same lines; keep unused options stays off with it. */
-    public static final String REMEMBER_MY_TXT = "remember-my-txt";
-    /** Mod id of Search Stats, which adds the same search box; search in statistics stays off with it. */
-    public static final String SEARCH_STATS = "searchstats";
-    /** Mod id of Key Overlay, which draws the same labels; key overlay stays off with it. */
-    public static final String KEY_OVERLAY_MOD = "keyoverlay";
-    /** Mod id of DualBar, which does what locator on XP bar does; the tweak stays off with it. */
-    public static final String DUALBAR = "dualbar";
-    /** Mod id of Item Highlighter, which marks new items too; new item marks stays off with it. */
-    public static final String HIGHLIGHTER = "highlighter";
-
-    /**
-     * Whether Essential is installed. It has its own screenshot sound, preview and message settings, so silent
-     * screenshots stays off with it. Essential's jar is a container ({@code essential-container}) that loads the mod
-     * itself ({@code essential}); both are checked, as the inner one may not be known yet when mixins are chosen.
-     */
-    public static boolean essentialLoaded() {
-        FabricLoader loader = FabricLoader.getInstance();
-        return loader.isModLoaded("essential") || loader.isModLoaded("essential-container");
-    }
-
-    /** Mod id of More Chat History, which raises the same limits (to 16384); the chat tweak stays off with it. */
-    public static final String MORE_CHAT_HISTORY = "morechathistory";
 
     /** Sets a switch, writes it to the settings file and uses it at once. */
     public static void set(String key, boolean on) {

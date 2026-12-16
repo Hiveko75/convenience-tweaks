@@ -11,8 +11,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * New item marks on the hotbar: after the hotbar's items are drawn ({@code extractItemHotbar}), each marked slot gets
- * the star in its top left corner ({@link NewItemMarks}). Not applied when Highlighter is installed ({@code
- * MixinPlugin}).
+ * the star in its top left corner ({@link NewItemMarks}). Not applied when a mod that clashes with it is installed
+ * ({@code Overlaps}).
  */
 @Mixin(Hud.class)
 public abstract class NewItemHotbarMixin {

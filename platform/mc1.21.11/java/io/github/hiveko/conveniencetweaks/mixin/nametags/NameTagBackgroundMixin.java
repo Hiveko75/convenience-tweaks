@@ -9,8 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 /**
  * Clean name tags (1.21.11): the name tag's dark background gets no opacity, so only the text is drawn. Only the name
- * tag's call is changed; chat and text displays keep the player's text background setting. Not applied when Toggle
- * Nametags is installed ({@code MixinPlugin}).
+ * tag's call is changed; chat and text displays keep the player's text background setting.
  */
 @Mixin(targets = "net.minecraft.client.renderer.feature.NameTagFeatureRenderer$Storage")
 public abstract class NameTagBackgroundMixin {
