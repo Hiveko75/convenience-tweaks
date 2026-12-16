@@ -6,6 +6,10 @@
   name tag check inside the method that draws name tags. Essential changes that method too, and then this change
   found nothing to attach to, which stopped the game. The keys now change the answer of each renderer's own
   name tag check instead, so they no longer touch that method. They work the same as before.
+- **Name tag keys next to Essential's "Show own nametag" setting:** both now work together. With Essential's
+  setting off, the own name tag key still shows your name tag in third person; with it on, your name tag stays
+  shown as Essential wants, and the hide key hides it together with all others. (Before, Essential's setting
+  answered first for your own player, so a name tag toggle could not change it.)
 
 ## 1.0.1 (16 Dec)
 
