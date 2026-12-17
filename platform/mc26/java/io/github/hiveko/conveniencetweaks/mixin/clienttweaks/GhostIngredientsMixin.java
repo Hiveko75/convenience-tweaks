@@ -2,6 +2,7 @@ package io.github.hiveko.conveniencetweaks.mixin.clienttweaks;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.List;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import io.github.hiveko.conveniencetweaks.GhostIngredients;
@@ -14,6 +15,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.display.RecipeDisplayId;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -42,9 +44,16 @@ public abstract class GhostIngredientsMixin {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
-        GhostIngredients.Found found = GhostIngredients.recipeForGhostIn(book,
-                ((HoveredSlotAccessor) this).convenienceTweaks$hoveredSlot(), mc.level);
+        if (mc.player != null && !mc.player.containerMenu.getCarried().isEmpty()) {
+            return; // an item on the cursor goes into the slot as usual
+        }
+        List<ItemStack> ghost = GhostIngredients.ghostItemsIn(book, ((HoveredSlotAccessor) this).convenienceTweaks$hoveredSlot());
+        if (ghost == null) {
+            return;
+        }
+        GhostIngredients.Found found = GhostIngredients.recipeFor(book, ghost, mc.level);
         if (found == null) {
+            cir.setReturnValue(true); // no crafting recipe for it (a smelted item, say): the ghost recipe stays
             return;
         }
         RecipeDisplayId current = ((RecipeBookComponentAccessor) book).convenienceTweaks$lastPlacedRecipe();

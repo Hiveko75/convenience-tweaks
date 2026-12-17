@@ -1,5 +1,6 @@
 package io.github.hiveko.conveniencetweaks;
 
+import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -31,13 +32,15 @@ public final class GhostIngredients {
     /** A recipe and the recipe book collection it belongs to. */
     public record Found(RecipeCollection collection, RecipeDisplayId id) {}
 
-    /** The recipe for the ghost item in this slot, or null when the slot shows no ghost ingredient. */
-    public static Found recipeForGhostIn(RecipeBookComponent<?> book, Slot slot, Level level) {
-        if (book == null || slot == null || level == null || slot.hasItem()) {
+    /**
+     * The items a ghost ingredient in this slot of the crafting grid can be (one, or several for a group such as
+     * "any planks"), the one shown right now first; null when the slot shows no ghost ingredient.
+     */
+    public static List<ItemStack> ghostItemsIn(RecipeBookComponent<?> book, Slot slot) {
+        if (book == null || slot == null || slot.hasItem()) {
             return null; // a real item covers the ghost one
         }
-        RecipeBookComponentAccessor component = (RecipeBookComponentAccessor) book;
-        GhostSlots ghostSlots = component.convenienceTweaks$ghostSlots();
+        GhostSlots ghostSlots = ((RecipeBookComponentAccessor) book).convenienceTweaks$ghostSlots();
         if (ghostSlots == null) {
             return null;
         }
@@ -46,32 +49,65 @@ public final class GhostIngredients {
         if (ghost == null || ((GhostSlotAccessor) ghost).convenienceTweaks$isResultSlot()) {
             return null;
         }
+        List<ItemStack> items = new ArrayList<>();
         ItemStack shown = ((GhostSlotAccessor) ghost).convenienceTweaks$getItem(ghosts.convenienceTweaks$slotSelectTime().currentIndex());
-        if (shown == null || shown.isEmpty()) {
+        if (shown != null && !shown.isEmpty()) {
+            items.add(shown);
+        }
+        for (ItemStack item : ((GhostSlotAccessor) ghost).convenienceTweaks$items()) {
+            if (item != null && !item.isEmpty() && items.stream().noneMatch(i -> ItemStack.isSameItemSameComponents(i, item))) {
+                items.add(item);
+            }
+        }
+        return items.isEmpty() ? null : items;
+    }
+
+    /**
+     * The recipe that makes one of these items (from {@link #ghostItemsIn}), or null when the open recipe book has none.
+     * Only recipes this recipe book can place are searched (its own tabs). A recipe the player can craft right now
+     * wins; otherwise one for the item shown in the slot, otherwise the first one found.
+     */
+    public static Found recipeFor(RecipeBookComponent<?> book, List<ItemStack> items, Level level) {
+        if (book == null || items == null || items.isEmpty() || level == null) {
             return null;
         }
+        RecipeBookComponentAccessor component = (RecipeBookComponentAccessor) book;
         ClientRecipeBook recipes = component.convenienceTweaks$book();
         if (recipes == null) {
             return null;
         }
         ContextMap context = SlotDisplayContext.fromLevel(level);
+        ItemStack shown = items.get(0);
+        Found forShown = null;
         Found firstMatch = null;
         for (RecipeCollection collection : collectionsOf(component, recipes)) {
             for (RecipeDisplayEntry entry : collection.getRecipes()) {
                 for (ItemStack result : entry.resultItems(context)) {
-                    if (ItemStack.isSameItemSameComponents(result, shown)) {
-                        if (collection.isCraftable(entry.id())) {
-                            return new Found(collection, entry.id());
+                    ItemStack match = null;
+                    for (ItemStack item : items) {
+                        if (ItemStack.isSameItemSameComponents(result, item)) {
+                            match = item;
+                            break;
                         }
-                        if (firstMatch == null) {
-                            firstMatch = new Found(collection, entry.id());
-                        }
-                        break;
                     }
+                    if (match == null) {
+                        continue;
+                    }
+                    Found found = new Found(collection, entry.id());
+                    if (collection.isCraftable(entry.id())) {
+                        return found;
+                    }
+                    if (forShown == null && match == shown) {
+                        forShown = found;
+                    }
+                    if (firstMatch == null) {
+                        firstMatch = found;
+                    }
+                    break;
                 }
             }
         }
-        return firstMatch;
+        return forShown != null ? forShown : firstMatch;
     }
 
     /** The collection that holds a recipe, or null (for going back to a recipe placed earlier). */

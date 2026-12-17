@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- **Ghost ingredient recipes work for groups of items.** A ghost ingredient such as "any planks" shows one item after
+  the other, and only the item shown at the moment of the click was looked up, so a click on a kind of planks you
+  had never made did nothing. Every item of the group is checked now: a recipe you can craft right now comes first,
+  then one for the item shown, then any recipe in your recipe book.
+- **Holding an item, a click on a ghost ingredient puts it there as usual** instead of placing the ingredient's
+  recipe.
+- **No crafting recipe for a ghost ingredient** (an iron ingot from the furnace, say): the click no longer clears the
+  ghost recipe from the grid.
+
 ## 1.0.2 (16 Dec)
 
 - **Fix: the game crashed at start next to Essential** (26.2, 26.3 and 26.4 builds). The name tag keys changed the

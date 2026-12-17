@@ -10,6 +10,9 @@ public interface GhostSlotAccessor {
     @Invoker("getItem")
     ItemStack convenienceTweaks$getItem(int index);
 
+    @Invoker("items")
+    java.util.List<ItemStack> convenienceTweaks$items();
+
     @Invoker("isResultSlot")
     boolean convenienceTweaks$isResultSlot();
 }
