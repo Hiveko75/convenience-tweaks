@@ -28,7 +28,7 @@
   "convenience-tweaks.value.top_left": "Bal felső",
   "convenience-tweaks.value.top_right": "Jobb felső",
   "convenience-tweaks.option.locator_on_xp_bar": "Lokátor az XP-sávon",
-  "convenience-tweaks.option.locator_on_xp_bar.tooltip": "Ha játékosok vagy más útpontok vannak a közelben, a játék néhány másodperccel az utolsó XP-változás után a helymeghatározó sávra cseréli az XP-sávot. Bekapcsolva az XP-sáv marad, a helymeghatározó pontjai (vagy a Head Tracker fejei) pedig rá és a ló ugrássávjára kerülnek, a szint száma alá. Kreatív módban nincs XP, ott a helymeghatározó sáv a szokásos módon látszik.",
+  "convenience-tweaks.option.locator_on_xp_bar.tooltip": "Ha játékosok vagy más útpontok vannak a közelben, a játék néhány másodperccel az utolsó XP-változás után a lokátorcsíkra cseréli az XP-sávot. Bekapcsolva az XP-sáv marad, a lokátorcsík pontjai (vagy a Head Tracker fejei) pedig rá és a ló ugrássávjára kerülnek, a szint száma alá. Kreatív módban nincs XP, ott a lokátorcsík a szokásos módon látszik.",
   "convenience-tweaks.option.silent_screenshots": "Csendes képernyőkép",
   "convenience-tweaks.option.silent_screenshots.tooltip": "A képernyőkép mentése után nem jelenik meg üzenet a csevegésben. Helyette a menügomb kattanása jelzi, a fájlnevet tartalmazó üzenet pedig a játék naplójába kerül. Ha a mentés nem sikerül, a hiba továbbra is megjelenik a csevegésben.",
   "convenience-tweaks.option.stats_search": "Keresés a statisztikában",

@@ -28,7 +28,7 @@
   "convenience-tweaks.value.top_left": "左上",
   "convenience-tweaks.value.top_right": "右上",
   "convenience-tweaks.option.locator_on_xp_bar": "XPバーに位置表示",
-  "convenience-tweaks.option.locator_on_xp_bar.tooltip": "近くにプレイヤーなどのウェイポイントがあると、経験値が最後に変わってから数秒後に経験値バーがロケーターバーに切り替わります。オンにすると経験値バーのまま、ロケーターの点(またはHead Trackerの頭)が経験値バーと馬のジャンプバーの上、レベルの数字の下に描かれます。経験値のないクリエイティブでは、ロケーターバーがいつもどおり表示されます。",
+  "convenience-tweaks.option.locator_on_xp_bar.tooltip": "近くにプレイヤーなどのウェイポイントがあると、経験値が最後に変わってから数秒後に経験値バーが方向バーに切り替わります。オンにすると経験値バーのまま、方向バーの点(またはHead Trackerの頭)が経験値バーと馬のジャンプバーの上、レベルの数字の下に描かれます。経験値のないクリエイティブでは、方向バーがいつもどおり表示されます。",
   "convenience-tweaks.option.silent_screenshots": "スクショ通知なし",
   "convenience-tweaks.option.silent_screenshots.tooltip": "スクリーンショットを保存しても、チャットにメッセージが出なくなります。代わりにメニューボタンのクリック音で知らせ、ファイル名入りのメッセージはゲームのログに書き込まれます。保存に失敗した場合は、これまでどおりチャットにエラーが表示されます。",
   "convenience-tweaks.option.stats_search": "統計を検索",
