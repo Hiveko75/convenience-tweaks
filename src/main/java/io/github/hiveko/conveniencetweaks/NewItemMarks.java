@@ -15,14 +15,14 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * New item marks ({@code new_item_marks}): an item you pick up gets a small gold star in the inventory slot it went
+ * New item marks ({@code new_item_marks}): an item you pick up gets a pulsing gold frame around the inventory slot it went
  * into, in inventory screens and on the hotbar, until you click that slot or select it on the hotbar. Not in creative
  * mode.
  * <p>
  * A mark belongs to the item as well as to the slot. Each tick, a mark whose slot no longer holds its item (the same
  * item with the same data, such as name and enchantments) moves to another slot that holds it and has no mark yet.
  * While the item is on the cursor (ClientSort moves stacks through it while sorting, and so does the player) the mark
- * waits for it; otherwise it goes away when the item has been nowhere in the inventory for a second. So the star
+ * waits for it; otherwise it goes away when the item has been nowhere in the inventory for a second. So the frame
  * follows the item when ClientSort or the player moves or sorts the inventory. Highlighter marks only a slot number, so
  * after sorting it marks whatever item lands there.
  * <p>
@@ -34,8 +34,8 @@ import net.minecraft.world.item.ItemStack;
  * The marks are kept while you stay in the same world or on the same server (also through portals, as long as the
  * items are still there) and are dropped when you leave it.
  * <p>
- * Cost: nothing while there are no marks; otherwise 36 slot checks per tick, and one small star per marked slot that is
- * on screen. Each version draws the star after the slot's count ({@code mixin.newitems}).
+ * Cost: nothing while there are no marks; otherwise 36 slot checks per tick, and one small frame per marked slot that is
+ * on screen. Each version draws the frame after the slot's count ({@code mixin.newitems}).
  */
 public final class NewItemMarks {
     /** The main inventory: hotbar 0 to 8, then the three rows above it. */
@@ -45,19 +45,8 @@ public final class NewItemMarks {
     /** How long a mark whose item left its slot looks for it in another slot, besides while it is on the cursor. */
     private static final int MOVE_TICKS = 20;
 
-    /** The star: 7 by 7 pixels, outline (O) and fill (Y). Drawn one pixel right of the item's top left corner. */
-    private static final String[] STAR = {
-            "...O...",
-            "..OYO..",
-            "OOOYOOO",
-            "OYYYYYO",
-            ".OYYYO.",
-            ".OYOYO.",
-            ".OO.OO."};
-    private static final int OUTLINE = 0xFF7A4A08;
-    private static final int FILL = 0xFFFFC72C;
-    /** The star as horizontal runs: row, first column, end column (exclusive), colour. */
-    private static final int[][] RUNS = runs();
+    /** The frame's colour without its alpha: a light gold. */
+    private static final int FRAME = 0xFFE36B;
 
     /** The marked item of each inventory slot (count 1), or null. */
     private static final ItemStack[] MARKS = new ItemStack[SLOTS];
@@ -154,12 +143,12 @@ public final class NewItemMarks {
         if (selected >= 0 && selected < 9) unmark(selected);
     }
 
-    /** Whether a hotbar slot (0 to 8) shows a star now. */
+    /** Whether a hotbar slot (0 to 8) shows a frame now. */
     public static boolean isMarked(int hotbarSlot) {
         return markCount > 0 && hotbarSlot >= 0 && hotbarSlot < 9 && MARKS[hotbarSlot] != null && shown();
     }
 
-    /** Whether a slot of a container screen shows a star now: one of the player's own 36 inventory slots. */
+    /** Whether a slot of a container screen shows a frame now: one of the player's own 36 inventory slots. */
     public static boolean isMarked(Slot slot) {
         if (markCount == 0 || slot == null) return false;
         Minecraft mc = Minecraft.getInstance();
@@ -176,18 +165,18 @@ public final class NewItemMarks {
         if (i >= 0 && i < SLOTS) unmark(i);
     }
 
-    /** How far the star is lifted now: it rises one pixel and sinks back, smoothly, every two seconds. */
-    public static float lift() {
-        float t = Math.abs((System.nanoTime() / 1_000_000L % 2000L) / 1000F - 1F);
-        return (float) ((1 - Math.cos(Math.PI * t)) / 2);
-    }
-
     /**
-     * Draws the star for an item drawn at (0, 0): the caller moves the drawing to the item's top left corner, raised by
-     * {@link #lift()}.
+     * Draws the mark for an item drawn at (0, 0): a one-pixel frame just around the item's 16 by 16 square, pulsing
+     * from faint to full and back every two seconds. The caller moves the drawing to the item's top left corner.
      */
-    public static void drawStar(Fill fill) {
-        for (int[] run : RUNS) fill.fill(1 + run[1], run[0], 1 + run[2], run[0] + 1, run[3]);
+    public static void drawMark(Fill fill) {
+        float t = Math.abs((System.nanoTime() / 1_000_000L % 2000L) / 1000F - 1F);
+        float pulse = (float) ((1 - Math.cos(Math.PI * t)) / 2);
+        int colour = Math.round(255 * (0.35F + 0.65F * pulse)) << 24 | FRAME;
+        fill.fill(-1, -1, 17, 0, colour);
+        fill.fill(-1, 16, 17, 17, colour);
+        fill.fill(-1, 0, 0, 16, colour);
+        fill.fill(16, 0, 17, 16, colour);
     }
 
     /** Whether the marks still belong to this world or server; when not, they are dropped and start anew here. */
@@ -224,21 +213,5 @@ public final class NewItemMarks {
         markCount = 0;
         PENDING.clear();
         MOVING.clear();
-    }
-
-    private static int[][] runs() {
-        List<int[]> runs = new ArrayList<>();
-        for (int row = 0; row < STAR.length; row++) {
-            String line = STAR[row];
-            int start = 0;
-            while (start < line.length()) {
-                char c = line.charAt(start);
-                int end = start + 1;
-                while (end < line.length() && line.charAt(end) == c) end++;
-                if (c != '.') runs.add(new int[] {row, start, end, c == 'O' ? OUTLINE : FILL});
-                start = end;
-            }
-        }
-        return runs.toArray(new int[0][]);
     }
 }

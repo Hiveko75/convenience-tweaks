@@ -42,7 +42,7 @@
   "convenience-tweaks.option.keep_unused_options": "Optionen behalten",
   "convenience-tweaks.option.keep_unused_options.tooltip": "options.txt behält nur, was die installierten Mods lesen. Tasten und Einstellungen einer Mod, die du eine Weile entfernst oder die in dieser Ausgabe fehlt, gehen beim nächsten Speichern verloren. Ist dies an, werden diese Zeilen nach jedem Speichern zurückgeschrieben und sind noch da, wenn die Mod zurückkommt.",
   "convenience-tweaks.option.new_item_marks": "Neue Gegenstände",
-  "convenience-tweaks.option.new_item_marks.tooltip": "Hebst du einen Gegenstand auf, markiert ein kleiner Stern das Feld deines Inventars, in dem er gelandet ist, auch in der Schnellzugriffsleiste. Der Stern folgt dem Gegenstand, wenn er verschoben oder sortiert wird, und verschwindet, wenn du auf das Feld klickst oder es in der Schnellzugriffsleiste auswählst. Nicht im Kreativmodus.",
+  "convenience-tweaks.option.new_item_marks.tooltip": "Hebst du einen Gegenstand auf, pulsiert ein dünner goldener Rahmen um ihn in dem Feld deines Inventars, in dem er gelandet ist, auch in der Schnellzugriffsleiste. Der Rahmen folgt dem Gegenstand, wenn er verschoben oder sortiert wird, und verschwindet, wenn du auf das Feld klickst oder es in der Schnellzugriffsleiste auswählst. Nicht im Kreativmodus.",
   "convenience-tweaks.unavailable.other_mod": "Aus: %s ist installiert und macht dasselbe.",
   "convenience-tweaks.unavailable.version": "In dieser Minecraft-Version nicht verfügbar.",
   "convenience-tweaks.unavailable.axiom": "Benötigt Axiom.",

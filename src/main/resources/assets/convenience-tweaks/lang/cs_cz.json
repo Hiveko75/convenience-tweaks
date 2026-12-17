@@ -42,7 +42,7 @@
   "convenience-tweaks.option.keep_unused_options": "Zachovat nastavení",
   "convenience-tweaks.option.keep_unused_options.tooltip": "options.txt si drží jen to, co čtou nainstalované mody, takže klávesy a nastavení modu, který na čas odebereš nebo který v této edici chybí, se při dalším uložení ztratí. Se zapnutou volbou se tyto řádky po každém uložení zapíšou zpět a zůstanou tam, až se mod vrátí.",
   "convenience-tweaks.option.new_item_marks": "Nové předměty",
-  "convenience-tweaks.option.new_item_marks.tooltip": "Když sebereš předmět, malá hvězdička označí pole inventáře, kam se dostal, i na liště. Hvězdička předmět následuje, když ho přesuneš nebo seřadíš, a zmizí, když na pole klikneš nebo ho vybereš na liště. Ne v tvořivé hře.",
+  "convenience-tweaks.option.new_item_marks.tooltip": "Když sebereš předmět, v poli inventáře, kam se dostal, ho obklopí tenký pulzující zlatý rámeček, i na liště. Rámeček předmět následuje, když ho přesuneš nebo seřadíš, a zmizí, když na pole klikneš nebo ho vybereš na liště. Ne v tvořivé hře.",
   "convenience-tweaks.unavailable.other_mod": "Vypnuto: je nainstalován %s, který dělá totéž.",
   "convenience-tweaks.unavailable.version": "V této verzi Minecraftu není k dispozici.",
   "convenience-tweaks.unavailable.axiom": "Vyžaduje Axiom.",

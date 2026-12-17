@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * New item marks on the hotbar: after the hotbar's items are drawn ({@code extractItemHotbar}), each marked slot gets
- * the star in its top left corner ({@link NewItemMarks}). Not applied when a mod that clashes with it is installed
+ * the frame around its item ({@link NewItemMarks}). Not applied when a mod that clashes with it is installed
  * ({@code Overlaps}).
  */
 @Mixin(Hud.class)
@@ -19,15 +19,13 @@ public abstract class NewItemHotbarMixin {
     @Inject(method = "extractItemHotbar", at = @At("TAIL"))
     private void convenienceTweaks$drawNewItemMarks(GuiGraphicsExtractor graphics, DeltaTracker delta,
             CallbackInfo ci) {
-        float lift = -1;
         for (int slot = 0; slot < 9; slot++) {
             if (!NewItemMarks.isMarked(slot)) continue;
-            if (lift < 0) lift = NewItemMarks.lift();
             // the hotbar is 182 wide and centred, the first item 3 in from its edge, 20 apart, 19 above the bottom
             int x = (graphics.guiWidth() - 182) / 2 + 3 + slot * 20, y = graphics.guiHeight() - 19;
             graphics.pose().pushMatrix();
-            graphics.pose().translate(x, y - lift);
-            NewItemMarks.drawStar(graphics::fill);
+            graphics.pose().translate(x, y);
+            NewItemMarks.drawMark(graphics::fill);
             graphics.pose().popMatrix();
         }
     }

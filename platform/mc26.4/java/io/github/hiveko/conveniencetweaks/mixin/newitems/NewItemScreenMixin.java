@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /**
  * New item marks in container screens: a left or right click on a marked inventory slot clears its mark. The click is
  * taken from the screen's mouse handling, so the clicks ClientSort sends while sorting do not clear marks (the marks
- * follow their items instead, {@link NewItemMarks}). 26.4 draws slots as widgets: the star is drawn in {@link
+ * follow their items instead, {@link NewItemMarks}). 26.4 draws slots as widgets: the frame is drawn in {@link
  * NewItemSlotWidgetMixin}. Not applied when a mod that clashes with it is installed ({@code Overlaps}).
  */
 @Mixin(AbstractContainerScreen.class)

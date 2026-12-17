@@ -42,7 +42,7 @@
   "convenience-tweaks.option.keep_unused_options": "Beállítássorok őrzése",
   "convenience-tweaks.option.keep_unused_options.tooltip": "Az options.txt csak azt tartja meg, amit a telepített modok beolvasnak, így egy ideiglenesen eltávolított vagy ebből a kiadásból hiányzó mod billentyűi és beállításai a következő mentéskor elvesznek. Bekapcsolva ezek a sorok minden mentés után visszaíródnak, így megvannak, amikor a mod visszakerül.",
   "convenience-tweaks.option.new_item_marks": "Új tárgyak jelölése",
-  "convenience-tweaks.option.new_item_marks.tooltip": "Ha felveszel egy tárgyat, egy kis csillag jelöli a felszerelésben azt a helyet, ahová került, az eszköztárban is. A csillag követi a tárgyat, ha áthelyezed vagy rendezed, és eltűnik, ha a helyére kattintasz vagy kiválasztod az eszköztárban. Kreatív módban nem jelenik meg.",
+  "convenience-tweaks.option.new_item_marks.tooltip": "Ha felveszel egy tárgyat, egy vékony, lüktető arany keret veszi körül a felszerelésben azon a helyen, ahová került, az eszköztárban is. A keret követi a tárgyat, ha áthelyezed vagy rendezed, és eltűnik, ha a helyére kattintasz vagy kiválasztod az eszköztárban. Kreatív módban nem jelenik meg.",
   "convenience-tweaks.unavailable.other_mod": "Kikapcsolva: a(z) %s telepítve van, és ugyanezt csinálja.",
   "convenience-tweaks.unavailable.version": "Ebben a Minecraft-verzióban nem érhető el.",
   "convenience-tweaks.unavailable.axiom": "Axiom kell hozzá.",

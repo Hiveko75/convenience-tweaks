@@ -42,7 +42,7 @@
   "convenience-tweaks.option.keep_unused_options": "Ayarları koru",
   "convenience-tweaks.option.keep_unused_options.tooltip": "options.txt yalnızca kurulu modların okuduğu ayarları tutar; bir süreliğine kaldırdığın ya da bu sürümde olmayan bir modun tuşları ve ayarları bir sonraki kayıtta kaybolur. Bu açıkken o satırlar her kayıttan sonra geri yazılır ve mod geri döndüğünde yerinde durur.",
   "convenience-tweaks.option.new_item_marks": "Yeni eşyalar",
-  "convenience-tweaks.option.new_item_marks.tooltip": "Bir eşya aldığında, küçük bir yıldız envanterinde eşyanın girdiği yuvayı işaretler, araç çubuğunda da. Eşya taşındığında ya da sıralandığında yıldız onu izler; yuvaya tıkladığında ya da onu araç çubuğunda seçtiğinde kaybolur. Yaratıcı modda görünmez.",
+  "convenience-tweaks.option.new_item_marks.tooltip": "Bir eşya aldığında, envanterinde eşyanın girdiği yuvada onun çevresinde ince, yanıp sönen altın bir çerçeve belirir, araç çubuğunda da. Eşya taşındığında ya da sıralandığında çerçeve onu izler; yuvaya tıkladığında ya da onu araç çubuğunda seçtiğinde kaybolur. Yaratıcı modda görünmez.",
   "convenience-tweaks.unavailable.other_mod": "Kapalı: %s yüklü ve aynı işi yapıyor.",
   "convenience-tweaks.unavailable.version": "Bu Minecraft sürümünde yok.",
   "convenience-tweaks.unavailable.axiom": "Axiom gerekir.",

@@ -42,7 +42,7 @@
   "convenience-tweaks.option.keep_unused_options": "Keep unused options",
   "convenience-tweaks.option.keep_unused_options.tooltip": "options.txt only keeps what the installed mods read, so the keys and settings of a mod you remove for a while, or one missing from this edition, are lost at the next save. With this on, those lines are written back after every save, so they are still there when the mod returns.",
   "convenience-tweaks.option.new_item_marks": "New item marks",
-  "convenience-tweaks.option.new_item_marks.tooltip": "When you pick up an item, a small star marks the inventory slot it went into, also on the hotbar. The star follows the item when it is moved or sorted, and goes away when you click the slot or select it on the hotbar. Not in creative mode.",
+  "convenience-tweaks.option.new_item_marks.tooltip": "When you pick up an item, a thin gold frame pulses around it in the inventory slot it went into, also on the hotbar. The frame follows the item when it is moved or sorted, and goes away when you click the slot or select it on the hotbar. Not in creative mode.",
   "convenience-tweaks.unavailable.other_mod": "Off: %s is installed and does the same.",
   "convenience-tweaks.unavailable.version": "Not available in this Minecraft version.",
   "convenience-tweaks.unavailable.axiom": "Needs Axiom.",

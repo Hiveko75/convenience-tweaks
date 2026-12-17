@@ -42,7 +42,7 @@
   "convenience-tweaks.option.keep_unused_options": "안 쓰는 설정 유지",
   "convenience-tweaks.option.keep_unused_options.tooltip": "options.txt에는 설치된 모드가 읽는 항목만 남기 때문에, 잠시 뺀 모드나 이 에디션에 없는 모드의 키와 설정은 다음 저장 때 사라집니다. 켜면 그 줄들을 저장할 때마다 다시 써 두므로, 모드를 다시 넣었을 때도 남아 있습니다.",
   "convenience-tweaks.option.new_item_marks": "새 아이템 표시",
-  "convenience-tweaks.option.new_item_marks.tooltip": "아이템을 주우면 그 아이템이 들어간 보관함 칸에 작은 별이 표시되며, 단축 바에도 보입니다. 아이템을 옮기거나 정리해도 별이 따라가고, 그 칸을 클릭하거나 단축 바에서 선택하면 사라집니다. 크리에이티브 모드에서는 표시되지 않습니다.",
+  "convenience-tweaks.option.new_item_marks.tooltip": "아이템을 주우면 그 아이템이 들어간 보관함 칸에서 아이템 둘레에 가는 금색 테두리가 깜박이며, 단축 바에도 보입니다. 아이템을 옮기거나 정리해도 테두리가 따라가고, 그 칸을 클릭하거나 단축 바에서 선택하면 사라집니다. 크리에이티브 모드에서는 표시되지 않습니다.",
   "convenience-tweaks.unavailable.other_mod": "꺼짐: %s 모드가 설치되어 같은 일을 합니다.",
   "convenience-tweaks.unavailable.version": "이 Minecraft 버전에서는 쓸 수 없습니다.",
   "convenience-tweaks.unavailable.axiom": "Axiom이 필요합니다.",

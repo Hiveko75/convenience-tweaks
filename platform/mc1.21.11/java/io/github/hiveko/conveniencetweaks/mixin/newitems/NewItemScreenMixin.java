@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * New item marks in container screens: a marked inventory slot gets the star in its top left corner, drawn right after
+ * New item marks in container screens: a marked inventory slot gets the frame around its item, drawn right after
  * the slot's count ({@code renderSlot}); a left or right click on it clears the mark. The click is taken from the
  * screen's mouse handling, so the clicks ClientSort sends while sorting do not clear marks (the marks follow their
  * items instead, {@link NewItemMarks}). Not applied when a mod that clashes with it is installed ({@code Overlaps}).
@@ -35,8 +35,8 @@ public abstract class NewItemScreenMixin {
         original.call(graphics, font, stack, x, y, count);
         if (!NewItemMarks.isMarked(slot)) return;
         graphics.pose().pushMatrix();
-        graphics.pose().translate(x, y - NewItemMarks.lift());
-        NewItemMarks.drawStar(graphics::fill);
+        graphics.pose().translate(x, y);
+        NewItemMarks.drawMark(graphics::fill);
         graphics.pose().popMatrix();
     }
 

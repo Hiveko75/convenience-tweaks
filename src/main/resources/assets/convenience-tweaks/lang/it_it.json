@@ -42,7 +42,7 @@
   "convenience-tweaks.option.keep_unused_options": "Mantieni opzioni",
   "convenience-tweaks.option.keep_unused_options.tooltip": "options.txt conserva solo ciò che leggono le mod installate, quindi i tasti e le impostazioni di una mod tolta per un po', o assente da questa edizione, si perdono al salvataggio successivo. Con questa opzione quelle righe vengono riscritte dopo ogni salvataggio e restano lì quando la mod torna.",
   "convenience-tweaks.option.new_item_marks": "Segna oggetti nuovi",
-  "convenience-tweaks.option.new_item_marks.tooltip": "Quando raccogli un oggetto, una piccola stella segna la casella dell'inventario in cui è finito, anche nella barra rapida. La stella segue l'oggetto se viene spostato o riordinato, e sparisce quando fai clic sulla casella o la selezioni nella barra rapida. Non in modalità Creativa.",
+  "convenience-tweaks.option.new_item_marks.tooltip": "Quando raccogli un oggetto, una sottile cornice dorata pulsa intorno a esso nella casella dell'inventario in cui è finito, anche nella barra rapida. La cornice segue l'oggetto se viene spostato o riordinato, e sparisce quando fai clic sulla casella o la selezioni nella barra rapida. Non in modalità Creativa.",
   "convenience-tweaks.unavailable.other_mod": "Disattivato: %s è installato e fa la stessa cosa.",
   "convenience-tweaks.unavailable.version": "Non disponibile in questa versione di Minecraft.",
   "convenience-tweaks.unavailable.axiom": "Richiede Axiom.",

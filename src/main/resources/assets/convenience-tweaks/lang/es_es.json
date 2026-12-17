@@ -42,7 +42,7 @@
   "convenience-tweaks.option.keep_unused_options": "Conservar opciones",
   "convenience-tweaks.option.keep_unused_options.tooltip": "options.txt solo guarda lo que leen los mods instalados, así que las teclas y ajustes de un mod que quitas un tiempo, o que falta en esta edición, se pierden al guardar. Con esto activado, esas líneas se vuelven a escribir tras cada guardado y siguen ahí cuando vuelve el mod.",
   "convenience-tweaks.option.new_item_marks": "Marcar objetos nuevos",
-  "convenience-tweaks.option.new_item_marks.tooltip": "Al recoger un objeto, una pequeña estrella marca la casilla del inventario donde ha ido a parar, también en la barra de objetos. La estrella sigue al objeto si se mueve u ordena, y desaparece al hacer clic en la casilla o seleccionarla en la barra de objetos. No en el modo creativo.",
+  "convenience-tweaks.option.new_item_marks.tooltip": "Al recoger un objeto, un fino marco dorado parpadea a su alrededor en la casilla del inventario donde ha ido a parar, también en la barra de objetos. El marco sigue al objeto si se mueve u ordena, y desaparece al hacer clic en la casilla o seleccionarla en la barra de objetos. No en el modo creativo.",
   "convenience-tweaks.unavailable.other_mod": "Desactivado: %s está instalado y hace lo mismo.",
   "convenience-tweaks.unavailable.version": "No disponible en esta versión de Minecraft.",
   "convenience-tweaks.unavailable.axiom": "Necesita Axiom.",

@@ -37,9 +37,9 @@ there, so they can be used without the modpack.
 - **Statistics search** (`stats_search`): a search box next to Done on the statistics screen filters the General,
   Items and Mobs lists by name; the open tab and the item sorting stay. With Language Reload's Multilingual Search,
   names in the other selected languages match too. Not in 1.21.1.
-- **New item marks** (`new_item_marks`): a picked up item gets a small star in its inventory slot, in inventory
-  screens and on the hotbar, until you click the slot or select it. Unlike Highlighter, the star follows the item
-  when the inventory is sorted (ClientSort) or the item is moved.
+- **New item marks** (`new_item_marks`): a picked up item gets a thin gold frame, pulsing from faint to full, in
+  its inventory slot, in inventory screens and on the hotbar, until you click the slot or select it. Unlike
+  Highlighter, the frame follows the item when the inventory is sorted (ClientSort) or the item is moved.
 - **Longer chat history** (`longer_chat_history`): 1,000 chat lines and sent messages instead of 100, in memory
   only, emptied when you leave a world or server as in the game.
 - **More saved commands** (`longer_command_history`): up to 500 commands in `command_history.txt` instead of 50;

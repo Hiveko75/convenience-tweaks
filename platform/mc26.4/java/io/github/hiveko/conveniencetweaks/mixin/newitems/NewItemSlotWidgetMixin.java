@@ -11,8 +11,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 /**
- * New item marks in container screens (26.4, where slots are widgets): a marked inventory slot gets the star in its top
- * left corner, drawn right after the slot's count ({@link NewItemMarks}). Not applied when a mod that clashes with it
+ * New item marks in container screens (26.4, where slots are widgets): a marked inventory slot gets the frame around
+ * its item, drawn right after the slot's count ({@link NewItemMarks}). Not applied when a mod that clashes with it
  * is installed ({@code Overlaps}).
  */
 @Mixin(SlotWidget.class)
@@ -25,8 +25,8 @@ public abstract class NewItemSlotWidgetMixin {
         original.call(graphics, font, stack, x, y, count);
         if (!NewItemMarks.isMarked(((SlotWidget) (Object) this).slot())) return;
         graphics.pose().pushMatrix();
-        graphics.pose().translate(x, y - NewItemMarks.lift());
-        NewItemMarks.drawStar(graphics::fill);
+        graphics.pose().translate(x, y);
+        NewItemMarks.drawMark(graphics::fill);
         graphics.pose().popMatrix();
     }
 }

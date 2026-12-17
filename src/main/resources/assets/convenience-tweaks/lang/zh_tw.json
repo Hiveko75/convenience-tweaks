@@ -42,7 +42,7 @@
   "convenience-tweaks.option.keep_unused_options": "保留未用選項",
   "convenience-tweaks.option.keep_unused_options.tooltip": "options.txt 只保留已安裝模組讀取的內容，所以暫時移除的模組或本版本中沒有的模組的按鍵和設定會在下次儲存時遺失。開啟後，這些行會在每次儲存後寫回，模組回來時仍然在。",
   "convenience-tweaks.option.new_item_marks": "標記新物品",
-  "convenience-tweaks.option.new_item_marks.tooltip": "撿起物品後，物品欄中它所在的格子會出現一顆小星星，快捷欄中也會顯示。移動或整理物品時星星會跟著物品走，點擊該格子或在快捷欄中選取它後星星消失。創造模式下不顯示。",
+  "convenience-tweaks.option.new_item_marks.tooltip": "撿起物品後，物品欄中它所在的格子裡會有一圈細細的金色邊框在它周圍閃爍，快捷欄中也會顯示。移動或整理物品時邊框會跟著物品走，點擊該格子或在快捷欄中選取它後邊框消失。創造模式下不顯示。",
   "convenience-tweaks.unavailable.other_mod": "已關閉：已安裝%s，它有相同的功能。",
   "convenience-tweaks.unavailable.version": "此Minecraft版本不可用。",
   "convenience-tweaks.unavailable.axiom": "需要Axiom。",
