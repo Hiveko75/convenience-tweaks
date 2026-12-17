@@ -1,6 +1,9 @@
 package io.github.hiveko.conveniencetweaks;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.components.OptionsList;
+import net.minecraft.network.chat.Component;
 import net.minecraft.client.gui.screens.Screen;
 
 /** What differs between Minecraft versions for the settings screen (this one: 26.1.2). */
@@ -13,5 +16,10 @@ public final class ScreenCompat {
     /** Shows a screen (26.2 and newer through {@code Minecraft.gui}, older through {@code Minecraft.setScreen}). */
     public static void show(Screen screen) {
         Minecraft.getInstance().setScreen(screen);
+    }
+
+    /** Adds a group heading to an options list (the game's own heading row). */
+    public static void addHeader(OptionsList list, Component title, Font font) {
+        list.addHeader(title);
     }
 }

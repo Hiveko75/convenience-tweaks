@@ -40,14 +40,16 @@ import net.minecraft.world.inventory.RecipeBookType;
  *       not in 1.21.1, whose statistics screen has no tabs);</li>
  *   <li>{@code longer_chat_history}: the chat keeps {@value #CHAT_HISTORY_LINES} lines instead of 100, and the up
  *       arrow reaches back as many sent messages;</li>
- *   <li>{@code keep_unused_options}: lines of options.txt that no installed mod reads are written back after every
- *       save ({@link UnusedOptions});</li>
+ *   <li>lines of options.txt that no installed mod reads are written back after every save, always
+ *       ({@link UnusedOptions}; the old {@code keep_unused_options} switch is no longer read);</li>
  *   <li>{@code longer_command_history}: up to {@value #SAVED_COMMANDS} commands are kept in command_history.txt
  *       instead of 50, and server login commands are never saved there ({@link #isLoginCommand});</li>
- *   <li>{@code new_item_marks}: an item you pick up gets a small star in its inventory slot, in inventory screens and
- *       on the hotbar, until you click the slot or select it; the star follows the item when the inventory is sorted
+ *   <li>{@code new_item_marks}: an item you pick up gets a pulsing frame in its inventory slot, in inventory screens
+ *       and on the hotbar, until you click the slot or select it; the frame follows the item when the inventory is sorted
  *       ({@link NewItemMarks}).</li>
  * </ul>
+ * On the settings screen the two hotbar switches are one button, {@value #HOTBAR_SCROLL}: off ({@code no_hotbar_wrap}
+ * off), hotbar ({@code no_hotbar_wrap} on, {@code hotbar_axiom_slot} off) or axiom (both on; offered only with Axiom).
  * Two states are switched with keys and kept in the same file, both off at first: {@code name_tags_hidden} (no
  * name tags at all) and {@code own_name_tag_shown} (your own name tag in third person) ({@link KeyBinds}).
  * The switches are read once and kept in memory, so the checks in the game cost one field read. Double doors, the
@@ -75,8 +77,17 @@ public final class Tweaks {
     public static final String STATS_SEARCH = "stats_search";
     public static final String LONGER_CHAT_HISTORY = "longer_chat_history";
     public static final String LONGER_COMMAND_HISTORY = "longer_command_history";
-    public static final String KEEP_UNUSED_OPTIONS = "keep_unused_options";
     public static final String NEW_ITEM_MARKS = "new_item_marks";
+    /** The settings screen's single button for {@code no_hotbar_wrap} and {@code hotbar_axiom_slot}; not in the file. */
+    public static final String HOTBAR_SCROLL = "hotbar_scroll";
+    /** The values of {@code hotbar_scroll}, in the order the settings button cycles through them. */
+    public static final java.util.List<String> HOTBAR_SCROLL_VALUES = java.util.List.of("off", "hotbar", "axiom");
+    /**
+     * Switches whose button names what the tweak removes, so the button shows OFF while the tweak is on: the name tag
+     * background, your own effect particles, the experimental warnings and the screenshot chat message.
+     */
+    public static final java.util.Set<String> SHOWN_INVERTED = java.util.Set.of("clean_name_tags",
+            "hide_own_effect_particles", "no_experimental_warnings", "silent_screenshots");
     /** Chat lines (and sent messages) kept with {@code longer_chat_history}; the game keeps 100. */
     public static final int CHAT_HISTORY_LINES = 1000;
     /** Commands kept in command_history.txt with {@code longer_command_history}; the game keeps 50. */
@@ -108,7 +119,6 @@ public final class Tweaks {
     private static volatile boolean statsSearch;
     private static volatile boolean longerChatHistory;
     private static volatile boolean longerCommandHistory;
-    private static volatile boolean keepUnusedOptions;
     private static volatile boolean newItemMarks;
     private static volatile boolean nameTagsHidden;
     private static volatile boolean ownNameTagShown;
@@ -184,16 +194,37 @@ public final class Tweaks {
 
     /** Whether a setting has more than two values (a button that cycles through them, not an on/off switch). */
     public static boolean isChoice(String key) {
-        return KEY_OVERLAY.equals(key);
+        return KEY_OVERLAY.equals(key) || HOTBAR_SCROLL.equals(key);
     }
 
     /** The current value of a setting with several values. */
     public static String value(String key) {
-        return KEY_OVERLAY.equals(key) ? keyOverlay() : Boolean.toString(isOn(key));
+        if (KEY_OVERLAY.equals(key)) return keyOverlay();
+        if (HOTBAR_SCROLL.equals(key)) {
+            if (!noHotbarWrap()) return "off";
+            return hotbarAxiomSlot() && FabricLoader.getInstance().isModLoaded("axiom") ? "axiom" : "hotbar";
+        }
+        return Boolean.toString(isOn(key));
     }
 
     /** Moves a setting with several values to the next one and writes it to the settings file. */
     public static void cycle(String key) {
+        if (HOTBAR_SCROLL.equals(key)) {
+            // off -> hotbar -> axiom (only with Axiom) -> off
+            switch (value(HOTBAR_SCROLL)) {
+                case "off" -> {
+                    TweaksSettings.set(NO_HOTBAR_WRAP, "true");
+                    TweaksSettings.set(HOTBAR_AXIOM_SLOT, "false");
+                }
+                case "hotbar" -> {
+                    if (FabricLoader.getInstance().isModLoaded("axiom")) TweaksSettings.set(HOTBAR_AXIOM_SLOT, "true");
+                    else TweaksSettings.set(NO_HOTBAR_WRAP, "false");
+                }
+                default -> TweaksSettings.set(NO_HOTBAR_WRAP, "false");
+            }
+            reload();
+            return;
+        }
         if (!KEY_OVERLAY.equals(key)) {
             set(key, !isOn(key));
             return;
@@ -228,9 +259,9 @@ public final class Tweaks {
         return longerChatHistory;
     }
 
+    /** Always on: options.txt keeps the lines of mods that are not installed right now. */
     public static boolean keepUnusedOptions() {
-        ensureLoaded();
-        return keepUnusedOptions;
+        return true;
     }
 
     public static boolean newItemMarks() {
@@ -288,7 +319,7 @@ public final class Tweaks {
             case STATS_SEARCH -> statsSearch();
             case LONGER_CHAT_HISTORY -> longerChatHistory();
             case LONGER_COMMAND_HISTORY -> longerCommandHistory();
-            case KEEP_UNUSED_OPTIONS -> keepUnusedOptions();
+            case HOTBAR_SCROLL -> noHotbarWrap();
             case NEW_ITEM_MARKS -> newItemMarks();
             case NAME_TAGS_HIDDEN -> nameTagsHidden();
             case OWN_NAME_TAG_SHOWN -> ownNameTagShown();
@@ -301,7 +332,6 @@ public final class Tweaks {
      * left out, {@code MixinPlugin}), this Minecraft version lacks what it needs, or it needs Axiom or another switch.
      */
     public static Component unavailable(String key) {
-        FabricLoader loader = FabricLoader.getInstance();
         String other = Overlaps.installedName(key);
         if (other != null) return Component.translatable("convenience-tweaks.unavailable.other_mod", other);
         if (STATS_SEARCH.equals(key) && !GameCompat.STATS_TABS) {
@@ -312,13 +342,6 @@ public final class Tweaks {
         }
         if (GHOST_INGREDIENT_RECIPES.equals(key) && !io.github.hiveko.conveniencetweaks.ScreenCompat.GHOST_INGREDIENTS) {
             return Component.translatable("convenience-tweaks.unavailable.version");
-        }
-        if (HOTBAR_AXIOM_SLOT.equals(key)) {
-            if (!loader.isModLoaded("axiom")) return Component.translatable("convenience-tweaks.unavailable.axiom");
-            if (!noHotbarWrap()) {
-                return Component.translatable("convenience-tweaks.unavailable.needs",
-                        Component.translatable("convenience-tweaks.option." + NO_HOTBAR_WRAP));
-            }
         }
         return null;
     }
@@ -333,7 +356,7 @@ public final class Tweaks {
     public static final java.util.List<String> KEYS = java.util.List.of(KEEP_SEARCHES, HIDE_OWN_EFFECT_PARTICLES,
             STRIP_LOGS_ONLY_WITH_SHIFT, DOUBLE_DOORS, GHOST_INGREDIENT_RECIPES, KEEP_FLYING_ON_GROUND, NO_HOTBAR_WRAP,
             HOTBAR_AXIOM_SLOT, NO_EXPERIMENTAL_WARNINGS, ELYTRA_SWAP, CLEAN_NAME_TAGS, KEY_OVERLAY, LOCATOR_ON_XP_BAR, SILENT_SCREENSHOTS,
-            STATS_SEARCH, LONGER_CHAT_HISTORY, LONGER_COMMAND_HISTORY, KEEP_UNUSED_OPTIONS, NEW_ITEM_MARKS);
+            STATS_SEARCH, LONGER_CHAT_HISTORY, LONGER_COMMAND_HISTORY, NEW_ITEM_MARKS);
 
     /** The key-switched states, written after the switches. */
     public static final java.util.List<String> STATES = java.util.List.of(NAME_TAGS_HIDDEN, OWN_NAME_TAG_SHOWN);
@@ -358,7 +381,6 @@ public final class Tweaks {
         statsSearch = read(STATS_SEARCH);
         longerChatHistory = read(LONGER_CHAT_HISTORY);
         longerCommandHistory = read(LONGER_COMMAND_HISTORY);
-        keepUnusedOptions = read(KEEP_UNUSED_OPTIONS);
         newItemMarks = read(NEW_ITEM_MARKS);
         nameTagsHidden = readState(NAME_TAGS_HIDDEN);
         ownNameTagShown = readState(OWN_NAME_TAG_SHOWN);

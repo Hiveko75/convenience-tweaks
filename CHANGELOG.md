@@ -2,6 +2,15 @@
 
 ## 1.0.0
 
+- **Settings screen:** the game's own options screen (as Video Settings): four groups with headings (Hotbar and
+  inventory, In the world, Screen, Chat and menus), two columns, scrolling when the window is short. Clearer names
+  (Show hotbar keybinds, Mark new items, Show previous searches, Recipes for missing items, Auto swap elytra and so on);
+  the hotbar keys show Left or Right; the two hotbar scroll switches are one button (OFF, Hotbar, Axiom); Name tag
+  background, Own effect particles, Screenshot message and Experimental warnings show OFF while the tweak is on. Names
+  in all 17 languages use the game's own words and fit the buttons. (Added on 17 Dec; the 1.0.0 files were replaced.)
+- **Unused options are always kept:** the `keep_unused_options` switch is gone; options.txt always keeps the lines of
+  mods that are not installed right now.
+
 First release. The tweaks were first written for Vanilla Finest Helper and moved here before they were released
 there, so they can be used without the modpack.
 
