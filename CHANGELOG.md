@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Fix: crash after resetting the keys** (26.x builds). A key without a default (name tags, own name tag, elytra
+  swap) was set to key code -1, which on 26.x is not the game's "no key" (that is 0 there). After "Reset" in the
+  controls, the game crashed the next time it went back from a menu into the game. The keys now use the game's own
+  "no key".
 - **Ghost ingredient recipes work for groups of items.** A ghost ingredient such as "any planks" shows one item after
   the other, and only the item shown at the moment of the click was looked up, so a click on a kind of planks you
   had never made did nothing. Every item of the group is checked now: a recipe you can craft right now comes first,

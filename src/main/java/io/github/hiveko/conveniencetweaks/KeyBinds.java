@@ -23,8 +23,8 @@ import net.minecraft.network.chat.Component;
  * installed ({@link Overlaps}), as the swap itself is then off.
  */
 public final class KeyBinds {
-    /** No key (GLFW's unknown key). */
-    private static final int NONE = -1;
+    /** No key: the game's own "unknown" key (0 on 26.x, where -1 makes KeyMapping.setAll crash; -1 on 1.21.x). */
+    private static final int NONE = InputConstants.UNKNOWN.getValue();
 
     private static KeyMapping hideNameTags;
     private static KeyMapping ownNameTag;
