@@ -23,12 +23,12 @@
   the Open to LAN screen). Game rules, game modes and the difficulty stay locked. (Added on 18 Dec, not in the
   released files yet.)
 - **Item highlights** (`item_highlights`, Hotbar and inventory group): chosen items get a soft coloured background
-  with a rim in their slot, in every inventory screen (also in creative mode) and on the hotbar. The rules are in
+  in their slot, in every inventory screen (also in creative mode) and on the hotbar. The rules are in
   config/convenience-tweaks-highlights.json (fields as in the Highlights mod, so its rules can be copied; changes
-  show within a second). Defaults: totems, maces and their Wind Burst and Density, golden apples, diamonds, elytra,
-  rockets, ender pearls, shulker boxes in their dye colour, potions in their own colour, and enchanted items. The new
-  item frame takes the highlight colour. Off while Highlights, Item Borders or Highlighter V2 is installed. (Added on
-  18 Dec, not in the released files yet.)
+  show within a second). Defaults: totems, maces and their Wind Burst and Density, golden apples, diamonds,
+  emeralds, gold and netherite ingots, elytra, rockets, ender pearls, shulker boxes in their dye colour, potions in
+  their own colour, epic items and enchanted items. The new item frame pulses in the highlight colour. Off while
+  Highlights, Item Borders or Highlighter V2 is installed. (Added on 18 Dec, not in the released files yet.)
 - **Backup before upgrade** (`backup_before_upgrade`, Chat and menus group): a world last played in an older
   Minecraft version gets the game's backup question before it opens (Create Backup and Load / I Know What I'm
   Doing!), as the game does in snapshots. Without it, such a world opens at once and is upgraded for good. (Added on

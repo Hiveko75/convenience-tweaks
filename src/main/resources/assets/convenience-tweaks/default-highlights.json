@@ -1,7 +1,7 @@
 {
   "_help": [
     "Item highlights of Convenience Tweaks. Saved changes show in the game within a second.",
-    "style: FILL_AND_BORDER (background plus a rim twice as strong), FILL, or BORDER (rim only).",
+    "style: FILL (background only, the default), FILL_AND_BORDER (background plus a rim twice as strong) or BORDER (rim only).",
     "Rules are checked from the top; the first one that matches an item decides its colour.",
     "type: ITEM_ID, HAS_TAG, HAS_SPECIFIC_ENCHANTMENT, HAS_ENCHANTMENT (any, also on books), RARITY, ALWAYS.",
     "value: one or more ids, tags, enchantments or rarities (common, uncommon, rare, epic), separated by commas.",
@@ -10,7 +10,7 @@
     "renderInHotbar: false leaves the rule out on the hotbar. Delete this file to get the default rules back."
   ],
   "enabled": true,
-  "style": "FILL_AND_BORDER",
+  "style": "FILL",
   "rules": [
     {
       "name": "Totem of Undying",
@@ -62,6 +62,27 @@
       "value": "minecraft:diamond"
     },
     {
+      "name": "Emeralds",
+      "color": "#00FF55",
+      "opacity": 30,
+      "type": "ITEM_ID",
+      "value": "minecraft:emerald"
+    },
+    {
+      "name": "Gold",
+      "color": "#FFFF55",
+      "opacity": 30,
+      "type": "ITEM_ID",
+      "value": "minecraft:gold_ingot"
+    },
+    {
+      "name": "Netherite",
+      "color": "#5A3A4A",
+      "opacity": 45,
+      "type": "ITEM_ID",
+      "value": "minecraft:netherite_ingot, minecraft:netherite_scrap"
+    },
+    {
       "name": "Elytra",
       "color": "#DBDBDB",
       "opacity": 30,
@@ -95,6 +116,13 @@
       "opacity": 30,
       "type": "ITEM_ID",
       "value": "minecraft:potion, minecraft:splash_potion, minecraft:lingering_potion"
+    },
+    {
+      "name": "Epic Items",
+      "color": "#FF55FF",
+      "opacity": 30,
+      "type": "RARITY",
+      "value": "epic"
     },
     {
       "name": "Enchanted Items",

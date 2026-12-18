@@ -42,8 +42,9 @@ import org.slf4j.LoggerFactory;
  * "#RRGGBB". The first matching rule decides (rules with a higher {@code priority} first, then in file order). A rule
  * that can't be read is skipped and named in the log; the others still work.
  * <p>
- * Styles: {@code FILL_AND_BORDER} (default: the background at the rule's opacity and a one-pixel rim at twice that),
- * {@code FILL} and {@code BORDER} (the rim alone, at the rule's opacity).
+ * Styles: {@code FILL} (default: the background alone, at the rule's opacity), {@code FILL_AND_BORDER} (the background
+ * and a one-pixel rim at twice that) and {@code BORDER} (the rim alone, at the rule's opacity). The new item frame
+ * ({@link NewItemMarks}) lies just outside the slot's 16 by 16 square and pulses in the highlight colour.
  * <p>
  * Cost: nothing while the switch is off or the file has no rules; otherwise, for each drawn slot with an item, the
  * rules are checked in order until one matches (an id or level compare each, a tag rule walks the item's tags).
@@ -82,13 +83,13 @@ public final class ItemHighlights {
 
     private enum Type { ITEM_ID, HAS_TAG, HAS_ENCHANTMENT, HAS_SPECIFIC_ENCHANTMENT, RARITY, ALWAYS }
 
-    private enum Style { FILL_AND_BORDER, FILL, BORDER }
+    private enum Style { FILL, FILL_AND_BORDER, BORDER }
 
     private record Rule(String name, int colour, int opacity, int priority, boolean hotbar, Type type,
             List<String> values, int minLevel) {}
 
     private static volatile List<Rule> rules = List.of();
-    private static volatile Style style = Style.FILL_AND_BORDER;
+    private static volatile Style style = Style.FILL;
     private static volatile boolean fileEnabled = true;
     private static boolean loaded;
     private static FileTime lastModified;
@@ -242,12 +243,12 @@ public final class ItemHighlights {
     }
 
     private static Style parseStyle(String text) {
-        if (text == null || text.isBlank()) return Style.FILL_AND_BORDER;
+        if (text == null || text.isBlank()) return Style.FILL;
         try {
             return Style.valueOf(text.strip().toUpperCase(Locale.ROOT));
         } catch (IllegalArgumentException e) {
-            LOGGER.warn("Item highlights: unknown style '{}', FILL_AND_BORDER used", text);
-            return Style.FILL_AND_BORDER;
+            LOGGER.warn("Item highlights: unknown style '{}', FILL used", text);
+            return Style.FILL;
         }
     }
 
