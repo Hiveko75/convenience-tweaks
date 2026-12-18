@@ -26,6 +26,8 @@
     "experimental.ExperimentalWorldWarningMixin",
     "flight.KeepFlyingMixin",
     "flyspeed.FlySpeedScrollMixin",
+    "highlights.GuiGraphicsStateAccessor",
+    "highlights.GuiRenderStateAccessor",
     "highlights.HighlightHotbarMixin",
     "highlights.HighlightSlotMixin",
     "hotbar.HotbarNoWrapMixin",

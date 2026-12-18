@@ -28,6 +28,8 @@
     "flyspeed.FlySpeedScrollMixin",
     "hardcore.HardcoreCommandsLanMixin",
     "hardcore.HardcoreCommandsMixin",
+    "highlights.GuiGraphicsStateAccessor",
+    "highlights.GuiRenderStateAccessor",
     "highlights.HighlightHotbarMixin",
     "highlights.HighlightSlotMixin",
     "hotbar.HotbarNoWrapMixin",

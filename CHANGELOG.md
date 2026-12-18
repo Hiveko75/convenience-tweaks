@@ -28,7 +28,8 @@
   show within a second). Defaults: totems, maces and their Wind Burst and Density, golden apples, diamonds,
   emeralds, gold and netherite ingots, elytra, rockets, ender pearls, shulker boxes in their dye colour, potions in
   their own colour, epic items and enchanted items. The new item frame pulses in the highlight colour. Off while
-  Highlights, Item Borders or Highlighter V2 is installed. (Added on 18 Dec, not in the released files yet.)
+  Highlights, Item Borders or Highlighter V2 is installed. With Smooth Scrolling, the highlights get their own layer
+  so they don't flicker in the creative item list (1.21.11 to 26.4). (Added on 18 Dec, not in the released files yet.)
 - **Backup before upgrade** (`backup_before_upgrade`, Chat and menus group): a world last played in an older
   Minecraft version gets the game's backup question before it opens (Create Backup and Load / I Know What I'm
   Doing!), as the game does in snapshots. Without it, such a world opens at once and is upgraded for good. Off while
