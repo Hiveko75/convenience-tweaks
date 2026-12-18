@@ -8,6 +8,12 @@ import net.minecraft.client.gui.screens.Screen;
 
 /** What differs between Minecraft versions for the settings screen (this one: 1.21.11). */
 public final class ScreenCompat {
+    /**
+     * Whether the game greys out "Allow Commands" in hardcore worlds (26.2 to 26.4); 26.1.2 and older let the Open to LAN
+     * screen switch commands on in any world, so the commands in hardcore tweak has nothing to do there.
+     */
+    public static final boolean HARDCORE_COMMANDS_LOCKED = false;
+
     /** Whether the recipe book has ghost slots, which the ghost ingredient tweak needs (not on 1.21.1). */
     public static final boolean GHOST_INGREDIENTS = true;
 

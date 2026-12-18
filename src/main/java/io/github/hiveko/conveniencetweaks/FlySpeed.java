@@ -10,8 +10,8 @@ import net.minecraft.world.entity.player.Abilities;
 
 /**
  * {@code fly_speed_scroll}: in creative mode, while flying, holding the "Flying speed" key (Left Alt at first) and
- * scrolling the mouse wheel makes flying faster or slower, in steps from {@value #MIN}x to {@value #MAX}x of the
- * game's normal flying speed. The speed is shown above the hotbar.
+ * scrolling the mouse wheel makes flying faster or slower, from {@value #MIN}x to {@value #MAX}x of the game's normal
+ * flying speed: in steps of 0.05 below 1x and 0.5 above. The speed is shown above the hotbar.
  * <p>
  * The speed is always counted from the game's normal flying speed ({@value #NORMAL}), never from the speed the player
  * has now: Axiom saves its own flying speed in the world (it tells the server, which keeps it with the player), so a
@@ -28,10 +28,13 @@ import net.minecraft.world.entity.player.Abilities;
 public final class FlySpeed {
     /** The game's normal creative flying speed (Abilities' default). */
     public static final float NORMAL = 0.05F;
-    public static final double MIN = 0.25;
+    public static final double MIN = 0.05;
     public static final double MAX = 20;
-    /** The speeds the wheel steps through, as multiples of the normal speed. */
-    private static final double[] STEPS = {0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12, 15, 20};
+    /** Speeds are counted in twentieths of the normal speed (0.05x), so the steps add up without rounding errors. */
+    private static final int UNITS = 20;
+    /** Step below 1x (1 twentieth = 0.05x) and from 1x up (10 twentieths = 0.5x). */
+    private static final int SMALL_STEP = 1;
+    private static final int BIG_STEP = 10;
 
     private static KeyMapping key;
     /** The chosen multiple of the normal speed, or 0 when the player has not scrolled in this world. */
@@ -90,14 +93,23 @@ public final class FlySpeed {
         if (abilities.getFlyingSpeed() != speed) abilities.setFlyingSpeed(speed);
     }
 
-    /** The next step up or down from {@code speed}; a speed between two steps goes to the nearer one that way. */
+    /**
+     * The next step up or down from {@code speed}: 0.05x below 1x, 0.5x from 1x up. A speed between two steps (one
+     * that Axiom saved, say) goes to the nearest step that way.
+     */
     private static double step(double speed, boolean up) {
+        double units = speed * UNITS;
+        int next;
         if (up) {
-            for (double s : STEPS) if (s > speed + 1e-6) return s;
-            return MAX;
+            int step = units < UNITS - 1e-6 ? SMALL_STEP : BIG_STEP;
+            next = (int) (Math.floor(units / step + 1e-6) + 1) * step;
+            if (units < UNITS - 1e-6 && next > UNITS) next = UNITS;
+        } else {
+            int step = units > UNITS + 1e-6 ? BIG_STEP : SMALL_STEP;
+            next = (int) (Math.ceil(units / step - 1e-6) - 1) * step;
+            if (units > UNITS + 1e-6 && next < UNITS) next = UNITS;
         }
-        for (int i = STEPS.length - 1; i >= 0; i--) if (STEPS[i] < speed - 1e-6) return STEPS[i];
-        return MIN;
+        return Math.max(MIN * UNITS, Math.min(MAX * UNITS, next)) / UNITS;
     }
 
     /** 2, 0.25, 1.5: no trailing zeros. */

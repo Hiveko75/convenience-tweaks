@@ -13,9 +13,14 @@
   so it works on servers too, where the Better Enchantment Order data pack doesn't reach. (Added on 18 Dec, not in
   the released files yet.)
 - **Flying speed on scroll** (`fly_speed_scroll`, In the world group): in creative flight, hold Left Alt (a new key
-  in Controls) and scroll to fly from 0.25x to 20x the normal speed; shown above the hotbar. Counted from the game's
+  in Controls) and scroll to fly from 0.05x to 20x the normal speed (steps of 0.05 below 1x, 0.5 above); shown
+  above the hotbar. Counted from the game's
   normal speed, so a fast speed that Axiom saved in the world isn't sped up twice. Off while Fly Speed Modifier,
   Creative Fly, Axiom or another flying speed mod is installed. (Added on 18 Dec, not in the released files yet.)
+- **Commands in hardcore** (`commands_in_hardcore`, Chat and menus group): "Allow Commands" on the World Options
+  screen can be switched on in a hardcore world again, as with Open to LAN before 26.2 (26.2 to 26.4; on 26.2 also on
+  the Open to LAN screen). Game rules, game modes and the difficulty stay locked. (Added on 18 Dec, not in the
+  released files yet.)
 - **Unused options are always kept:** the `keep_unused_options` switch is gone; options.txt always keeps the lines of
   mods that are not installed right now.
 
