@@ -103,9 +103,4 @@ public final class GameCompat {
     public static int currentDataVersion() {
         return net.minecraft.SharedConstants.getCurrentVersion().getDataVersion().getVersion();
     }
-
-    /** This game's version name, as worlds record it (world version filter). */
-    public static String currentVersionName() {
-        return net.minecraft.SharedConstants.getCurrentVersion().getName();
-    }
 }

@@ -37,7 +37,7 @@ public class TweaksScreen extends OptionsSubScreen {
                     Tweaks.LOCATOR_ON_XP_BAR, Tweaks.SILENT_SCREENSHOTS)),
             new Group("chat", List.of(Tweaks.LONGER_CHAT_HISTORY, Tweaks.LONGER_COMMAND_HISTORY, Tweaks.STATS_SEARCH,
                     Tweaks.NO_EXPERIMENTAL_WARNINGS, Tweaks.COMMANDS_IN_HARDCORE,
-                    Tweaks.BACKUP_BEFORE_UPGRADE, Tweaks.WORLD_VERSION_FILTER)));
+                    Tweaks.BACKUP_BEFORE_UPGRADE)));
 
     private record Group(String name, List<String> keys) {}
 
