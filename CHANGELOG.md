@@ -10,18 +10,18 @@
   in all 17 languages use the game's own words and fit the buttons. (Added on 17 Dec; the 1.0.0 files were replaced.)
 - **Sorted enchantments** (`enchantment_order`, Hotbar and inventory group): the enchantments in an item's tooltip
   are listed from the highest level they can have down, then by name in the game's language. Your game sorts them,
-  so it works on servers too, where the Better Enchantment Order data pack doesn't reach. (Added on 18 Dec, not in
-  the released files yet.)
+  so it works on servers too, where the Better Enchantment Order data pack doesn't reach. (Added on 18 Dec; the 1.0.0
+  files were replaced.)
 - **Flying speed on scroll** (`fly_speed_scroll`, In the world group): in creative flight, hold Left Alt (a new key
   in Controls) and scroll to fly from 0.05x to 20x the normal speed (steps of 0.05 below 1x, 0.5 above); shown
   above the hotbar. Counted from the game's
   normal speed, so a fast speed that Axiom saved in the world isn't sped up twice; in singleplayer that saved speed is
   set back to normal when the world opens. Off while Fly Speed Modifier,
-  Creative Fly, Axiom or another flying speed mod is installed. (Added on 18 Dec, not in the released files yet.)
+  Creative Fly, Axiom or another flying speed mod is installed. (Added on 18 Dec; the 1.0.0 files were replaced.)
 - **Commands in hardcore** (`commands_in_hardcore`, Chat and menus group): "Allow Commands" on the World Options
   screen can be switched on in a hardcore world again, as with Open to LAN before 26.2 (26.2 to 26.4; on 26.2 also on
-  the Open to LAN screen). Game rules, game modes and the difficulty stay locked. (Added on 18 Dec, not in the
-  released files yet.)
+  the Open to LAN screen). Game rules, game modes and the difficulty stay locked. (Added on 18 Dec; the 1.0.0 files
+  were replaced.)
 - **Item highlights** (`item_highlights`, Hotbar and inventory group): chosen items get a soft coloured background
   in their slot, in every inventory screen (also in creative mode) and on the hotbar. The rules are in
   config/convenience-tweaks-highlights.json (fields as in the Highlights mod, so its rules can be copied; changes
@@ -29,13 +29,15 @@
   emeralds, gold and netherite ingots, elytra, rockets, ender pearls, shulker boxes in their dye colour, potions in
   their own colour, epic items and enchanted items. The new item frame pulses in the highlight colour. Off while
   Highlights, Item Borders or Highlighter V2 is installed. With Smooth Scrolling installed, the creative item list
-  has no highlights (26.1.2 to 26.4), as Smooth Scrolling draws some of its rows itself. (Added on 18 Dec, not in
-  the released files yet.)
+  has no highlights (26.1.2 to 26.4), as Smooth Scrolling draws some of its rows itself. (Added on 18 Dec; the 1.0.0
+  files were replaced.)
 - **Backup before upgrade** (`backup_before_upgrade`, Chat and menus group): a world last played in an older
   Minecraft version gets the game's backup question before it opens (Create Backup and Load / I Know What I'm
   Doing!), as the game does in snapshots. Without it, such a world opens at once and is upgraded for good. Off while
-  Cherished Worlds 15.2.0 or later is installed, which does the same with its own setting. (Added on 18 Dec, not in
-  the released files yet.)
+  Cherished Worlds 15.2.0 or later is installed, which does the same with its own setting. (Added on 18 Dec; the 1.0.0
+  files were replaced.)
+- **New item marks:** the frame is softer; it pulses between 20 and 60 percent opacity instead of 35 and 100. (Added
+  on 18 Dec; the 1.0.0 files were replaced.)
 - **Unused options are always kept:** the `keep_unused_options` switch is gone; options.txt always keeps the lines of
   mods that are not installed right now.
 
