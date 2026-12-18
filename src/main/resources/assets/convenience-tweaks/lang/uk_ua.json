@@ -47,12 +47,15 @@
   "convenience-tweaks.option.new_item_marks.tooltip": "Коли ви підбираєте предмет, навколо нього в комірці інвентаря, куди він потрапив, пульсує тонка золота рамка, зокрема на панелі швидкого доступу. Рамка йде за предметом, якщо його перекласти чи відсортувати, і зникає, коли ви натискаєте на комірку або вибираєте її на панелі швидкого доступу. Не в творчому режимі.",
   "convenience-tweaks.option.enchantment_order": "Сортування чарів",
   "convenience-tweaks.option.enchantment_order.tooltip": "Чари на предметах і зачарованих книгах показано від найвищого можливого рівня до нижчого, а на одному рівні — за абеткою мовою твоєї гри. Сортує сама гра, тож це працює й на серверах. Якщо вимкнено, порядок задає світ або сервер (порядок гри або пакета даних).",
+  "convenience-tweaks.option.fly_speed_scroll": "Швидкість польоту",
+  "convenience-tweaks.option.fly_speed_scroll.tooltip": "У режимі творчости під час польоту утримуй клавішу «Швидкість польоту» (спочатку лівий Alt; Керування, Convenience Tweaks) і крути коліщатко, щоб летіти швидше чи повільніше, від 0,25x до 20x звичайної швидкості. Швидкість показано над панеллю швидкого доступу. Вона завжди рахується від звичайної швидкости, тож швидкість, яку Axiom зберіг у світі, показано як є, і вона не прискорюється двічі. Змінюється лише на твоєму боці, у світі нічого не зберігається; після виходу зі світу вона забувається. Сервери повертають тебе назад, якщо за тік ти зсуваєшся більш ніж приблизно на 10 блоків.",
   "convenience-tweaks.unavailable.other_mod": "Вимкнено: встановлено %s, він робить те саме.",
   "convenience-tweaks.unavailable.version": "Недоступно в цій версії Minecraft.",
   "key.convenience-tweaks.hide_name_tags": "Сховати таблички з іменами",
   "key.convenience-tweaks.own_name_tag": "Показати свою табличку",
   "key.convenience-tweaks.elytra_swap": "Автозаміна елітр увімк./вимк.",
   "key.convenience-tweaks.ghost_back": "Рецепти відсутнього: назад",
+  "key.convenience-tweaks.fly_speed": "Швидкість польоту (утримуй і крути)",
   "key.category.convenience-tweaks.keys": "Convenience Tweaks",
   "key.categories.convenience-tweaks": "Convenience Tweaks",
   "convenience-tweaks.message.name_tags_hidden.on": "Таблички з іменами сховано",
@@ -60,5 +63,6 @@
   "convenience-tweaks.message.own_name_tag_shown.on": "Вашу табличку видно",
   "convenience-tweaks.message.own_name_tag_shown.off": "Вашу табличку сховано",
   "convenience-tweaks.message.elytra_swap.on": "Автозаміна елітр: УВІМК.",
-  "convenience-tweaks.message.elytra_swap.off": "Автозаміна елітр: ВИМК."
+  "convenience-tweaks.message.elytra_swap.off": "Автозаміна елітр: ВИМК.",
+  "convenience-tweaks.message.fly_speed": "Швидкість польоту: %sx"
 }

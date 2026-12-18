@@ -24,6 +24,7 @@
     "experimental.ExperimentalPacksWarningMixin",
     "experimental.ExperimentalWorldWarningMixin",
     "flight.KeepFlyingMixin",
+    "flyspeed.FlySpeedScrollMixin",
     "hotbar.HotbarNoWrapMixin",
     "keyoverlay.HotbarKeysMixin",
     "keys.ClientTickMixin",

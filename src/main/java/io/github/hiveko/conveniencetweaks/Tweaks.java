@@ -49,14 +49,17 @@ import net.minecraft.world.inventory.RecipeBookType;
  *       ({@link NewItemMarks});</li>
  *   <li>{@code enchantment_order}: the enchantments in item tooltips are listed by their highest possible level,
  *       then by name in the game's language, sorted on the player's side so it works on servers too
- *       ({@link EnchantmentOrder}).</li>
+ *       ({@link EnchantmentOrder});</li>
+ *   <li>{@code fly_speed_scroll}: in creative mode, holding a key (Left Alt at first) while flying and scrolling
+ *       changes the flying speed, counted from the game's normal speed ({@link FlySpeed}).</li>
  * </ul>
  * On the settings screen the two hotbar switches are one button, {@value #HOTBAR_SCROLL}: off ({@code no_hotbar_wrap}
  * off), hotbar ({@code no_hotbar_wrap} on, {@code hotbar_axiom_slot} off) or axiom (both on; offered only with Axiom).
  * Two states are switched with keys and kept in the same file, both off at first: {@code name_tags_hidden} (no
  * name tags at all) and {@code own_name_tag_shown} (your own name tag in third person) ({@link KeyBinds}).
  * The switches are read once and kept in memory, so the checks in the game cost one field read. Double doors, the
- * elytra swap, locator on XP bar, key overlay, new item marks, search in statistics and silent screenshots are left
+ * elytra swap, locator on XP bar, key overlay, new item marks, search in statistics, silent screenshots and the flying
+ * speed scroll are left
  * off while a mod that clashes with them is installed ({@link Overlaps}); the other tweaks run whatever else is
  * installed.
  */
@@ -82,6 +85,7 @@ public final class Tweaks {
     public static final String LONGER_COMMAND_HISTORY = "longer_command_history";
     public static final String NEW_ITEM_MARKS = "new_item_marks";
     public static final String ENCHANTMENT_ORDER = "enchantment_order";
+    public static final String FLY_SPEED_SCROLL = "fly_speed_scroll";
     /** The settings screen's single button for {@code no_hotbar_wrap} and {@code hotbar_axiom_slot}; not in the file. */
     public static final String HOTBAR_SCROLL = "hotbar_scroll";
     /** The values of {@code hotbar_scroll}, in the order the settings button cycles through them. */
@@ -125,6 +129,7 @@ public final class Tweaks {
     private static volatile boolean longerCommandHistory;
     private static volatile boolean newItemMarks;
     private static volatile boolean enchantmentOrder;
+    private static volatile boolean flySpeedScroll;
     private static volatile boolean nameTagsHidden;
     private static volatile boolean ownNameTagShown;
     private static volatile boolean loaded;
@@ -299,6 +304,11 @@ public final class Tweaks {
         return enchantmentOrder;
     }
 
+    public static boolean flySpeedScroll() {
+        ensureLoaded();
+        return flySpeedScroll;
+    }
+
     public static boolean nameTagsHidden() {
         ensureLoaded();
         return nameTagsHidden;
@@ -332,6 +342,7 @@ public final class Tweaks {
             case HOTBAR_SCROLL -> noHotbarWrap();
             case NEW_ITEM_MARKS -> newItemMarks();
             case ENCHANTMENT_ORDER -> enchantmentOrder();
+            case FLY_SPEED_SCROLL -> flySpeedScroll();
             case NAME_TAGS_HIDDEN -> nameTagsHidden();
             case OWN_NAME_TAG_SHOWN -> ownNameTagShown();
             default -> false;
@@ -367,7 +378,8 @@ public final class Tweaks {
     public static final java.util.List<String> KEYS = java.util.List.of(KEEP_SEARCHES, HIDE_OWN_EFFECT_PARTICLES,
             STRIP_LOGS_ONLY_WITH_SHIFT, DOUBLE_DOORS, GHOST_INGREDIENT_RECIPES, KEEP_FLYING_ON_GROUND, NO_HOTBAR_WRAP,
             HOTBAR_AXIOM_SLOT, NO_EXPERIMENTAL_WARNINGS, ELYTRA_SWAP, CLEAN_NAME_TAGS, KEY_OVERLAY, LOCATOR_ON_XP_BAR, SILENT_SCREENSHOTS,
-            STATS_SEARCH, LONGER_CHAT_HISTORY, LONGER_COMMAND_HISTORY, NEW_ITEM_MARKS, ENCHANTMENT_ORDER);
+            STATS_SEARCH, LONGER_CHAT_HISTORY, LONGER_COMMAND_HISTORY, NEW_ITEM_MARKS, ENCHANTMENT_ORDER,
+            FLY_SPEED_SCROLL);
 
     /** The key-switched states, written after the switches. */
     public static final java.util.List<String> STATES = java.util.List.of(NAME_TAGS_HIDDEN, OWN_NAME_TAG_SHOWN);
@@ -394,6 +406,7 @@ public final class Tweaks {
         longerCommandHistory = read(LONGER_COMMAND_HISTORY);
         newItemMarks = read(NEW_ITEM_MARKS);
         enchantmentOrder = read(ENCHANTMENT_ORDER);
+        flySpeedScroll = read(FLY_SPEED_SCROLL);
         nameTagsHidden = readState(NAME_TAGS_HIDDEN);
         ownNameTagShown = readState(OWN_NAME_TAG_SHOWN);
         loaded = true;

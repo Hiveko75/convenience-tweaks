@@ -47,12 +47,15 @@
   "convenience-tweaks.option.new_item_marks.tooltip": "When you pick up an item, a thin gold frame pulses around it in the inventory slot it went into, also on the hotbar. The frame follows the item when it is moved or sorted, and goes away when you click the slot or select it on the hotbar. Not in creative mode.",
   "convenience-tweaks.option.enchantment_order": "Sort enchantments",
   "convenience-tweaks.option.enchantment_order.tooltip": "Enchantments on items and enchanted books are listed from the highest possible level down, and by name within the same level, in your game's language. Your game does the sorting, so it works on servers too. When off, the world or server sets the order (the game's own, or a data pack's).",
+  "convenience-tweaks.option.fly_speed_scroll": "Flying speed on scroll",
+  "convenience-tweaks.option.fly_speed_scroll.tooltip": "In creative mode, while flying, hold the \"Flying speed\" key (Left Alt at first; Controls, Convenience Tweaks) and scroll to fly faster or slower, from 0.25x to 20x the normal speed. The speed shows above the hotbar. It always counts from the normal speed, so a speed Axiom saved in the world shows as it is and is not sped up twice. Only your side changes and nothing is saved in the world; leaving the world forgets it. Servers pull you back above about 10 blocks per tick.",
   "convenience-tweaks.unavailable.other_mod": "Off: %s is installed and does the same.",
   "convenience-tweaks.unavailable.version": "Not available in this Minecraft version.",
   "key.convenience-tweaks.hide_name_tags": "Hide name tags",
   "key.convenience-tweaks.own_name_tag": "Show own name tag",
   "key.convenience-tweaks.elytra_swap": "Auto swap elytra on/off",
   "key.convenience-tweaks.ghost_back": "Recipes for missing items: back",
+  "key.convenience-tweaks.fly_speed": "Flying speed (hold and scroll)",
   "key.category.convenience-tweaks.keys": "Convenience Tweaks",
   "key.categories.convenience-tweaks": "Convenience Tweaks",
   "convenience-tweaks.message.name_tags_hidden.on": "Name tags hidden",
@@ -60,5 +63,6 @@
   "convenience-tweaks.message.own_name_tag_shown.on": "Your name tag is shown",
   "convenience-tweaks.message.own_name_tag_shown.off": "Your name tag is hidden",
   "convenience-tweaks.message.elytra_swap.on": "Auto swap elytra: ON",
-  "convenience-tweaks.message.elytra_swap.off": "Auto swap elytra: OFF"
+  "convenience-tweaks.message.elytra_swap.off": "Auto swap elytra: OFF",
+  "convenience-tweaks.message.fly_speed": "Flying speed: %sx"
 }

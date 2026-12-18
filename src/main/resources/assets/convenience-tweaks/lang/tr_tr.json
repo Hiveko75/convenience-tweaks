@@ -47,12 +47,15 @@
   "convenience-tweaks.option.new_item_marks.tooltip": "Bir eşya aldığında, envanterinde eşyanın girdiği yuvada onun çevresinde ince, yanıp sönen altın bir çerçeve belirir, araç çubuğunda da. Eşya taşındığında ya da sıralandığında çerçeve onu izler; yuvaya tıkladığında ya da onu araç çubuğunda seçtiğinde kaybolur. Yaratıcı modda görünmez.",
   "convenience-tweaks.option.enchantment_order": "Büyüleri sırala",
   "convenience-tweaks.option.enchantment_order.tooltip": "Eşyalardaki ve büyülü kitaplardaki büyüler, mümkün olan en yüksek seviyeden aşağıya, aynı seviyede ise oyununun dilinde alfabetik sırayla listelenir. Sıralamayı kendi oyunun yaptığı için sunucularda da çalışır. Kapalıyken sırayı dünya ya da sunucu belirler (oyunun kendi sırası veya bir veri paketininki).",
+  "convenience-tweaks.option.fly_speed_scroll": "Uçuş hızı",
+  "convenience-tweaks.option.fly_speed_scroll.tooltip": "Yaratıcı modda uçarken \"Uçuş hızı\" tuşunu (başta sol Alt; Kontroller, Convenience Tweaks) basılı tutup tekerleği çevirirsen normal hızın 0,25 katından 20 katına kadar daha hızlı ya da daha yavaş uçarsın. Hız, araç çubuğunun üstünde görünür. Her zaman normal hızdan sayılır; böylece Axiom'un dünyaya kaydettiği hız olduğu gibi görünür ve iki kez hızlanmaz. Yalnızca senin tarafın değişir, dünyaya hiçbir şey kaydedilmez; dünyadan çıkınca unutulur. Sunucular, bir tikte yaklaşık 10 bloktan fazla hareket edersen seni geri çeker.",
   "convenience-tweaks.unavailable.other_mod": "Kapalı: %s yüklü ve aynı işi yapıyor.",
   "convenience-tweaks.unavailable.version": "Bu Minecraft sürümünde yok.",
   "key.convenience-tweaks.hide_name_tags": "Ad etiketlerini gizle",
   "key.convenience-tweaks.own_name_tag": "Kendi ad etiketini göster",
   "key.convenience-tweaks.elytra_swap": "Otomatik elitra aç/kapat",
   "key.convenience-tweaks.ghost_back": "Eksik malzeme tarifi: geri",
+  "key.convenience-tweaks.fly_speed": "Uçuş hızı (basılı tut ve kaydır)",
   "key.category.convenience-tweaks.keys": "Convenience Tweaks",
   "key.categories.convenience-tweaks": "Convenience Tweaks",
   "convenience-tweaks.message.name_tags_hidden.on": "Ad etiketleri gizlendi",
@@ -60,5 +63,6 @@
   "convenience-tweaks.message.own_name_tag_shown.on": "Ad etiketin görünüyor",
   "convenience-tweaks.message.own_name_tag_shown.off": "Ad etiketin gizlendi",
   "convenience-tweaks.message.elytra_swap.on": "Otomatik elitra: AÇIK",
-  "convenience-tweaks.message.elytra_swap.off": "Otomatik elitra: KAPALI"
+  "convenience-tweaks.message.elytra_swap.off": "Otomatik elitra: KAPALI",
+  "convenience-tweaks.message.fly_speed": "Uçuş hızı: %sx"
 }

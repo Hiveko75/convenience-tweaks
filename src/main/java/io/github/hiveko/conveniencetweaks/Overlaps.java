@@ -17,7 +17,9 @@ import net.fabricmc.loader.api.ModContainer;
  *       which bar shows;</li>
  *   <li>key overlay and new item marks: two labels or marks drawn on the same slot;</li>
  *   <li>search in statistics: two search boxes on the same screen;</li>
- *   <li>silent screenshots: Essential has its own screenshot sound, preview and message settings.</li>
+ *   <li>silent screenshots: Essential has its own screenshot sound, preview and message settings;</li>
+ *   <li>flying speed on the wheel: two mods setting the flying speed (Axiom also on the wheel) undo or multiply
+ *       each other's speed.</li>
  * </ul>
  * Tweaks that only do the same thing twice (no hotbar wrap, flying on the ground, the experimental warnings, name
  * tags, the Client Tweaks features, keep unused options, longer chat history, Silent Screenshots) run alongside the
@@ -34,6 +36,7 @@ public final class Overlaps {
     public static final String NEW_ITEMS = "new_item_marks";
     public static final String STATS = "stats_search";
     public static final String SCREENSHOTS = "silent_screenshots";
+    public static final String FLY_SPEED = "fly_speed_scroll";
 
     private static final Map<String, List<String>> MODS = Map.of(
             DOORS, List.of("doubledoors", "opentogether", "doubledoorslite", "smooth-double-doors",
@@ -47,7 +50,11 @@ public final class Overlaps {
             STATS, List.of("searchstats"),
             // Essential's jar is a container (essential-container) that loads the mod itself (essential); both are
             // checked, as the inner one may not be known yet when mixins are chosen
-            SCREENSHOTS, List.of("essential", "essential-container"));
+            SCREENSHOTS, List.of("essential", "essential-container"),
+            // ids read from each mod's fabric.mod.json on 18 Dec 2026: Fly Speed Modifier, Creative Fly, Axiom,
+            // Fly Speed Change, FlightSpeed, Fly Boost, Accelerate
+            FLY_SPEED, List.of("fly-speed-modifier", "evilcreativefly", "axiom", "flyspeedchange", "flyspeed",
+                    "fly-boost", "accelerate"));
 
     private Overlaps() {}
 

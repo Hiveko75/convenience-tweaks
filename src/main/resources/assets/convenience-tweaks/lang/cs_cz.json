@@ -47,12 +47,15 @@
   "convenience-tweaks.option.new_item_marks.tooltip": "Když sebereš předmět, v poli inventáře, kam se dostal, ho obklopí tenký pulzující zlatý rámeček, i na liště. Rámeček předmět následuje, když ho přesuneš nebo seřadíš, a zmizí, když na pole klikneš nebo ho vybereš na liště. Ne v tvořivé hře.",
   "convenience-tweaks.option.enchantment_order": "Řadit očarování",
   "convenience-tweaks.option.enchantment_order.tooltip": "Očarování na předmětech a očarovaných knihách se řadí od nejvyšší možné úrovně dolů a v rámci stejné úrovně abecedně podle jazyka tvé hry. Řadí je tvoje hra, takže to funguje i na serverech. Když je to vypnuté, pořadí určuje svět nebo server (vlastní pořadí hry nebo datového balíčku).",
+  "convenience-tweaks.option.fly_speed_scroll": "Rychlost letu kolečkem",
+  "convenience-tweaks.option.fly_speed_scroll.tooltip": "V tvořivé hře při letu podrž klávesu „Rychlost letu“ (zpočátku levý Alt; Ovládání, Convenience Tweaks) a otáčej kolečkem: letíš rychleji nebo pomaleji, od 0,25× do 20× běžné rychlosti. Rychlost se ukáže nad lištou předmětů. Počítá se vždy od běžné rychlosti, takže rychlost, kterou do světa uložil Axiom, se ukáže taková, jaká je, a nezrychlí se dvakrát. Mění se jen na tvé straně a do světa se nic neukládá; po odchodu ze světa se zapomene. Servery tě vrátí zpět, když se za jeden tik pohneš o víc než asi 10 bloků.",
   "convenience-tweaks.unavailable.other_mod": "Vypnuto: je nainstalován %s, který dělá totéž.",
   "convenience-tweaks.unavailable.version": "V této verzi Minecraftu není k dispozici.",
   "key.convenience-tweaks.hide_name_tags": "Skrýt jmenovky",
   "key.convenience-tweaks.own_name_tag": "Ukázat vlastní jmenovku",
   "key.convenience-tweaks.elytra_swap": "Automatické krovky zap./vyp.",
   "key.convenience-tweaks.ghost_back": "Recepty na chybějící: zpět",
+  "key.convenience-tweaks.fly_speed": "Rychlost letu (drž a otáčej kolečkem)",
   "key.category.convenience-tweaks.keys": "Convenience Tweaks",
   "key.categories.convenience-tweaks": "Convenience Tweaks",
   "convenience-tweaks.message.name_tags_hidden.on": "Jmenovky skryty",
@@ -60,5 +63,6 @@
   "convenience-tweaks.message.own_name_tag_shown.on": "Tvá jmenovka je vidět",
   "convenience-tweaks.message.own_name_tag_shown.off": "Tvá jmenovka je skrytá",
   "convenience-tweaks.message.elytra_swap.on": "Automatické krovky: ANO",
-  "convenience-tweaks.message.elytra_swap.off": "Automatické krovky: NE"
+  "convenience-tweaks.message.elytra_swap.off": "Automatické krovky: NE",
+  "convenience-tweaks.message.fly_speed": "Rychlost letu: %s×"
 }

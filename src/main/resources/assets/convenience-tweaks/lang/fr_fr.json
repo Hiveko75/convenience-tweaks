@@ -46,13 +46,16 @@
   "convenience-tweaks.option.new_item_marks": "Marquer les nouveautés",
   "convenience-tweaks.option.new_item_marks.tooltip": "Quand vous ramassez un objet, un fin cadre doré pulse autour de lui dans la case de votre inventaire où il est arrivé, y compris dans la barre d'action. Le cadre suit l'objet s'il est déplacé ou trié, et disparaît quand vous cliquez sur la case ou la sélectionnez dans la barre d'action. Pas en mode Créatif.",
   "convenience-tweaks.option.enchantment_order": "Trier les enchantements",
-  "convenience-tweaks.option.enchantment_order.tooltip": "Les enchantements des objets et des livres enchantés sont listés du niveau maximal possible vers le bas, puis par ordre alphabétique dans la langue de ton jeu pour un même niveau. C'est ton jeu qui trie : cela marche donc aussi sur les serveurs. Désactivé, l'ordre vient du monde ou du serveur (celui du jeu ou d'un pack de données).",
+  "convenience-tweaks.option.enchantment_order.tooltip": "Les enchantements des objets et des livres enchantés sont listés du niveau maximal possible vers le bas, puis par ordre alphabétique dans la langue de votre jeu pour un même niveau. C'est votre jeu qui trie : cela marche donc aussi sur les serveurs. Désactivé, l'ordre vient du monde ou du serveur (celui du jeu ou d'un pack de données).",
+  "convenience-tweaks.option.fly_speed_scroll": "Vitesse de vol",
+  "convenience-tweaks.option.fly_speed_scroll.tooltip": "En mode Créatif, pendant le vol, maintenez la touche « Vitesse de vol » (Alt gauche au départ ; Contrôles, Convenience Tweaks) et tournez la molette pour voler plus vite ou plus lentement, de 0,25x à 20x la vitesse normale. La vitesse s'affiche au-dessus de la barre d'action. Elle compte toujours à partir de la vitesse normale : une vitesse qu'Axiom a enregistrée dans le monde s'affiche telle quelle et n'est pas accélérée deux fois. Seul votre côté change et rien n'est enregistré dans le monde ; elle est oubliée quand vous quittez le monde. Les serveurs vous ramènent en arrière au-delà d'environ 10 blocs par tick.",
   "convenience-tweaks.unavailable.other_mod": "Désactivé : %s est installé et fait la même chose.",
   "convenience-tweaks.unavailable.version": "Indisponible dans cette version de Minecraft.",
   "key.convenience-tweaks.hide_name_tags": "Masquer les étiquettes",
   "key.convenience-tweaks.own_name_tag": "Afficher votre étiquette",
   "key.convenience-tweaks.elytra_swap": "Élytres automatiques oui/non",
   "key.convenience-tweaks.ghost_back": "Recette des manquants : retour",
+  "key.convenience-tweaks.fly_speed": "Vitesse de vol (maintenir et tourner)",
   "key.category.convenience-tweaks.keys": "Convenience Tweaks",
   "key.categories.convenience-tweaks": "Convenience Tweaks",
   "convenience-tweaks.message.name_tags_hidden.on": "Étiquettes de nom masquées",
@@ -60,5 +63,6 @@
   "convenience-tweaks.message.own_name_tag_shown.on": "Votre étiquette est visible",
   "convenience-tweaks.message.own_name_tag_shown.off": "Votre étiquette est masquée",
   "convenience-tweaks.message.elytra_swap.on": "Élytres automatiques : Oui",
-  "convenience-tweaks.message.elytra_swap.off": "Élytres automatiques : Non"
+  "convenience-tweaks.message.elytra_swap.off": "Élytres automatiques : Non",
+  "convenience-tweaks.message.fly_speed": "Vitesse de vol : %sx"
 }

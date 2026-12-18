@@ -47,12 +47,15 @@
   "convenience-tweaks.option.new_item_marks.tooltip": "Als je een voorwerp oppakt, pulseert er een dunne gouden rand om het voorwerp in het vak van je inventaris waar het terechtkwam, ook in de werkbalk. De rand volgt het voorwerp als het verplaatst of gesorteerd wordt, en verdwijnt als je op het vak klikt of het in de werkbalk kiest. Niet in de creatieve modus.",
   "convenience-tweaks.option.enchantment_order": "Betoveringen sorteren",
   "convenience-tweaks.option.enchantment_order.tooltip": "Betoveringen op voorwerpen en betoverde boeken worden getoond van het hoogst mogelijke niveau omlaag, en bij hetzelfde niveau op alfabet in de taal van je spel. Je eigen spel sorteert, dus het werkt ook op servers. Staat het uit, dan bepaalt de wereld of de server de volgorde (die van het spel of van een gegevenspakket).",
+  "convenience-tweaks.option.fly_speed_scroll": "Vliegsnelheid",
+  "convenience-tweaks.option.fly_speed_scroll.tooltip": "Houd in de creatieve modus tijdens het vliegen de toets 'Vliegsnelheid' ingedrukt (eerst linker-Alt; Besturing, Convenience Tweaks) en scroll om sneller of langzamer te vliegen, van 0,25x tot 20x de normale snelheid. De snelheid verschijnt boven de werkbalk. Hij telt altijd vanaf de normale snelheid, dus een snelheid die Axiom in de wereld heeft opgeslagen, wordt getoond zoals hij is en niet twee keer versneld. Alleen jouw kant verandert en er wordt niets in de wereld opgeslagen; als je de wereld verlaat, is hij vergeten. Servers trekken je terug boven ongeveer 10 blokken per tick.",
   "convenience-tweaks.unavailable.other_mod": "Uit: %s is geïnstalleerd en doet hetzelfde.",
   "convenience-tweaks.unavailable.version": "Niet beschikbaar in deze Minecraft-versie.",
   "key.convenience-tweaks.hide_name_tags": "Naamkaartjes verbergen",
   "key.convenience-tweaks.own_name_tag": "Eigen naamkaartje tonen",
   "key.convenience-tweaks.elytra_swap": "Dekschild automatisch aan/uit",
   "key.convenience-tweaks.ghost_back": "Recept bij ontbrekend: terug",
+  "key.convenience-tweaks.fly_speed": "Vliegsnelheid (vasthouden en scrollen)",
   "key.category.convenience-tweaks.keys": "Convenience Tweaks",
   "key.categories.convenience-tweaks": "Convenience Tweaks",
   "convenience-tweaks.message.name_tags_hidden.on": "Naamkaartjes verborgen",
@@ -60,5 +63,6 @@
   "convenience-tweaks.message.own_name_tag_shown.on": "Je naamkaartje is zichtbaar",
   "convenience-tweaks.message.own_name_tag_shown.off": "Je naamkaartje is verborgen",
   "convenience-tweaks.message.elytra_swap.on": "Dekschild automatisch: AAN",
-  "convenience-tweaks.message.elytra_swap.off": "Dekschild automatisch: UIT"
+  "convenience-tweaks.message.elytra_swap.off": "Dekschild automatisch: UIT",
+  "convenience-tweaks.message.fly_speed": "Vliegsnelheid: %sx"
 }

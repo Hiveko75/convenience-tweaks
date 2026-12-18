@@ -14,6 +14,8 @@ import net.minecraft.network.chat.Component;
  *   <li>hide all name tags and show your own name tag in third person (no key at first; the Vanilla Finest packs set
  *       Left Alt + F9 and Left Alt + F10 through Multi Key Bindings' modifiers);</li>
  *   <li>switch the elytra swap on or off (no key at first);</li>
+ *   <li>flying speed: held while scrolling in creative flight (Left Alt at first, as Fly Speed Modifier, which the
+ *       packs used before; read by {@link FlySpeed}, left out with another flying speed mod);</li>
  *   <li>back to the previous recipe after a ghost ingredient click (Backspace at first; read by the ghost ingredient
  *       mixins in the crafting screen, only on versions with ghost ingredients).</li>
  * </ul>
@@ -45,6 +47,11 @@ public final class KeyBinds {
             if (Overlaps.installed(Overlaps.ELYTRA) == null) {
                 elytraSwap = GameCompat.key("key.convenience-tweaks.elytra_swap", NONE);
                 list.add(elytraSwap);
+            }
+            if (Overlaps.installed(Overlaps.FLY_SPEED) == null) {
+                KeyMapping flySpeed = GameCompat.key("key.convenience-tweaks.fly_speed", InputConstants.KEY_LALT);
+                FlySpeed.setKey(flySpeed);
+                list.add(flySpeed);
             }
             if (ScreenCompat.GHOST_INGREDIENTS) {
                 ghostBack = GameCompat.key("key.convenience-tweaks.ghost_back", InputConstants.KEY_BACKSPACE);

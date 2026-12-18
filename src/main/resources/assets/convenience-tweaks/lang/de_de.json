@@ -47,12 +47,15 @@
   "convenience-tweaks.option.new_item_marks.tooltip": "Hebst du einen Gegenstand auf, pulsiert ein dünner goldener Rahmen um ihn in dem Feld deines Inventars, in dem er gelandet ist, auch in der Schnellzugriffsleiste. Der Rahmen folgt dem Gegenstand, wenn er verschoben oder sortiert wird, und verschwindet, wenn du auf das Feld klickst oder es in der Schnellzugriffsleiste auswählst. Nicht im Kreativmodus.",
   "convenience-tweaks.option.enchantment_order": "Verzauberungen ordnen",
   "convenience-tweaks.option.enchantment_order.tooltip": "Verzauberungen auf Gegenständen und verzauberten Büchern werden von der höchstmöglichen Stufe abwärts aufgelistet, bei gleicher Stufe alphabetisch in der Sprache deines Spiels. Dein Spiel ordnet sie selbst, deshalb klappt es auch auf Servern. Ist es aus, bestimmt die Welt oder der Server die Reihenfolge (die des Spiels oder die eines Datenpakets).",
+  "convenience-tweaks.option.fly_speed_scroll": "Fluggeschwindigkeit",
+  "convenience-tweaks.option.fly_speed_scroll.tooltip": "Halte im Kreativmodus beim Fliegen die Taste „Fluggeschwindigkeit“ (anfangs linke Alt-Taste; Steuerung, Convenience Tweaks) und drehe das Mausrad, um schneller oder langsamer zu fliegen, vom 0,25- bis zum 20-Fachen der normalen Geschwindigkeit. Die Geschwindigkeit erscheint über der Schnellzugriffsleiste. Sie zählt immer ab der normalen Geschwindigkeit, so wird eine von Axiom in der Welt gespeicherte Geschwindigkeit so angezeigt, wie sie ist, und nicht doppelt beschleunigt. Nur deine Seite ändert sich, in der Welt wird nichts gespeichert; beim Verlassen der Welt wird sie vergessen. Server ziehen dich ab etwa 10 Blöcken pro Tick zurück.",
   "convenience-tweaks.unavailable.other_mod": "Aus: %s ist installiert und macht dasselbe.",
   "convenience-tweaks.unavailable.version": "In dieser Minecraft-Version nicht verfügbar.",
   "key.convenience-tweaks.hide_name_tags": "Namensschilder ausblenden",
   "key.convenience-tweaks.own_name_tag": "Eigenes Namensschild zeigen",
   "key.convenience-tweaks.elytra_swap": "Elytren automatisch an/aus",
   "key.convenience-tweaks.ghost_back": "Rezept fehlender Zutat: zurück",
+  "key.convenience-tweaks.fly_speed": "Fluggeschwindigkeit (halten und scrollen)",
   "key.category.convenience-tweaks.keys": "Convenience Tweaks",
   "key.categories.convenience-tweaks": "Convenience Tweaks",
   "convenience-tweaks.message.name_tags_hidden.on": "Namensschilder ausgeblendet",
@@ -60,5 +63,6 @@
   "convenience-tweaks.message.own_name_tag_shown.on": "Dein Namensschild ist sichtbar",
   "convenience-tweaks.message.own_name_tag_shown.off": "Dein Namensschild ist ausgeblendet",
   "convenience-tweaks.message.elytra_swap.on": "Elytren automatisch: An",
-  "convenience-tweaks.message.elytra_swap.off": "Elytren automatisch: Aus"
+  "convenience-tweaks.message.elytra_swap.off": "Elytren automatisch: Aus",
+  "convenience-tweaks.message.fly_speed": "Fluggeschwindigkeit: %sx"
 }

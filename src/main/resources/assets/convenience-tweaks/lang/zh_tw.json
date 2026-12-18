@@ -47,12 +47,15 @@
   "convenience-tweaks.option.new_item_marks.tooltip": "撿起物品後，物品欄中它所在的格子裡會有一圈細細的金色邊框在它周圍閃爍，快捷欄中也會顯示。移動或整理物品時邊框會跟著物品走，點擊該格子或在快捷欄中選取它後邊框消失。創造模式下不顯示。",
   "convenience-tweaks.option.enchantment_order": "附魔排序",
   "convenience-tweaks.option.enchantment_order.tooltip": "物品和附魔書上的附魔依可達到的最高等級由高到低排列，同一等級內依遊戲語言的名稱排序。排序由你自己的遊戲完成，因此在伺服器上也有效。關閉時，順序由世界或伺服器決定（遊戲本身的順序或資料包的順序）。",
+  "convenience-tweaks.option.fly_speed_scroll": "滾輪調整飛行速度",
+  "convenience-tweaks.option.fly_speed_scroll.tooltip": "在創造模式下飛行時，按住「飛行速度」鍵（預設為左Alt；按鍵設定 → Convenience Tweaks）並滾動滾輪，可以飛得更快或更慢，範圍為正常速度的0.25倍到20倍。速度會顯示在快捷欄上方。它一律以正常速度為基準，因此Axiom儲存在世界中的速度會照原樣顯示，不會被加速兩次。只改變你自己這一側，不會儲存到世界中；離開世界後即被遺忘。在伺服器上每刻移動超過約10格時會被拉回。",
   "convenience-tweaks.unavailable.other_mod": "已關閉：已安裝%s，它有相同的功能。",
   "convenience-tweaks.unavailable.version": "此Minecraft版本不可用。",
   "key.convenience-tweaks.hide_name_tags": "隱藏名稱標籤",
   "key.convenience-tweaks.own_name_tag": "顯示自己的名稱標籤",
   "key.convenience-tweaks.elytra_swap": "自動換鞘翅開啟/關閉",
   "key.convenience-tweaks.ghost_back": "缺少材料的配方：返回",
+  "key.convenience-tweaks.fly_speed": "飛行速度（按住並滾動）",
   "key.category.convenience-tweaks.keys": "Convenience Tweaks",
   "key.categories.convenience-tweaks": "Convenience Tweaks",
   "convenience-tweaks.message.name_tags_hidden.on": "名稱標籤已隱藏",
@@ -60,5 +63,6 @@
   "convenience-tweaks.message.own_name_tag_shown.on": "你的名稱標籤已顯示",
   "convenience-tweaks.message.own_name_tag_shown.off": "你的名稱標籤已隱藏",
   "convenience-tweaks.message.elytra_swap.on": "自動換鞘翅：開啟",
-  "convenience-tweaks.message.elytra_swap.off": "自動換鞘翅：關閉"
+  "convenience-tweaks.message.elytra_swap.off": "自動換鞘翅：關閉",
+  "convenience-tweaks.message.fly_speed": "飛行速度：%s倍"
 }

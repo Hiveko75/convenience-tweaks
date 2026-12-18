@@ -47,12 +47,15 @@
   "convenience-tweaks.option.new_item_marks.tooltip": "Когда вы подбираете предмет, вокруг него в ячейке инвентаря, куда он попал, пульсирует тонкая золотая рамка, в том числе на панели быстрого доступа. Рамка следует за предметом, если его переложить или отсортировать, и исчезает, когда вы нажимаете на ячейку или выбираете её на панели быстрого доступа. Не в творческом режиме.",
   "convenience-tweaks.option.enchantment_order": "Сортировка чар",
   "convenience-tweaks.option.enchantment_order.tooltip": "Чары на предметах и чародейских книгах перечисляются от наибольшего возможного уровня к меньшему, а на одном уровне — по алфавиту на языке вашей игры. Сортирует сама игра, поэтому это работает и на серверах. Если выключено, порядок задаёт мир или сервер (порядок игры или набора данных).",
+  "convenience-tweaks.option.fly_speed_scroll": "Скорость полёта",
+  "convenience-tweaks.option.fly_speed_scroll.tooltip": "В творческом режиме во время полёта удерживайте клавишу «Скорость полёта» (сначала левый Alt; Управление, Convenience Tweaks) и крутите колёсико, чтобы лететь быстрее или медленнее, от 0,25x до 20x обычной скорости. Скорость показывается над панелью быстрого доступа. Она всегда отсчитывается от обычной скорости, поэтому скорость, которую Axiom сохранил в мире, показывается как есть и не ускоряется дважды. Меняется только на вашей стороне, в мире ничего не сохраняется; после выхода из мира она забывается. Серверы возвращают вас назад, если за тик вы сдвигаетесь больше чем примерно на 10 блоков.",
   "convenience-tweaks.unavailable.other_mod": "Выключено: установлен %s, он делает то же самое.",
   "convenience-tweaks.unavailable.version": "Недоступно в этой версии Minecraft.",
   "key.convenience-tweaks.hide_name_tags": "Скрыть таблички с именами",
   "key.convenience-tweaks.own_name_tag": "Показать свою табличку",
   "key.convenience-tweaks.elytra_swap": "Автосмена элитр вкл/выкл",
   "key.convenience-tweaks.ghost_back": "Рецепты недостающего: назад",
+  "key.convenience-tweaks.fly_speed": "Скорость полёта (удерживать и крутить)",
   "key.category.convenience-tweaks.keys": "Convenience Tweaks",
   "key.categories.convenience-tweaks": "Convenience Tweaks",
   "convenience-tweaks.message.name_tags_hidden.on": "Таблички с именами скрыты",
@@ -60,5 +63,6 @@
   "convenience-tweaks.message.own_name_tag_shown.on": "Ваша табличка видна",
   "convenience-tweaks.message.own_name_tag_shown.off": "Ваша табличка скрыта",
   "convenience-tweaks.message.elytra_swap.on": "Автосмена элитр: Вкл",
-  "convenience-tweaks.message.elytra_swap.off": "Автосмена элитр: Выкл"
+  "convenience-tweaks.message.elytra_swap.off": "Автосмена элитр: Выкл",
+  "convenience-tweaks.message.fly_speed": "Скорость полёта: %sx"
 }

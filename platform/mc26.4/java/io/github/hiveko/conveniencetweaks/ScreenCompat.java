@@ -13,6 +13,11 @@ public final class ScreenCompat {
 
     private ScreenCompat() {}
 
+    /** The open screen, or null in the game (26.2 and newer through {@code Minecraft.gui}). */
+    public static Screen open() {
+        return Minecraft.getInstance().gui.screen();
+    }
+
     /** Shows a screen (26.2 and newer through {@code Minecraft.gui}, older through {@code Minecraft.setScreen}). */
     public static void show(Screen screen) {
         Minecraft.getInstance().gui.setScreen(screen);
