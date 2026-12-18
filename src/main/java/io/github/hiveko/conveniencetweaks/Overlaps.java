@@ -17,6 +17,8 @@ import net.fabricmc.loader.api.ModContainer;
  *       which bar shows;</li>
  *   <li>key overlay, new item marks and item highlights: two labels, marks or backgrounds drawn on the same slot;</li>
  *   <li>search in statistics: two search boxes on the same screen;</li>
+ *   <li>backup before upgrade: Cherished Worlds asks the same question with a setting of its own (all worlds,
+ *       favourites or none), which this tweak would override;</li>
  *   <li>silent screenshots: Essential has its own screenshot sound, preview and message settings;</li>
  *   <li>flying speed on the wheel: two mods setting the flying speed (Axiom also on the wheel) undo or multiply
  *       each other's speed.</li>
@@ -35,6 +37,7 @@ public final class Overlaps {
     public static final String KEYS = "key_overlay";
     public static final String NEW_ITEMS = "new_item_marks";
     public static final String HIGHLIGHTS = "item_highlights";
+    public static final String BACKUP = "backup_before_upgrade";
     public static final String STATS = "stats_search";
     public static final String SCREENSHOTS = "silent_screenshots";
     public static final String FLY_SPEED = "fly_speed_scroll";
@@ -51,6 +54,10 @@ public final class Overlaps {
             // Highlights, Item Borders, and Highlighter V2, which has the id of the older Highlighter (new item marks)
             // and is told apart by its own class (checked as a file, nothing is loaded)
             HIGHLIGHTS, List.of("highlights", "itemborders", "highlighter@themasterkitty/highlighter/Main.class"),
+            // Cherished Worlds asks before upgrading a world since 15.2.0 (1.21.11 to 26.3; its backupWorldType
+            // setting: all, favourites or none); the 1.21.1 version (10.1.1) doesn't, so its class is checked
+            BACKUP, List.of(
+                    "cherishedworlds@com/illusivesoulworks/cherishedworlds/mixin/core/MixinWorldOpenFlows.class"),
             STATS, List.of("searchstats"),
             // Essential's jar is a container (essential-container) that loads the mod itself (essential); both are
             // checked, as the inner one may not be known yet when mixins are chosen

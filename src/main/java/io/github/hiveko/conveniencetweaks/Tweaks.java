@@ -65,8 +65,8 @@ import net.minecraft.world.inventory.RecipeBookType;
  * Two states are switched with keys and kept in the same file, both off at first: {@code name_tags_hidden} (no
  * name tags at all) and {@code own_name_tag_shown} (your own name tag in third person) ({@link KeyBinds}).
  * The switches are read once and kept in memory, so the checks in the game cost one field read. Double doors, the
- * elytra swap, locator on XP bar, key overlay, new item marks, item highlights, search in statistics, silent
- * screenshots and the flying speed scroll are left off while a mod that clashes with them is installed
+ * elytra swap, locator on XP bar, key overlay, new item marks, item highlights, search in statistics, backup
+ * before upgrade, silent screenshots and the flying speed scroll are left off while a mod that clashes with them is installed
  * ({@link Overlaps}); the other tweaks run whatever else is installed.
  */
 public final class Tweaks {

@@ -31,8 +31,9 @@
   Highlights, Item Borders or Highlighter V2 is installed. (Added on 18 Dec, not in the released files yet.)
 - **Backup before upgrade** (`backup_before_upgrade`, Chat and menus group): a world last played in an older
   Minecraft version gets the game's backup question before it opens (Create Backup and Load / I Know What I'm
-  Doing!), as the game does in snapshots. Without it, such a world opens at once and is upgraded for good. (Added on
-  18 Dec, not in the released files yet.)
+  Doing!), as the game does in snapshots. Without it, such a world opens at once and is upgraded for good. Off while
+  Cherished Worlds 15.2.0 or later is installed, which does the same with its own setting. (Added on 18 Dec, not in
+  the released files yet.)
 - **Unused options are always kept:** the `keep_unused_options` switch is gone; options.txt always keeps the lines of
   mods that are not installed right now.
 

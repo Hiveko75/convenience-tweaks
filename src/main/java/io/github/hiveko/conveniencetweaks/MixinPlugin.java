@@ -9,9 +9,9 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
 /**
  * Leaves a tweak's mixins out when a mod that clashes with it is installed ({@link Overlaps}): double doors, the
- * elytra swap, locator on XP bar, key overlay, new item marks, item highlights, search in statistics, silent
- * screenshots with Essential, and the flying speed scroll with another flying speed mod (Axiom among them). Every
- * other tweak is applied whatever else is installed.
+ * elytra swap, locator on XP bar, key overlay, new item marks, item highlights, search in statistics, backup
+ * before upgrade with Cherished Worlds, silent screenshots with Essential, and the flying speed scroll with another
+ * flying speed mod (Axiom among them). Every other tweak is applied whatever else is installed.
  */
 public class MixinPlugin implements IMixinConfigPlugin {
     @Override
@@ -31,6 +31,7 @@ public class MixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.contains(".mixin.keyoverlay.")) return Overlaps.installed(Overlaps.KEYS) == null;
         if (mixinClassName.contains(".mixin.newitems.")) return Overlaps.installed(Overlaps.NEW_ITEMS) == null;
         if (mixinClassName.contains(".mixin.highlights.")) return Overlaps.installed(Overlaps.HIGHLIGHTS) == null;
+        if (mixinClassName.contains(".mixin.backup.")) return Overlaps.installed(Overlaps.BACKUP) == null;
         if (mixinClassName.contains(".mixin.stats.")) return Overlaps.installed(Overlaps.STATS) == null;
         if (mixinClassName.contains(".mixin.screenshot.")) return Overlaps.installed(Overlaps.SCREENSHOTS) == null;
         if (mixinClassName.contains(".mixin.flyspeed.")) return Overlaps.installed(Overlaps.FLY_SPEED) == null;
