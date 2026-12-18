@@ -1,7 +1,5 @@
 package io.github.hiveko.conveniencetweaks;
 
-import java.math.BigDecimal;
-
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -145,8 +143,12 @@ public final class FlySpeed {
         return Math.max(MIN * UNITS, Math.min(MAX * UNITS, next)) / UNITS;
     }
 
-    /** 2, 0.25, 1.5: no trailing zeros. */
+    /**
+     * Always four digits, so the message above the hotbar keeps its width and does not jump while scrolling: two
+     * decimals below 10x (0.05, 0.95, 2.50, 9.50), one from 10x up (10.0, 20.0). In the game's font every digit is
+     * equally wide, and the point is the same width wherever it stands.
+     */
     private static String format(double speed) {
-        return BigDecimal.valueOf(speed).stripTrailingZeros().toPlainString();
+        return String.format(java.util.Locale.ROOT, speed < 10 - 1e-6 ? "%.2f" : "%.1f", speed);
     }
 }
