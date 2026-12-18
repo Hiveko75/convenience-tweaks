@@ -5,6 +5,9 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "backup.UpgradeBackupMixin",
+    "worldfilter.WorldListAccessor",
+    "worldfilter.WorldListFilterMixin",
+    "worldfilter.WorldFilterScreenMixin",
     "chat.ChatHistoryMixin",
     "chat.CommandHistoryMixin",
     "clienttweaks.AxeItemAccessor",

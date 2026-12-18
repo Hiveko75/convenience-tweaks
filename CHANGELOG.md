@@ -34,6 +34,11 @@
   Doing!), as the game does in snapshots. Without it, such a world opens at once and is upgraded for good. Off while
   Cherished Worlds 15.2.0 or later is installed, which does the same with its own setting. (Added on 18 Dec, not in
   the released files yet.)
+- **World version filter** (`world_version_filter`, Chat and menus group): a button next to the search box of the
+  world list ("Version: 26.4") opens a list of All and every Minecraft version the worlds were last played in. Only
+  the worlds of the chosen version are listed. Each time the world list opens, the running version is chosen, so a
+  world from another version is harder to open and upgrade by mistake. (Added on 18 Dec, not in the released files
+  yet.)
 - **Unused options are always kept:** the `keep_unused_options` switch is gone; options.txt always keeps the lines of
   mods that are not installed right now.
 
