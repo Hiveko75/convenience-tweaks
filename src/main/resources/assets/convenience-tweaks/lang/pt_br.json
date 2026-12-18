@@ -53,6 +53,8 @@
   "convenience-tweaks.option.fly_speed_scroll.tooltip": "No modo criativo, enquanto voa, segure a tecla \"Velocidade de voo\" (no início Alt esquerdo; Controles, Convenience Tweaks) e role para voar mais rápido ou mais devagar, de 0,05x a 20x a velocidade normal. A velocidade aparece acima da barra rápida. A velocidade escolhida vale só do seu lado e é esquecida ao sair do mundo. No modo um jogador, uma velocidade diferente que outro mod como o Axiom salvou no mundo volta ao normal quando o mundo abre. Em servidores a rolagem começa da velocidade real e nunca acelera duas vezes. Servidores puxam você de volta acima de uns 10 blocos por tick.",
   "convenience-tweaks.option.commands_in_hardcore": "Comandos no Intenso",
   "convenience-tweaks.option.commands_in_hardcore.tooltip": "Num mundo Intenso dá para ativar \"Permitir comandos\" na tela Opções do mundo (menu de pausa); desde o Minecraft 26.2 o jogo desativa isso ali. As regras do jogo, os modos de jogo e a dificuldade continuam bloqueados. O mundo continua Intenso, com uma vida só, mas comandos como /gamemode funcionam.",
+  "convenience-tweaks.option.backup_before_upgrade": "Cópia ao atualizar",
+  "convenience-tweaks.option.backup_before_upgrade.tooltip": "Antes de abrir um mundo jogado pela última vez numa versão mais antiga do Minecraft, o jogo pergunta primeiro e oferece uma cópia: Criar cópia e carregar, ou Sei o que estou fazendo! para abrir sem ela. Sem isso, esse mundo abre na hora e é atualizado para sempre.",
   "convenience-tweaks.unavailable.other_mod": "Desligado: %s está instalado e faz o mesmo.",
   "convenience-tweaks.unavailable.not_needed": "Esta versão do Minecraft não bloqueia isso.",
   "convenience-tweaks.unavailable.version": "Indisponível nesta versão do Minecraft.",

@@ -4,6 +4,7 @@
   "plugin": "io.github.hiveko.conveniencetweaks.MixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "backup.UpgradeBackupMixin",
     "chat.ChatHistoryMixin",
     "chat.CommandHistoryMixin",
     "clienttweaks.AxeItemAccessor",

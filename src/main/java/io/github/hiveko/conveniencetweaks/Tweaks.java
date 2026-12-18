@@ -54,6 +54,8 @@ import net.minecraft.world.inventory.RecipeBookType;
  *       ({@link EnchantmentOrder});</li>
  *   <li>{@code fly_speed_scroll}: in creative mode, holding a key (Left Alt at first) while flying and scrolling
  *       changes the flying speed, counted from the game's normal speed ({@link FlySpeed});</li>
+ *   <li>{@code backup_before_upgrade}: a world last played in an older Minecraft version gets the game's backup
+ *       question before it opens ({@code mixin.backup});</li>
  *   <li>{@code commands_in_hardcore}: "Allow Commands" can be switched on in a hardcore world on the World Options
  *       screen (and, in 26.2, the Open to LAN screen), which 26.2 to 26.4 grey out ({@code mixin.hardcore}; 26.1.2 and
  *       older don't lock it).</li>
@@ -92,6 +94,7 @@ public final class Tweaks {
     public static final String ENCHANTMENT_ORDER = "enchantment_order";
     public static final String FLY_SPEED_SCROLL = "fly_speed_scroll";
     public static final String COMMANDS_IN_HARDCORE = "commands_in_hardcore";
+    public static final String BACKUP_BEFORE_UPGRADE = "backup_before_upgrade";
     /** The settings screen's single button for {@code no_hotbar_wrap} and {@code hotbar_axiom_slot}; not in the file. */
     public static final String HOTBAR_SCROLL = "hotbar_scroll";
     /** The values of {@code hotbar_scroll}, in the order the settings button cycles through them. */
@@ -138,6 +141,7 @@ public final class Tweaks {
     private static volatile boolean enchantmentOrder;
     private static volatile boolean flySpeedScroll;
     private static volatile boolean commandsInHardcore;
+    private static volatile boolean backupBeforeUpgrade;
     private static volatile boolean nameTagsHidden;
     private static volatile boolean ownNameTagShown;
     private static volatile boolean loaded;
@@ -327,6 +331,11 @@ public final class Tweaks {
         return commandsInHardcore;
     }
 
+    public static boolean backupBeforeUpgrade() {
+        ensureLoaded();
+        return backupBeforeUpgrade;
+    }
+
     public static boolean nameTagsHidden() {
         ensureLoaded();
         return nameTagsHidden;
@@ -363,6 +372,7 @@ public final class Tweaks {
             case ENCHANTMENT_ORDER -> enchantmentOrder();
             case FLY_SPEED_SCROLL -> flySpeedScroll();
             case COMMANDS_IN_HARDCORE -> commandsInHardcore();
+            case BACKUP_BEFORE_UPGRADE -> backupBeforeUpgrade();
             case NAME_TAGS_HIDDEN -> nameTagsHidden();
             case OWN_NAME_TAG_SHOWN -> ownNameTagShown();
             default -> false;
@@ -403,7 +413,7 @@ public final class Tweaks {
             HOTBAR_AXIOM_SLOT, NO_EXPERIMENTAL_WARNINGS, ELYTRA_SWAP, CLEAN_NAME_TAGS, KEY_OVERLAY, LOCATOR_ON_XP_BAR, SILENT_SCREENSHOTS,
             STATS_SEARCH, LONGER_CHAT_HISTORY, LONGER_COMMAND_HISTORY, NEW_ITEM_MARKS, ITEM_HIGHLIGHTS,
             ENCHANTMENT_ORDER,
-            FLY_SPEED_SCROLL, COMMANDS_IN_HARDCORE);
+            FLY_SPEED_SCROLL, COMMANDS_IN_HARDCORE, BACKUP_BEFORE_UPGRADE);
 
     /** The key-switched states, written after the switches. */
     public static final java.util.List<String> STATES = java.util.List.of(NAME_TAGS_HIDDEN, OWN_NAME_TAG_SHOWN);
@@ -433,6 +443,7 @@ public final class Tweaks {
         enchantmentOrder = read(ENCHANTMENT_ORDER);
         flySpeedScroll = read(FLY_SPEED_SCROLL);
         commandsInHardcore = read(COMMANDS_IN_HARDCORE);
+        backupBeforeUpgrade = read(BACKUP_BEFORE_UPGRADE);
         nameTagsHidden = readState(NAME_TAGS_HIDDEN);
         ownNameTagShown = readState(OWN_NAME_TAG_SHOWN);
         loaded = true;

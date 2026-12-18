@@ -53,6 +53,8 @@
   "convenience-tweaks.option.fly_speed_scroll.tooltip": "在創造模式下飛行時，按住「飛行速度」鍵（預設為左Alt；按鍵設定 → Convenience Tweaks）並滾動滾輪，可以飛得更快或更慢，範圍為正常速度的0.05倍到20倍。速度會顯示在快捷欄上方。選擇的速度只在你自己這一側有效，離開世界後即被遺忘。在單人遊戲中，Axiom等其他模組儲存在世界中的不同速度會在開啟世界時恢復為正常。在伺服器上，滾動從實際速度開始，不會加速兩次。在伺服器上每刻移動超過約10格時會被拉回。",
   "convenience-tweaks.option.commands_in_hardcore": "極限模式下的指令",
   "convenience-tweaks.option.commands_in_hardcore.tooltip": "在極限世界中也可以開啟世界選項畫面（遊戲選單）中的「允許指令」；從Minecraft 26.2起，遊戲會將其變灰。遊戲規則、遊戲模式和難度仍然鎖定。世界仍是只有一條命的極限模式，但/gamemode等指令可以使用。",
+  "convenience-tweaks.option.backup_before_upgrade": "升級前備份",
+  "convenience-tweaks.option.backup_before_upgrade.tooltip": "開啟上次在舊版 Minecraft 中遊玩的世界之前，遊戲會先詢問並建議備份：「建立備份後載入」，或選擇「我知道我在做什麼！」不備份直接開啟。沒有此選項時，這樣的世界會立即開啟並被永久升級。",
   "convenience-tweaks.unavailable.other_mod": "已關閉：已安裝%s，它有相同的功能。",
   "convenience-tweaks.unavailable.not_needed": "此Minecraft版本不會鎖定它。",
   "convenience-tweaks.unavailable.version": "此Minecraft版本不可用。",

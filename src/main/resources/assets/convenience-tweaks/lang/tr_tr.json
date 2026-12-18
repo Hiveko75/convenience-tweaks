@@ -53,6 +53,8 @@
   "convenience-tweaks.option.fly_speed_scroll.tooltip": "Yaratıcı modda uçarken \"Uçuş hızı\" tuşunu (başta sol Alt; Kontroller, Convenience Tweaks) basılı tutup tekerleği çevirirsen normal hızın 0,05 katından 20 katına kadar daha hızlı ya da daha yavaş uçarsın. Hız, araç çubuğunun üstünde görünür. Seçtiğin hız yalnızca senin tarafında geçerlidir ve dünyadan çıkınca unutulur. Tek oyunculuda, Axiom gibi başka bir modun dünyaya kaydettiği farklı hız, dünya açılırken normale döner. Sunucularda kaydırma gerçek hızdan başlar ve asla iki kez hızlandırmaz. Sunucular, bir tikte yaklaşık 10 bloktan fazla hareket edersen seni geri çeker.",
   "convenience-tweaks.option.commands_in_hardcore": "Zorlayıcıda komutlar",
   "convenience-tweaks.option.commands_in_hardcore.tooltip": "Zorlayıcı bir dünyada Dünya Seçenekleri ekranında (duraklatma menüsü) \"Komutlara İzin Ver\" açılabilir; Minecraft 26.2'den beri oyun orada bunu soluklaştırır. Oyun kuralları, oyun modları ve zorluk kilitli kalır. Dünya tek canlı Zorlayıcı olarak kalır, ama /gamemode gibi komutlar çalışır.",
+  "convenience-tweaks.option.backup_before_upgrade": "Güncellemede yedek",
+  "convenience-tweaks.option.backup_before_upgrade.tooltip": "En son eski bir Minecraft sürümünde oynanan bir dünya açılmadan önce oyun önce sorar ve yedek önerir: Yedek Oluştur ve Yükle ya da yedeksiz açmak için Ne Yaptığımı Biliyorum!. Bu olmadan böyle bir dünya hemen açılır ve kalıcı olarak güncellenir.",
   "convenience-tweaks.unavailable.other_mod": "Kapalı: %s yüklü ve aynı işi yapıyor.",
   "convenience-tweaks.unavailable.not_needed": "Bu Minecraft sürümü bunu kilitlemiyor.",
   "convenience-tweaks.unavailable.version": "Bu Minecraft sürümünde yok.",

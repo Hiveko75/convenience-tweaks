@@ -90,4 +90,14 @@ public final class GameCompat {
             net.minecraft.world.item.ItemStack stack) {
         return stack.getItemHolder();
     }
+
+    /** The data version a world was last saved with (backup before upgrade). */
+    public static int levelDataVersion(net.minecraft.world.level.storage.LevelSummary summary) {
+        return summary.levelVersion().minecraftVersion().version();
+    }
+
+    /** This game's data version (backup before upgrade). */
+    public static int currentDataVersion() {
+        return net.minecraft.SharedConstants.getCurrentVersion().dataVersion().version();
+    }
 }
