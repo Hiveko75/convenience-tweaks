@@ -22,6 +22,13 @@
   screen can be switched on in a hardcore world again, as with Open to LAN before 26.2 (26.2 to 26.4; on 26.2 also on
   the Open to LAN screen). Game rules, game modes and the difficulty stay locked. (Added on 18 Dec, not in the
   released files yet.)
+- **Item highlights** (`item_highlights`, Hotbar and inventory group): chosen items get a soft coloured background
+  with a rim in their slot, in every inventory screen (also in creative mode) and on the hotbar. The rules are in
+  config/convenience-tweaks-highlights.json (fields as in the Highlights mod, so its rules can be copied; changes
+  show within a second). Defaults: totems, maces and their Wind Burst and Density, golden apples, diamonds, elytra,
+  rockets, ender pearls, shulker boxes in their dye colour, potions in their own colour, and enchanted items. The new
+  item frame takes the highlight colour. Off while Highlights, Item Borders or Highlighter V2 is installed. (Added on
+  18 Dec, not in the released files yet.)
 - **Unused options are always kept:** the `keep_unused_options` switch is gone; options.txt always keeps the lines of
   mods that are not installed right now.
 

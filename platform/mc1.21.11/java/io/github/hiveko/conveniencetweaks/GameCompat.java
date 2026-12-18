@@ -84,4 +84,10 @@ public final class GameCompat {
     public static int selectedSlot(net.minecraft.world.entity.player.Inventory inventory) {
         return inventory.getSelectedSlot();
     }
+
+    /** The item's registry entry, for its id and tags (item highlights). */
+    public static net.minecraft.core.Holder<net.minecraft.world.item.Item> itemHolder(
+            net.minecraft.world.item.ItemStack stack) {
+        return stack.getItemHolder();
+    }
 }

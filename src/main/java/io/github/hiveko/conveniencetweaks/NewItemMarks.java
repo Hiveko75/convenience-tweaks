@@ -165,15 +165,21 @@ public final class NewItemMarks {
         if (i >= 0 && i < SLOTS) unmark(i);
     }
 
+    /** The marked item of a hotbar slot (0 to 8), or null (the frame's colour on the hotbar). */
+    public static ItemStack markedItem(int hotbarSlot) {
+        return hotbarSlot >= 0 && hotbarSlot < 9 ? MARKS[hotbarSlot] : null;
+    }
+
     /**
      * Draws the mark for an item drawn at (0, 0): a one-pixel frame just around the item's 16 by 16 square, pulsing
-     * between alpha 0.2 and 0.6 and back every two seconds. The caller moves the drawing to the item's top left
-     * corner.
+     * between alpha 0.2 and 0.6 and back every two seconds. The frame takes the item's highlight colour
+     * ({@link ItemHighlights}), gold when it has none. The caller moves the drawing to the item's top left corner.
      */
-    public static void drawMark(Fill fill) {
+    public static void drawMark(Fill fill, ItemStack item) {
         float t = Math.abs((System.nanoTime() / 1_000_000L % 2000L) / 1000F - 1F);
         float pulse = (float) ((1 - Math.cos(Math.PI * t)) / 2);
-        int colour = Math.round(255 * (0.2F + 0.4F * pulse)) << 24 | FRAME;
+        int highlight = ItemHighlights.colourOf(item);
+        int colour = Math.round(255 * (0.2F + 0.4F * pulse)) << 24 | (highlight >= 0 ? highlight : FRAME);
         fill.fill(-1, -1, 17, 0, colour);
         fill.fill(-1, 16, 17, 17, colour);
         fill.fill(-1, 0, 0, 16, colour);

@@ -26,7 +26,7 @@ public abstract class NewItemSlotWidgetMixin {
         if (!NewItemMarks.isMarked(((SlotWidget) (Object) this).slot())) return;
         graphics.pose().pushMatrix();
         graphics.pose().translate(x, y);
-        NewItemMarks.drawMark(graphics::fill);
+        NewItemMarks.drawMark(graphics::fill, stack);
         graphics.pose().popMatrix();
     }
 }

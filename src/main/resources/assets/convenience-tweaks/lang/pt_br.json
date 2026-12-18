@@ -45,6 +45,8 @@
   "convenience-tweaks.option.longer_command_history.tooltip": "Até 500 dos seus comandos ficam salvos em command_history.txt em vez de 50, então a seta para cima os encontra também depois de reiniciar. Comandos de login de servidores com senha (/login, /register e parecidos) nunca são salvos, e os que já estão no arquivo são removidos.",
   "convenience-tweaks.option.new_item_marks": "Marcar itens novos",
   "convenience-tweaks.option.new_item_marks.tooltip": "Ao pegar um item, uma moldura dourada fina pulsa em volta dele no espaço do inventário onde ele foi parar, inclusive na barra rápida. A moldura acompanha o item quando ele é movido ou organizado, e some quando você clica no espaço ou o seleciona na barra rápida. Não aparece no modo criativo.",
+  "convenience-tweaks.option.item_highlights": "Destacar itens",
+  "convenience-tweaks.option.item_highlights.tooltip": "Os itens escolhidos ganham um fundo colorido no seu espaço, nas telas de inventário (também no modo criativo) e na barra rápida. A moldura de itens novos fica da mesma cor. Quais itens e quais cores: config/convenience-tweaks-highlights.json; as mudanças aparecem na hora.",
   "convenience-tweaks.option.enchantment_order": "Ordenar encantamentos",
   "convenience-tweaks.option.enchantment_order.tooltip": "Os encantamentos de itens e livros encantados aparecem do nível máximo possível para baixo e, no mesmo nível, em ordem alfabética no idioma do seu jogo. Quem ordena é o seu jogo, então funciona também em servidores. Desativado, a ordem vem do mundo ou do servidor (a do jogo ou a de um pacote de dados).",
   "convenience-tweaks.option.fly_speed_scroll": "Velocidade de voo",

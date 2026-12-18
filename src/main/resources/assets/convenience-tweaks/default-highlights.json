@@ -1,0 +1,106 @@
+{
+  "_help": [
+    "Item highlights of Convenience Tweaks. Saved changes show in the game within a second.",
+    "style: FILL_AND_BORDER (background plus a rim twice as strong), FILL, or BORDER (rim only).",
+    "Rules are checked from the top; the first one that matches an item decides its colour.",
+    "type: ITEM_ID, HAS_TAG, HAS_SPECIFIC_ENCHANTMENT, HAS_ENCHANTMENT (any, also on books), RARITY, ALWAYS.",
+    "value: one or more ids, tags, enchantments or rarities (common, uncommon, rare, epic), separated by commas.",
+    "color: #RRGGBB, a number as in the Highlights mod, or item (a potion's colour, a shulker box's dye colour).",
+    "opacity: 0 to 100. min_level: lowest enchantment level (HAS_SPECIFIC_ENCHANTMENT). enabled: false skips a rule.",
+    "renderInHotbar: false leaves the rule out on the hotbar. Delete this file to get the default rules back."
+  ],
+  "enabled": true,
+  "style": "FILL_AND_BORDER",
+  "rules": [
+    {
+      "name": "Totem of Undying",
+      "color": "#FF0000",
+      "opacity": 30,
+      "type": "ITEM_ID",
+      "value": "minecraft:totem_of_undying"
+    },
+    {
+      "name": "Wind Burst",
+      "color": "#AA00AA",
+      "opacity": 30,
+      "type": "HAS_SPECIFIC_ENCHANTMENT",
+      "value": "minecraft:wind_burst"
+    },
+    {
+      "name": "Density",
+      "color": "#AA00AA",
+      "opacity": 30,
+      "type": "HAS_SPECIFIC_ENCHANTMENT",
+      "value": "minecraft:density"
+    },
+    {
+      "name": "Mace",
+      "color": "#00FFFF",
+      "opacity": 30,
+      "type": "ITEM_ID",
+      "value": "minecraft:mace"
+    },
+    {
+      "name": "Enchanted Golden Apple",
+      "color": "#FF55FF",
+      "opacity": 30,
+      "type": "ITEM_ID",
+      "value": "minecraft:enchanted_golden_apple"
+    },
+    {
+      "name": "Golden Apple",
+      "color": "#FFAA00",
+      "opacity": 30,
+      "type": "ITEM_ID",
+      "value": "minecraft:golden_apple"
+    },
+    {
+      "name": "Diamonds",
+      "color": "#00FFFF",
+      "opacity": 30,
+      "type": "ITEM_ID",
+      "value": "minecraft:diamond"
+    },
+    {
+      "name": "Elytra",
+      "color": "#DBDBDB",
+      "opacity": 30,
+      "type": "ITEM_ID",
+      "value": "minecraft:elytra"
+    },
+    {
+      "name": "Firework Rockets",
+      "color": "#F26939",
+      "opacity": 30,
+      "type": "ITEM_ID",
+      "value": "minecraft:firework_rocket"
+    },
+    {
+      "name": "Ender Pearls",
+      "color": "#13A889",
+      "opacity": 30,
+      "type": "ITEM_ID",
+      "value": "minecraft:ender_pearl"
+    },
+    {
+      "name": "Shulker Boxes",
+      "color": "item",
+      "opacity": 35,
+      "type": "ITEM_ID",
+      "value": "minecraft:shulker_box, minecraft:white_shulker_box, minecraft:orange_shulker_box, minecraft:magenta_shulker_box, minecraft:light_blue_shulker_box, minecraft:yellow_shulker_box, minecraft:lime_shulker_box, minecraft:pink_shulker_box, minecraft:gray_shulker_box, minecraft:light_gray_shulker_box, minecraft:cyan_shulker_box, minecraft:purple_shulker_box, minecraft:blue_shulker_box, minecraft:brown_shulker_box, minecraft:green_shulker_box, minecraft:red_shulker_box, minecraft:black_shulker_box"
+    },
+    {
+      "name": "Potions",
+      "color": "item",
+      "opacity": 30,
+      "type": "ITEM_ID",
+      "value": "minecraft:potion, minecraft:splash_potion, minecraft:lingering_potion"
+    },
+    {
+      "name": "Enchanted Items",
+      "color": "#AA00AA",
+      "opacity": 20,
+      "type": "HAS_ENCHANTMENT"
+    }
+  ]
+}

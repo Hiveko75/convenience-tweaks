@@ -45,6 +45,8 @@
   "convenience-tweaks.option.longer_command_history.tooltip": "Až 500 tvých příkazů zůstává v souboru command_history.txt místo 50, takže je šipka nahoru najde i po restartu. Přihlašovací příkazy serverů s heslem (/login, /register a podobné) se nikdy neukládají a ty, které už v souboru jsou, se odstraní.",
   "convenience-tweaks.option.new_item_marks": "Označit nové předměty",
   "convenience-tweaks.option.new_item_marks.tooltip": "Když sebereš předmět, v poli inventáře, kam se dostal, ho obklopí tenký pulzující zlatý rámeček, i na liště. Rámeček předmět následuje, když ho přesuneš nebo seřadíš, a zmizí, když na pole klikneš nebo ho vybereš na liště. Ne v tvořivé hře.",
+  "convenience-tweaks.option.item_highlights": "Zvýraznit předměty",
+  "convenience-tweaks.option.item_highlights.tooltip": "Vybrané předměty dostanou ve svém poli barevné pozadí, na obrazovkách inventáře (i v tvořivé hře) a na liště. Rámeček nových předmětů má stejnou barvu. Které předměty a jakou barvou: config/convenience-tweaks-highlights.json; změny se projeví hned.",
   "convenience-tweaks.option.enchantment_order": "Řadit očarování",
   "convenience-tweaks.option.enchantment_order.tooltip": "Očarování na předmětech a očarovaných knihách se řadí od nejvyšší možné úrovně dolů a v rámci stejné úrovně abecedně podle jazyka tvé hry. Řadí je tvoje hra, takže to funguje i na serverech. Když je to vypnuté, pořadí určuje svět nebo server (vlastní pořadí hry nebo datového balíčku).",
   "convenience-tweaks.option.fly_speed_scroll": "Rychlost letu kolečkem",

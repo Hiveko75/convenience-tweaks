@@ -45,6 +45,8 @@
   "convenience-tweaks.option.longer_command_history.tooltip": "command_history.txt最多儲存500條指令而不是50條，重新啟動後上方向鍵也能找到它們。帶密碼的伺服器登入指令（/login、/register等）不會被儲存，檔案中已有的也會被刪除。",
   "convenience-tweaks.option.new_item_marks": "標記新物品",
   "convenience-tweaks.option.new_item_marks.tooltip": "撿起物品後，物品欄中它所在的格子裡會有一圈細細的金色邊框在它周圍閃爍，快捷欄中也會顯示。移動或整理物品時邊框會跟著物品走，點擊該格子或在快捷欄中選取它後邊框消失。創造模式下不顯示。",
+  "convenience-tweaks.option.item_highlights": "物品醒目標示",
+  "convenience-tweaks.option.item_highlights.tooltip": "選定的物品會在其格子裡顯示彩色背景，物品欄畫面（包括創造模式）和快捷欄中都會顯示。新物品邊框也會變成相同顏色。哪些物品、什麼顏色由 config/convenience-tweaks-highlights.json 決定，修改後立即生效。",
   "convenience-tweaks.option.enchantment_order": "附魔排序",
   "convenience-tweaks.option.enchantment_order.tooltip": "物品和附魔書上的附魔依可達到的最高等級由高到低排列，同一等級內依遊戲語言的名稱排序。排序由你自己的遊戲完成，因此在伺服器上也有效。關閉時，順序由世界或伺服器決定（遊戲本身的順序或資料包的順序）。",
   "convenience-tweaks.option.fly_speed_scroll": "滾輪調整飛行速度",

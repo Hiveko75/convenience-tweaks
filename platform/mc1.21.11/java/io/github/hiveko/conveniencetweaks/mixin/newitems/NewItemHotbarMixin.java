@@ -24,7 +24,7 @@ public abstract class NewItemHotbarMixin {
             int x = (graphics.guiWidth() - 182) / 2 + 3 + slot * 20, y = graphics.guiHeight() - 19;
             graphics.pose().pushMatrix();
             graphics.pose().translate(x, y);
-            NewItemMarks.drawMark(graphics::fill);
+            NewItemMarks.drawMark(graphics::fill, NewItemMarks.markedItem(slot));
             graphics.pose().popMatrix();
         }
     }

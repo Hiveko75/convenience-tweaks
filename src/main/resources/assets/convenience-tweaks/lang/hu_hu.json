@@ -45,6 +45,8 @@
   "convenience-tweaks.option.longer_command_history.tooltip": "Legfeljebb 500 parancsodat őrzi meg a command_history.txt fájlban 50 helyett, így a felfelé nyíl újraindítás után is megtalálja őket. A szerverek jelszavas belépési parancsait (/login, /register és hasonlók) soha nem menti, a fájlban már meglévőket pedig törli.",
   "convenience-tweaks.option.new_item_marks": "Új tárgyak megjelölése",
   "convenience-tweaks.option.new_item_marks.tooltip": "Ha felveszel egy tárgyat, egy vékony, lüktető arany keret veszi körül a felszerelésben azon a helyen, ahová került, az eszköztárban is. A keret követi a tárgyat, ha áthelyezed vagy rendezed, és eltűnik, ha a helyére kattintasz vagy kiválasztod az eszköztárban. Kreatív módban nem jelenik meg.",
+  "convenience-tweaks.option.item_highlights": "Tárgyak kiemelése",
+  "convenience-tweaks.option.item_highlights.tooltip": "A kiválasztott tárgyak színes hátteret kapnak a helyükön, a felszerelés képernyőin (kreatív módban is) és az eszköztárban. Az új tárgyak kerete is ezt a színt veszi fel. Hogy mely tárgyak és milyen színnel: config/convenience-tweaks-highlights.json; a módosítások azonnal látszanak.",
   "convenience-tweaks.option.enchantment_order": "Varázslatok rendezése",
   "convenience-tweaks.option.enchantment_order.tooltip": "A tárgyak és a varázskönyvek varázslatai a maximális szinttől lefelé jelennek meg, azonos szinten név szerint, a játék nyelvének ábécérendjében. A rendezést a saját játékod végzi, ezért szervereken is működik. Kikapcsolva a világ vagy a szerver adja a sorrendet (a játék sajátját vagy egy adatcsomagét).",
   "convenience-tweaks.option.fly_speed_scroll": "Repülési sebesség",

@@ -45,6 +45,8 @@
   "convenience-tweaks.option.longer_command_history.tooltip": "Do 500 twoich poleceń zostaje w pliku command_history.txt zamiast 50, więc strzałka w górę znajdzie je także po ponownym uruchomieniu. Polecenia logowania na serwerach z hasłem (/login, /register i podobne) nigdy nie są zapisywane, a te już zapisane w pliku są usuwane.",
   "convenience-tweaks.option.new_item_marks": "Oznacz nowe przedmioty",
   "convenience-tweaks.option.new_item_marks.tooltip": "Gdy podniesiesz przedmiot, wokół niego w polu ekwipunku, do którego trafił, pulsuje cienka złota ramka, także na pasku szybkiego wyboru. Ramka podąża za przedmiotem, gdy zostanie przeniesiony lub posortowany, i znika, gdy klikniesz pole albo wybierzesz je na pasku szybkiego wyboru. Nie w trybie kreatywnym.",
+  "convenience-tweaks.option.item_highlights": "Wyróżniaj przedmioty",
+  "convenience-tweaks.option.item_highlights.tooltip": "Wybrane przedmioty dostają kolorowe tło w swoim polu, na ekranach ekwipunku (także w trybie kreatywnym) i na pasku szybkiego wyboru. Ramka nowych przedmiotów ma ten sam kolor. Które przedmioty i jakie kolory: config/convenience-tweaks-highlights.json; zmiany widać od razu.",
   "convenience-tweaks.option.enchantment_order": "Sortuj zaklęcia",
   "convenience-tweaks.option.enchantment_order.tooltip": "Zaklęcia na przedmiotach i zaklętych książkach są wypisane od najwyższego możliwego poziomu w dół, a na tym samym poziomie alfabetycznie w języku twojej gry. Sortuje je twoja gra, więc działa to także na serwerach. Po wyłączeniu kolejność ustala świat lub serwer (własna kolejność gry albo paczki danych).",
   "convenience-tweaks.option.fly_speed_scroll": "Prędkość lotu kółkiem",

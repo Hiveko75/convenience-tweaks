@@ -43,6 +43,7 @@ Chinese (simplified and traditional), with the game's own words for its things i
 | `longer_chat_history` | The chat keeps the last 1,000 lines instead of 100 (the game counts the wrapped lines, so a few long server messages can push older chat out quickly), and the up arrow reaches back to your last 1,000 sent messages instead of 100. The chat stays in memory only and is emptied when you leave a world or server, as in the game. |
 | `longer_command_history` | The game saves your last 50 commands (lines starting with `/`) to `command_history.txt` in the game folder, so the up arrow finds them after a restart. With this switch it keeps up to 500. Login commands of offline-mode servers, which carry a password in plain text, are never saved: `/login`, `/l`, `/log`, `/register`, `/reg`, `/changepassword`, `/changepass`, `/unregister`, `/unreg`, also with a namespace (`/authme:login`) and in any letter case. Ones already in the file are left out when the game loads it, and the next saved command writes the file without them. Off: 50 commands, login commands saved as in the game. |
 | `new_item_marks` | When you pick up an item, a thin gold frame around the item marks the inventory slot it went into, in inventory screens (chests and the like included) and on the hotbar. The frame pulses between faint and about half strength every two seconds. Clicking the slot (left or right button) or selecting it on the hotbar clears it. The mark belongs to the item as well as to the slot: when the item is moved or sorted (by hand or by ClientSort), the frame follows it to the slot it is now in, and while the item is on the cursor the frame waits for it. Highlighter, which marks only a slot number, marks whatever item lands in that slot after sorting. Which slot gets the frame: when the server says you picked something up, the count of that item in each slot is noted, and the slots where it grows in the next ticks get the frame, so it works on servers too. Not shown in creative mode. The marks last until you leave the world or server. |
+| `item_highlights` | Chosen items get a coloured background in their slot, in every inventory screen (chests, the creative inventory and the like) and on the hotbar and offhand slot. The background is drawn before the item, so the item stays on top; style: a soft background with a one-pixel rim twice as strong. The new item frame takes the same colour. The rules are in `config/convenience-tweaks-highlights.json`, written with the default rules the first time; the game checks the file once a second and uses a saved change at once. Default rules, checked from the top: Totem of Undying (red), Wind Burst and Density (purple, before the mace rule so an enchanted mace shows them), Mace (cyan), Enchanted Golden Apple (pink), Golden Apple (orange), Diamond (cyan), Elytra (light grey), Firework Rocket (orange), Ender Pearl (teal), shulker boxes in their dye colour, potions in their own colour, and any other enchanted item or enchanted book (faint purple). See [Highlight rules](#highlight-rules). |
 | `enchantment_order` | The enchantments of an item or enchanted book are listed in its tooltip from the highest level they can have down (5, 4, 3 and so on), and by name within the same level, alphabetically in the game's language. Icons and colours that resource packs such as Blob's Ench Icons put in front of the names don't count in the alphabetical order. In English this is the order of the Better Enchantment Order data pack. The game normally takes the order from the `minecraft:tooltip_order` tag of the world's or server's data; this tweak gives it its own sorted list of every enchantment the world knows instead, so it works on servers too, also for a server's own enchantments. The game's code still writes the lines. Off: the order of the world or server (the game's own, or a data pack's). |
 | `fly_speed_scroll` | In creative mode, while flying, hold the "Flying speed" key (Left Alt at first) and scroll the mouse wheel to fly faster or slower, from 0.05x to 20x the game's normal flying speed, in steps of 0.05 below 1x and 0.5 from 1x up. The speed shows above the hotbar, always with four digits (0.95x, 2.50x, 10.0x) so the text keeps its width while you scroll, and the scroll doesn't change the hotbar slot. The speed always counts from the game's normal speed, never from the speed you have now: Axiom saves its flying speed in the world (the server keeps it with the player), so such a world starts fast without Axiom too, and a mod that multiplies the current speed speeds it up twice. Here the first scroll starts from the real speed (shown as, say, 3x) and each step sets the speed itself. In a singleplayer world, a different speed saved with your player (left over from Axiom, say) is set back to normal once when the world opens, on the game's built-in server, so it is saved that way; vanilla itself never sets a player's flying speed on the server side. The speed you choose is set on your side only and never saved in the world; it is set again every tick while you play (the server resets it when the game mode changes) and forgotten when you leave the world. Switching the tweak off puts back the speed from before the first scroll. Spectator mode keeps the game's own scroll for its speed. A plain server pulls you back when you move more than about 10 blocks in one tick, roughly 9 times sprint-flying speed (an estimate from the server code, not tested). |
 | `commands_in_hardcore` | In a hardcore world, "Allow Commands" on the World Options screen (pause menu) can be switched on. Minecraft 26.2 to 26.4 grey it out there unless you already have commands; 26.1.2 and older let the Open to LAN screen switch commands on in any world, so the switch is greyed out there ("This Minecraft version doesn't lock it"). On 26.2 the Open to LAN screen has the same lock, which is lifted too; its game mode button for other players stays locked. Only the button's hardcore check is changed: game rules, game modes and the difficulty stay locked, and the world stays hardcore (one life). The server has no hardcore check for commands of its own (read in the 26.3, 26.4 and 26.4.1 code). |
@@ -87,6 +88,8 @@ These are checked by mod id (read from each mod's own files on 16 Dec 2026; a fe
   draws the dots itself, so the dots would be drawn twice or the two mods would pick different bars.
 - Hotbar keys: Key Overlay and Keyboard Layers (its hotbar key overlay); two labels on the same slot.
 - New item marks: Highlighter; two marks on the same slot.
+- Item highlights: Highlights, Item Borders and Highlighter V2 (which uses the same mod id as Highlighter and is
+  told apart by its own files); two backgrounds or borders on the same slot.
 - Statistics search: Search Stats; two search boxes on the same screen.
 - Silent screenshots: Essential, which has its own screenshot sound, preview and message settings.
 - Flying speed on scroll (and its key): Fly Speed Modifier, Creative Fly, Axiom (its own flight speed, also on the
@@ -102,6 +105,26 @@ and Chat Patches, which change the same limits in the same way: the higher limit
 The ideas for the first four come from Client Tweaks by BlayTheNinth, the elytra swap from JJElytraSwap by
 JumperOnJava and the name tag keys from Toggle Nametags by Greek; the code is written here on its own.
 
+## Highlight rules
+
+`config/convenience-tweaks-highlights.json` has `"style"` (`FILL_AND_BORDER`, `FILL` or `BORDER`), `"enabled"` and a
+list of `"rules"`. The fields are those of the Highlights mod, so its rules can be copied over:
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Any text; named in the log when the rule can't be read. |
+| `type` | `ITEM_ID`, `HAS_TAG` (an item tag), `HAS_SPECIFIC_ENCHANTMENT`, `HAS_ENCHANTMENT` (any enchantment, also on enchanted books), `RARITY` or `ALWAYS`. |
+| `value` | One or more item ids, tags, enchantments or rarities (`common`, `uncommon`, `rare`, `epic`), separated by commas or as a JSON list. Without a namespace, `minecraft:` is meant. |
+| `color` | `"#RRGGBB"`, a number as Highlights writes it, or `"item"`: a potion's own colour, a shulker box's dye colour. |
+| `opacity` | 0 to 100 (default 30). With `FILL_AND_BORDER` the rim is twice as strong; with `BORDER` the rim has this opacity. |
+| `min_level` | For `HAS_SPECIFIC_ENCHANTMENT`: the lowest level that counts (default 1). |
+| `priority` | Higher first; equal priorities keep their order in the file. The first rule that matches decides. |
+| `renderInHotbar` | `false` leaves the rule out on the hotbar. |
+| `enabled` | `false` skips the rule. |
+
+A rule that can't be read is skipped and named in the game log; the others still work. Delete the file to get the
+default rules back.
+
 ## Cost in the game
 
 The switches are read once and kept in memory. The checks run only when their action happens: a search, a click in
@@ -111,7 +134,10 @@ one of those particles), flying on the ground (when the game asks whether your o
 and only while you fly in creative), the name tag checks (once per entity that has a name tag, per frame) and the
 keys (once per tick). Hotbar keys draws nine short labels per frame and nothing else (Key Overlay builds each label from the key's
 translated name every frame, with a dozen lower-case copies and two regular expressions per slot). New item marks costs nothing while no slot is marked; with marks,
-36 slot checks per tick and one small frame per marked slot on screen. Locator on XP bar
+36 slot checks per tick and one small frame per marked slot on screen. Item highlights costs nothing while it is
+off; otherwise, for each drawn slot with an item, the rules are checked from the top until one matches (an id or
+enchantment compare each; a tag rule walks the item's tags), and a matching slot gets one or five filled rectangles.
+Once a second the rule file's modification time is read. Locator on XP bar
 draws the locator bar once more per frame, only while it is wanted on the XP or jump bar, with one
 locator bar kept for the whole session. Keep unused options reads `options.txt` back once after each save of the
 game's options. Double doors looks at the block once before and once after each right click on a block, and only does more

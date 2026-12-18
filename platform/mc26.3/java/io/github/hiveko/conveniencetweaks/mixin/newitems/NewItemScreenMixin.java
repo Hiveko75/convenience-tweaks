@@ -36,7 +36,7 @@ public abstract class NewItemScreenMixin {
         if (!NewItemMarks.isMarked(slot)) return;
         graphics.pose().pushMatrix();
         graphics.pose().translate(x, y);
-        NewItemMarks.drawMark(graphics::fill);
+        NewItemMarks.drawMark(graphics::fill, stack);
         graphics.pose().popMatrix();
     }
 

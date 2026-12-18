@@ -15,7 +15,7 @@ import net.fabricmc.loader.api.ModContainer;
  *   <li>elytra swap: two automatic swaps on the same jump or landing click the same slots and undo each other;</li>
  *   <li>locator on XP bar: two mods deciding between the XP bar and the locator bar draw the dots twice or fight over
  *       which bar shows;</li>
- *   <li>key overlay and new item marks: two labels or marks drawn on the same slot;</li>
+ *   <li>key overlay, new item marks and item highlights: two labels, marks or backgrounds drawn on the same slot;</li>
  *   <li>search in statistics: two search boxes on the same screen;</li>
  *   <li>silent screenshots: Essential has its own screenshot sound, preview and message settings;</li>
  *   <li>flying speed on the wheel: two mods setting the flying speed (Axiom also on the wheel) undo or multiply
@@ -34,6 +34,7 @@ public final class Overlaps {
     public static final String XP_BAR = "locator_on_xp_bar";
     public static final String KEYS = "key_overlay";
     public static final String NEW_ITEMS = "new_item_marks";
+    public static final String HIGHLIGHTS = "item_highlights";
     public static final String STATS = "stats_search";
     public static final String SCREENSHOTS = "silent_screenshots";
     public static final String FLY_SPEED = "fly_speed_scroll";
@@ -47,6 +48,9 @@ public final class Overlaps {
                     "locator_compass", "rpglocatorbar", "locatorbar"),
             KEYS, List.of("keyoverlay", "keyboardoverlays"),
             NEW_ITEMS, List.of("highlighter"),
+            // Highlights, Item Borders, and Highlighter V2, which has the id of the older Highlighter (new item marks)
+            // and is told apart by its own class (checked as a file, nothing is loaded)
+            HIGHLIGHTS, List.of("highlights", "itemborders", "highlighter@themasterkitty/highlighter/Main.class"),
             STATS, List.of("searchstats"),
             // Essential's jar is a container (essential-container) that loads the mod itself (essential); both are
             // checked, as the inner one may not be known yet when mixins are chosen
@@ -63,8 +67,15 @@ public final class Overlaps {
         List<String> ids = MODS.get(tweak);
         if (ids == null) return null;
         FabricLoader loader = FabricLoader.getInstance();
-        for (String id : ids) {
-            if (loader.isModLoaded(id)) return id;
+        for (String entry : ids) {
+            // "id@path": the mod counts only when it has that file (two mods with the same id)
+            int at = entry.indexOf('@');
+            String id = at < 0 ? entry : entry.substring(0, at);
+            if (!loader.isModLoaded(id)) continue;
+            if (at >= 0 && loader.getModContainer(id).flatMap(m -> m.findPath(entry.substring(at + 1))).isEmpty()) {
+                continue;
+            }
+            return id;
         }
         return null;
     }

@@ -47,6 +47,8 @@ import net.minecraft.world.inventory.RecipeBookType;
  *   <li>{@code new_item_marks}: an item you pick up gets a pulsing frame in its inventory slot, in inventory screens
  *       and on the hotbar, until you click the slot or select it; the frame follows the item when the inventory is sorted
  *       ({@link NewItemMarks});</li>
+ *   <li>{@code item_highlights}: chosen items get a coloured background in inventory screens and on the hotbar, by
+ *       rules in config/convenience-tweaks-highlights.json ({@link ItemHighlights});</li>
  *   <li>{@code enchantment_order}: the enchantments in item tooltips are listed by their highest possible level,
  *       then by name in the game's language, sorted on the player's side so it works on servers too
  *       ({@link EnchantmentOrder});</li>
@@ -61,10 +63,9 @@ import net.minecraft.world.inventory.RecipeBookType;
  * Two states are switched with keys and kept in the same file, both off at first: {@code name_tags_hidden} (no
  * name tags at all) and {@code own_name_tag_shown} (your own name tag in third person) ({@link KeyBinds}).
  * The switches are read once and kept in memory, so the checks in the game cost one field read. Double doors, the
- * elytra swap, locator on XP bar, key overlay, new item marks, search in statistics, silent screenshots and the flying
- * speed scroll are left
- * off while a mod that clashes with them is installed ({@link Overlaps}); the other tweaks run whatever else is
- * installed.
+ * elytra swap, locator on XP bar, key overlay, new item marks, item highlights, search in statistics, silent
+ * screenshots and the flying speed scroll are left off while a mod that clashes with them is installed
+ * ({@link Overlaps}); the other tweaks run whatever else is installed.
  */
 public final class Tweaks {
     public static final String KEEP_SEARCHES = "keep_searches";
@@ -87,6 +88,7 @@ public final class Tweaks {
     public static final String LONGER_CHAT_HISTORY = "longer_chat_history";
     public static final String LONGER_COMMAND_HISTORY = "longer_command_history";
     public static final String NEW_ITEM_MARKS = "new_item_marks";
+    public static final String ITEM_HIGHLIGHTS = "item_highlights";
     public static final String ENCHANTMENT_ORDER = "enchantment_order";
     public static final String FLY_SPEED_SCROLL = "fly_speed_scroll";
     public static final String COMMANDS_IN_HARDCORE = "commands_in_hardcore";
@@ -132,6 +134,7 @@ public final class Tweaks {
     private static volatile boolean longerChatHistory;
     private static volatile boolean longerCommandHistory;
     private static volatile boolean newItemMarks;
+    private static volatile boolean itemHighlights;
     private static volatile boolean enchantmentOrder;
     private static volatile boolean flySpeedScroll;
     private static volatile boolean commandsInHardcore;
@@ -284,6 +287,11 @@ public final class Tweaks {
         return newItemMarks;
     }
 
+    public static boolean itemHighlights() {
+        ensureLoaded();
+        return itemHighlights;
+    }
+
     public static boolean longerCommandHistory() {
         ensureLoaded();
         return longerCommandHistory;
@@ -351,6 +359,7 @@ public final class Tweaks {
             case LONGER_COMMAND_HISTORY -> longerCommandHistory();
             case HOTBAR_SCROLL -> noHotbarWrap();
             case NEW_ITEM_MARKS -> newItemMarks();
+            case ITEM_HIGHLIGHTS -> itemHighlights();
             case ENCHANTMENT_ORDER -> enchantmentOrder();
             case FLY_SPEED_SCROLL -> flySpeedScroll();
             case COMMANDS_IN_HARDCORE -> commandsInHardcore();
@@ -392,7 +401,8 @@ public final class Tweaks {
     public static final java.util.List<String> KEYS = java.util.List.of(KEEP_SEARCHES, HIDE_OWN_EFFECT_PARTICLES,
             STRIP_LOGS_ONLY_WITH_SHIFT, DOUBLE_DOORS, GHOST_INGREDIENT_RECIPES, KEEP_FLYING_ON_GROUND, NO_HOTBAR_WRAP,
             HOTBAR_AXIOM_SLOT, NO_EXPERIMENTAL_WARNINGS, ELYTRA_SWAP, CLEAN_NAME_TAGS, KEY_OVERLAY, LOCATOR_ON_XP_BAR, SILENT_SCREENSHOTS,
-            STATS_SEARCH, LONGER_CHAT_HISTORY, LONGER_COMMAND_HISTORY, NEW_ITEM_MARKS, ENCHANTMENT_ORDER,
+            STATS_SEARCH, LONGER_CHAT_HISTORY, LONGER_COMMAND_HISTORY, NEW_ITEM_MARKS, ITEM_HIGHLIGHTS,
+            ENCHANTMENT_ORDER,
             FLY_SPEED_SCROLL, COMMANDS_IN_HARDCORE);
 
     /** The key-switched states, written after the switches. */
@@ -419,6 +429,7 @@ public final class Tweaks {
         longerChatHistory = read(LONGER_CHAT_HISTORY);
         longerCommandHistory = read(LONGER_COMMAND_HISTORY);
         newItemMarks = read(NEW_ITEM_MARKS);
+        itemHighlights = read(ITEM_HIGHLIGHTS);
         enchantmentOrder = read(ENCHANTMENT_ORDER);
         flySpeedScroll = read(FLY_SPEED_SCROLL);
         commandsInHardcore = read(COMMANDS_IN_HARDCORE);

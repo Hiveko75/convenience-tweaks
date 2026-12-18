@@ -25,6 +25,8 @@
     "flight.KeepFlyingMixin",
     "flyspeed.FlySpeedScrollMixin",
     "hardcore.HardcoreCommandsMixin",
+    "highlights.HighlightHotbarMixin",
+    "highlights.HighlightSlotMixin",
     "hotbar.HotbarNoWrapMixin",
     "keyoverlay.HotbarKeysMixin",
     "keys.ClientTickMixin",

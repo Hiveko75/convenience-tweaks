@@ -45,6 +45,8 @@
   "convenience-tweaks.option.longer_command_history.tooltip": "command_history.txt dosyasında 50 yerine 500'e kadar komutun saklanır, böylece yukarı ok onları yeniden başlattıktan sonra da bulur. Sunucuların şifreli giriş komutları (/login, /register ve benzerleri) hiç kaydedilmez, dosyada zaten olanlar da silinir.",
   "convenience-tweaks.option.new_item_marks": "Yeni eşya işareti",
   "convenience-tweaks.option.new_item_marks.tooltip": "Bir eşya aldığında, envanterinde eşyanın girdiği yuvada onun çevresinde ince, yanıp sönen altın bir çerçeve belirir, araç çubuğunda da. Eşya taşındığında ya da sıralandığında çerçeve onu izler; yuvaya tıkladığında ya da onu araç çubuğunda seçtiğinde kaybolur. Yaratıcı modda görünmez.",
+  "convenience-tweaks.option.item_highlights": "Eşyaları vurgula",
+  "convenience-tweaks.option.item_highlights.tooltip": "Seçilen eşyalar envanter ekranlarında (yaratıcı modda da) ve araç çubuğunda yuvalarında renkli bir arka plan alır. Yeni eşya çerçevesi de aynı rengi alır. Hangi eşyalar, hangi renkler: config/convenience-tweaks-highlights.json; değişiklikler hemen görünür.",
   "convenience-tweaks.option.enchantment_order": "Büyüleri sırala",
   "convenience-tweaks.option.enchantment_order.tooltip": "Eşyalardaki ve büyülü kitaplardaki büyüler, mümkün olan en yüksek seviyeden aşağıya, aynı seviyede ise oyununun dilinde alfabetik sırayla listelenir. Sıralamayı kendi oyunun yaptığı için sunucularda da çalışır. Kapalıyken sırayı dünya ya da sunucu belirler (oyunun kendi sırası veya bir veri paketininki).",
   "convenience-tweaks.option.fly_speed_scroll": "Uçuş hızı",

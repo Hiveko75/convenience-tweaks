@@ -18,6 +18,8 @@
     "experimental.ExperimentalWorldWarningMixin",
     "flight.KeepFlyingMixin",
     "flyspeed.FlySpeedScrollMixin",
+    "highlights.HighlightHotbarMixin",
+    "highlights.HighlightSlotMixin",
     "hotbar.HotbarNoWrap121Mixin",
     "keyoverlay.HotbarKeysMixin",
     "keys.ClientTickMixin",

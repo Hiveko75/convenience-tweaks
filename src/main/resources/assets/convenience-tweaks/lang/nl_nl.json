@@ -45,6 +45,8 @@
   "convenience-tweaks.option.longer_command_history.tooltip": "Tot 500 van je commando's blijven in command_history.txt in plaats van 50, zodat de pijl omhoog ze ook na een herstart vindt. Inlogcommando's van servers met een wachtwoord (/login, /register en dergelijke) worden nooit opgeslagen, en de commando's die al in het bestand staan worden verwijderd.",
   "convenience-tweaks.option.new_item_marks": "Vondsten markeren",
   "convenience-tweaks.option.new_item_marks.tooltip": "Als je een voorwerp oppakt, pulseert er een dunne gouden rand om het voorwerp in het vak van je inventaris waar het terechtkwam, ook in de werkbalk. De rand volgt het voorwerp als het verplaatst of gesorteerd wordt, en verdwijnt als je op het vak klikt of het in de werkbalk kiest. Niet in de creatieve modus.",
+  "convenience-tweaks.option.item_highlights": "Voorwerpen kleuren",
+  "convenience-tweaks.option.item_highlights.tooltip": "Gekozen voorwerpen krijgen een gekleurde achtergrond in hun vak, in inventarisschermen (ook in de creatieve modus) en in de werkbalk. De rand voor nieuwe voorwerpen krijgt dezelfde kleur. Welke voorwerpen en welke kleuren: config/convenience-tweaks-highlights.json; wijzigingen zijn meteen zichtbaar.",
   "convenience-tweaks.option.enchantment_order": "Betoveringen sorteren",
   "convenience-tweaks.option.enchantment_order.tooltip": "Betoveringen op voorwerpen en betoverde boeken worden getoond van het hoogst mogelijke niveau omlaag, en bij hetzelfde niveau op alfabet in de taal van je spel. Je eigen spel sorteert, dus het werkt ook op servers. Staat het uit, dan bepaalt de wereld of de server de volgorde (die van het spel of van een gegevenspakket).",
   "convenience-tweaks.option.fly_speed_scroll": "Vliegsnelheid",

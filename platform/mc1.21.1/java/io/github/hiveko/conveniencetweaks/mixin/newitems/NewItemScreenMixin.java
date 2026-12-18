@@ -36,7 +36,7 @@ public abstract class NewItemScreenMixin {
         graphics.pose().pushPose();
         // depth 200, as the stack count: this GUI still uses depth, and the items are drawn raised
         graphics.pose().translate((float) x, y, 200.0F);
-        NewItemMarks.drawMark(graphics::fill);
+        NewItemMarks.drawMark(graphics::fill, stack);
         graphics.pose().popPose();
     }
 
