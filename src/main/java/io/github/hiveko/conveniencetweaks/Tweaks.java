@@ -46,7 +46,10 @@ import net.minecraft.world.inventory.RecipeBookType;
  *       instead of 50, and server login commands are never saved there ({@link #isLoginCommand});</li>
  *   <li>{@code new_item_marks}: an item you pick up gets a pulsing frame in its inventory slot, in inventory screens
  *       and on the hotbar, until you click the slot or select it; the frame follows the item when the inventory is sorted
- *       ({@link NewItemMarks}).</li>
+ *       ({@link NewItemMarks});</li>
+ *   <li>{@code enchantment_order}: the enchantments in item tooltips are listed by their highest possible level,
+ *       then by name in the game's language, sorted on the player's side so it works on servers too
+ *       ({@link EnchantmentOrder}).</li>
  * </ul>
  * On the settings screen the two hotbar switches are one button, {@value #HOTBAR_SCROLL}: off ({@code no_hotbar_wrap}
  * off), hotbar ({@code no_hotbar_wrap} on, {@code hotbar_axiom_slot} off) or axiom (both on; offered only with Axiom).
@@ -78,6 +81,7 @@ public final class Tweaks {
     public static final String LONGER_CHAT_HISTORY = "longer_chat_history";
     public static final String LONGER_COMMAND_HISTORY = "longer_command_history";
     public static final String NEW_ITEM_MARKS = "new_item_marks";
+    public static final String ENCHANTMENT_ORDER = "enchantment_order";
     /** The settings screen's single button for {@code no_hotbar_wrap} and {@code hotbar_axiom_slot}; not in the file. */
     public static final String HOTBAR_SCROLL = "hotbar_scroll";
     /** The values of {@code hotbar_scroll}, in the order the settings button cycles through them. */
@@ -120,6 +124,7 @@ public final class Tweaks {
     private static volatile boolean longerChatHistory;
     private static volatile boolean longerCommandHistory;
     private static volatile boolean newItemMarks;
+    private static volatile boolean enchantmentOrder;
     private static volatile boolean nameTagsHidden;
     private static volatile boolean ownNameTagShown;
     private static volatile boolean loaded;
@@ -289,6 +294,11 @@ public final class Tweaks {
         return LOGIN_COMMANDS.contains(first.toLowerCase(java.util.Locale.ROOT));
     }
 
+    public static boolean enchantmentOrder() {
+        ensureLoaded();
+        return enchantmentOrder;
+    }
+
     public static boolean nameTagsHidden() {
         ensureLoaded();
         return nameTagsHidden;
@@ -321,6 +331,7 @@ public final class Tweaks {
             case LONGER_COMMAND_HISTORY -> longerCommandHistory();
             case HOTBAR_SCROLL -> noHotbarWrap();
             case NEW_ITEM_MARKS -> newItemMarks();
+            case ENCHANTMENT_ORDER -> enchantmentOrder();
             case NAME_TAGS_HIDDEN -> nameTagsHidden();
             case OWN_NAME_TAG_SHOWN -> ownNameTagShown();
             default -> false;
@@ -356,7 +367,7 @@ public final class Tweaks {
     public static final java.util.List<String> KEYS = java.util.List.of(KEEP_SEARCHES, HIDE_OWN_EFFECT_PARTICLES,
             STRIP_LOGS_ONLY_WITH_SHIFT, DOUBLE_DOORS, GHOST_INGREDIENT_RECIPES, KEEP_FLYING_ON_GROUND, NO_HOTBAR_WRAP,
             HOTBAR_AXIOM_SLOT, NO_EXPERIMENTAL_WARNINGS, ELYTRA_SWAP, CLEAN_NAME_TAGS, KEY_OVERLAY, LOCATOR_ON_XP_BAR, SILENT_SCREENSHOTS,
-            STATS_SEARCH, LONGER_CHAT_HISTORY, LONGER_COMMAND_HISTORY, NEW_ITEM_MARKS);
+            STATS_SEARCH, LONGER_CHAT_HISTORY, LONGER_COMMAND_HISTORY, NEW_ITEM_MARKS, ENCHANTMENT_ORDER);
 
     /** The key-switched states, written after the switches. */
     public static final java.util.List<String> STATES = java.util.List.of(NAME_TAGS_HIDDEN, OWN_NAME_TAG_SHOWN);
@@ -382,6 +393,7 @@ public final class Tweaks {
         longerChatHistory = read(LONGER_CHAT_HISTORY);
         longerCommandHistory = read(LONGER_COMMAND_HISTORY);
         newItemMarks = read(NEW_ITEM_MARKS);
+        enchantmentOrder = read(ENCHANTMENT_ORDER);
         nameTagsHidden = readState(NAME_TAGS_HIDDEN);
         ownNameTagShown = readState(OWN_NAME_TAG_SHOWN);
         loaded = true;

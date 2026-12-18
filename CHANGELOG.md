@@ -8,6 +8,10 @@
   the hotbar keys show Left or Right; the two hotbar scroll switches are one button (OFF, Hotbar, Axiom); Name tag
   background, Own effect particles, Screenshot message and Experimental warnings show OFF while the tweak is on. Names
   in all 17 languages use the game's own words and fit the buttons. (Added on 17 Dec; the 1.0.0 files were replaced.)
+- **Sorted enchantments** (`enchantment_order`, Hotbar and inventory group): the enchantments in an item's tooltip
+  are listed from the highest level they can have down, then by name in the game's language. Your game sorts them,
+  so it works on servers too, where the Better Enchantment Order data pack doesn't reach. (Added on 18 Dec, not in
+  the released files yet.)
 - **Unused options are always kept:** the `keep_unused_options` switch is gone; options.txt always keeps the lines of
   mods that are not installed right now.
 

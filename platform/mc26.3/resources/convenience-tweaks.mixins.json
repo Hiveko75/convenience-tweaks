@@ -46,6 +46,7 @@
     "stats.MobListSearchMixin",
     "stats.MobRowAccessor",
     "stats.StatsScreenSearchMixin",
+    "tooltip.EnchantmentOrderMixin",
     "xpbar.LocatorOnXpBarMixin"
   ],
   "injectors": {

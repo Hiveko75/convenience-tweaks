@@ -45,6 +45,8 @@
   "convenience-tweaks.option.longer_command_history.tooltip": "Jusqu'à 500 de tes commandes sont gardées dans command_history.txt au lieu de 50 : la flèche du haut les retrouve aussi après un redémarrage. Les commandes de connexion des serveurs avec mot de passe (/login, /register et semblables) ne sont jamais enregistrées, et celles déjà dans le fichier sont retirées.",
   "convenience-tweaks.option.new_item_marks": "Marquer les nouveautés",
   "convenience-tweaks.option.new_item_marks.tooltip": "Quand vous ramassez un objet, un fin cadre doré pulse autour de lui dans la case de votre inventaire où il est arrivé, y compris dans la barre d'action. Le cadre suit l'objet s'il est déplacé ou trié, et disparaît quand vous cliquez sur la case ou la sélectionnez dans la barre d'action. Pas en mode Créatif.",
+  "convenience-tweaks.option.enchantment_order": "Trier les enchantements",
+  "convenience-tweaks.option.enchantment_order.tooltip": "Les enchantements des objets et des livres enchantés sont listés du niveau maximal possible vers le bas, puis par ordre alphabétique dans la langue de ton jeu pour un même niveau. C'est ton jeu qui trie : cela marche donc aussi sur les serveurs. Désactivé, l'ordre vient du monde ou du serveur (celui du jeu ou d'un pack de données).",
   "convenience-tweaks.unavailable.other_mod": "Désactivé : %s est installé et fait la même chose.",
   "convenience-tweaks.unavailable.version": "Indisponible dans cette version de Minecraft.",
   "key.convenience-tweaks.hide_name_tags": "Masquer les étiquettes",

@@ -45,6 +45,8 @@
   "convenience-tweaks.option.longer_command_history.tooltip": "Até 500 dos seus comandos ficam salvos em command_history.txt em vez de 50, então a seta para cima os encontra também depois de reiniciar. Comandos de login de servidores com senha (/login, /register e parecidos) nunca são salvos, e os que já estão no arquivo são removidos.",
   "convenience-tweaks.option.new_item_marks": "Marcar itens novos",
   "convenience-tweaks.option.new_item_marks.tooltip": "Ao pegar um item, uma moldura dourada fina pulsa em volta dele no espaço do inventário onde ele foi parar, inclusive na barra rápida. A moldura acompanha o item quando ele é movido ou organizado, e some quando você clica no espaço ou o seleciona na barra rápida. Não aparece no modo criativo.",
+  "convenience-tweaks.option.enchantment_order": "Ordenar encantamentos",
+  "convenience-tweaks.option.enchantment_order.tooltip": "Os encantamentos de itens e livros encantados aparecem do nível máximo possível para baixo e, no mesmo nível, em ordem alfabética no idioma do seu jogo. Quem ordena é o seu jogo, então funciona também em servidores. Desativado, a ordem vem do mundo ou do servidor (a do jogo ou a de um pacote de dados).",
   "convenience-tweaks.unavailable.other_mod": "Desligado: %s está instalado e faz o mesmo.",
   "convenience-tweaks.unavailable.version": "Indisponível nesta versão do Minecraft.",
   "key.convenience-tweaks.hide_name_tags": "Esconder etiquetas de nome",

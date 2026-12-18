@@ -45,6 +45,8 @@
   "convenience-tweaks.option.longer_command_history.tooltip": "Up to 500 of your commands are kept in command_history.txt instead of 50, so the up arrow finds them after a restart too. Server login commands with passwords (/login, /register and the like) are never saved, and the ones already in the file are dropped.",
   "convenience-tweaks.option.new_item_marks": "Mark new items",
   "convenience-tweaks.option.new_item_marks.tooltip": "When you pick up an item, a thin gold frame pulses around it in the inventory slot it went into, also on the hotbar. The frame follows the item when it is moved or sorted, and goes away when you click the slot or select it on the hotbar. Not in creative mode.",
+  "convenience-tweaks.option.enchantment_order": "Sort enchantments",
+  "convenience-tweaks.option.enchantment_order.tooltip": "Enchantments on items and enchanted books are listed from the highest possible level down, and by name within the same level, in your game's language. Your game does the sorting, so it works on servers too. When off, the world or server sets the order (the game's own, or a data pack's).",
   "convenience-tweaks.unavailable.other_mod": "Off: %s is installed and does the same.",
   "convenience-tweaks.unavailable.version": "Not available in this Minecraft version.",
   "key.convenience-tweaks.hide_name_tags": "Hide name tags",

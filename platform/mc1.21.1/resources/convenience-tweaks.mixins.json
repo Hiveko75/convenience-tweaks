@@ -28,7 +28,8 @@
     "newitems.NewItemPickupMixin",
     "newitems.NewItemScreenMixin",
     "options.KeepUnusedOptionsMixin",
-    "screenshot.SilentScreenshotsMixin"
+    "screenshot.SilentScreenshotsMixin",
+    "tooltip.EnchantmentOrderMixin"
   ],
   "injectors": {
     "defaultRequire": 1
