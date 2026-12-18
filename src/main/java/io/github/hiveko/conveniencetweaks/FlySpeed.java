@@ -5,6 +5,8 @@ import java.math.BigDecimal;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.server.IntegratedServer;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Abilities;
 
@@ -18,12 +20,17 @@ import net.minecraft.world.entity.player.Abilities;
  * world flown fast with Axiom starts fast without it too. A mod that multiplies the current speed then speeds it up
  * twice. Here the first scroll starts from the real speed (shown as, say, 3x) and every step sets the speed itself.
  * <p>
- * Only the player's own side is changed ({@link Abilities#setFlyingSpeed} on the client), so nothing is saved in the
- * world, and it works on servers, which pull a player back who moves more than about 10 blocks in one tick. The
+ * The chosen speed is set on the player's own side only ({@link Abilities#setFlyingSpeed} on the client), so it is
+ * never saved in the world, and it works on servers, which pull a player back who moves more than about 10 blocks in one tick. The
  * chosen speed is set again every tick while flying (the server resets it when the game mode changes, for example)
  * and is forgotten when leaving the world. Switching the tweak off puts back the speed from before the first scroll.
  * Left out while a mod that changes the flying speed is installed ({@link Overlaps#FLY_SPEED}). Spectator mode keeps
  * the game's own scroll for its speed.
+ * <p>
+ * In a single-player world the flying speed saved with the player is set back to normal once, when the world opens
+ * ({@link #resetSaved}): vanilla never sets it on the server side (only the client's spectator scroll and the
+ * abilities packet call {@code setFlyingSpeed}, read in 26.4.1), so a different saved speed is left over from a mod
+ * such as Axiom. This touches only the server built into the game, never a real server, so the mod stays client-only.
  */
 public final class FlySpeed {
     /** The game's normal creative flying speed (Abilities' default). */
@@ -43,6 +50,8 @@ public final class FlySpeed {
     private static float before;
     /** Scroll that has not made a whole step yet (touchpads send small amounts). */
     private static double pending;
+    /** Whether the saved speed of this world was checked already. */
+    private static boolean savedChecked;
 
     private FlySpeed() {}
 
@@ -80,7 +89,12 @@ public final class FlySpeed {
         if (player == null) {
             chosen = 0;
             pending = 0;
+            savedChecked = false;
             return;
+        }
+        if (!savedChecked) {
+            savedChecked = true;
+            resetSaved(mc, player);
         }
         if (chosen == 0) return;
         Abilities abilities = player.getAbilities();
@@ -91,6 +105,25 @@ public final class FlySpeed {
         }
         float speed = (float) (NORMAL * chosen);
         if (abilities.getFlyingSpeed() != speed) abilities.setFlyingSpeed(speed);
+    }
+
+    /**
+     * Single player only, with the tweak on and no other flying speed mod: if the flying speed saved with the player
+     * is not the normal one, sets it back on the game's built-in server, which saves it with the world and sends it
+     * to this side as usual.
+     */
+    private static void resetSaved(Minecraft mc, LocalPlayer player) {
+        IntegratedServer server = mc.getSingleplayerServer();
+        if (server == null || key == null || !Tweaks.flySpeedScroll() || Overlaps.installed(Overlaps.FLY_SPEED) != null) {
+            return;
+        }
+        java.util.UUID id = player.getUUID();
+        server.execute(() -> {
+            ServerPlayer saved = server.getPlayerList().getPlayer(id);
+            if (saved == null || Math.abs(saved.getAbilities().getFlyingSpeed() - NORMAL) < 1e-6) return;
+            saved.getAbilities().setFlyingSpeed(NORMAL);
+            saved.onUpdateAbilities();
+        });
     }
 
     /**
