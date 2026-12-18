@@ -3,11 +3,13 @@ package io.github.hiveko.conveniencetweaks.mixin.highlights;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import io.github.hiveko.conveniencetweaks.ItemHighlights;
-import net.minecraft.client.renderer.state.gui.GuiRenderState;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.inventory.SlotWidget;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -17,12 +19,15 @@ import org.spongepowered.asm.mixin.injection.At;
  */
 @Mixin(SlotWidget.class)
 public abstract class HighlightSlotMixin {
+    @Shadow
+    @Final
+    private Slot slot;
+
     @WrapOperation(method = "extractWidgetRenderState", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;item(Lnet/minecraft/world/item/ItemStack;III)V"))
     private void convenienceTweaks$highlightItem(GuiGraphicsExtractor graphics, ItemStack stack, int x, int y, int seed,
             Operation<Void> original) {
-        convenienceTweaks$ownLayer(graphics, stack);
-        ItemHighlights.draw(graphics::fill, stack, x, y, false);
+        if (!convenienceTweaks$skipped(slot)) ItemHighlights.draw(graphics::fill, stack, x, y, false);
         original.call(graphics, stack, x, y, seed);
     }
 
@@ -30,16 +35,13 @@ public abstract class HighlightSlotMixin {
             target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;fakeItem(Lnet/minecraft/world/item/ItemStack;III)V"))
     private void convenienceTweaks$highlightFakeItem(GuiGraphicsExtractor graphics, ItemStack stack, int x, int y, int seed,
             Operation<Void> original) {
-        convenienceTweaks$ownLayer(graphics, stack);
-        ItemHighlights.draw(graphics::fill, stack, x, y, false);
+        if (!convenienceTweaks$skipped(slot)) ItemHighlights.draw(graphics::fill, stack, x, y, false);
         original.call(graphics, stack, x, y, seed);
     }
 
-    /** With Smooth Scrolling, a highlighted item's highlight starts its own layer first ({@code ItemHighlights.OWN_LAYER}). */
+    /** With Smooth Scrolling, the creative item list gets no highlights ({@code ItemHighlights.SMOOTH_SCROLLING}). */
     @Unique
-    private static void convenienceTweaks$ownLayer(GuiGraphicsExtractor graphics, ItemStack stack) {
-        if (!ItemHighlights.OWN_LAYER || !ItemHighlights.highlights(stack)) return;
-        GuiRenderState state = ((GuiGraphicsStateAccessor) graphics).convenienceTweaks$guiRenderState();
-        ItemHighlights.ownLayer(((GuiRenderStateAccessor) state).convenienceTweaks$strata(), graphics::nextStratum);
+    private static boolean convenienceTweaks$skipped(Slot slot) {
+        return ItemHighlights.SMOOTH_SCROLLING && slot.container == CreativeContainerAccessor.convenienceTweaks$container();
     }
 }

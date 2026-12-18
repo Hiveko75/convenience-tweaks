@@ -131,28 +131,13 @@ public final class ItemHighlights {
     }
 
     /**
-     * With Smooth Scrolling, the creative item list is clipped to a slightly different rectangle every frame, and the
-     * game's sorting can then put the screen's background over a highlight in some frames (the highlights flicker).
-     * The inventory highlights get their own layer then ({@link #ownLayer}), above everything drawn before them.
+     * Smooth Scrolling (its versions for 26.1.2 and later) draws some rows of the creative item list itself while the
+     * list scrolls, without the game's slot drawing, so those rows would have no highlight while the others have one.
+     * With it installed, the items of the creative item list get no highlight at all (the hotbar row below them and
+     * every other screen keep theirs).
      */
-    public static final boolean OWN_LAYER = net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("smoothscroll");
-    /** The layer last started for the highlights; the game makes new layers every frame. */
-    private static Object ownLayer;
-
-    /** Whether the item of an inventory slot gets a highlight. */
-    public static boolean highlights(ItemStack stack) {
-        return Tweaks.itemHighlights() && stack != null && !stack.isEmpty() && match(stack, false) != null;
-    }
-
-    /**
-     * Starts a new layer for the highlights, once a frame: {@code strata} is the game's list of layers, {@code next}
-     * starts one. Everything drawn after it in that frame (items, the screen's texts, tooltips) is above it, as before.
-     */
-    public static void ownLayer(java.util.List<?> strata, Runnable next) {
-        if (strata.isEmpty() || strata.get(strata.size() - 1) == ownLayer) return;
-        next.run();
-        ownLayer = strata.get(strata.size() - 1);
-    }
+    public static final boolean SMOOTH_SCROLLING =
+            net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("smoothscroll");
 
     /** The highlight colour (RGB, no alpha) of an item, or -1 when it has none: the new item frame takes it. */
     public static int colourOf(ItemStack stack) {
