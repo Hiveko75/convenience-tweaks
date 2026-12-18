@@ -167,12 +167,13 @@ public final class NewItemMarks {
 
     /**
      * Draws the mark for an item drawn at (0, 0): a one-pixel frame just around the item's 16 by 16 square, pulsing
-     * from faint to full and back every two seconds. The caller moves the drawing to the item's top left corner.
+     * between alpha 0.2 and 0.6 and back every two seconds. The caller moves the drawing to the item's top left
+     * corner.
      */
     public static void drawMark(Fill fill) {
         float t = Math.abs((System.nanoTime() / 1_000_000L % 2000L) / 1000F - 1F);
         float pulse = (float) ((1 - Math.cos(Math.PI * t)) / 2);
-        int colour = Math.round(255 * (0.35F + 0.65F * pulse)) << 24 | FRAME;
+        int colour = Math.round(255 * (0.2F + 0.4F * pulse)) << 24 | FRAME;
         fill.fill(-1, -1, 17, 0, colour);
         fill.fill(-1, 16, 17, 17, colour);
         fill.fill(-1, 0, 0, 16, colour);
