@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Flying speed on the wheel: with the "Flying speed" key held while flying in creative mode, a scroll changes the
+ * Flying speed on the wheel: with the "Flying speed" key held while flying in creative or spectator mode, a scroll changes the
  * flying speed ({@link FlySpeed}) and nothing else, so the hotbar stays where it is. {@code onScroll(long, double,
  * double)} has the same arguments in 1.21.1 to 26.4.1. Left out while another flying speed mod is installed.
  */

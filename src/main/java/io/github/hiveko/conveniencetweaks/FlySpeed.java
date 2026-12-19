@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Abilities;
 
 /**
- * {@code fly_speed_scroll}: in creative mode, while flying, holding the "Flying speed" key (Left Alt at first) and
+ * {@code fly_speed_scroll}: in creative or spectator mode, while flying, holding the "Flying speed" key (Left Alt at first) and
  * scrolling the mouse wheel makes flying faster or slower, from {@value #MIN}x to {@value #MAX}x of the game's normal
  * flying speed: in steps of 0.05 below 1x and 0.5 above. The speed is shown above the hotbar.
  * <p>
@@ -22,8 +22,11 @@ import net.minecraft.world.entity.player.Abilities;
  * never saved in the world, and it works on servers, which pull a player back who moves more than about 10 blocks in one tick. The
  * chosen speed is set again every tick while flying (the server resets it when the game mode changes, for example)
  * and is forgotten when leaving the world. Switching the tweak off puts back the speed from before the first scroll.
- * Left out while a mod that changes the flying speed is installed ({@link Overlaps#FLY_SPEED}). Spectator mode keeps
- * the game's own scroll for its speed.
+ * Left out while a mod that changes the flying speed is installed ({@link Overlaps#FLY_SPEED}).
+ * <p>
+ * Spectator mode also has the game's own speed scroll (the wheel without a key, up to 4x). It keeps working: a plain
+ * scroll there is noted ({@link #plainSpectatorScroll}), and the speed the game set becomes the chosen one at the next
+ * tick instead of being put back.
  * <p>
  * In a single-player world the flying speed saved with the player is set back to normal once, when the world opens
  * ({@link #resetSaved}): vanilla never sets it on the server side (only the client's spectator scroll and the
@@ -52,6 +55,8 @@ public final class FlySpeed {
     private static boolean savedChecked;
     /** Whether the key was down at the last tick, to tell the moment it is pressed. */
     private static boolean keyWasDown;
+    /** A scroll without the key came in while a spectator had a chosen speed: the game may have changed the speed. */
+    private static boolean plainSpectatorScroll;
 
     private FlySpeed() {}
 
@@ -61,14 +66,18 @@ public final class FlySpeed {
     }
 
     /**
-     * Called first when the mouse wheel turns in the game: with the key held while flying in creative mode, changes
-     * the flying speed and returns true, so the scroll does nothing else (no hotbar change).
+     * Called first when the mouse wheel turns in the game: with the key held while flying in creative or spectator
+     * mode, changes the flying speed and returns true, so the scroll does nothing else (no hotbar change, and not the
+     * game's own spectator scroll).
      */
     public static boolean scroll(Minecraft mc, double amount) {
-        if (key == null || !Tweaks.flySpeedScroll() || ScreenCompat.open() != null || !key.isDown()) return false;
+        if (key == null || !Tweaks.flySpeedScroll() || ScreenCompat.open() != null) return false;
         LocalPlayer player = mc.player;
-        if (player == null || player.isSpectator() || !player.getAbilities().flying
-                || !player.getAbilities().mayfly) return false;
+        if (player == null || !player.getAbilities().flying || !player.getAbilities().mayfly) return false;
+        if (!key.isDown()) {
+            if (chosen != 0 && player.isSpectator()) plainSpectatorScroll = true;
+            return false;
+        }
         pending += amount;
         int steps = (int) pending;
         if (steps == 0) return true;
@@ -94,6 +103,7 @@ public final class FlySpeed {
             pending = 0;
             savedChecked = false;
             keyWasDown = false;
+            plainSpectatorScroll = false;
             return;
         }
         if (!savedChecked) {
@@ -101,14 +111,23 @@ public final class FlySpeed {
             resetSaved(mc, player);
         }
         boolean down = key != null && key.isDown();
-        if (down && !keyWasDown && Tweaks.flySpeedScroll() && ScreenCompat.open() == null && !player.isSpectator()
+        if (down && !keyWasDown && Tweaks.flySpeedScroll() && ScreenCompat.open() == null
                 && player.getAbilities().flying && player.getAbilities().mayfly) {
             double shown = chosen != 0 ? chosen : player.getAbilities().getFlyingSpeed() / NORMAL;
             GameCompat.message(player, Component.translatable("convenience-tweaks.message.fly_speed", format(shown)));
         }
         keyWasDown = down;
+        boolean plainScroll = plainSpectatorScroll;
+        plainSpectatorScroll = false;
         if (chosen == 0) return;
         Abilities abilities = player.getAbilities();
+        if (plainScroll && Tweaks.flySpeedScroll() && player.isSpectator()
+                && abilities.getFlyingSpeed() != (float) (NORMAL * chosen)) {
+            // The game's own spectator scroll changed the speed: take it over (it can go down to 0, we stop at MIN).
+            double taken = Math.round(abilities.getFlyingSpeed() / NORMAL * 1000.0) / 1000.0;
+            chosen = Math.max(MIN, Math.min(MAX, taken));
+            GameCompat.message(player, Component.translatable("convenience-tweaks.message.fly_speed", format(chosen)));
+        }
         if (!Tweaks.flySpeedScroll()) {
             abilities.setFlyingSpeed(before);
             chosen = 0;

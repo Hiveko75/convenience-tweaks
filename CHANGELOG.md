@@ -2,6 +2,8 @@
 
 ## 1.0.0
 
+- **Flying speed** works in spectator mode too: hold the Flying speed key and scroll, from 0.05x to 20x. The game's
+  own spectator scroll (the wheel without the key, up to 4x) still works, and the speed it sets is kept.
 - **Flying speed:** pressing the Flying speed key (Left Alt) while flying shows the current speed at once, before
   the wheel is turned.
 - **Compass letters** follow the game's language (É, K, D, Ny in Hungarian; all 17 languages have their own).
