@@ -32,7 +32,7 @@
   "convenience-tweaks.value.top_left": "左",
   "convenience-tweaks.value.top_right": "右",
   "convenience-tweaks.option.locator_on_xp_bar": "经验条显示定位",
-  "convenience-tweaks.option.locator_on_xp_bar.tooltip": "附近有玩家或其他路径点时，经验最后一次变化几秒后，游戏会把经验条换成定位栏。开启后经验条会保留，定位点画在经验条和马的跳跃条上，位于等级数字下方。定位栏上的玩家点会显示该玩家的头像，N、E、S、W（北、东、南、西）字母标出方向。创造模式没有经验，定位栏照常显示。",
+  "convenience-tweaks.option.locator_on_xp_bar.tooltip": "定位内容显示在经验条上：其他玩家以头像显示，N、E、S、W（北、东、南、西）字母标出方向。经验条和你的等级保持可见，马的跳跃条上也一样。创造模式没有经验条，定位栏照常显示。",
   "convenience-tweaks.option.locator_markers": "定位栏标记",
   "convenience-tweaks.option.locator_markers.tooltip": "在定位栏上添加更多标记。标记由你的游戏添加，所以在服务器上也能用。\n指针：物品栏或收纳袋中的每个磁石指针指向其磁石，追溯指针指向你上次死亡的地点（在当前维度时）。指针名称中的颜色（如 #FF0000 或 &c）会给它的标记上色。\n含袭击：袭击栏显示期间，游戏知道的每个袭击者也会被标记。游戏不知道哪些生物属于袭击，所以附近的巡逻队或女巫也会被标记。",
   "convenience-tweaks.value.compasses": "指针",

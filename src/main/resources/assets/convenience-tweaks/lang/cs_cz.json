@@ -32,7 +32,7 @@
   "convenience-tweaks.value.top_left": "Vlevo",
   "convenience-tweaks.value.top_right": "Vpravo",
   "convenience-tweaks.option.locator_on_xp_bar": "Lokátor na liště XP",
-  "convenience-tweaks.option.locator_on_xp_bar.tooltip": "Když jsou poblíž hráči nebo jiné body trasy, hra pár sekund po poslední změně zkušeností vymění lištu zkušeností za polohovník. Se zapnutou volbou lišta zkušeností zůstane a body polohovníku se kreslí na ni a na lištu skoku koně, pod číslo úrovně. Na polohovníku ukazují body hráčů jejich obličej a písmena N, E, S a W (sever, východ, jih, západ) značí světové strany. V tvořivé hře zkušenosti nejsou, takže polohovník se ukáže jako obvykle.",
+  "convenience-tweaks.option.locator_on_xp_bar.tooltip": "Polohovník se zobrazuje na liště zkušeností: ostatní hráči jsou vidět jako svůj obličej a písmena N, E, S a W (sever, východ, jih, západ) ukazují světové strany. Lišta zkušeností a tvoje úroveň zůstávají vidět, i na liště skoku koně. V tvořivé hře lišta zkušeností není, takže se polohovník ukáže jako obvykle.",
   "convenience-tweaks.option.locator_markers": "Značky polohovníku",
   "convenience-tweaks.option.locator_markers.tooltip": "Další značky na polohovníku. Přidává je tvoje hra, takže fungují i na serverech.\nKompasy: každý spárovaný kompas v inventáři nebo v ranci ukazuje na svůj navigační kámen a kompas návratu na místo, kde jsi naposledy zemřel, pokud je v tvé dimenzi. Barva v názvu kompasu, třeba #FF0000 nebo &c, obarví jeho značku.\nS nájezdy: navíc každý nepřítel, o kterém tvoje hra ví, dokud je vidět lišta nájezdu. Hra se nedozví, které moby k nájezdu patří, takže se označí i hlídka nebo čarodějnice poblíž.",
   "convenience-tweaks.value.compasses": "Kompasy",

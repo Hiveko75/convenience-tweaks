@@ -32,7 +32,7 @@
   "convenience-tweaks.value.top_left": "左",
   "convenience-tweaks.value.top_right": "右",
   "convenience-tweaks.option.locator_on_xp_bar": "經驗條顯示定位",
-  "convenience-tweaks.option.locator_on_xp_bar.tooltip": "附近有玩家或其他路徑點時，經驗最後一次變化幾秒後，遊戲會把經驗條換成定位條。開啟後經驗條會保留，定位點畫在經驗條和馬的跳躍條上，位於等級數字下方。定位條上的玩家點會顯示該玩家的頭像，N、E、S、W（北、東、南、西）字母標出方向。創造模式沒有經驗，定位條照常顯示。",
+  "convenience-tweaks.option.locator_on_xp_bar.tooltip": "定位內容顯示在經驗條上：其他玩家以頭像顯示，N、E、S、W（北、東、南、西）字母標出方向。經驗條和你的等級保持可見，馬的跳躍條上也一樣。創造模式沒有經驗條，定位條照常顯示。",
   "convenience-tweaks.option.locator_markers": "定位條標記",
   "convenience-tweaks.option.locator_markers.tooltip": "在定位條上加入更多標記。標記由你的遊戲加入，所以在伺服器上也能用。\n羅盤：物品欄或束口袋中的每個磁石羅盤指向其磁石，回生羅盤指向你上次死亡的地點（在目前維度時）。羅盤名稱中的顏色（如 #FF0000 或 &c）會為它的標記上色。\n含突襲：突襲條顯示期間，遊戲知道的每個敵人也會被標記。遊戲不知道哪些生物屬於突襲，所以附近的巡邏隊或女巫也會被標記。",
   "convenience-tweaks.value.compasses": "羅盤",

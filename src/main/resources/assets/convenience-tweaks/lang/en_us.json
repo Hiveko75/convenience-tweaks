@@ -32,7 +32,7 @@
   "convenience-tweaks.value.top_left": "Left",
   "convenience-tweaks.value.top_right": "Right",
   "convenience-tweaks.option.locator_on_xp_bar": "Locator on XP bar",
-  "convenience-tweaks.option.locator_on_xp_bar.tooltip": "When players or other waypoints are around, the game swaps the XP bar for the locator bar a few seconds after your XP last changed. With this on, the XP bar stays, and the locator's dots are drawn on it and on the horse jump bar, under the level number. On the locator, players' dots show their faces, and the letters N, E, S and W mark the directions. In creative, which has no XP, the locator bar shows as usual.",
+  "convenience-tweaks.option.locator_on_xp_bar.tooltip": "The locator is shown on the XP bar: other players appear as their faces, and the letters N, E, S and W show the directions. The XP bar and your level stay visible, also on the horse jump bar. In creative, which has no XP bar, the locator bar shows as usual.",
   "convenience-tweaks.option.locator_markers": "Locator markers",
   "convenience-tweaks.option.locator_markers.tooltip": "More markers on the locator bar, added by your game, so they work on servers too.\nCompasses: every lodestone compass in your inventory or in a bundle points to its lodestone, and a recovery compass to where you last died, while that is in your dimension. A colour in the compass's name, such as #FF0000 or &c, colours its marker.\nWith raids: also every raider your game knows of while the raid bar is on screen. Your game isn't told which mobs belong to the raid, so a patrol or a witch nearby is marked too.",
   "convenience-tweaks.value.compasses": "Compasses",

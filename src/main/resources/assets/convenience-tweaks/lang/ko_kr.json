@@ -32,7 +32,7 @@
   "convenience-tweaks.value.top_left": "왼쪽",
   "convenience-tweaks.value.top_right": "오른쪽",
   "convenience-tweaks.option.locator_on_xp_bar": "경험치 바에 위치 표시",
-  "convenience-tweaks.option.locator_on_xp_bar.tooltip": "근처에 플레이어나 다른 웨이포인트가 있으면, 경험치가 마지막으로 바뀐 뒤 몇 초가 지나 게임이 경험치 바를 위치 표시 바로 바꿉니다. 켜면 경험치 바가 그대로 있고, 위치 표시 점이 경험치 바와 말 점프 바 위, 레벨 숫자 아래에 그려집니다. 위치 표시 바에서는 플레이어의 점이 그 플레이어의 얼굴로 보이고, N, E, S, W(북, 동, 남, 서) 글자가 방향을 나타냅니다. 경험치가 없는 크리에이티브에서는 위치 표시 바가 평소처럼 보입니다.",
+  "convenience-tweaks.option.locator_on_xp_bar.tooltip": "위치 표시가 경험치 바 위에 나타납니다. 다른 플레이어는 얼굴로 보이고, N, E, S, W(북, 동, 남, 서) 글자가 방향을 나타냅니다. 경험치 바와 레벨은 그대로 보이며, 말 점프 바에서도 같습니다. 경험치 바가 없는 크리에이티브에서는 위치 표시 바가 평소처럼 보입니다.",
   "convenience-tweaks.option.locator_markers": "위치 표시 표식",
   "convenience-tweaks.option.locator_markers.tooltip": "위치 표시 바에 표식을 더합니다. 게임 쪽에서 더하므로 서버에서도 작동합니다.\n나침반: 보관함이나 꾸러미 안의 자석석 나침반은 그 자석석을, 만회 나침반은 마지막으로 죽은 곳을 가리킵니다(지금 있는 차원에 있을 때). 나침반 이름에 #FF0000이나 &c 같은 색이 있으면 표식이 그 색이 됩니다.\n습격 포함: 습격 바가 보이는 동안 게임이 아는 모든 습격자에게도 표식이 붙습니다. 어떤 몹이 습격에 속하는지 게임은 알 수 없어서, 근처의 순찰대나 마녀에게도 붙습니다.",
   "convenience-tweaks.value.compasses": "나침반",

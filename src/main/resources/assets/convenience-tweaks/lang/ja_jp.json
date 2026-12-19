@@ -32,7 +32,7 @@
   "convenience-tweaks.value.top_left": "左",
   "convenience-tweaks.value.top_right": "右",
   "convenience-tweaks.option.locator_on_xp_bar": "XPバーに位置表示",
-  "convenience-tweaks.option.locator_on_xp_bar.tooltip": "近くにプレイヤーなどのウェイポイントがあると、経験値が最後に変わってから数秒後に経験値バーが方向バーに切り替わります。オンにすると経験値バーのまま、方向バーの点が経験値バーと馬のジャンプバーの上、レベルの数字の下に描かれます。方向バーではプレイヤーの点がその顔になり、N・E・S・W(北・東・南・西)の文字が方角を示します。経験値のないクリエイティブでは、方向バーがいつもどおり表示されます。",
+  "convenience-tweaks.option.locator_on_xp_bar.tooltip": "方向バーの内容を経験値バーの上に表示します。ほかのプレイヤーは顔で表示され、N・E・S・W(北・東・南・西)の文字が方角を示します。経験値バーとレベルは見えたままで、馬のジャンプバーでも同じです。経験値バーのないクリエイティブでは、方向バーがいつもどおり表示されます。",
   "convenience-tweaks.option.locator_markers": "方向バーの目印",
   "convenience-tweaks.option.locator_markers.tooltip": "方向バーに目印を追加します。ゲーム側で追加するので、サーバーでも使えます。\nコンパス: インベントリやバンドルの中のロードストーンコンパスはそのロードストーンを、リカバリーコンパスは最後に死んだ場所を指します(今いるディメンションにある場合)。コンパスの名前に #FF0000 や &c などの色があると、目印がその色になります。\n襲撃も: 襲撃のバーが表示されている間、ゲームが把握している襲撃者すべてにも目印が付きます。どのモブが襲撃に属するかはゲームに伝わらないので、近くのパトロールやウィッチにも付きます。",
   "convenience-tweaks.value.compasses": "コンパス",
