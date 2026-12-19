@@ -35,9 +35,14 @@ public final class TweaksSettings {
         return FabricLoader.getInstance().getConfigDir().resolve("convenience-tweaks.properties");
     }
 
-    /** The value of a key, or the fallback when the key is not in the file. */
+    /**
+     * The value of a key, or the fallback when the key is not in the file. Uses the file as it was last read:
+     * {@link #writeMissing} (the first step of every reload) and {@link #set} read it anew, so a reload reads the
+     * file once and not once per switch.
+     */
     public static synchronized String get(String key, String fallback) {
-        return load().getProperty(key, fallback);
+        Properties p = props != null ? props : load();
+        return p.getProperty(key, fallback);
     }
 
     /** Sets a key and writes the file. */

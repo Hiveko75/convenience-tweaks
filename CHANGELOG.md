@@ -2,6 +2,9 @@
 
 ## 1.0.0
 
+- **Less work per frame for item highlights:** an item's name, tags and rarity are no longer turned into text
+  again for every rule in every slot on every frame; the name is worked out once per item type. Rules and results
+  are the same. The settings file is read once when the switches are loaded, not once per switch.
 - **Fixes after two code reviews (19 Dec):**
   - New item marks let go of a world or server as soon as it is left; before, they held on to it until the next
     pickup somewhere else, which kept that world in memory.

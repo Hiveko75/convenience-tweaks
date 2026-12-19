@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -23,6 +24,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
@@ -94,12 +96,29 @@ public final class ItemHighlights {
     private static boolean loaded;
     private static FileTime lastModified;
     private static int ticks;
+    /**
+     * The id of each item type as text ("minecraft:diamond"), worked out once: every occupied slot on screen is
+     * matched against every rule on every frame, and building the text anew for each rule was most of that work.
+     */
+    private static final Map<Item, String> IDS = new ConcurrentHashMap<>();
+    /** The tags of each item type as text; emptied once a second, because a server or a reload can change tags. */
+    private static final Map<Item, List<String>> TAGS = new ConcurrentHashMap<>();
+    /** The rarities' names in lower case, as the rule file writes them. */
+    private static final String[] RARITIES = rarityNames();
+
+    private static String[] rarityNames() {
+        Rarity[] all = Rarity.values();
+        String[] names = new String[all.length];
+        for (int i = 0; i < all.length; i++) names[i] = all[i].name().toLowerCase(Locale.ROOT);
+        return names;
+    }
 
     private ItemHighlights() {}
 
     /** Every client tick: reads the rule file again when it changed (checked once a second). */
     public static void tick() {
         if (!Tweaks.itemHighlights() || ++ticks % CHECK_TICKS != 0) return;
+        TAGS.clear();
         try {
             FileTime now = Files.getLastModifiedTime(file());
             if (!now.equals(lastModified)) load();
@@ -161,13 +180,12 @@ public final class ItemHighlights {
         return switch (rule.type()) {
             case ALWAYS -> true;
             case ITEM_ID -> rule.values().contains(id(stack));
-            case HAS_TAG -> GameCompat.itemHolder(stack).tags()
-                    .anyMatch(tag -> rule.values().contains(tag.location().toString()));
+            case HAS_TAG -> hasTag(rule, stack);
             case HAS_ENCHANTMENT -> !enchantments(stack, DataComponents.ENCHANTMENTS).isEmpty()
                     || !enchantments(stack, DataComponents.STORED_ENCHANTMENTS).isEmpty();
             case HAS_SPECIFIC_ENCHANTMENT -> hasEnchantment(rule, enchantments(stack, DataComponents.ENCHANTMENTS))
                     || hasEnchantment(rule, enchantments(stack, DataComponents.STORED_ENCHANTMENTS));
-            case RARITY -> rule.values().contains(stack.getRarity().name().toLowerCase(Locale.ROOT));
+            case RARITY -> rule.values().contains(RARITIES[stack.getRarity().ordinal()]);
         };
     }
 
@@ -187,8 +205,27 @@ public final class ItemHighlights {
     }
 
     private static String id(ItemStack stack) {
-        Holder<Item> holder = GameCompat.itemHolder(stack);
-        return holder.getRegisteredName();
+        Item item = stack.getItem();
+        String id = IDS.get(item);
+        if (id == null) {
+            Holder<Item> holder = GameCompat.itemHolder(stack);
+            id = holder.getRegisteredName();
+            IDS.put(item, id);
+        }
+        return id;
+    }
+
+    private static boolean hasTag(Rule rule, ItemStack stack) {
+        Item item = stack.getItem();
+        List<String> tags = TAGS.get(item);
+        if (tags == null) {
+            tags = GameCompat.itemHolder(stack).tags().map(tag -> tag.location().toString()).toList();
+            TAGS.put(item, tags);
+        }
+        for (String tag : tags) {
+            if (rule.values().contains(tag)) return true;
+        }
+        return false;
     }
 
     private static int colour(Rule rule, ItemStack stack) {
