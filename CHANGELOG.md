@@ -2,6 +2,8 @@
 
 ## 1.0.0
 
+- **Flying speed:** pressing the Flying speed key (Left Alt) while flying shows the current speed at once, before
+  the wheel is turned.
 - **Compass letters** follow the game's language (É, K, D, Ny in Hungarian; all 17 languages have their own).
 - **Locator on XP bar:** with the switch on, the locator shows even without waypoints, so the compass letters are
   always there. (Fixed on 19 Dec: the first files of that day showed nothing unless a player or compass marker

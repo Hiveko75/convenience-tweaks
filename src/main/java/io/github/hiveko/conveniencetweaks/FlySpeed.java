@@ -50,6 +50,8 @@ public final class FlySpeed {
     private static double pending;
     /** Whether the saved speed of this world was checked already. */
     private static boolean savedChecked;
+    /** Whether the key was down at the last tick, to tell the moment it is pressed. */
+    private static boolean keyWasDown;
 
     private FlySpeed() {}
 
@@ -81,19 +83,30 @@ public final class FlySpeed {
         return true;
     }
 
-    /** Called every client tick: keeps the chosen speed, forgets it after leaving the world. */
+    /**
+     * Called every client tick: keeps the chosen speed, forgets it after leaving the world, and shows the current
+     * speed the moment the key is pressed, before the wheel is turned.
+     */
     public static void tick(Minecraft mc) {
         LocalPlayer player = mc.player;
         if (player == null) {
             chosen = 0;
             pending = 0;
             savedChecked = false;
+            keyWasDown = false;
             return;
         }
         if (!savedChecked) {
             savedChecked = true;
             resetSaved(mc, player);
         }
+        boolean down = key != null && key.isDown();
+        if (down && !keyWasDown && Tweaks.flySpeedScroll() && ScreenCompat.open() == null && !player.isSpectator()
+                && player.getAbilities().flying && player.getAbilities().mayfly) {
+            double shown = chosen != 0 ? chosen : player.getAbilities().getFlyingSpeed() / NORMAL;
+            GameCompat.message(player, Component.translatable("convenience-tweaks.message.fly_speed", format(shown)));
+        }
+        keyWasDown = down;
         if (chosen == 0) return;
         Abilities abilities = player.getAbilities();
         if (!Tweaks.flySpeedScroll()) {
