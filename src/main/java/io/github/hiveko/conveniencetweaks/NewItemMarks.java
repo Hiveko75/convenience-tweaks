@@ -20,9 +20,12 @@ import net.minecraft.world.item.ItemStack;
  * mode.
  * <p>
  * A mark belongs to the item as well as to the slot. Each tick, a mark whose slot no longer holds its item (the same
- * item with the same data, such as name and enchantments) moves to another slot that holds it and has no mark yet.
+ * item with the same data, such as name and enchantments) moves to a slot without a mark that has gained that item
+ * since the tick before: one that was empty, held something else, or held fewer of it. A slot that gained exactly as
+ * many as the marked slot lost is taken first. A stack of the same item that was already lying there unchanged never
+ * takes the mark (before 19 Dec it did, for example when the new stack was thrown away).
  * While the item is on the cursor (ClientSort moves stacks through it while sorting, and so does the player) the mark
- * waits for it; otherwise it goes away when the item has been nowhere in the inventory for a second. So the frame
+ * waits for it; otherwise it goes away when no slot has gained the item for a second. So the frame
  * follows the item when ClientSort or the player moves or sorts the inventory. Highlighter marks only a slot number, so
  * after sorting it marks whatever item lands there.
  * <p>
@@ -54,17 +57,26 @@ public final class NewItemMarks {
     /** Marks whose item left its slot and has not been found in another one yet. */
     private static final List<Pending> MOVING = new ArrayList<>();
     private static int markCount;
+    /**
+     * The inventory as it was at the end of the last tick with marks or pickups: each slot's item (count 1) and count.
+     * A mark that leaves its slot only moves to a slot that has gained that item since then, so a stack that was
+     * already lying there never takes the mark. An item is copied only when a slot's item changes.
+     */
+    private static final ItemStack[] PREV = new ItemStack[SLOTS];
+    private static final int[] PREV_COUNT = new int[SLOTS];
     /** The world or server the marks belong to. */
     private static ClientPacketListener connection;
 
     /**
      * A pickup waiting for the changed slots (the item, its count in each slot at pickup, ticks left), or a mark
-     * looking for its item in another slot (no counts).
+     * looking for its item in another slot (the item's count in each slot just before it left, and how many left).
      */
     private static final class Pending {
         final ItemStack item;
         final int[] before;
         int ticksLeft;
+        /** For a moving mark: the count its slot had; a slot that gained exactly this many is taken first. */
+        int lost;
 
         Pending(ItemStack item, int[] before, int ticks) {
             this.item = item;
@@ -122,20 +134,32 @@ public final class NewItemMarks {
             }
             if (found || --pickup.ticksLeft <= 0) it.remove();
         }
-        // a mark whose slot lost its item looks for the item in another slot without a mark; while the item is on the
-        // cursor (ClientSort moves stacks through it, and so does the player) it waits, otherwise for MOVE_TICKS
+        // a mark whose slot lost its item looks for a slot without a mark that has gained the item since the tick
+        // before (it was empty, held something else, or held fewer); while the item is on the cursor (ClientSort
+        // moves stacks through it, and so does the player) it waits, otherwise for MOVE_TICKS, then it is dropped
         for (int i = 0; i < SLOTS; i++) {
             ItemStack item = MARKS[i];
             if (item == null || countOf(inventory.getItem(i), item) > 0) continue;
             unmark(i);
-            if (MOVING.size() < 64) MOVING.add(new Pending(item, null, MOVE_TICKS));
+            if (MOVING.size() >= 64) continue;
+            int[] before = new int[SLOTS];
+            for (int j = 0; j < SLOTS; j++) before[j] = previousCountOf(j, item);
+            Pending moving = new Pending(item, before, MOVE_TICKS);
+            moving.lost = before[i];
+            before[i] = 0; // its own slot is empty of it now: putting the item back there counts as gaining it
+            MOVING.add(moving);
         }
         ItemStack carried = self.containerMenu == null ? ItemStack.EMPTY : self.containerMenu.getCarried();
         for (Iterator<Pending> it = MOVING.iterator(); it.hasNext(); ) {
             Pending moving = it.next();
             int to = -1;
-            for (int j = 0; j < SLOTS && to < 0; j++) {
-                if (MARKS[j] == null && countOf(inventory.getItem(j), moving.item) > 0) to = j;
+            boolean exact = false;
+            for (int j = 0; j < SLOTS && !exact; j++) {
+                if (MARKS[j] != null) continue;
+                int gained = countOf(inventory.getItem(j), moving.item) - moving.before[j];
+                if (gained <= 0) continue;
+                exact = gained == moving.lost;
+                if (to < 0 || exact) to = j;
             }
             if (to >= 0) {
                 mark(to, moving.item);
@@ -146,6 +170,26 @@ public final class NewItemMarks {
         }
         int selected = GameCompat.selectedSlot(inventory);
         if (selected >= 0 && selected < 9) unmark(selected);
+        remember(inventory);
+    }
+
+    /** Notes the inventory for the next tick (36 slot checks, only while there are marks or pickups). */
+    private static void remember(Inventory inventory) {
+        for (int i = 0; i < SLOTS; i++) {
+            ItemStack now = inventory.getItem(i);
+            if (now.isEmpty()) {
+                PREV_COUNT[i] = 0;
+                continue;
+            }
+            if (PREV[i] == null || !ItemStack.isSameItemSameComponents(PREV[i], now)) PREV[i] = now.copyWithCount(1);
+            PREV_COUNT[i] = now.getCount();
+        }
+    }
+
+    /** How many of this item the slot held at the end of the last tick. */
+    private static int previousCountOf(int slot, ItemStack item) {
+        return PREV_COUNT[slot] > 0 && PREV[slot] != null && ItemStack.isSameItemSameComponents(PREV[slot], item)
+                ? PREV_COUNT[slot] : 0;
     }
 
     /** Whether a hotbar slot (0 to 8) shows a frame now. */
@@ -225,5 +269,7 @@ public final class NewItemMarks {
         markCount = 0;
         PENDING.clear();
         MOVING.clear();
+        java.util.Arrays.fill(PREV, null);
+        java.util.Arrays.fill(PREV_COUNT, 0);
     }
 }

@@ -5,6 +5,10 @@
 - **Less work per frame for item highlights:** an item's name, tags and rarity are no longer turned into text
   again for every rule in every slot on every frame; the name is worked out once per item type. Rules and results
   are the same. The settings file is read once when the switches are loaded, not once per switch.
+- **New item marks no longer jump to an old stack:** when a marked stack leaves its slot, the mark only moves to a
+  slot that has just gained that item (it was empty, held something else, or held fewer), first to one that gained
+  exactly as many. Throwing the new stack away no longer marks an older stack of the same item. Sorting and
+  moving by hand still carry the mark along.
 - **Fixes after two code reviews (19 Dec):**
   - New item marks let go of a world or server as soon as it is left; before, they held on to it until the next
     pickup somewhere else, which kept that world in memory.
