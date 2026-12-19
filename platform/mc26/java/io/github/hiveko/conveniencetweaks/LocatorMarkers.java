@@ -43,12 +43,13 @@ import net.minecraft.world.waypoints.WaypointStyleAssets;
  *       recovery compass to the place of the last death, when that place is in the current dimension.</li>
  *   <li>Raiders: while the game's raid boss bar shows (its name is the game's "Raid" text, not the victory or defeat
  *       text), every raider the client knows of gets a marker. The client isn't told which mobs belong to the raid,
- *       so a patrol or a witch nearby gets one too. The client only knows mobs within the server's tracking range.</li>
+ *       so a patrol or a witch nearby gets one too. The client only knows mobs within the server's tracking range. The
+ *       marker is drawn as a pillager head from the game's own texture ({@link LocatorHeads}).</li>
  * </ul>
  * The compass part is taken from Locator Lodestones by Pneumono_ (MIT licence, see licenses/ in the jar):
  * WaypointTracking (the inventory and bundle scan, the waypoint ids, the update of the game's waypoint list) and
  * ColorHandler (a colour in the compass's name, like "#FF0000" or "&amp;c", colours its marker), along with its
- * marker pictures. Unlike there, the scan runs at most once per tick and only after the inventory changed
+ * marker pictures (lodestone and death). Unlike there, the scan runs at most once per tick and only after the inventory changed
  * ({@link #inventoryChanged}), and waypoints get a UUID made from their kind and place, so no player can have it.
  * <p>
  * Raiders are kept in a list as the client starts and stops tracking them ({@link #entityTracked}), so nothing
@@ -58,10 +59,9 @@ import net.minecraft.world.waypoints.WaypointStyleAssets;
 public final class LocatorMarkers {
     public static final ResourceKey<WaypointStyleAsset> LODESTONE_STYLE = style("lodestone");
     public static final ResourceKey<WaypointStyleAsset> DEATH_STYLE = style("death");
-    public static final ResourceKey<WaypointStyleAsset> RAIDER_STYLE = style("raider");
     /** The recovery compass's marker colour, as in Locator Lodestones. Lodestones get the game's colour from the id. */
     private static final int DEATH_COLOUR = 0xFFBCE0EB;
-    /** Raider markers: white, so the picture shows as drawn. */
+    /** Raider markers: the game's default dot style; the dot is drawn as a pillager head ({@link LocatorHeads}). */
     private static final int RAIDER_COLOUR = 0xFFFFFFFF;
 
     /** Whether another mod does a part: Locator Lodestones the compasses, Raid Bar (mod version) the raiders. */
@@ -77,6 +77,8 @@ public final class LocatorMarkers {
     private static final Map<Raider, Boolean> RAIDERS = new IdentityHashMap<>();
     /** The raider markers on the game's list now, with the block each was put at. */
     private static final Map<Raider, RaiderMark> RAIDER_MARKS = new IdentityHashMap<>();
+    /** The waypoint UUIDs of the raider markers, for {@link LocatorHeads}. */
+    private static final java.util.Set<UUID> RAIDER_IDS = new java.util.HashSet<>();
 
     private record RaiderMark(UUID id, BlockPos pos) {}
 
@@ -89,6 +91,11 @@ public final class LocatorMarkers {
 
     private static ResourceKey<WaypointStyleAsset> style(String name) {
         return ResourceKey.create(WaypointStyleAssets.ROOT_ID, Identifier.fromNamespaceAndPath("convenience-tweaks", name));
+    }
+
+    /** Whether a waypoint UUID is one of the raider markers. */
+    public static boolean isRaiderMarker(UUID id) {
+        return RAIDER_IDS.contains(id);
     }
 
     /** The inventory changed (a slot was set, or the selected item dropped): scan it again at the next tick. */
@@ -114,6 +121,7 @@ public final class LocatorMarkers {
             level = null;
             COMPASSES.clear();
             RAIDER_MARKS.clear();
+            RAIDER_IDS.clear();
             RAIDERS.clear();
             dirty = true;
             return;
@@ -123,6 +131,7 @@ public final class LocatorMarkers {
             manager = waypoints;
             COMPASSES.clear();
             RAIDER_MARKS.clear();
+            RAIDER_IDS.clear();
             dirty = true;
         }
         if (self != player || self.level() != level) {
@@ -151,6 +160,7 @@ public final class LocatorMarkers {
         } else if (!RAIDER_MARKS.isEmpty()) {
             for (RaiderMark mark : RAIDER_MARKS.values()) waypoints.untrackWaypoint(TrackedWaypoint.empty(mark.id()));
             RAIDER_MARKS.clear();
+            RAIDER_IDS.clear();
         }
     }
 
@@ -172,6 +182,7 @@ public final class LocatorMarkers {
             Raider r = e.getKey();
             if (!RAIDERS.containsKey(r) || !r.isAlive() || r.level() != level) {
                 waypoints.untrackWaypoint(TrackedWaypoint.empty(e.getValue().id()));
+                RAIDER_IDS.remove(e.getValue().id());
                 it.remove();
             }
         }
@@ -182,10 +193,11 @@ public final class LocatorMarkers {
             if (mark != null && mark.pos().equals(pos)) continue;
             UUID id = mark != null ? mark.id() : markId("raider", r.getUUID().toString());
             Waypoint.Icon icon = new Waypoint.Icon();
-            icon.style = RAIDER_STYLE;
+            icon.style = WaypointStyleAssets.DEFAULT;
             icon.color = Optional.of(RAIDER_COLOUR);
             waypoints.trackWaypoint(TrackedWaypoint.setPosition(id, icon, pos));
             RAIDER_MARKS.put(r, new RaiderMark(id, pos.immutable()));
+            RAIDER_IDS.add(id);
         }
     }
 

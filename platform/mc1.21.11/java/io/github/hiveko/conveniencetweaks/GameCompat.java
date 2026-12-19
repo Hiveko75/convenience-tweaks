@@ -118,4 +118,11 @@ public final class GameCompat {
         net.minecraft.world.item.component.BundleContents contents = stack.get(DataComponents.BUNDLE_CONTENTS);
         return contents == null ? java.util.List.of() : contents.itemCopyStream()::iterator;
     }
+
+    /** A waypoint style as the game loaded it (player faces and the pillager head: which size step), or null. */
+    public static net.minecraft.client.resources.WaypointStyle waypointStyle(
+            net.minecraft.resources.ResourceKey<net.minecraft.world.waypoints.WaypointStyleAsset> key) {
+        net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+        return key == null ? null : mc.getWaypointStyles().get(key);
+    }
 }

@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Player heads and compass letters on the locator bar ({@link LocatorHeads}); 26.4. */
+/** Faces (players, the pillager head of raider markers) and compass letters on the locator bar ({@link LocatorHeads}); 26.4. */
 @Mixin(LocatorBar.class)
 public abstract class LocatorHeadsMixin {
     @WrapOperation(method = "*", at = @At(value = "INVOKE",
@@ -26,14 +26,30 @@ public abstract class LocatorHeadsMixin {
     private void convenienceTweaks$head(GuiGraphicsExtractor graphics, GuiPipeline pipeline, Identifier sprite, int x, int y,
             int width, int height, int colour, Operation<Void> original, @Local TrackedWaypoint waypoint) {
         PlayerInfo player = width == 9 && height == 9 ? LocatorHeads.player(waypoint) : null;
-        if (player == null) {
+        boolean raider = player == null && width == 9 && height == 9 && LocatorHeads.raider(waypoint);
+        if (player == null && !raider) {
             original.call(graphics, pipeline, sprite, x, y, width, height, colour);
             return;
         }
-        int ring = colour | 0xFF000000;
-        graphics.fill(x + 1, y, x + 8, y + 9, ring);
-        graphics.fill(x, y + 1, x + 9, y + 8, ring);
-        PlayerFaceExtractor.extractRenderState(graphics, LocatorHeads.skin(player), x + 1, y + 1, 7, player.showHat(), false, -1);
+        int box = LocatorHeads.box(waypoint, sprite);
+        int scale = LocatorHeads.scale();
+        // drawn in screen pixels, so the face and its frame sit on whole pixels at every GUI scale
+        graphics.pose().pushMatrix();
+        graphics.pose().scale(1.0F / scale, 1.0F / scale);
+        if (player != null) {
+            int[] l = LocatorHeads.playerLayout(x, y, box, scale);
+            int ring = colour | 0xFF000000;
+            graphics.fill(l[0] + 1, l[1], l[2] - 1, l[3], ring);
+            graphics.fill(l[0], l[1] + 1, l[2], l[3] - 1, ring);
+            PlayerFaceExtractor.extractRenderState(graphics, LocatorHeads.skin(player), l[4], l[5], l[6], player.showHat(), false, -1);
+        } else {
+            int[] l = LocatorHeads.raiderLayout(x, y, box, scale);
+            float[] f = LocatorHeads.PILLAGER_FACE_UV;
+            float[] n = LocatorHeads.PILLAGER_NOSE_UV;
+            graphics.blit(LocatorHeads.PILLAGER, l[0], l[1], l[2], l[3], f[0], f[1], f[2], f[3]);
+            graphics.blit(LocatorHeads.PILLAGER, l[4], l[5], l[6], l[7], n[0], n[1], n[2], n[3]);
+        }
+        graphics.pose().popMatrix();
     }
 
     @Inject(method = "extractRenderState", at = @At("TAIL"))
