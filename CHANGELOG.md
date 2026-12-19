@@ -5,17 +5,17 @@
 - **No enderman grief** (`no_enderman_grief`, In the world group; the button reads "Endermen take blocks: OFF"):
   endermen don't pick up blocks. Works in singleplayer and in worlds opened to LAN, where the world's server runs in
   your game; on other servers the server decides. Replaces the No Enderman Grief data pack in the packs. On in all six
-  versions. (Added on 19 Dec; not built yet.)
+  versions. (Added on 19 Dec; the 1.0.0 files were replaced.)
 - **Player heads and compass letters** (part of `locator_on_xp_bar`, Screen group): on the locator, each player's dot
   shows that player's face, and N, E, S and W mark the directions, on the locator bar and on the XP bar alike. The
   face is 8x8 at full size, sharp at any GUI scale, with a one-pixel frame in the dot's colour, and gets smaller with
   distance in the game's own steps. Based on Head Locator (MIT); left out when Locator Heads is installed. Not in
-  1.21.1. (Added on 19 Dec; not built yet.)
+  1.21.1. (Added on 19 Dec; the 1.0.0 files were replaced.)
 - **Locator markers** (`locator_markers`, Screen group; OFF, Compasses, With raids, default With raids): lodestone
   compasses and the recovery compass in your inventory, offhand or a bundle get markers on the locator, and with
   raids, so do the raiders your game knows of while the raid bar is on screen, shown as a pillager's head from the
   game's own texture. Added on your side only, so it works on servers. The compass part and its marker pictures are taken from Locator Lodestones (MIT); its licence and Head
-  Locator's are in the jar's licenses folder. Not in 1.21.1. (Added on 19 Dec; not built yet.)
+  Locator's are in the jar's licenses folder. Not in 1.21.1. (Added on 19 Dec; the 1.0.0 files were replaced.)
 
 - **Settings screen:** the game's own options screen (as Video Settings): four groups with headings (Hotbar and
   inventory, In the world, Screen, Chat and menus), two columns, scrolling when the window is short. Clearer names
