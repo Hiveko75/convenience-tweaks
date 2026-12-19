@@ -58,6 +58,8 @@ import net.minecraft.world.inventory.RecipeBookType;
  *       ({@link EnchantmentOrder});</li>
  *   <li>{@code fly_speed_scroll}: in creative mode, holding a key (Left Alt at first) while flying and scrolling
  *       changes the flying speed, counted from the game's normal speed ({@link FlySpeed});</li>
+ *   <li>{@code no_enderman_grief}: endermen don't pick up blocks, in singleplayer and worlds opened to LAN, where the
+ *       world's server runs in this game ({@code mixin.enderman}); on other servers the server decides;</li>
  *   <li>{@code backup_before_upgrade}: a world last played in an older Minecraft version gets the game's backup
  *       question before it opens ({@code mixin.backup});</li>
  *   <li>{@code commands_in_hardcore}: "Allow Commands" can be switched on in a hardcore world on the World Options
@@ -105,16 +107,18 @@ public final class Tweaks {
     public static final String FLY_SPEED_SCROLL = "fly_speed_scroll";
     public static final String COMMANDS_IN_HARDCORE = "commands_in_hardcore";
     public static final String BACKUP_BEFORE_UPGRADE = "backup_before_upgrade";
+    public static final String NO_ENDERMAN_GRIEF = "no_enderman_grief";
     /** The settings screen's single button for {@code no_hotbar_wrap} and {@code hotbar_axiom_slot}; not in the file. */
     public static final String HOTBAR_SCROLL = "hotbar_scroll";
     /** The values of {@code hotbar_scroll}, in the order the settings button cycles through them. */
     public static final java.util.List<String> HOTBAR_SCROLL_VALUES = java.util.List.of("off", "hotbar", "axiom");
     /**
      * Switches whose button names what the tweak removes, so the button shows OFF while the tweak is on: the name tag
-     * background, your own effect particles, the experimental warnings and the screenshot chat message.
+     * background, your own effect particles, the experimental warnings, the screenshot chat message and endermen taking
+     * blocks.
      */
     public static final java.util.Set<String> SHOWN_INVERTED = java.util.Set.of("clean_name_tags",
-            "hide_own_effect_particles", "no_experimental_warnings", "silent_screenshots");
+            "hide_own_effect_particles", "no_experimental_warnings", "silent_screenshots", "no_enderman_grief");
     /** Chat lines (and sent messages) kept with {@code longer_chat_history}; the game keeps 100. */
     public static final int CHAT_HISTORY_LINES = 1000;
     /** Commands kept in command_history.txt with {@code longer_command_history}; the game keeps 50. */
@@ -153,6 +157,7 @@ public final class Tweaks {
     private static volatile boolean flySpeedScroll;
     private static volatile boolean commandsInHardcore;
     private static volatile boolean backupBeforeUpgrade;
+    private static volatile boolean noEndermanGrief;
     private static volatile boolean nameTagsHidden;
     private static volatile boolean ownNameTagShown;
     private static volatile boolean loaded;
@@ -361,6 +366,11 @@ public final class Tweaks {
         return backupBeforeUpgrade;
     }
 
+    public static boolean noEndermanGrief() {
+        ensureLoaded();
+        return noEndermanGrief;
+    }
+
     public static boolean nameTagsHidden() {
         ensureLoaded();
         return nameTagsHidden;
@@ -399,6 +409,7 @@ public final class Tweaks {
             case FLY_SPEED_SCROLL -> flySpeedScroll();
             case COMMANDS_IN_HARDCORE -> commandsInHardcore();
             case BACKUP_BEFORE_UPGRADE -> backupBeforeUpgrade();
+            case NO_ENDERMAN_GRIEF -> noEndermanGrief();
             case NAME_TAGS_HIDDEN -> nameTagsHidden();
             case OWN_NAME_TAG_SHOWN -> ownNameTagShown();
             default -> false;
@@ -440,7 +451,7 @@ public final class Tweaks {
             LOCATOR_MARKERS, SILENT_SCREENSHOTS,
             STATS_SEARCH, LONGER_CHAT_HISTORY, LONGER_COMMAND_HISTORY, NEW_ITEM_MARKS, ITEM_HIGHLIGHTS,
             ENCHANTMENT_ORDER,
-            FLY_SPEED_SCROLL, COMMANDS_IN_HARDCORE, BACKUP_BEFORE_UPGRADE);
+            FLY_SPEED_SCROLL, NO_ENDERMAN_GRIEF, COMMANDS_IN_HARDCORE, BACKUP_BEFORE_UPGRADE);
 
     /** The key-switched states, written after the switches. */
     public static final java.util.List<String> STATES = java.util.List.of(NAME_TAGS_HIDDEN, OWN_NAME_TAG_SHOWN);
@@ -472,6 +483,7 @@ public final class Tweaks {
         flySpeedScroll = read(FLY_SPEED_SCROLL);
         commandsInHardcore = read(COMMANDS_IN_HARDCORE);
         backupBeforeUpgrade = read(BACKUP_BEFORE_UPGRADE);
+        noEndermanGrief = read(NO_ENDERMAN_GRIEF);
         nameTagsHidden = readState(NAME_TAGS_HIDDEN);
         ownNameTagShown = readState(OWN_NAME_TAG_SHOWN);
         loaded = true;

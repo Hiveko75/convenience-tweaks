@@ -15,6 +15,7 @@
     "clienttweaks.StripLogsMixin",
     "doors.DoubleDoorsMixin",
     "elytra.ElytraJump121Mixin",
+    "enderman.EndermanGriefMixin",
     "experimental.ExperimentalPacksWarningMixin",
     "experimental.ExperimentalWorldWarningMixin",
     "flight.KeepFlyingMixin",

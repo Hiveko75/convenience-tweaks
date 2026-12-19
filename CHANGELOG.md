@@ -2,6 +2,10 @@
 
 ## 1.0.0
 
+- **No enderman grief** (`no_enderman_grief`, In the world group; the button reads "Endermen take blocks: OFF"):
+  endermen don't pick up blocks. Works in singleplayer and in worlds opened to LAN, where the world's server runs in
+  your game; on other servers the server decides. Replaces the No Enderman Grief data pack in the packs. On in all six
+  versions. (Added on 19 Dec; not built yet.)
 - **Player heads and compass letters** (part of `locator_on_xp_bar`, Screen group): on the locator, each player's dot
   shows that player's face, and N, E, S and W mark the directions, on the locator bar and on the XP bar alike. The
   face is 8x8 at full size, sharp at any GUI scale, with a one-pixel frame in the dot's colour, and gets smaller with
