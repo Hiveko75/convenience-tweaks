@@ -2,6 +2,9 @@
 
 ## 1.0.0
 
+- **Locator on XP bar:** with the switch on, the locator shows even without waypoints, so the compass letters are
+  always there. (Fixed on 19 Dec: the first files of that day showed nothing unless a player or compass marker
+  existed.)
 - **No enderman grief** (`no_enderman_grief`, In the world group; the button reads "Endermen take blocks: OFF"):
   endermen don't pick up blocks. Works in singleplayer and in worlds opened to LAN, where the world's server runs in
   your game; on other servers the server decides. Replaces the No Enderman Grief data pack in the packs. On in all six

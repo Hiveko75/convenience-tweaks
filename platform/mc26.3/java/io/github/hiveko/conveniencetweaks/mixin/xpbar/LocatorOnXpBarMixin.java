@@ -51,6 +51,16 @@ public abstract class LocatorOnXpBarMixin {
         convenienceTweaks$locatorWanted = false;
     }
 
+    /**
+     * With the switch on the locator counts as wanted even without waypoints, so the compass letters always show (as
+     * Head Tracker's "force locator bar" did in the packs).
+     */
+    @ModifyExpressionValue(method = "nextContextualInfoState", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/waypoints/ClientWaypointManager;hasWaypoints()Z"))
+    private boolean convenienceTweaks$alwaysLocator(boolean original) {
+        return original || Tweaks.locatorOnXpBar();
+    }
+
     @ModifyExpressionValue(method = "nextContextualInfoState",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Hud;willPrioritizeJumpInfo()Z"))
     private boolean convenienceTweaks$jumpWithLocator(boolean original) {
