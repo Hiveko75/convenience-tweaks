@@ -77,5 +77,9 @@
   "convenience-tweaks.message.own_name_tag_shown.off": "Votre étiquette est masquée",
   "convenience-tweaks.message.elytra_swap.on": "Élytres automatiques : Oui",
   "convenience-tweaks.message.elytra_swap.off": "Élytres automatiques : Non",
-  "convenience-tweaks.message.fly_speed": "Vitesse de vol : %sx"
+  "convenience-tweaks.message.fly_speed": "Vitesse de vol : %sx",
+  "convenience-tweaks.locator.north": "N",
+  "convenience-tweaks.locator.east": "E",
+  "convenience-tweaks.locator.south": "S",
+  "convenience-tweaks.locator.west": "O"
 }

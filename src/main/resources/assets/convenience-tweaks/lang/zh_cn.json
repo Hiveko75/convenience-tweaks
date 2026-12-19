@@ -77,5 +77,9 @@
   "convenience-tweaks.message.own_name_tag_shown.off": "你的名称标签已隐藏",
   "convenience-tweaks.message.elytra_swap.on": "自动换鞘翅：开",
   "convenience-tweaks.message.elytra_swap.off": "自动换鞘翅：关",
-  "convenience-tweaks.message.fly_speed": "飞行速度：%s倍"
+  "convenience-tweaks.message.fly_speed": "飞行速度：%s倍",
+  "convenience-tweaks.locator.north": "北",
+  "convenience-tweaks.locator.east": "东",
+  "convenience-tweaks.locator.south": "南",
+  "convenience-tweaks.locator.west": "西"
 }

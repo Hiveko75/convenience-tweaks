@@ -77,5 +77,9 @@
   "convenience-tweaks.message.own_name_tag_shown.off": "A névtáblád rejtve",
   "convenience-tweaks.message.elytra_swap.on": "Kitinszárnycsere: BE",
   "convenience-tweaks.message.elytra_swap.off": "Kitinszárnycsere: KI",
-  "convenience-tweaks.message.fly_speed": "Repülési sebesség: %sx"
+  "convenience-tweaks.message.fly_speed": "Repülési sebesség: %sx",
+  "convenience-tweaks.locator.north": "É",
+  "convenience-tweaks.locator.east": "K",
+  "convenience-tweaks.locator.south": "D",
+  "convenience-tweaks.locator.west": "Ny"
 }

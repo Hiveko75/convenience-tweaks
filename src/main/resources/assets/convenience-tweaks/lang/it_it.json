@@ -77,5 +77,9 @@
   "convenience-tweaks.message.own_name_tag_shown.off": "La tua targhetta è nascosta",
   "convenience-tweaks.message.elytra_swap.on": "Elitre automatiche: Sì",
   "convenience-tweaks.message.elytra_swap.off": "Elitre automatiche: No",
-  "convenience-tweaks.message.fly_speed": "Velocità di volo: %sx"
+  "convenience-tweaks.message.fly_speed": "Velocità di volo: %sx",
+  "convenience-tweaks.locator.north": "N",
+  "convenience-tweaks.locator.east": "E",
+  "convenience-tweaks.locator.south": "S",
+  "convenience-tweaks.locator.west": "O"
 }

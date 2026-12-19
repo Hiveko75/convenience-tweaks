@@ -63,7 +63,7 @@ public abstract class LocatorHeadsMixin {
         for (int i = 0; i < LocatorHeads.LETTERS.length; i++) {
             int offset = LocatorHeads.letterOffset(i, yaw);
             if (offset == LocatorHeads.HIDDEN) continue;
-            String letter = LocatorHeads.LETTERS[i];
+            String letter = LocatorHeads.letter(i);
             graphics.text(mc.font, letter, middle + offset + (9 - mc.font.width(letter)) / 2, top - 2, 0xFFFFFFFF);
         }
     }

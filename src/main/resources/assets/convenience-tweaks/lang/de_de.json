@@ -77,5 +77,9 @@
   "convenience-tweaks.message.own_name_tag_shown.off": "Dein Namensschild ist ausgeblendet",
   "convenience-tweaks.message.elytra_swap.on": "Elytren automatisch: An",
   "convenience-tweaks.message.elytra_swap.off": "Elytren automatisch: Aus",
-  "convenience-tweaks.message.fly_speed": "Fluggeschwindigkeit: %sx"
+  "convenience-tweaks.message.fly_speed": "Fluggeschwindigkeit: %sx",
+  "convenience-tweaks.locator.north": "N",
+  "convenience-tweaks.locator.east": "O",
+  "convenience-tweaks.locator.south": "S",
+  "convenience-tweaks.locator.west": "W"
 }

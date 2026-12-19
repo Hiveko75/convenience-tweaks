@@ -77,5 +77,9 @@
   "convenience-tweaks.message.own_name_tag_shown.off": "Tvá jmenovka je skrytá",
   "convenience-tweaks.message.elytra_swap.on": "Automatické krovky: ANO",
   "convenience-tweaks.message.elytra_swap.off": "Automatické krovky: NE",
-  "convenience-tweaks.message.fly_speed": "Rychlost letu: %s×"
+  "convenience-tweaks.message.fly_speed": "Rychlost letu: %s×",
+  "convenience-tweaks.locator.north": "S",
+  "convenience-tweaks.locator.east": "V",
+  "convenience-tweaks.locator.south": "J",
+  "convenience-tweaks.locator.west": "Z"
 }

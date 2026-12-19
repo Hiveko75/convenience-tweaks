@@ -6,6 +6,7 @@ import java.util.UUID;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.PlayerInfo;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.client.resources.WaypointStyle;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -41,8 +42,9 @@ import net.minecraft.world.waypoints.TrackedWaypoint;
  * stops there, and the two sets of letters land on the same spot.
  */
 public final class LocatorHeads {
-    /** The letters and the direction each one faces, as a camera yaw. */
-    public static final String[] LETTERS = {"N", "E", "S", "W"};
+    /** The language keys of the letters, and below the direction each one faces, as a camera yaw. */
+    public static final String[] LETTERS = {"convenience-tweaks.locator.north", "convenience-tweaks.locator.east",
+            "convenience-tweaks.locator.south", "convenience-tweaks.locator.west"};
     private static final float[] YAWS = {180.0F, -90.0F, 0.0F, 90.0F};
     /** Returned by {@link #letterOffset} for a letter outside the bar. */
     public static final int HIDDEN = Integer.MIN_VALUE;
@@ -125,6 +127,11 @@ public final class LocatorHeads {
         int left = bx + (height - width) / 2;
         return new int[] {left, by, left + width, by + width,
                 left + Math.round(3 * unit), by + Math.round(5 * unit), left + Math.round(5 * unit), by + height};
+    }
+
+    /** A letter in the game's language (N, E, S, W in English). */
+    public static String letter(int index) {
+        return I18n.get(LETTERS[index]);
     }
 
     /** Whether the letters are drawn now. */
