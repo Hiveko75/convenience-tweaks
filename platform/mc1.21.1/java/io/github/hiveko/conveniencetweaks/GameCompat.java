@@ -103,4 +103,8 @@ public final class GameCompat {
     public static int currentDataVersion() {
         return net.minecraft.SharedConstants.getCurrentVersion().getDataVersion().getVersion();
     }
+
+    /** Locator markers need the locator bar, which 1.21.1 doesn't have: nothing to do. */
+    public static void locatorTick(net.minecraft.client.Minecraft mc) {
+    }
 }

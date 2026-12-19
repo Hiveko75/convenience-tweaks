@@ -11,7 +11,9 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
  * Leaves a tweak's mixins out when a mod that clashes with it is installed ({@link Overlaps}): double doors, the
  * elytra swap, locator on XP bar, key overlay, new item marks, item highlights, search in statistics, backup
  * before upgrade with Cherished Worlds, silent screenshots with Essential, and the flying speed scroll with another
- * flying speed mod (Axiom among them). Every other tweak is applied whatever else is installed.
+ * flying speed mod (Axiom among them), and the locator bar's player heads and compass letters with Head Locator, Locator
+ * Heads or a mod that clashes with locator on XP bar. Every other tweak is applied whatever else is installed (the
+ * locator markers check their two other mods while the game runs, {@code LocatorMarkers}).
  */
 public class MixinPlugin implements IMixinConfigPlugin {
     @Override
@@ -35,6 +37,9 @@ public class MixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.contains(".mixin.stats.")) return Overlaps.installed(Overlaps.STATS) == null;
         if (mixinClassName.contains(".mixin.screenshot.")) return Overlaps.installed(Overlaps.SCREENSHOTS) == null;
         if (mixinClassName.contains(".mixin.flyspeed.")) return Overlaps.installed(Overlaps.FLY_SPEED) == null;
+        if (mixinClassName.contains(".mixin.locatorheads.")) {
+            return Overlaps.installed(Overlaps.LOCATOR_HEADS) == null && Overlaps.installed(Overlaps.XP_BAR) == null;
+        }
         return true;
     }
 

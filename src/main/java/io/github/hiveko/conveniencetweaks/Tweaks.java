@@ -31,9 +31,13 @@ import net.minecraft.world.inventory.RecipeBookType;
  *   <li>{@code clean_name_tags}: name tags are drawn without their dark background;</li>
  *   <li>{@code key_overlay}: the hotbar slots show the key that selects them, in their top left or top right
  *       corner, or not at all ({@code off}, {@code top_left}, {@code top_right}; {@link HotbarKeyLabels});</li>
- *   <li>{@code locator_on_xp_bar}: the XP bar stays when waypoints exist, with the locator (waypoint dots, or Head
- *       Tracker's heads) drawn on it and on the jump bar, under the level number ({@code mixin.xpbar}; not in
+ *   <li>{@code locator_on_xp_bar}: the XP bar stays when waypoints exist, with the locator drawn on it and on the
+ *       jump bar, under the level number ({@code mixin.xpbar}); on the locator, wherever it shows, players' dots show
+ *       their faces and N, E, S and W mark the directions ({@code LocatorHeads}, {@code mixin.locatorheads}; not in
  *       1.21.1, which has no locator bar);</li>
+ *   <li>{@code locator_markers}: extra markers on the locator: off, compasses (lodestone compasses and the recovery
+ *       compass in the inventory, the offhand or a bundle) or compasses_and_raids (also the raiders while the raid
+ *       bar shows) ({@code LocatorMarkers}; not in 1.21.1);</li>
  *   <li>{@code silent_screenshots}: a saved screenshot plays the menu click instead of writing a chat message; the
  *       message goes to the game log ({@link SilentScreenshots});</li>
  *   <li>{@code stats_search}: a search box on the statistics screen filters its lists by name ({@link StatsSearch};
@@ -65,7 +69,7 @@ import net.minecraft.world.inventory.RecipeBookType;
  * Two states are switched with keys and kept in the same file, both off at first: {@code name_tags_hidden} (no
  * name tags at all) and {@code own_name_tag_shown} (your own name tag in third person) ({@link KeyBinds}).
  * The switches are read once and kept in memory, so the checks in the game cost one field read. Double doors, the
- * elytra swap, locator on XP bar, key overlay, new item marks, item highlights, search in statistics, backup
+ * elytra swap, locator on XP bar (and its heads and letters), the locator markers (each part on its own), key overlay, new item marks, item highlights, search in statistics, backup
  * before upgrade, silent screenshots and the flying speed scroll are left off while a mod that clashes with them is installed
  * ({@link Overlaps}); the other tweaks run whatever else is installed.
  */
@@ -85,6 +89,12 @@ public final class Tweaks {
     public static final String LOCATOR_ON_XP_BAR = "locator_on_xp_bar";
     /** The values of {@code key_overlay}, in the order the settings button cycles through them. */
     public static final java.util.List<String> KEY_OVERLAY_VALUES = java.util.List.of("off", "top_left", "top_right");
+    public static final String LOCATOR_MARKERS = "locator_markers";
+    /** The {@code locator_markers} value with raiders too. */
+    public static final String LOCATOR_MARKERS_ALL = "compasses_and_raids";
+    /** The values of {@code locator_markers}, in the order the settings button cycles through them. */
+    public static final java.util.List<String> LOCATOR_MARKERS_VALUES = java.util.List.of("off", "compasses",
+            LOCATOR_MARKERS_ALL);
     public static final String SILENT_SCREENSHOTS = "silent_screenshots";
     public static final String STATS_SEARCH = "stats_search";
     public static final String LONGER_CHAT_HISTORY = "longer_chat_history";
@@ -132,6 +142,7 @@ public final class Tweaks {
     private static volatile boolean cleanNameTags;
     private static volatile String keyOverlay = "top_left";
     private static volatile boolean locatorOnXpBar;
+    private static volatile String locatorMarkers = LOCATOR_MARKERS_ALL;
     private static volatile boolean silentScreenshots;
     private static volatile boolean statsSearch;
     private static volatile boolean longerChatHistory;
@@ -216,12 +227,13 @@ public final class Tweaks {
 
     /** Whether a setting has more than two values (a button that cycles through them, not an on/off switch). */
     public static boolean isChoice(String key) {
-        return KEY_OVERLAY.equals(key) || HOTBAR_SCROLL.equals(key);
+        return KEY_OVERLAY.equals(key) || HOTBAR_SCROLL.equals(key) || LOCATOR_MARKERS.equals(key);
     }
 
     /** The current value of a setting with several values. */
     public static String value(String key) {
         if (KEY_OVERLAY.equals(key)) return keyOverlay();
+        if (LOCATOR_MARKERS.equals(key)) return locatorMarkers();
         if (HOTBAR_SCROLL.equals(key)) {
             if (!noHotbarWrap()) return "off";
             return hotbarAxiomSlot() && FabricLoader.getInstance().isModLoaded("axiom") ? "axiom" : "hotbar";
@@ -247,6 +259,12 @@ public final class Tweaks {
             reload();
             return;
         }
+        if (LOCATOR_MARKERS.equals(key)) {
+            int next = (LOCATOR_MARKERS_VALUES.indexOf(locatorMarkers()) + 1) % LOCATOR_MARKERS_VALUES.size();
+            TweaksSettings.set(LOCATOR_MARKERS, LOCATOR_MARKERS_VALUES.get(next));
+            reload();
+            return;
+        }
         if (!KEY_OVERLAY.equals(key)) {
             set(key, !isOn(key));
             return;
@@ -258,12 +276,19 @@ public final class Tweaks {
 
     /** What a setting is written as when it is missing from the settings file. */
     static String defaultValue(String key) {
+        if (LOCATOR_MARKERS.equals(key)) return LOCATOR_MARKERS_ALL;
         return KEY_OVERLAY.equals(key) ? "top_left" : "true";
     }
 
     public static boolean locatorOnXpBar() {
         ensureLoaded();
         return locatorOnXpBar;
+    }
+
+    /** Which extra markers the locator shows: "off", "compasses" or "compasses_and_raids". */
+    public static String locatorMarkers() {
+        ensureLoaded();
+        return locatorMarkers;
     }
 
     public static boolean silentScreenshots() {
@@ -362,6 +387,7 @@ public final class Tweaks {
             case CLEAN_NAME_TAGS -> cleanNameTags();
             case KEY_OVERLAY -> !"off".equals(keyOverlay());
             case LOCATOR_ON_XP_BAR -> locatorOnXpBar();
+            case LOCATOR_MARKERS -> !"off".equals(locatorMarkers());
             case SILENT_SCREENSHOTS -> silentScreenshots();
             case STATS_SEARCH -> statsSearch();
             case LONGER_CHAT_HISTORY -> longerChatHistory();
@@ -389,8 +415,13 @@ public final class Tweaks {
         if (STATS_SEARCH.equals(key) && !GameCompat.STATS_TABS) {
             return Component.translatable("convenience-tweaks.unavailable.version");
         }
-        if (LOCATOR_ON_XP_BAR.equals(key) && !GameCompat.LOCATOR_BAR) {
+        if ((LOCATOR_ON_XP_BAR.equals(key) || LOCATOR_MARKERS.equals(key)) && !GameCompat.LOCATOR_BAR) {
             return Component.translatable("convenience-tweaks.unavailable.version");
+        }
+        if (LOCATOR_MARKERS.equals(key) && Overlaps.installed(Overlaps.COMPASS_MARKERS) != null
+                && Overlaps.installed(Overlaps.RAID_MARKERS) != null) {
+            return Component.translatable("convenience-tweaks.unavailable.other_mods",
+                    Overlaps.installedName(Overlaps.COMPASS_MARKERS), Overlaps.installedName(Overlaps.RAID_MARKERS));
         }
         if (COMMANDS_IN_HARDCORE.equals(key) && !ScreenCompat.HARDCORE_COMMANDS_LOCKED) {
             return Component.translatable("convenience-tweaks.unavailable.not_needed");
@@ -398,6 +429,21 @@ public final class Tweaks {
         if (GHOST_INGREDIENT_RECIPES.equals(key) && !io.github.hiveko.conveniencetweaks.ScreenCompat.GHOST_INGREDIENTS) {
             return Component.translatable("convenience-tweaks.unavailable.version");
         }
+        return null;
+    }
+
+    /**
+     * A note for a setting that partly works: another mod does one part of it (the compasses or the raiders of the
+     * locator markers), or null.
+     */
+    public static Component partlyElsewhere(String key) {
+        if (!LOCATOR_MARKERS.equals(key) || unavailable(key) != null) return null;
+        String compasses = Overlaps.installedName(Overlaps.COMPASS_MARKERS);
+        if (compasses != null) {
+            return Component.translatable("convenience-tweaks.unavailable.compasses_other_mod", compasses);
+        }
+        String raids = Overlaps.installedName(Overlaps.RAID_MARKERS);
+        if (raids != null) return Component.translatable("convenience-tweaks.unavailable.raids_other_mod", raids);
         return null;
     }
 
@@ -410,7 +456,8 @@ public final class Tweaks {
     /** All switches, in the order they are written to the settings file. */
     public static final java.util.List<String> KEYS = java.util.List.of(KEEP_SEARCHES, HIDE_OWN_EFFECT_PARTICLES,
             STRIP_LOGS_ONLY_WITH_SHIFT, DOUBLE_DOORS, GHOST_INGREDIENT_RECIPES, KEEP_FLYING_ON_GROUND, NO_HOTBAR_WRAP,
-            HOTBAR_AXIOM_SLOT, NO_EXPERIMENTAL_WARNINGS, ELYTRA_SWAP, CLEAN_NAME_TAGS, KEY_OVERLAY, LOCATOR_ON_XP_BAR, SILENT_SCREENSHOTS,
+            HOTBAR_AXIOM_SLOT, NO_EXPERIMENTAL_WARNINGS, ELYTRA_SWAP, CLEAN_NAME_TAGS, KEY_OVERLAY, LOCATOR_ON_XP_BAR,
+            LOCATOR_MARKERS, SILENT_SCREENSHOTS,
             STATS_SEARCH, LONGER_CHAT_HISTORY, LONGER_COMMAND_HISTORY, NEW_ITEM_MARKS, ITEM_HIGHLIGHTS,
             ENCHANTMENT_ORDER,
             FLY_SPEED_SCROLL, COMMANDS_IN_HARDCORE, BACKUP_BEFORE_UPGRADE);
@@ -434,6 +481,7 @@ public final class Tweaks {
         cleanNameTags = read(CLEAN_NAME_TAGS);
         keyOverlay = readKeyOverlay();
         locatorOnXpBar = read(LOCATOR_ON_XP_BAR);
+        locatorMarkers = readLocatorMarkers();
         silentScreenshots = read(SILENT_SCREENSHOTS);
         statsSearch = read(STATS_SEARCH);
         longerChatHistory = read(LONGER_CHAT_HISTORY);
@@ -468,6 +516,13 @@ public final class Tweaks {
         String v = TweaksSettings.get(KEY_OVERLAY, "top_left").trim().toLowerCase(java.util.Locale.ROOT);
         if (v.equals("off") || v.equals("false")) return "off";
         return v.equals("top_right") ? "top_right" : "top_left";
+    }
+
+    /** {@code locator_markers}: off, compasses or compasses_and_raids; a hand-written false counts as off. */
+    private static String readLocatorMarkers() {
+        String v = TweaksSettings.get(LOCATOR_MARKERS, LOCATOR_MARKERS_ALL).trim().toLowerCase(java.util.Locale.ROOT);
+        if (v.equals("off") || v.equals("false")) return "off";
+        return v.equals("compasses") ? "compasses" : LOCATOR_MARKERS_ALL;
     }
 
     private static boolean readState(String key) {

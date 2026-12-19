@@ -20,6 +20,10 @@ import net.fabricmc.loader.api.ModContainer;
  *   <li>backup before upgrade: Cherished Worlds asks the same question with a setting of its own (all worlds,
  *       favourites or none), which this tweak would override;</li>
  *   <li>silent screenshots: Essential has its own screenshot sound, preview and message settings;</li>
+ *   <li>player heads and compass letters (part of locator on XP bar): Head Locator and Locator Heads swap the same
+ *       dots for heads, so only they draw them;</li>
+ *   <li>locator markers: Locator Lodestones adds the same compass markers, Raid Bar marks raiders from the server;
+ *       each takes over its own part, and the setting is greyed out only when both are installed;</li>
  *   <li>flying speed on the wheel: two mods setting the flying speed (Axiom also on the wheel) undo or multiply
  *       each other's speed.</li>
  * </ul>
@@ -41,31 +45,41 @@ public final class Overlaps {
     public static final String STATS = "stats_search";
     public static final String SCREENSHOTS = "silent_screenshots";
     public static final String FLY_SPEED = "fly_speed_scroll";
+    /** Parts of locator on XP bar and locator markers that other mods do; not switches of their own. */
+    public static final String LOCATOR_HEADS = "locator_heads";
+    public static final String COMPASS_MARKERS = "locator_markers.compasses";
+    public static final String RAID_MARKERS = "locator_markers.raids";
 
-    private static final Map<String, List<String>> MODS = Map.of(
-            DOORS, List.of("doubledoors", "opentogether", "doubledoorslite", "smooth-double-doors",
+    private static final Map<String, List<String>> MODS = Map.ofEntries(
+            Map.entry(DOORS, List.of("doubledoors", "opentogether", "doubledoorslite", "smooth-double-doors",
                     "assorteddoubledoors", "connected-doors", "connected-doors-continued", "mr_ks_doubledoors",
-                    "mr_double_doorsdp"),
-            ELYTRA, List.of("jjelytraswap", "autoelytra", "quickelytra", "elytraweee", "legitelytraswap"),
-            XP_BAR, List.of("dualbar", "xdbar", "always-on-locator-bar", "dontdisruptmylocatorbar", "toggleableradar",
-                    "locator_compass", "rpglocatorbar", "locatorbar"),
-            KEYS, List.of("keyoverlay", "keyboardoverlays"),
-            NEW_ITEMS, List.of("highlighter"),
+                    "mr_double_doorsdp")),
+            Map.entry(ELYTRA, List.of("jjelytraswap", "autoelytra", "quickelytra", "elytraweee", "legitelytraswap")),
+            Map.entry(XP_BAR, List.of("dualbar", "xdbar", "always-on-locator-bar", "dontdisruptmylocatorbar",
+                    "toggleableradar", "locator_compass", "rpglocatorbar", "locatorbar")),
+            Map.entry(KEYS, List.of("keyoverlay", "keyboardoverlays")),
+            Map.entry(NEW_ITEMS, List.of("highlighter")),
             // Highlights, Item Borders, and Highlighter V2, which has the id of the older Highlighter (new item marks)
             // and is told apart by its own class (checked as a file, nothing is loaded)
-            HIGHLIGHTS, List.of("highlights", "itemborders", "highlighter@themasterkitty/highlighter/Main.class"),
+            Map.entry(HIGHLIGHTS, List.of("highlights", "itemborders",
+                    "highlighter@themasterkitty/highlighter/Main.class")),
             // Cherished Worlds asks before upgrading a world since 15.2.0 (1.21.11 to 26.3; its backupWorldType
             // setting: all, favourites or none); the 1.21.1 version (10.1.1) doesn't, so its class is checked
-            BACKUP, List.of(
-                    "cherishedworlds@com/illusivesoulworks/cherishedworlds/mixin/core/MixinWorldOpenFlows.class"),
-            STATS, List.of("searchstats"),
+            Map.entry(BACKUP, List.of(
+                    "cherishedworlds@com/illusivesoulworks/cherishedworlds/mixin/core/MixinWorldOpenFlows.class")),
+            Map.entry(STATS, List.of("searchstats")),
             // Essential's jar is a container (essential-container) that loads the mod itself (essential); both are
             // checked, as the inner one may not be known yet when mixins are chosen
-            SCREENSHOTS, List.of("essential", "essential-container"),
+            Map.entry(SCREENSHOTS, List.of("essential", "essential-container")),
             // ids read from each mod's fabric.mod.json on 18 Dec 2026: Fly Speed Modifier, Creative Fly, Axiom,
             // Fly Speed Change, FlightSpeed, Fly Boost, Accelerate
-            FLY_SPEED, List.of("fly-speed-modifier", "evilcreativefly", "axiom", "flyspeedchange", "flyspeed",
-                    "fly-boost", "accelerate"));
+            Map.entry(FLY_SPEED, List.of("fly-speed-modifier", "evilcreativefly", "axiom", "flyspeedchange",
+                    "flyspeed", "fly-boost", "accelerate")),
+            // ids read from each mod's fabric.mod.json on 19 Dec 2026: Head Locator (HeadTracker), Locator Heads,
+            // Locator Lodestones, Raid Bar (its mod version; the data pack version can't be seen from here)
+            Map.entry(LOCATOR_HEADS, List.of("headtracker", "locator-heads")),
+            Map.entry(COMPASS_MARKERS, List.of("locator_lodestones")),
+            Map.entry(RAID_MARKERS, List.of("mr_raid_bar")));
 
     private Overlaps() {}
 

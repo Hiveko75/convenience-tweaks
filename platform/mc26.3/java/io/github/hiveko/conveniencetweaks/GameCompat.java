@@ -100,4 +100,22 @@ public final class GameCompat {
     public static int currentDataVersion() {
         return net.minecraft.SharedConstants.getCurrentVersion().dataVersion().version();
     }
+
+    /** Locator markers, once per client tick ({@link LocatorMarkers}). */
+    public static void locatorTick(net.minecraft.client.Minecraft mc) {
+        LocatorMarkers.tick(mc);
+    }
+
+    /** The boss bars on screen (locator markers: is the raid bar one of them?). */
+    public static java.util.Collection<net.minecraft.client.gui.components.LerpingBossEvent> bossEvents(
+            net.minecraft.client.Minecraft mc) {
+        return ((io.github.hiveko.conveniencetweaks.mixin.locatormarkers.BossOverlayAccessor) mc.gui.hud.getBossOverlay())
+                .convenienceTweaks$events().values();
+    }
+
+    /** The items in a bundle, or none for any other item (locator markers: compasses in bundles). */
+    public static Iterable<ItemStack> bundleItems(ItemStack stack) {
+        net.minecraft.world.item.component.BundleContents contents = stack.get(DataComponents.BUNDLE_CONTENTS);
+        return contents == null ? java.util.List.of() : contents.itemCopies()::iterator;
+    }
 }
