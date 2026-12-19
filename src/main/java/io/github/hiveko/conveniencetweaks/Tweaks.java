@@ -69,7 +69,7 @@ import net.minecraft.world.inventory.RecipeBookType;
  * Two states are switched with keys and kept in the same file, both off at first: {@code name_tags_hidden} (no
  * name tags at all) and {@code own_name_tag_shown} (your own name tag in third person) ({@link KeyBinds}).
  * The switches are read once and kept in memory, so the checks in the game cost one field read. Double doors, the
- * elytra swap, locator on XP bar (and its heads and letters), the locator markers (each part on its own), key overlay, new item marks, item highlights, search in statistics, backup
+ * elytra swap, locator on XP bar, key overlay, new item marks, item highlights, search in statistics, backup
  * before upgrade, silent screenshots and the flying speed scroll are left off while a mod that clashes with them is installed
  * ({@link Overlaps}); the other tweaks run whatever else is installed.
  */
@@ -418,32 +418,12 @@ public final class Tweaks {
         if ((LOCATOR_ON_XP_BAR.equals(key) || LOCATOR_MARKERS.equals(key)) && !GameCompat.LOCATOR_BAR) {
             return Component.translatable("convenience-tweaks.unavailable.version");
         }
-        if (LOCATOR_MARKERS.equals(key) && Overlaps.installed(Overlaps.COMPASS_MARKERS) != null
-                && Overlaps.installed(Overlaps.RAID_MARKERS) != null) {
-            return Component.translatable("convenience-tweaks.unavailable.other_mods",
-                    Overlaps.installedName(Overlaps.COMPASS_MARKERS), Overlaps.installedName(Overlaps.RAID_MARKERS));
-        }
         if (COMMANDS_IN_HARDCORE.equals(key) && !ScreenCompat.HARDCORE_COMMANDS_LOCKED) {
             return Component.translatable("convenience-tweaks.unavailable.not_needed");
         }
         if (GHOST_INGREDIENT_RECIPES.equals(key) && !io.github.hiveko.conveniencetweaks.ScreenCompat.GHOST_INGREDIENTS) {
             return Component.translatable("convenience-tweaks.unavailable.version");
         }
-        return null;
-    }
-
-    /**
-     * A note for a setting that partly works: another mod does one part of it (the compasses or the raiders of the
-     * locator markers), or null.
-     */
-    public static Component partlyElsewhere(String key) {
-        if (!LOCATOR_MARKERS.equals(key) || unavailable(key) != null) return null;
-        String compasses = Overlaps.installedName(Overlaps.COMPASS_MARKERS);
-        if (compasses != null) {
-            return Component.translatable("convenience-tweaks.unavailable.compasses_other_mod", compasses);
-        }
-        String raids = Overlaps.installedName(Overlaps.RAID_MARKERS);
-        if (raids != null) return Component.translatable("convenience-tweaks.unavailable.raids_other_mod", raids);
         return null;
     }
 

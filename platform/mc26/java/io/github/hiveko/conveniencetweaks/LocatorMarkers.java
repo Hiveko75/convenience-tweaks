@@ -53,8 +53,9 @@ import net.minecraft.world.waypoints.WaypointStyleAssets;
  * ({@link #inventoryChanged}), and waypoints get a UUID made from their kind and place, so no player can have it.
  * <p>
  * Raiders are kept in a list as the client starts and stops tracking them ({@link #entityTracked}), so nothing
- * searches the world; their markers move when the raider moves to another block. When the setting is switched off,
- * the other mod for a part is installed ({@link Overlaps}) or the raid ends, the markers are taken off again.
+ * searches the world; their markers move when the raider moves to another block. When the setting is switched off or
+ * the raid ends, the markers are taken off again. Locator Lodestones or Raid Bar alongside only put their own markers
+ * on the same spots.
  */
 public final class LocatorMarkers {
     public static final ResourceKey<WaypointStyleAsset> LODESTONE_STYLE = style("lodestone");
@@ -63,10 +64,6 @@ public final class LocatorMarkers {
     private static final int DEATH_COLOUR = 0xFFBCE0EB;
     /** Raider markers: the game's default dot style; the dot is drawn as a pillager head ({@link LocatorHeads}). */
     private static final int RAIDER_COLOUR = 0xFFFFFFFF;
-
-    /** Whether another mod does a part: Locator Lodestones the compasses, Raid Bar (mod version) the raiders. */
-    public static final boolean COMPASSES_ELSEWHERE = Overlaps.installed(Overlaps.COMPASS_MARKERS) != null;
-    public static final boolean RAIDERS_ELSEWHERE = Overlaps.installed(Overlaps.RAID_MARKERS) != null;
 
     private static final Pattern HEX = Pattern.compile("#[0-9a-fA-F]{6}");
     private static final Pattern CODE = Pattern.compile("[§&][0-9a-f]");
@@ -144,7 +141,7 @@ public final class LocatorMarkers {
         String mode = Tweaks.locatorMarkers();
         boolean on = GameCompat.LOCATOR_BAR && !"off".equals(mode);
 
-        if (on && !COMPASSES_ELSEWHERE) {
+        if (on) {
             if (dirty) {
                 dirty = false;
                 updateCompasses(self, waypoints);
@@ -155,7 +152,7 @@ public final class LocatorMarkers {
             dirty = true;
         }
 
-        if (on && !RAIDERS_ELSEWHERE && Tweaks.LOCATOR_MARKERS_ALL.equals(mode) && raidShown(mc)) {
+        if (on && Tweaks.LOCATOR_MARKERS_ALL.equals(mode) && raidShown(mc)) {
             updateRaiders(waypoints);
         } else if (!RAIDER_MARKS.isEmpty()) {
             for (RaiderMark mark : RAIDER_MARKS.values()) waypoints.untrackWaypoint(TrackedWaypoint.empty(mark.id()));

@@ -36,8 +36,9 @@ import net.minecraft.world.waypoints.TrackedWaypoint;
  * The player face part is taken from Head Locator (HeadTracker) by Kartonekk (MIT licence, see licenses/ in the jar):
  * the dot swap for waypoints whose id is a player in the player list, the face drawn by the game's own face drawing
  * with the hat layer if that player shows it, and the letters with the game's angle to screen position. Player
- * faces and letters are left to Head Locator or Locator Heads when one is installed, and are off while a mod that
- * clashes with locator on XP bar is installed ({@link Overlaps}).
+ * faces and letters are off while a mod that clashes with locator on XP bar is installed; the whole face drawing is
+ * left out with Locator Heads ({@link Overlaps}). With Head Locator both hooks chain: the first one that draws a face
+ * stops there, and the two sets of letters land on the same spot.
  */
 public final class LocatorHeads {
     /** The letters and the direction each one faces, as a camera yaw. */
@@ -52,9 +53,8 @@ public final class LocatorHeads {
     public static final float[] PILLAGER_FACE_UV = {8 / 64F, 16 / 64F, 10 / 64F, 18 / 64F};
     public static final float[] PILLAGER_NOSE_UV = {26 / 64F, 28 / 64F, 2 / 64F, 6 / 64F};
 
-    /** Whether another mod draws the player faces and letters, or the locator on XP bar switch can't work. */
-    private static final boolean ELSEWHERE = Overlaps.installed(Overlaps.LOCATOR_HEADS) != null
-            || Overlaps.installed(Overlaps.XP_BAR) != null;
+    /** Whether the locator on XP bar switch can't work (a mod that clashes with it is installed). */
+    private static final boolean ELSEWHERE = Overlaps.installed(Overlaps.XP_BAR) != null;
 
     private LocatorHeads() {}
 

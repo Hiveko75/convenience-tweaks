@@ -81,8 +81,6 @@ public class TweaksScreen extends OptionsSubScreen {
     private static Component tooltip(String key, Component why) {
         MutableComponent text = Component.translatable("convenience-tweaks.option." + key + ".tooltip");
         if (why != null) text = text.append("\n\n").append(why);
-        Component part = Tweaks.partlyElsewhere(key);
-        if (part != null) text = text.append("\n\n").append(part);
         return text;
     }
 }

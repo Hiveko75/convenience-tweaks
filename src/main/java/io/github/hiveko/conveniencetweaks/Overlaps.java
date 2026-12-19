@@ -20,11 +20,10 @@ import net.fabricmc.loader.api.ModContainer;
  *   <li>backup before upgrade: Cherished Worlds asks the same question with a setting of its own (all worlds,
  *       favourites or none), which this tweak would override;</li>
  *   <li>silent screenshots: Essential has its own screenshot sound, preview and message settings;</li>
- *   <li>player heads and compass letters (part of locator on XP bar): Head Locator and Locator Heads swap the same
- *       dots for heads, so only they draw them; with Locator Heads, which replaces the dot drawing outright, the
- *       raider markers keep the plain dot too;</li>
- *   <li>locator markers: Locator Lodestones adds the same compass markers, Raid Bar marks raiders from the server;
- *       each takes over its own part, and the setting is greyed out only when both are installed;</li>
+ *   <li>faces on the locator bar (player faces and letters of locator on XP bar, the raiders' pillager head):
+ *       Locator Heads replaces the same drawing call outright, so the two hooks can't both apply; then the raider
+ *       markers keep the plain dot. Head Locator chains with it (one face is drawn, the letters land on the same
+ *       spot), and Locator Lodestones' or Raid Bar's markers only lie on top of ours, so those run alongside;</li>
  *   <li>flying speed on the wheel: two mods setting the flying speed (Axiom also on the wheel) undo or multiply
  *       each other's speed.</li>
  * </ul>
@@ -46,12 +45,11 @@ public final class Overlaps {
     public static final String STATS = "stats_search";
     public static final String SCREENSHOTS = "silent_screenshots";
     public static final String FLY_SPEED = "fly_speed_scroll";
-    /** Parts of locator on XP bar and locator markers that other mods do; not switches of their own. */
+    /**
+     * The locator bar's face drawing (player faces, letters, the raiders' pillager head); not a switch of its own.
+     * Locator Heads replaces the same dot drawing call outright (@Redirect), so the two can't both hook it.
+     */
     public static final String LOCATOR_HEADS = "locator_heads";
-    /** Locator Heads replaces the dot drawing call outright (@Redirect), so the face drawing is left out with it. */
-    public static final String LOCATOR_HEADS_REDIRECT = "locator_heads.redirect";
-    public static final String COMPASS_MARKERS = "locator_markers.compasses";
-    public static final String RAID_MARKERS = "locator_markers.raids";
 
     private static final Map<String, List<String>> MODS = Map.ofEntries(
             Map.entry(DOORS, List.of("doubledoors", "opentogether", "doubledoorslite", "smooth-double-doors",
@@ -78,12 +76,8 @@ public final class Overlaps {
             // Fly Speed Change, FlightSpeed, Fly Boost, Accelerate
             Map.entry(FLY_SPEED, List.of("fly-speed-modifier", "evilcreativefly", "axiom", "flyspeedchange",
                     "flyspeed", "fly-boost", "accelerate")),
-            // ids read from each mod's fabric.mod.json on 19 Dec 2026: Head Locator (HeadTracker), Locator Heads,
-            // Locator Lodestones, Raid Bar (its mod version; the data pack version can't be seen from here)
-            Map.entry(LOCATOR_HEADS, List.of("headtracker", "locator-heads")),
-            Map.entry(LOCATOR_HEADS_REDIRECT, List.of("locator-heads")),
-            Map.entry(COMPASS_MARKERS, List.of("locator_lodestones")),
-            Map.entry(RAID_MARKERS, List.of("mr_raid_bar")));
+            // id read from its fabric.mod.json on 19 Dec 2026: Locator Heads
+            Map.entry(LOCATOR_HEADS, List.of("locator-heads")));
 
     private Overlaps() {}
 
