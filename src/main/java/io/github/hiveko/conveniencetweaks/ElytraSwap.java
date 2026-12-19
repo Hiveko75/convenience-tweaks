@@ -57,7 +57,8 @@ public final class ElytraSwap {
         int best = -1, bestScore = -1, bestLeft = -1;
         for (int i = 0; i < INVENTORY_SLOTS; i++) {
             ItemStack s = inv.getItem(i);
-            if (!GameCompat.isGlider(s, true)) continue;
+            // only gliders worn on the chest: the game refuses any other in that slot
+            if (!GameCompat.isGlider(s, true) || player.getEquipmentSlotForItem(s) != EquipmentSlot.CHEST) continue;
             int score = 3 * level(player, Enchantments.MENDING, s) + 1 + level(player, Enchantments.UNBREAKING, s);
             int left = s.isDamageableItem() ? s.getMaxDamage() - s.getDamageValue() : Integer.MAX_VALUE;
             if (score > bestScore || (score == bestScore && left > bestLeft)) {

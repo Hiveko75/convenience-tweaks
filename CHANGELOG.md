@@ -2,6 +2,17 @@
 
 ## 1.0.0
 
+- **Fixes after two code reviews (19 Dec):**
+  - New item marks let go of a world or server as soon as it is left; before, they held on to it until the next
+    pickup somewhere else, which kept that world in memory.
+  - A settings file with a broken line (a malformed `\u` escape) no longer stops the settings from loading: the
+    switches count as on, a warning goes to the log, and the file is left as it is until a switch is changed in
+    the game. The file is read and written as UTF-8, so hand-added lines with accented letters or backslashes
+    survive. Comment lines added by hand are still not kept when the mod writes the file.
+  - Elytra swap only picks gliders that are worn on the chest (a modded glider for another slot was picked and
+    then refused by the game).
+  - Double doors: the door's state from before the click belongs to that one click, so a click another mod
+    starts in the middle of it can't make the second door stay shut.
 - **Flying speed** works in spectator mode too: hold the Flying speed key and scroll, from 0.05x to 20x. The game's
   own spectator scroll (the wheel without the key, up to 4x) still works, and the speed it sets is kept.
 - **Flying speed:** pressing the Flying speed key (Left Alt) while flying shows the current speed at once, before

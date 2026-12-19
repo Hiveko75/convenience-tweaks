@@ -99,6 +99,11 @@ public final class NewItemMarks {
 
     /** Every client tick: marks the slots that took a picked up item, moves marks after their items, clears marks. */
     public static void tick(Minecraft mc) {
+        // let go of a world or server that was left, also while there is nothing to mark (it would stay in memory)
+        if (connection != null && mc.getConnection() != connection) {
+            clear();
+            connection = mc.getConnection();
+        }
         if (PENDING.isEmpty() && MOVING.isEmpty() && markCount == 0) return;
         LocalPlayer self = mc.player;
         if (self == null || !Tweaks.newItemMarks() || !sameWorld(mc)) {
