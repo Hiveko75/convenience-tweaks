@@ -2,6 +2,11 @@
 
 ## 1.0.0
 
+- **Item highlights in the creative item list with a newer Smooth Scrolling** (20 Dec; a test build only, not
+  tried in the game): Smooth Scrolling's build from its commit 71c8354 (for Minecraft 26.4) draws the rows it
+  scrolls as slots, so the highlights cover them, and the list is highlighted again. That build still calls
+  itself 3.1.2, so it is told apart by looking into its files. With an older build the list stays without
+  highlights, as before.
 - **Mod icon:** a gear (Microsoft's Fluent Emoji, 3D, MIT; the notice is in the jar as
   `assets/convenience-tweaks/icon-LICENSE.txt`). Mod Menu showed its default picture before. (20 Dec; not built yet.)
 - **Less work per frame for item highlights:** an item's name, tags and rarity are no longer turned into text
