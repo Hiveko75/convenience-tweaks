@@ -56,6 +56,8 @@ import net.minecraft.world.inventory.RecipeBookType;
  *       ({@link EnchantmentOrder});</li>
  *   <li>{@code fly_speed_scroll}: in creative mode, holding a key (Left Alt at first) while flying and scrolling
  *       changes the flying speed, counted from the game's normal speed ({@link FlySpeed});</li>
+ *   <li>{@code walk_speed_scroll}: on foot, holding a key (Caps Lock at first) and scrolling makes walking slower
+ *       or normal again, 1.0x to 0.4x in steps of 0.2, on the player's own side only ({@link WalkSpeed});</li>
  *   <li>{@code no_enderman_grief}: endermen don't pick up blocks, in singleplayer and worlds opened to LAN, where the
  *       world's server runs in this game ({@code mixin.enderman}); on other servers the server decides;</li>
  *   <li>{@code backup_before_upgrade}: a world last played in an older Minecraft version gets the game's backup
@@ -70,7 +72,8 @@ import net.minecraft.world.inventory.RecipeBookType;
  * name tags at all) and {@code own_name_tag_shown} (your own name tag in third person) ({@link KeyBinds}).
  * The switches are read once and kept in memory, so the checks in the game cost one field read. Double doors, the
  * elytra swap, locator on XP bar, key overlay, new item marks, item highlights, search in statistics, backup
- * before upgrade, silent screenshots and the flying speed scroll are left off while a mod that clashes with them is installed
+ * before upgrade, silent screenshots, the flying speed scroll and the walking speed scroll are left off while a mod
+ * that clashes with them is installed
  * ({@link Overlaps}); the other tweaks run whatever else is installed.
  */
 public final class Tweaks {
@@ -101,6 +104,7 @@ public final class Tweaks {
     public static final String ITEM_HIGHLIGHTS = "item_highlights";
     public static final String ENCHANTMENT_ORDER = "enchantment_order";
     public static final String FLY_SPEED_SCROLL = "fly_speed_scroll";
+    public static final String WALK_SPEED_SCROLL = "walk_speed_scroll";
     public static final String COMMANDS_IN_HARDCORE = "commands_in_hardcore";
     public static final String BACKUP_BEFORE_UPGRADE = "backup_before_upgrade";
     public static final String NO_ENDERMAN_GRIEF = "no_enderman_grief";
@@ -148,6 +152,7 @@ public final class Tweaks {
     private static volatile boolean itemHighlights;
     private static volatile boolean enchantmentOrder;
     private static volatile boolean flySpeedScroll;
+    private static volatile boolean walkSpeedScroll;
     private static volatile boolean commandsInHardcore;
     private static volatile boolean backupBeforeUpgrade;
     private static volatile boolean noEndermanGrief;
@@ -339,6 +344,11 @@ public final class Tweaks {
         return flySpeedScroll;
     }
 
+    public static boolean walkSpeedScroll() {
+        ensureLoaded();
+        return walkSpeedScroll;
+    }
+
     public static boolean commandsInHardcore() {
         ensureLoaded();
         return commandsInHardcore;
@@ -388,6 +398,7 @@ public final class Tweaks {
             case ITEM_HIGHLIGHTS -> itemHighlights();
             case ENCHANTMENT_ORDER -> enchantmentOrder();
             case FLY_SPEED_SCROLL -> flySpeedScroll();
+            case WALK_SPEED_SCROLL -> walkSpeedScroll();
             case COMMANDS_IN_HARDCORE -> commandsInHardcore();
             case BACKUP_BEFORE_UPGRADE -> backupBeforeUpgrade();
             case NO_ENDERMAN_GRIEF -> noEndermanGrief();
@@ -432,7 +443,7 @@ public final class Tweaks {
             LOCATOR_MARKERS, SILENT_SCREENSHOTS,
             STATS_SEARCH, LONGER_CHAT_HISTORY, LONGER_COMMAND_HISTORY, NEW_ITEM_MARKS, ITEM_HIGHLIGHTS,
             ENCHANTMENT_ORDER,
-            FLY_SPEED_SCROLL, NO_ENDERMAN_GRIEF, COMMANDS_IN_HARDCORE, BACKUP_BEFORE_UPGRADE);
+            FLY_SPEED_SCROLL, WALK_SPEED_SCROLL, NO_ENDERMAN_GRIEF, COMMANDS_IN_HARDCORE, BACKUP_BEFORE_UPGRADE);
 
     /** The key-switched states, written after the switches. */
     public static final java.util.List<String> STATES = java.util.List.of(NAME_TAGS_HIDDEN, OWN_NAME_TAG_SHOWN);
@@ -460,6 +471,7 @@ public final class Tweaks {
         itemHighlights = read(ITEM_HIGHLIGHTS);
         enchantmentOrder = read(ENCHANTMENT_ORDER);
         flySpeedScroll = read(FLY_SPEED_SCROLL);
+        walkSpeedScroll = read(WALK_SPEED_SCROLL);
         commandsInHardcore = read(COMMANDS_IN_HARDCORE);
         backupBeforeUpgrade = read(BACKUP_BEFORE_UPGRADE);
         noEndermanGrief = read(NO_ENDERMAN_GRIEF);

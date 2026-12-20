@@ -25,7 +25,9 @@ import net.fabricmc.loader.api.ModContainer;
  *       markers keep the plain dot. Head Locator chains with it (one face is drawn, the letters land on the same
  *       spot), and Locator Lodestones' or Raid Bar's markers only lie on top of ours, so those run alongside;</li>
  *   <li>flying speed on the wheel: two mods setting the flying speed (Axiom also on the wheel) undo or multiply
- *       each other's speed.</li>
+ *       each other's speed;</li>
+ *   <li>walking speed on the wheel: Scroll Walk writes the same walking speed value every tick, so the two would
+ *       overwrite each other.</li>
  * </ul>
  * Tweaks that only do the same thing twice (no hotbar wrap, flying on the ground, the experimental warnings, name
  * tags, the Client Tweaks features, keep unused options, longer chat history, Silent Screenshots) run alongside the
@@ -45,6 +47,7 @@ public final class Overlaps {
     public static final String STATS = "stats_search";
     public static final String SCREENSHOTS = "silent_screenshots";
     public static final String FLY_SPEED = "fly_speed_scroll";
+    public static final String WALK_SPEED = "walk_speed_scroll";
     /**
      * The locator bar's face drawing (player faces, letters, the raiders' pillager head); not a switch of its own.
      * Locator Heads replaces the same dot drawing call outright (@Redirect), so the two can't both hook it.
@@ -76,6 +79,9 @@ public final class Overlaps {
             // Fly Speed Change, FlightSpeed, Fly Boost, Accelerate
             Map.entry(FLY_SPEED, List.of("fly-speed-modifier", "evilcreativefly", "axiom", "flyspeedchange",
                     "flyspeed", "fly-boost", "accelerate")),
+            // id read from the fabric.mod.json of Scroll Walk 1.0 and 1.2+26.1 (Naw7, Modrinth) and of the four
+            // Hiveko port builds, 20 Dec 2026
+            Map.entry(WALK_SPEED, List.of("scrollwalk")),
             // id read from its fabric.mod.json on 19 Dec 2026: Locator Heads
             Map.entry(LOCATOR_HEADS, List.of("locator-heads")));
 

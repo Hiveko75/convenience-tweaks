@@ -74,7 +74,7 @@ public final class FlySpeed {
         if (key == null || !Tweaks.flySpeedScroll() || ScreenCompat.open() != null) return false;
         LocalPlayer player = mc.player;
         if (player == null || !player.getAbilities().flying || !player.getAbilities().mayfly) return false;
-        if (!key.isDown()) {
+        if (!KeyBinds.down(key)) {
             if (chosen != 0 && player.isSpectator()) plainSpectatorScroll = true;
             return false;
         }
@@ -110,7 +110,7 @@ public final class FlySpeed {
             savedChecked = true;
             resetSaved(mc, player);
         }
-        boolean down = key != null && key.isDown();
+        boolean down = key != null && KeyBinds.down(key);
         if (down && !keyWasDown && Tweaks.flySpeedScroll() && ScreenCompat.open() == null
                 && player.getAbilities().flying && player.getAbilities().mayfly) {
             double shown = chosen != 0 ? chosen : player.getAbilities().getFlyingSpeed() / NORMAL;

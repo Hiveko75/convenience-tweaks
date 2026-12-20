@@ -32,7 +32,9 @@
     "newitems.NewItemScreenMixin",
     "options.KeepUnusedOptionsMixin",
     "screenshot.SilentScreenshotsMixin",
-    "tooltip.EnchantmentOrderMixin"
+    "tooltip.EnchantmentOrderMixin",
+    "walkspeed.WalkSpeedScrollMixin",
+    "walkspeed.WalkSpeedTickMixin"
   ],
   "injectors": {
     "defaultRequire": 1

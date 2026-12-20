@@ -16,6 +16,8 @@ import net.minecraft.network.chat.Component;
  *   <li>switch the elytra swap on or off (no key at first);</li>
  *   <li>flying speed: held while scrolling in creative flight (Left Alt at first, as Fly Speed Modifier, which the
  *       packs used before; read by {@link FlySpeed}, left out with another flying speed mod);</li>
+ *   <li>walking speed: held while scrolling on foot (Caps Lock at first, as the Vanilla Finest packs had it for
+ *       Scroll Walk; read by {@link WalkSpeed}, left out with Scroll Walk);</li>
  *   <li>back to the previous recipe after a ghost ingredient click (Backspace at first; read by the ghost ingredient
  *       mixins in the crafting screen, only on versions with ghost ingredients).</li>
  * </ul>
@@ -53,6 +55,11 @@ public final class KeyBinds {
                 FlySpeed.setKey(flySpeed);
                 list.add(flySpeed);
             }
+            if (Overlaps.installed(Overlaps.WALK_SPEED) == null) {
+                KeyMapping walkSpeed = GameCompat.key("key.convenience-tweaks.walk_speed", InputConstants.KEY_CAPSLOCK);
+                WalkSpeed.setKey(walkSpeed);
+                list.add(walkSpeed);
+            }
             if (ScreenCompat.GHOST_INGREDIENTS) {
                 ghostBack = GameCompat.key("key.convenience-tweaks.ghost_back", InputConstants.KEY_BACKSPACE);
                 list.add(ghostBack);
@@ -65,6 +72,22 @@ public final class KeyBinds {
     /** The key that goes back after a ghost ingredient click, or null when that tweak has no key here. */
     public static KeyMapping ghostBack() {
         return ghostBack;
+    }
+
+    /**
+     * Whether a key that is held while scrolling is down. Flying speed and walking speed can be set to the same
+     * key, as only one of them applies at a time; on 1.21.1 the game then tells only one of the two key bindings
+     * that the key is down (one binding per key, read in the 1.21.1 jar; a list per key from 1.21.11 on), so the
+     * mod's other bindings on the same key are asked too.
+     */
+    public static boolean down(KeyMapping key) {
+        if (key.isDown()) return true;
+        List<KeyMapping> keys = all;
+        if (keys == null || key.isUnbound()) return false;
+        for (KeyMapping other : keys) {
+            if (other != key && other.same(key) && other.isDown()) return true;
+        }
+        return false;
     }
 
     /** Called at the end of every client tick: handles the key presses of this tick. */

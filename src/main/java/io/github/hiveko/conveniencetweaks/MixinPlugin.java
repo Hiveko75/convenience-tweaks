@@ -36,6 +36,7 @@ public class MixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.contains(".mixin.stats.")) return Overlaps.installed(Overlaps.STATS) == null;
         if (mixinClassName.contains(".mixin.screenshot.")) return Overlaps.installed(Overlaps.SCREENSHOTS) == null;
         if (mixinClassName.contains(".mixin.flyspeed.")) return Overlaps.installed(Overlaps.FLY_SPEED) == null;
+        if (mixinClassName.contains(".mixin.walkspeed.")) return Overlaps.installed(Overlaps.WALK_SPEED) == null;
         if (mixinClassName.contains(".mixin.locatorheads.")) {
             return Overlaps.installed(Overlaps.LOCATOR_HEADS) == null;
         }

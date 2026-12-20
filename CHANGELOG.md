@@ -2,6 +2,18 @@
 
 ## 1.0.0
 
+- **Walking speed on scroll** (`walk_speed_scroll`, In the world group; 20 Dec, not built yet, not tried in the
+  game): on foot, hold the new "Walking speed" key (Caps Lock at first) and scroll to walk at 1.0x, 0.8x, 0.6x or
+  0.4x the normal speed. The speed shows above the hotbar, also when the key is pressed, and a change eases in.
+  Sprinting slows down by the same share. It replaces the Scroll Walk mod in the Vanilla Finest packs, with the
+  range, step and easing the packs used and without the settings screen and the speedometer.
+  - The speed is set on your own player on your side only, so nothing is saved with the world and it works the
+    same on servers. A speed given by a server or a command is multiplied, not replaced.
+  - In singleplayer, a slowed base walking speed that Scroll Walk left in the save is set back to normal once
+    when the world opens.
+  - "Flying speed" and "Walking speed" can share one key: the mod now asks its other keys on the same key too,
+    which Minecraft 1.21.1 needs, as it tells only one key binding per key that the key is down.
+  - Left out while Scroll Walk is installed.
 - **Item highlights in the creative item list with a newer Smooth Scrolling** (20 Dec; a test build only, not
   tried in the game): Smooth Scrolling's build from its commit 71c8354 (for Minecraft 26.4) draws the rows it
   scrolls as slots, so the highlights cover them, and the list is highlighted again. That build still calls

@@ -57,6 +57,8 @@
     "stats.MobRowAccessor",
     "stats.StatsScreenSearchMixin",
     "tooltip.EnchantmentOrderMixin",
+    "walkspeed.WalkSpeedScrollMixin",
+    "walkspeed.WalkSpeedTickMixin",
     "xpbar.LocatorOnXpBarMixin"
   ],
   "injectors": {
