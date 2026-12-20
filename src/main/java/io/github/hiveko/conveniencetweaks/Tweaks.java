@@ -100,6 +100,7 @@ public final class Tweaks {
     public static final java.util.List<String> LOCATOR_MARKERS_VALUES = java.util.List.of("off", "compasses",
             LOCATOR_MARKERS_ALL);
     public static final String SILENT_SCREENSHOTS = "silent_screenshots";
+    public static final String ARMOR_BARS = "armor_bars";
     public static final String STATS_SEARCH = "stats_search";
     public static final String LONGER_CHAT_HISTORY = "longer_chat_history";
     public static final String LONGER_COMMAND_HISTORY = "longer_command_history";
@@ -149,6 +150,7 @@ public final class Tweaks {
     private static volatile boolean locatorOnXpBar;
     private static volatile String locatorMarkers = LOCATOR_MARKERS_ALL;
     private static volatile boolean silentScreenshots;
+    private static volatile boolean armorBars;
     private static volatile boolean statsSearch;
     private static volatile boolean longerChatHistory;
     private static volatile boolean longerCommandHistory;
@@ -298,6 +300,11 @@ public final class Tweaks {
         return silentScreenshots;
     }
 
+    public static boolean armorBars() {
+        ensureLoaded();
+        return armorBars;
+    }
+
     public static boolean statsSearch() {
         ensureLoaded();
         return statsSearch;
@@ -400,6 +407,7 @@ public final class Tweaks {
             case LOCATOR_ON_XP_BAR -> locatorOnXpBar();
             case LOCATOR_MARKERS -> !"off".equals(locatorMarkers());
             case SILENT_SCREENSHOTS -> silentScreenshots();
+            case ARMOR_BARS -> armorBars();
             case STATS_SEARCH -> statsSearch();
             case LONGER_CHAT_HISTORY -> longerChatHistory();
             case LONGER_COMMAND_HISTORY -> longerCommandHistory();
@@ -452,7 +460,7 @@ public final class Tweaks {
             STRIP_LOGS_ONLY_WITH_SHIFT, DOUBLE_DOORS, GHOST_INGREDIENT_RECIPES, KEEP_FLYING_ON_GROUND, NO_HOTBAR_WRAP,
             HOTBAR_AXIOM_SLOT, NO_EXPERIMENTAL_WARNINGS, ELYTRA_SWAP, PVP_MODE, KEY_OVERLAY,
             LOCATOR_ON_XP_BAR,
-            LOCATOR_MARKERS, SILENT_SCREENSHOTS,
+            LOCATOR_MARKERS, SILENT_SCREENSHOTS, ARMOR_BARS,
             STATS_SEARCH, LONGER_CHAT_HISTORY, LONGER_COMMAND_HISTORY, NEW_ITEM_MARKS, ITEM_HIGHLIGHTS,
             ENCHANTMENT_ORDER,
             FLY_SPEED_SCROLL, WALK_SPEED_SCROLL, NO_ENDERMAN_GRIEF, COMMANDS_IN_HARDCORE, BACKUP_BEFORE_UPGRADE);
@@ -477,6 +485,7 @@ public final class Tweaks {
         locatorOnXpBar = read(LOCATOR_ON_XP_BAR);
         locatorMarkers = readLocatorMarkers();
         silentScreenshots = read(SILENT_SCREENSHOTS);
+        armorBars = read(ARMOR_BARS);
         statsSearch = read(STATS_SEARCH);
         longerChatHistory = read(LONGER_CHAT_HISTORY);
         longerCommandHistory = read(LONGER_COMMAND_HISTORY);

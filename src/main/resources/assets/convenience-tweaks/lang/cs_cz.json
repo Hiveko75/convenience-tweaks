@@ -35,6 +35,8 @@
   "convenience-tweaks.option.locator_markers.tooltip": "Další značky na polohovníku. Přidává je tvoje hra, takže fungují i na serverech.\nKompasy: každý spárovaný kompas v inventáři nebo v ranci ukazuje na svůj navigační kámen a kompas návratu na místo, kde jsi naposledy zemřel, pokud je v tvé dimenzi. Barva v názvu kompasu, třeba #FF0000 nebo &c, obarví jeho značku.\nS nájezdy: navíc každý nepřítel, o kterém tvoje hra ví, dokud je vidět lišta nájezdu. Hra se nedozví, které moby k nájezdu patří, takže se označí i hlídka nebo čarodějnice poblíž.",
   "convenience-tweaks.value.compasses": "Kompasy",
   "convenience-tweaks.value.compasses_and_raids": "S nájezdy",
+  "convenience-tweaks.option.armor_bars": "Ukazatele zbroje",
+  "convenience-tweaks.option.armor_bars.tooltip": "Každý kus zbroje, který máš na sobě, dostane nad středem lišty malý ukazatel trvanlivosti: dole boty, nahoře helma. Ukazatel je stejně dlouhý a má stejnou barvu jako ten na předmětu; nepoškozená zbroj má ukazatel plný. Ne v tvořivé hře.",
   "convenience-tweaks.option.silent_screenshots": "Zpráva o snímku",
   "convenience-tweaks.option.silent_screenshots.tooltip": "Uložení snímku obrazovky už nevypíše zprávu do chatu. Místo toho ho potvrdí cvaknutí tlačítka v nabídce a zpráva s názvem souboru se zapíše do protokolu hry. Pokud se uložení nepovede, chyba se v chatu zobrazí jako dřív.",
   "convenience-tweaks.option.stats_search": "Hledat ve statistikách",

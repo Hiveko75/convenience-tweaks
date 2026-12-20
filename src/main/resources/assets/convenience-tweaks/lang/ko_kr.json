@@ -35,6 +35,8 @@
   "convenience-tweaks.option.locator_markers.tooltip": "위치 표시 바에 표식을 더합니다. 게임 쪽에서 더하므로 서버에서도 작동합니다.\n나침반: 보관함이나 꾸러미 안의 자석석 나침반은 그 자석석을, 만회 나침반은 마지막으로 죽은 곳을 가리킵니다(지금 있는 차원에 있을 때). 나침반 이름에 #FF0000이나 &c 같은 색이 있으면 표식이 그 색이 됩니다.\n습격 포함: 습격 바가 보이는 동안 게임이 아는 모든 습격자에게도 표식이 붙습니다. 어떤 몹이 습격에 속하는지 게임은 알 수 없어서, 근처의 순찰대나 마녀에게도 붙습니다.",
   "convenience-tweaks.value.compasses": "나침반",
   "convenience-tweaks.value.compasses_and_raids": "습격 포함",
+  "convenience-tweaks.option.armor_bars": "갑옷 내구도 바",
+  "convenience-tweaks.option.armor_bars.tooltip": "착용한 갑옷마다 단축 바 가운데 위에 작은 내구도 바가 표시됩니다. 아래가 부츠, 위가 투구입니다. 바의 길이와 색은 아이템에 표시되는 바와 같으며, 손상되지 않은 갑옷은 가득 찬 바로 표시됩니다. 크리에이티브 모드에서는 표시되지 않습니다.",
   "convenience-tweaks.option.silent_screenshots": "스크린샷 메시지",
   "convenience-tweaks.option.silent_screenshots.tooltip": "스크린샷을 저장해도 대화창에 메시지가 나오지 않습니다. 대신 메뉴 버튼 클릭 소리로 알려 주고, 파일 이름이 담긴 메시지는 게임 로그에 기록됩니다. 저장에 실패하면 오류는 지금처럼 대화창에 표시됩니다.",
   "convenience-tweaks.option.stats_search": "통계에서 검색",

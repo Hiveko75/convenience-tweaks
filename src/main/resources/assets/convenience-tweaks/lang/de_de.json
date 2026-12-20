@@ -35,6 +35,8 @@
   "convenience-tweaks.option.locator_markers.tooltip": "Weitere Marker auf der Ortungsleiste, von deinem Spiel gesetzt, daher auch auf Servern.\nKompasse: Jeder Leitstein-Kompass in deinem Inventar oder in einem Bündel zeigt auf seinen Leitstein, ein Bergungskompass auf den Ort deines letzten Todes, solange dieser in deiner Dimension liegt. Eine Farbe im Namen des Kompasses, etwa #FF0000 oder &c, färbt seinen Marker.\nMit Überfällen: Zusätzlich jeder Räuber, den dein Spiel kennt, solange die Leiste des Überfalls zu sehen ist. Dein Spiel erfährt nicht, welche Kreaturen zum Überfall gehören, daher wird auch eine Patrouille oder Hexe in der Nähe markiert.",
   "convenience-tweaks.value.compasses": "Kompasse",
   "convenience-tweaks.value.compasses_and_raids": "Mit Überfällen",
+  "convenience-tweaks.option.armor_bars": "Rüstungsbalken",
+  "convenience-tweaks.option.armor_bars.tooltip": "Jedes getragene Rüstungsteil bekommt einen winzigen Haltbarkeitsbalken über der Mitte der Schnellzugriffsleiste: unten die Stiefel, oben der Helm. Der Balken ist so lang und so gefärbt wie der auf dem Gegenstand; unbeschädigte Rüstung zeigt einen vollen Balken. Nicht im Kreativmodus.",
   "convenience-tweaks.option.silent_screenshots": "Screenshot-Chatmeldung",
   "convenience-tweaks.option.silent_screenshots.tooltip": "Ein gespeicherter Screenshot schreibt keine Nachricht mehr in den Chat. Stattdessen bestätigt es das Klickgeräusch der Menüknöpfe, und die Nachricht mit dem Dateinamen landet im Spielprotokoll. Schlägt das Speichern fehl, erscheint der Fehler weiterhin im Chat.",
   "convenience-tweaks.option.stats_search": "Suche in Statistiken",

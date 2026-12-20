@@ -35,6 +35,8 @@
   "convenience-tweaks.option.locator_markers.tooltip": "További jelek a lokátorcsíkon. A játékod teszi ki őket, így szervereken is működnek.\nIránytűk: a felszerelésedben vagy egy batyuban lévő minden mágnesezett iránytű arra az iránykőre mutat, amelyhez kötötted, a visszatérés iránytűje pedig oda, ahol utoljára meghaltál, ha az ebben a dimenzióban van. Ha az iránytű nevében szín áll, például #FF0000 vagy &c, a jele ilyen színű lesz.\nRohammal is: amíg a roham sávja látszik, minden támadó is jelet kap, akiről a játékod tud. A játékod nem tudja, melyik élőlény tartozik a rohamhoz, ezért a közeli őrjárat vagy boszorkány is jelet kap.",
   "convenience-tweaks.value.compasses": "Iránytűk",
   "convenience-tweaks.value.compasses_and_raids": "Rohammal is",
+  "convenience-tweaks.option.armor_bars": "Páncélsávok",
+  "convenience-tweaks.option.armor_bars.tooltip": "Minden viselt páncéldarab kap egy apró élettartamsávot az eszköztár közepe fölött: alul a csizma, felül a sisak. A sáv ugyanolyan hosszú és ugyanolyan színű, mint a tárgyon lévő; a sértetlen páncél teli sávot mutat. Kreatív módban nem jelenik meg.",
   "convenience-tweaks.option.silent_screenshots": "Chatüzenet fotózáskor",
   "convenience-tweaks.option.silent_screenshots.tooltip": "A képernyőkép mentése után nem jelenik meg üzenet a csevegésben. Helyette a menügomb kattanása jelzi, a fájlnevet tartalmazó üzenet pedig a játék naplójába kerül. Ha a mentés nem sikerül, a hiba továbbra is megjelenik a csevegésben.",
   "convenience-tweaks.option.stats_search": "Keresés a statisztikában",

@@ -35,6 +35,8 @@
   "convenience-tweaks.option.locator_markers.tooltip": "Konum çubuğuna ek işaretler. Bunları oyunun kendisi ekler, bu yüzden sunucularda da çalışır.\nPusulalar: envanterindeki ya da bir kesedeki her manyetit pusulası kendi manyetitini, kurtarma pusulası ise en son öldüğün yeri gösterir (o yer bulunduğun boyuttaysa). Pusulanın adındaki #FF0000 ya da &c gibi bir renk, işaretini o renge boyar.\nBaskınlarla: baskın çubuğu ekrandayken oyunun bildiği her yağmacı da işaretlenir. Oyuna hangi yaratıkların baskına ait olduğu söylenmez, bu yüzden yakındaki bir devriye ya da cadı da işaretlenir.",
   "convenience-tweaks.value.compasses": "Pusulalar",
   "convenience-tweaks.value.compasses_and_raids": "Baskınlarla",
+  "convenience-tweaks.option.armor_bars": "Zırh çubukları",
+  "convenience-tweaks.option.armor_bars.tooltip": "Giydiğin her zırh parçası, araç çubuğunun ortasının üstünde küçük bir dayanıklılık çubuğu alır: çizme altta, miğfer üstte. Çubuk, eşyanın üzerindekiyle aynı uzunlukta ve aynı renktedir; hasar görmemiş zırh dolu bir çubuk gösterir. Yaratıcı modda görünmez.",
   "convenience-tweaks.option.silent_screenshots": "Görüntü alma mesajı",
   "convenience-tweaks.option.silent_screenshots.tooltip": "Kaydedilen ekran görüntüsü artık sohbete mesaj yazmaz. Bunun yerine menü düğmesinin tıklama sesi onaylar, dosya adını içeren mesaj da oyunun günlüğüne gider. Kaydetme başarısız olursa hata yine sohbette görünür.",
   "convenience-tweaks.option.stats_search": "İstatistiklerde ara",

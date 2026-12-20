@@ -35,6 +35,8 @@
   "convenience-tweaks.option.locator_markers.tooltip": "Dodatkowe znaczniki na pasku nawigacyjnym, dodawane przez twoją grę, więc działają też na serwerach.\nKompasy: każdy magnetytowy kompas w ekwipunku lub w sakwie wskazuje swój magnetyt, a kompas powrotny miejsce twojej ostatniej śmierci, jeśli jest w twoim wymiarze. Kolor w nazwie kompasu, np. #FF0000 albo &c, barwi jego znacznik.\nZ najazdami: dodatkowo każdy najeźdźca, o którym gra wie, dopóki widać pasek najazdu. Gra nie wie, które moby należą do najazdu, więc pobliski patrol albo wiedźma też dostaje znacznik.",
   "convenience-tweaks.value.compasses": "Kompasy",
   "convenience-tweaks.value.compasses_and_raids": "Z najazdami",
+  "convenience-tweaks.option.armor_bars": "Paski zbroi",
+  "convenience-tweaks.option.armor_bars.tooltip": "Każda noszona część zbroi dostaje mały pasek trwałości nad środkiem paska szybkiego wyboru: buty na dole, hełm na górze. Pasek ma taką samą długość i kolor jak ten na przedmiocie; nieuszkodzona zbroja pokazuje pełny pasek. Nie w trybie kreatywnym.",
   "convenience-tweaks.option.silent_screenshots": "Wiadomość o zrzucie",
   "convenience-tweaks.option.silent_screenshots.tooltip": "Zapisanie zrzutu ekranu nie wypisuje już wiadomości na czacie. Zamiast tego potwierdza je dźwięk kliknięcia przycisku menu, a wiadomość z nazwą pliku trafia do dziennika gry. Jeśli zapis się nie powiedzie, błąd nadal pojawi się na czacie.",
   "convenience-tweaks.option.stats_search": "Szukaj w statystykach",

@@ -35,6 +35,8 @@
   "convenience-tweaks.option.locator_markers.tooltip": "Altri segni sulla barra localizzatrice, aggiunti dal tuo gioco, quindi funzionano anche sui server.\nBussole: ogni bussola magnetizzata nel tuo inventario o in un sacchetto punta alla sua magnetite, e una bussola del recupero al punto in cui sei morto l'ultima volta, se è nella tua dimensione. Un colore nel nome della bussola, come #FF0000 o &c, colora il suo segno.\nCon incursioni: in più ogni incursore che il tuo gioco conosce mentre si vede la barra dell'incursione. Il gioco non sa quali creature fanno parte dell'incursione, quindi viene segnata anche una pattuglia o una strega vicina.",
   "convenience-tweaks.value.compasses": "Bussole",
   "convenience-tweaks.value.compasses_and_raids": "Con incursioni",
+  "convenience-tweaks.option.armor_bars": "Barre dell'armatura",
+  "convenience-tweaks.option.armor_bars.tooltip": "Ogni pezzo di armatura che indossi riceve una piccola barra di durabilità sopra il centro della barra rapida: gli stivali in basso, l'elmo in alto. La barra è lunga e colorata come quella sull'oggetto; un'armatura intatta mostra la barra piena. Non in modalità Creativa.",
   "convenience-tweaks.option.silent_screenshots": "Messaggio schermata",
   "convenience-tweaks.option.silent_screenshots.tooltip": "Salvare una schermata non scrive più un messaggio in chat. Lo conferma invece il clic dei pulsanti del menu, e il messaggio con il nome del file finisce nel registro del gioco. Se il salvataggio non riesce, l'errore compare ancora in chat.",
   "convenience-tweaks.option.stats_search": "Cerca nelle statistiche",

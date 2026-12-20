@@ -2,6 +2,12 @@
 
 ## 1.0.0
 
+- **Armor bars** (`armor_bars`, Screen group; 21 Dec, in a test build, not tried in the game yet): a tiny
+  durability bar for each worn armor piece above the middle of the hotbar, boots at the bottom and helmet at the
+  top, with the length and colour of the bar on the item. Not in creative or spectator mode. It is what the
+  separate microDurability Armor Bars mod of the Vanilla Finest packs draws (based on microDurability by pajic,
+  MIT; the notices are in the jar's licenses folder), now with a switch and for all six Minecraft versions. Left
+  out while that mod or a microDurability mod is installed.
 - **PvP mode** (`pvp_mode`, next to Auto swap elytra; 20 Dec, not built yet, not tried in the game): while
   gliding with an elytra the swap put on, a press of jump brings the best chestplate back at once, so the glide
   ends and you fall, which the mace's smash attack needs; the next jump in the air puts the elytra on and glides

@@ -35,6 +35,8 @@
   "convenience-tweaks.option.locator_markers.tooltip": "Meer markeringen op de opsporingsbalk, door je eigen spel geplaatst, dus ook op servers.\nKompassen: elk kompas wijzend naar zeilsteen in je inventaris of in een bundel wijst naar zijn zeilsteen, en een herstelkompas naar de plek waar je het laatst doodging, als die in je dimensie ligt. Een kleur in de naam van het kompas, zoals #FF0000 of &c, kleurt zijn markering.\nMet overvallen: ook elke overvaller die je spel kent zolang de balk van de overval te zien is. Je spel weet niet welke wezens bij de overval horen, dus een patrouille of heks in de buurt krijgt ook een markering.",
   "convenience-tweaks.value.compasses": "Kompassen",
   "convenience-tweaks.value.compasses_and_raids": "Met overvallen",
+  "convenience-tweaks.option.armor_bars": "Harnasbalken",
+  "convenience-tweaks.option.armor_bars.tooltip": "Elk harnasstuk dat je draagt krijgt een kleine levensduurbalk boven het midden van de werkbalk: de laarzen onderaan, de helm bovenaan. De balk is even lang en heeft dezelfde kleur als die op het voorwerp; een onbeschadigd harnas toont een volle balk. Niet in de creatieve modus.",
   "convenience-tweaks.option.silent_screenshots": "Melding schermafbeelding",
   "convenience-tweaks.option.silent_screenshots.tooltip": "Een opgeslagen schermafbeelding zet geen bericht meer in de chat. In plaats daarvan bevestigt het klikgeluid van de menuknoppen het, en het bericht met de bestandsnaam gaat naar het logboek van het spel. Mislukt het opslaan, dan staat de fout nog steeds in de chat.",
   "convenience-tweaks.option.stats_search": "Zoeken in statistieken",

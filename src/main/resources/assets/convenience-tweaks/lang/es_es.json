@@ -35,6 +35,8 @@
   "convenience-tweaks.option.locator_markers.tooltip": "Más marcas en la barra localizadora, puestas por tu juego, así que también funcionan en servidores.\nBrújulas: cada brújula imantada de tu inventario o de un saco apunta a su magnetita, y una brújula de recuperación al lugar donde moriste por última vez, si está en tu dimensión. Un color en el nombre de la brújula, como #FF0000 o &c, colorea su marca.\nCon invasiones: además, cada invasor que tu juego conoce mientras se ve la barra de la invasión. Tu juego no sabe qué criaturas son de la invasión, así que también se marca una patrulla o una bruja cercana.",
   "convenience-tweaks.value.compasses": "Brújulas",
   "convenience-tweaks.value.compasses_and_raids": "Con invasiones",
+  "convenience-tweaks.option.armor_bars": "Barras de armadura",
+  "convenience-tweaks.option.armor_bars.tooltip": "Cada pieza de armadura que llevas puesta tiene una pequeña barra de durabilidad sobre el centro de la barra de objetos: las botas abajo y el casco arriba. La barra tiene la misma longitud y el mismo color que la del objeto; una armadura sin daños muestra la barra completa. No en el modo creativo.",
   "convenience-tweaks.option.silent_screenshots": "Mensaje de captura",
   "convenience-tweaks.option.silent_screenshots.tooltip": "Guardar una captura de pantalla ya no escribe un mensaje en el chat. En su lugar lo confirma el clic de los botones del menú, y el mensaje con el nombre del archivo va al registro del juego. Si falla el guardado, el error sigue apareciendo en el chat.",
   "convenience-tweaks.option.stats_search": "Buscar en estadísticas",

@@ -35,6 +35,8 @@
   "convenience-tweaks.option.locator_markers.tooltip": "More markers on the locator bar, added by your game, so they work on servers too.\nCompasses: every lodestone compass in your inventory or in a bundle points to its lodestone, and a recovery compass to where you last died, while that is in your dimension. A colour in the compass's name, such as #FF0000 or &c, colours its marker.\nWith raids: also every raider your game knows of while the raid bar is on screen. Your game isn't told which mobs belong to the raid, so a patrol or a witch nearby is marked too.",
   "convenience-tweaks.value.compasses": "Compasses",
   "convenience-tweaks.value.compasses_and_raids": "With raids",
+  "convenience-tweaks.option.armor_bars": "Armor bars",
+  "convenience-tweaks.option.armor_bars.tooltip": "Each armor piece you wear gets a tiny durability bar above the middle of the hotbar: boots at the bottom, helmet at the top. A bar is as long as the one on the item and has its colour; undamaged armor shows a full bar. Not in creative mode.",
   "convenience-tweaks.option.silent_screenshots": "Screenshot message",
   "convenience-tweaks.option.silent_screenshots.tooltip": "Saving a screenshot no longer writes a message in the chat. The menu click sound confirms it instead, and the message with the file name goes to the game log. If saving fails, the error still shows in the chat.",
   "convenience-tweaks.option.stats_search": "Search in statistics",

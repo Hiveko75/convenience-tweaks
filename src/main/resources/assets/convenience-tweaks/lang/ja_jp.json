@@ -35,6 +35,8 @@
   "convenience-tweaks.option.locator_markers.tooltip": "方向バーに目印を追加します。ゲーム側で追加するので、サーバーでも使えます。\nコンパス: インベントリやバンドルの中のロードストーンコンパスはそのロードストーンを、リカバリーコンパスは最後に死んだ場所を指します(今いるディメンションにある場合)。コンパスの名前に #FF0000 や &c などの色があると、目印がその色になります。\n襲撃も: 襲撃のバーが表示されている間、ゲームが把握している襲撃者すべてにも目印が付きます。どのモブが襲撃に属するかはゲームに伝わらないので、近くのパトロールやウィッチにも付きます。",
   "convenience-tweaks.value.compasses": "コンパス",
   "convenience-tweaks.value.compasses_and_raids": "襲撃も",
+  "convenience-tweaks.option.armor_bars": "防具の耐久値バー",
+  "convenience-tweaks.option.armor_bars.tooltip": "身につけている防具ごとに、ホットバー中央の上に小さな耐久値バーを表示します。下がブーツ、上がヘルメットです。バーの長さと色はアイテム上のバーと同じで、傷のない防具は満タンのバーになります。クリエイティブモードでは表示されません。",
   "convenience-tweaks.option.silent_screenshots": "スクリーンショット通知",
   "convenience-tweaks.option.silent_screenshots.tooltip": "スクリーンショットを保存しても、チャットにメッセージが出なくなります。代わりにメニューボタンのクリック音で知らせ、ファイル名入りのメッセージはゲームのログに書き込まれます。保存に失敗した場合は、これまでどおりチャットにエラーが表示されます。",
   "convenience-tweaks.option.stats_search": "統計で検索",
