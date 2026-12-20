@@ -54,7 +54,7 @@ import net.minecraft.world.inventory.RecipeBookType;
  *   <li>{@code enchantment_order}: the enchantments in item tooltips are listed by their highest possible level,
  *       then by name in the game's language, sorted on the player's side so it works on servers too
  *       ({@link EnchantmentOrder});</li>
- *   <li>{@code elytra_jump_back}: with the elytra swap, a jump while gliding brings the chestplate back at once,
+ *   <li>{@code pvp_mode}: with the elytra swap, a jump while gliding brings the chestplate back at once,
  *       which ends the glide; the next jump in the air glides again ({@link ElytraSwap});</li>
  *   <li>{@code fly_speed_scroll}: in creative mode, holding a key (Left Alt at first) while flying and scrolling
  *       changes the flying speed, counted from the game's normal speed ({@link FlySpeed});</li>
@@ -88,7 +88,7 @@ public final class Tweaks {
     public static final String HOTBAR_AXIOM_SLOT = "hotbar_axiom_slot";
     public static final String NO_EXPERIMENTAL_WARNINGS = "no_experimental_warnings";
     public static final String ELYTRA_SWAP = "elytra_swap";
-    public static final String ELYTRA_JUMP_BACK = "elytra_jump_back";
+    public static final String PVP_MODE = "pvp_mode";
     public static final String KEY_OVERLAY = "key_overlay";
     public static final String LOCATOR_ON_XP_BAR = "locator_on_xp_bar";
     /** The values of {@code key_overlay}, in the order the settings button cycles through them. */
@@ -144,7 +144,7 @@ public final class Tweaks {
     private static volatile boolean hotbarAxiomSlot;
     private static volatile boolean noExperimentalWarnings;
     private static volatile boolean elytraSwap;
-    private static volatile boolean elytraJumpBack;
+    private static volatile boolean pvpMode;
     private static volatile String keyOverlay = "top_left";
     private static volatile boolean locatorOnXpBar;
     private static volatile String locatorMarkers = LOCATOR_MARKERS_ALL;
@@ -216,9 +216,9 @@ public final class Tweaks {
         return elytraSwap;
     }
 
-    public static boolean elytraJumpBack() {
+    public static boolean pvpMode() {
         ensureLoaded();
-        return elytraJumpBack;
+        return pvpMode;
     }
 
     /** Where the hotbar key labels go: "off", "top_left" or "top_right". */
@@ -395,7 +395,7 @@ public final class Tweaks {
             case HOTBAR_AXIOM_SLOT -> hotbarAxiomSlot();
             case NO_EXPERIMENTAL_WARNINGS -> noExperimentalWarnings();
             case ELYTRA_SWAP -> elytraSwap();
-            case ELYTRA_JUMP_BACK -> elytraJumpBack();
+            case PVP_MODE -> pvpMode();
             case KEY_OVERLAY -> !"off".equals(keyOverlay());
             case LOCATOR_ON_XP_BAR -> locatorOnXpBar();
             case LOCATOR_MARKERS -> !"off".equals(locatorMarkers());
@@ -423,8 +423,8 @@ public final class Tweaks {
      * left out, {@code MixinPlugin}), this Minecraft version lacks what it needs, or it needs Axiom or another switch.
      */
     public static Component unavailable(String key) {
-        // "jump stops gliding" is part of the elytra swap and is off with the same mods
-        String other = Overlaps.installedName(ELYTRA_JUMP_BACK.equals(key) ? ELYTRA_SWAP : key);
+        // PvP mode is part of the elytra swap and is off with the same mods
+        String other = Overlaps.installedName(PVP_MODE.equals(key) ? ELYTRA_SWAP : key);
         if (other != null) return Component.translatable("convenience-tweaks.unavailable.other_mod", other);
         if (STATS_SEARCH.equals(key) && !GameCompat.STATS_TABS) {
             return Component.translatable("convenience-tweaks.unavailable.version");
@@ -450,7 +450,7 @@ public final class Tweaks {
     /** All switches, in the order they are written to the settings file. */
     public static final java.util.List<String> KEYS = java.util.List.of(KEEP_SEARCHES,
             STRIP_LOGS_ONLY_WITH_SHIFT, DOUBLE_DOORS, GHOST_INGREDIENT_RECIPES, KEEP_FLYING_ON_GROUND, NO_HOTBAR_WRAP,
-            HOTBAR_AXIOM_SLOT, NO_EXPERIMENTAL_WARNINGS, ELYTRA_SWAP, ELYTRA_JUMP_BACK, KEY_OVERLAY,
+            HOTBAR_AXIOM_SLOT, NO_EXPERIMENTAL_WARNINGS, ELYTRA_SWAP, PVP_MODE, KEY_OVERLAY,
             LOCATOR_ON_XP_BAR,
             LOCATOR_MARKERS, SILENT_SCREENSHOTS,
             STATS_SEARCH, LONGER_CHAT_HISTORY, LONGER_COMMAND_HISTORY, NEW_ITEM_MARKS, ITEM_HIGHLIGHTS,
@@ -472,7 +472,7 @@ public final class Tweaks {
         hotbarAxiomSlot = read(HOTBAR_AXIOM_SLOT);
         noExperimentalWarnings = read(NO_EXPERIMENTAL_WARNINGS);
         elytraSwap = read(ELYTRA_SWAP);
-        elytraJumpBack = read(ELYTRA_JUMP_BACK);
+        pvpMode = read(PVP_MODE);
         keyOverlay = readKeyOverlay();
         locatorOnXpBar = read(LOCATOR_ON_XP_BAR);
         locatorMarkers = readLocatorMarkers();

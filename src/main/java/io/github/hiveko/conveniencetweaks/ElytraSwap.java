@@ -23,9 +23,10 @@ import net.minecraft.world.item.enchantment.Enchantments;
  * the first tick the player stands on the ground or is in water or lava without gliding puts the best chestplate back.
  * An elytra the player put on by hand is never taken off.
  * <p>
- * With {@code elytra_jump_back} on, a jump while gliding with an elytra that this swap put on brings the best
+ * With {@code pvp_mode} on, a jump while gliding with an elytra that this swap put on brings the best
  * chestplate back at once, as the landing would: the glide ends because no elytra is worn any more (the server
- * ends it when it gets the clicks), and the player falls. The next jump in the air is an ordinary jump in the air
+ * ends it when it gets the clicks), and the player falls. Hiveko's name for it is PvP mode: the mace's smash
+ * attack needs a fall, and the game does not count one while gliding. The next jump in the air is an ordinary jump in the air
  * again, so the elytra goes back on and the glide starts anew. Without a chestplate in the inventory the jump does
  * nothing, and the landing rule stays as it was. The game reaches the hook on every fresh press of the jump key in
  * the air, also while gliding: the checks before it are the key, the creative flight toggle, the ground jump and
@@ -55,7 +56,7 @@ public final class ElytraSwap {
         if (!Tweaks.elytraSwap()) return;
         Minecraft mc = Minecraft.getInstance();
         if (player.isFallFlying()) {
-            if (Tweaks.elytraJumpBack()) chestplateBackInFlight(mc, player);
+            if (Tweaks.pvpMode()) chestplateBackInFlight(mc, player);
             return;
         }
         if (mc.gameMode == null || player.isSpectator() || player.isInWater()
