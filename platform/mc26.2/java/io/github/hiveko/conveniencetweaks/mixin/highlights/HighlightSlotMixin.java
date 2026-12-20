@@ -34,7 +34,10 @@ public abstract class HighlightSlotMixin {
         original.call(graphics, stack, x, y, seed);
     }
 
-    /** With Smooth Scrolling, the creative item list gets no highlights ({@code ItemHighlights.SMOOTH_SCROLLING}). */
+    /**
+     * With a Smooth Scrolling build that draws rows of the creative item list outside the slots, that list gets no
+     * highlights ({@code ItemHighlights.SMOOTH_SCROLLING}).
+     */
     @Unique
     private static boolean convenienceTweaks$skipped(Slot slot) {
         return ItemHighlights.SMOOTH_SCROLLING && slot.container == CreativeContainerAccessor.convenienceTweaks$container();

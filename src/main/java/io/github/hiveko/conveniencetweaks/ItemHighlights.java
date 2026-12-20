@@ -150,13 +150,51 @@ public final class ItemHighlights {
     }
 
     /**
+     * Whether the installed Smooth Scrolling draws rows of the creative item list outside the game's slots.
+     * <p>
      * Smooth Scrolling (its versions for 26.1.2 and later) draws some rows of the creative item list itself while the
-     * list scrolls, without the game's slot drawing, so those rows would have no highlight while the others have one.
-     * With it installed, the items of the creative item list get no highlight at all (the hotbar row below them and
-     * every other screen keep theirs).
+     * list scrolls. Up to its released 3.1.2 it draws their items directly, without the game's slot drawing, so
+     * those rows would have no highlight while the others have one. With such a build the items of the creative
+     * item list get no highlight at all (the hotbar row below them and every other screen keep theirs).
+     * <p>
+     * From its commit 71c8354 (20 Dec 2026, for Minecraft 26.4) it draws those rows as slot widgets, which the
+     * highlight hook covers like any other slot; then this is false and the list is highlighted. That build still
+     * reports 3.1.2, so the version number cannot tell the two apart: its creative screen mixin is looked at as a
+     * file (nothing is loaded) for the slot widget's class name.
      */
-    public static final boolean SMOOTH_SCROLLING =
-            net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("smoothscroll");
+    public static final boolean SMOOTH_SCROLLING = smoothScrollingDrawsOutsideSlots();
+
+    private static final String SMOOTH_SCROLLING_CREATIVE =
+            "io/github/smajloslovakian/smoothscroll/mixin/client/CreativeScreen/CreativeModeInventoryScreenMixin.class";
+    private static final String SLOT_WIDGET = "net/minecraft/client/gui/components/inventory/SlotWidget";
+
+    private static boolean smoothScrollingDrawsOutsideSlots() {
+        if (!FabricLoader.getInstance().isModLoaded("smoothscroll")) return false;
+        try (InputStream in = ItemHighlights.class.getClassLoader().getResourceAsStream(SMOOTH_SCROLLING_CREATIVE)) {
+            // not found (an older build keeps the class elsewhere) or not readable: as before, no highlights there
+            return in == null || !hasConstant(in.readAllBytes(), SLOT_WIDGET);
+        } catch (IOException e) {
+            return true;
+        }
+    }
+
+    /** True when the class file holds this text as a whole constant (tag, two length bytes, then the text). */
+    static boolean hasConstant(byte[] classFile, String name) {
+        byte[] text = name.getBytes(StandardCharsets.UTF_8);
+        byte[] needle = new byte[text.length + 3];
+        needle[0] = 1;
+        needle[1] = (byte) (text.length >> 8);
+        needle[2] = (byte) text.length;
+        System.arraycopy(text, 0, needle, 3, text.length);
+        outer:
+        for (int i = 0; i + needle.length <= classFile.length; i++) {
+            for (int j = 0; j < needle.length; j++) {
+                if (classFile[i + j] != needle[j]) continue outer;
+            }
+            return true;
+        }
+        return false;
+    }
 
     /** The highlight colour (RGB, no alpha) of an item, or -1 when it has none: the new item frame takes it. */
     public static int colourOf(ItemStack stack) {

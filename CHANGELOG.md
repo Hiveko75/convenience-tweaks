@@ -2,6 +2,11 @@
 
 ## 1.0.0
 
+- **Item highlights in the creative item list with a newer Smooth Scrolling** (20 Dec; a test build only, not
+  tried in the game): Smooth Scrolling's build from its commit 71c8354 (for Minecraft 26.4) draws the rows it
+  scrolls as slots, so the highlights cover them, and the list is highlighted again. That build still calls
+  itself 3.1.2, so it is told apart by looking into its files. With an older build the list stays without
+  highlights, as before.
 - **Two switches moved to Presentation Tweaks** (20 Dec; not built yet): `clean_name_tags` (name tags without
   their dark background) and `hide_own_effect_particles`. They only change how the game looks, which is what the
   sister mod is for. The two name tag keys (Hide name tags, Show own name tag) stay here. The old lines in
