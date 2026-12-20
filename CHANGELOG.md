@@ -2,6 +2,8 @@
 
 ## 1.0.0
 
+- **Mod icon:** a gear (Microsoft's Fluent Emoji, 3D, MIT; the notice is in the jar as
+  `assets/convenience-tweaks/icon-LICENSE.txt`). Mod Menu showed its default picture before. (20 Dec; not built yet.)
 - **Less work per frame for item highlights:** an item's name, tags and rarity are no longer turned into text
   again for every rule in every slot on every frame; the name is worked out once per item type. Rules and results
   are the same. The settings file is read once when the switches are loaded, not once per switch.

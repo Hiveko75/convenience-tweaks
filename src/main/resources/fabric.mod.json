@@ -10,6 +10,7 @@
     "issues": "https://github.com/Hiveko75/convenience-tweaks/issues"
   },
   "license": "ARR",
+  "icon": "assets/convenience-tweaks/icon.png",
   "environment": "client",
   "entrypoints": {
     "modmenu": ["io.github.hiveko.conveniencetweaks.screen.ModMenuEntry"]
