@@ -23,6 +23,8 @@
   "convenience-tweaks.option.no_experimental_warnings.tooltip": "Aucun avertissement sur les paramètres expérimentaux quand vous choisissez de tels packs de données, créez un tel monde ou en ouvrez un.",
   "convenience-tweaks.option.elytra_swap": "Élytres automatiques",
   "convenience-tweaks.option.elytra_swap.tooltip": "Sautez en l'air et les meilleurs élytres de votre inventaire prennent la place du plastron : vous planez tout de suite. À l'atterrissage, le meilleur plastron revient. Des élytres mis vous-même restent en place. Des élytres usés sont remplacés au prochain saut en l'air. Une touche l'active et le désactive (Contrôles, Convenience Tweaks ; aucune au départ).",
+  "convenience-tweaks.option.elytra_jump_back": "Sauter arrête de planer",
+  "convenience-tweaks.option.elytra_jump_back.tooltip": "Quand vous planez avec des élytres mis par « Élytres automatiques », appuyez sur sauter et votre meilleur plastron revient aussitôt : vous cessez de planer et vous tombez. Sautez de nouveau en l'air pour planer encore. Sans plastron dans votre inventaire, ou avec des élytres mis vous-même, rien ne se passe. Nécessite « Élytres automatiques ».",
   "convenience-tweaks.option.key_overlay": "Touches de la barre",
   "convenience-tweaks.option.key_overlay.tooltip": "Chaque case de la barre d'action affiche en petit la touche qui la sélectionne, dans son coin en haut à gauche ou à droite. Espace s'affiche SPC, Maj LSH ou RSH, les boutons de souris M4 et ainsi de suite, pareil dans toutes les langues. Un clic passe de Non à Gauche puis Droite.",
   "convenience-tweaks.value.top_left": "Gauche",

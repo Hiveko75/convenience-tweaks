@@ -23,6 +23,15 @@ import net.minecraft.world.item.enchantment.Enchantments;
  * the first tick the player stands on the ground or is in water or lava without gliding puts the best chestplate back.
  * An elytra the player put on by hand is never taken off.
  * <p>
+ * With {@code elytra_jump_back} on, a jump while gliding with an elytra that this swap put on brings the best
+ * chestplate back at once, as the landing would: the glide ends because no elytra is worn any more (the server
+ * ends it when it gets the clicks), and the player falls. The next jump in the air is an ordinary jump in the air
+ * again, so the elytra goes back on and the glide starts anew. Without a chestplate in the inventory the jump does
+ * nothing, and the landing rule stays as it was. The game reaches the hook on every fresh press of the jump key in
+ * the air, also while gliding: the checks before it are the key, the creative flight toggle, the ground jump and
+ * the ladder (read in 26.1.2 to 26.4.1 and 1.21.11; on 1.21.1 the hook sits before the game looks at the chest
+ * slot).
+ * <p>
  * The swap uses the same clicks as the player's own inventory (one click with a hotbar item, three with an item in
  * the inventory), so servers see normal inventory clicks. Nothing happens while another container is open or an item
  * is held on the cursor. The best item is picked by the same scores as JJElytraSwap: an elytra by 3 x Mending + 1 +
@@ -45,7 +54,11 @@ public final class ElytraSwap {
     public static void onJumpInAir(LocalPlayer player) {
         if (!Tweaks.elytraSwap()) return;
         Minecraft mc = Minecraft.getInstance();
-        if (mc.gameMode == null || player.isSpectator() || player.isFallFlying() || player.isInWater()
+        if (player.isFallFlying()) {
+            if (Tweaks.elytraJumpBack()) chestplateBackInFlight(mc, player);
+            return;
+        }
+        if (mc.gameMode == null || player.isSpectator() || player.isInWater()
                 || player.isPassenger() || player.getAbilities().flying || player.hasEffect(MobEffects.LEVITATION)
                 || !canClick(player)) {
             return;
@@ -87,6 +100,29 @@ public final class ElytraSwap {
             return;
         }
         if (!canClick(player)) return; // try again when the inventory is free
+        int best = bestChestplate(player);
+        if (best >= 0) swap(mc, player, best);
+        swappedFor = null;
+    }
+
+    /**
+     * A jump while gliding: if this swap put the elytra on and a chestplate is in the inventory, the chestplate
+     * goes back on now. Nothing is pending afterwards, so the landing changes nothing more.
+     */
+    private static void chestplateBackInFlight(Minecraft mc, LocalPlayer player) {
+        if (swappedFor != player || mc.gameMode == null || player.isSpectator() || !canClick(player)) return;
+        if (!GameCompat.isGlider(player.getItemBySlot(EquipmentSlot.CHEST), false)) {
+            swappedFor = null; // the player changed the chest slot by hand
+            return;
+        }
+        int best = bestChestplate(player);
+        if (best < 0) return; // nothing to put on: the glide goes on, and the landing rule stays
+        swap(mc, player, best);
+        swappedFor = null;
+    }
+
+    /** The inventory slot (0-35) of the best chestplate, or -1 when there is none. */
+    private static int bestChestplate(LocalPlayer player) {
         Inventory inv = player.getInventory();
         int best = -1;
         double bestScore = -1;
@@ -101,8 +137,7 @@ public final class ElytraSwap {
                 bestScore = score;
             }
         }
-        if (best >= 0) swap(mc, player, best);
-        swappedFor = null;
+        return best;
     }
 
     private static boolean canClick(LocalPlayer player) {

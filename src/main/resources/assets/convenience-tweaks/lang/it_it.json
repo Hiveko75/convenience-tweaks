@@ -23,6 +23,8 @@
   "convenience-tweaks.option.no_experimental_warnings.tooltip": "Nessuna schermata di avviso sulle impostazioni sperimentali quando scegli questi pacchetti di dati o crei o apri un mondo così.",
   "convenience-tweaks.option.elytra_swap": "Elitre automatiche",
   "convenience-tweaks.option.elytra_swap.tooltip": "Salta a mezz'aria e le elitre migliori del tuo inventario prendono il posto della corazza, così plani subito. Atterrando torna la corazza migliore. Le elitre che indossi da solo restano. Le elitre consumate vengono sostituite al salto successivo a mezz'aria. Un tasto lo attiva e disattiva (Comandi di gioco, Convenience Tweaks; all'inizio nessuno).",
+  "convenience-tweaks.option.elytra_jump_back": "Il salto ferma la planata",
+  "convenience-tweaks.option.elytra_jump_back.tooltip": "Mentre plani con elitre indossate da \"Elitre automatiche\", premi salta e la tua corazza migliore torna subito: smetti di planare e cadi. Salta di nuovo a mezz'aria per planare ancora. Senza una corazza nell'inventario, o con elitre che hai indossato da solo, non succede nulla. Richiede \"Elitre automatiche\".",
   "convenience-tweaks.option.key_overlay": "Tasti della barra",
   "convenience-tweaks.option.key_overlay.tooltip": "Ogni casella della barra rapida mostra in piccolo il tasto che la seleziona, nell'angolo in alto a sinistra o a destra. Spazio appare come SPC, Maiusc come LSH o RSH, i tasti del mouse come M4 e così via, uguale in ogni lingua. Un clic passa tra No, Sinistra e Destra.",
   "convenience-tweaks.value.top_left": "Sinistra",

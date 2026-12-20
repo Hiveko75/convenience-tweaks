@@ -30,7 +30,8 @@ public class TweaksScreen extends OptionsSubScreen {
     private static final List<Group> GROUPS = List.of(
             new Group("hotbar", List.of(Tweaks.KEY_OVERLAY, Tweaks.NEW_ITEM_MARKS, Tweaks.ITEM_HIGHLIGHTS,
                     Tweaks.KEEP_SEARCHES,
-                    Tweaks.HOTBAR_SCROLL, Tweaks.GHOST_INGREDIENT_RECIPES, Tweaks.ELYTRA_SWAP, Tweaks.ENCHANTMENT_ORDER)),
+                    Tweaks.HOTBAR_SCROLL, Tweaks.GHOST_INGREDIENT_RECIPES, Tweaks.ELYTRA_SWAP, Tweaks.ELYTRA_JUMP_BACK,
+                    Tweaks.ENCHANTMENT_ORDER)),
             new Group("world", List.of(Tweaks.DOUBLE_DOORS, Tweaks.STRIP_LOGS_ONLY_WITH_SHIFT,
                     Tweaks.KEEP_FLYING_ON_GROUND, Tweaks.FLY_SPEED_SCROLL, Tweaks.WALK_SPEED_SCROLL,
                     Tweaks.NO_ENDERMAN_GRIEF)),
