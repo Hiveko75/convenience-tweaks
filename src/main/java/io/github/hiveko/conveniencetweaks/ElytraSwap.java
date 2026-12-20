@@ -25,8 +25,11 @@ import net.minecraft.world.item.enchantment.Enchantments;
  * <p>
  * With {@code pvp_mode} on, a jump while gliding with an elytra that this swap put on brings the best
  * chestplate back at once, as the landing would: the glide ends because no elytra is worn any more (the server
- * ends it when it gets the clicks), and the player falls. Hiveko's name for it is PvP mode: the mace's smash
- * attack needs a fall, and the game does not count one while gliding. The next jump in the air is an ordinary jump in the air
+ * ends it when it gets the clicks), and the player falls. Hiveko's name for it is PvP mode: the game allows the
+ * mace's smash attack only with a counted fall above 1.5 blocks and not while gliding
+ * ({@code MaceItem.canSmashAttack}, 26.4.1). The fall is still counted during a glide, but held at 1 block unless
+ * the player drops faster than half a block per tick ({@code Entity.checkFallDistanceAccumulation}), so a dive's
+ * height counts for a hit right after the glide ends. The next jump in the air is an ordinary jump in the air
  * again, so the elytra goes back on and the glide starts anew. Without a chestplate in the inventory the jump does
  * nothing, and the landing rule stays as it was. The game reaches the hook on every fresh press of the jump key in
  * the air, also while gliding: the checks before it are the key, the creative flight toggle, the ground jump and
