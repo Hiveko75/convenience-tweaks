@@ -33,8 +33,7 @@ public class TweaksScreen extends OptionsSubScreen {
                     Tweaks.HOTBAR_SCROLL, Tweaks.GHOST_INGREDIENT_RECIPES, Tweaks.ELYTRA_SWAP, Tweaks.ENCHANTMENT_ORDER)),
             new Group("world", List.of(Tweaks.DOUBLE_DOORS, Tweaks.STRIP_LOGS_ONLY_WITH_SHIFT,
                     Tweaks.KEEP_FLYING_ON_GROUND, Tweaks.FLY_SPEED_SCROLL, Tweaks.NO_ENDERMAN_GRIEF)),
-            new Group("screen", List.of(Tweaks.CLEAN_NAME_TAGS, Tweaks.HIDE_OWN_EFFECT_PARTICLES,
-                    Tweaks.LOCATOR_ON_XP_BAR, Tweaks.LOCATOR_MARKERS, Tweaks.SILENT_SCREENSHOTS)),
+            new Group("screen", List.of(Tweaks.LOCATOR_ON_XP_BAR, Tweaks.LOCATOR_MARKERS, Tweaks.SILENT_SCREENSHOTS)),
             new Group("chat", List.of(Tweaks.LONGER_CHAT_HISTORY, Tweaks.LONGER_COMMAND_HISTORY, Tweaks.STATS_SEARCH,
                     Tweaks.NO_EXPERIMENTAL_WARNINGS, Tweaks.COMMANDS_IN_HARDCORE,
                     Tweaks.BACKUP_BEFORE_UPGRADE)));

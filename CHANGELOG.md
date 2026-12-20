@@ -2,6 +2,11 @@
 
 ## 1.0.0
 
+- **Two switches moved to Presentation Tweaks** (20 Dec; not built yet): `clean_name_tags` (name tags without
+  their dark background) and `hide_own_effect_particles`. They only change how the game looks, which is what the
+  sister mod is for. The two name tag keys (Hide name tags, Show own name tag) stay here. The old lines in
+  `config/convenience-tweaks.properties` are left in place and no longer read; Presentation Tweaks takes their
+  values over at its first start. Without Presentation Tweaks installed the two tweaks are gone.
 - **Mod icon:** a gear (Microsoft's Fluent Emoji, 3D, MIT; the notice is in the jar as
   `assets/convenience-tweaks/icon-LICENSE.txt`). Mod Menu showed its default picture before. (20 Dec; not built yet.)
 - **Less work per frame for item highlights:** an item's name, tags and rarity are no longer turned into text

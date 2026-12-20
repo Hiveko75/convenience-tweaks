@@ -13,7 +13,6 @@ import net.minecraft.world.inventory.RecipeBookType;
  * <ul>
  *   <li>{@code keep_searches}: the creative inventory's and the recipe book's search keep their text until the game
  *       closes, and a right click on the search field empties it;</li>
- *   <li>{@code hide_own_effect_particles}: your own potion effect particles are not drawn in first person;</li>
  *   <li>{@code strip_logs_only_with_shift}: an axe strips a log (or wood, stem, hyphae, bamboo block) only while
  *       Shift is held;</li>
  *   <li>{@code double_doors}: opening or closing one door of a pair by hand also clicks the other door, from the
@@ -28,7 +27,6 @@ import net.minecraft.world.inventory.RecipeBookType;
  *       a world;</li>
  *   <li>{@code elytra_swap}: jumping in the air puts on the best elytra from the inventory in place of the chestplate,
  *       and landing puts the best chestplate back ({@link ElytraSwap}); a key switches it on and off;</li>
- *   <li>{@code clean_name_tags}: name tags are drawn without their dark background;</li>
  *   <li>{@code key_overlay}: the hotbar slots show the key that selects them, in their top left or top right
  *       corner, or not at all ({@code off}, {@code top_left}, {@code top_right}; {@link HotbarKeyLabels});</li>
  *   <li>{@code locator_on_xp_bar}: the XP bar stays when waypoints exist, with the locator drawn on it and on the
@@ -77,7 +75,6 @@ import net.minecraft.world.inventory.RecipeBookType;
  */
 public final class Tweaks {
     public static final String KEEP_SEARCHES = "keep_searches";
-    public static final String HIDE_OWN_EFFECT_PARTICLES = "hide_own_effect_particles";
     public static final String STRIP_LOGS_ONLY_WITH_SHIFT = "strip_logs_only_with_shift";
     public static final String DOUBLE_DOORS = "double_doors";
     public static final String GHOST_INGREDIENT_RECIPES = "ghost_ingredient_recipes";
@@ -86,7 +83,6 @@ public final class Tweaks {
     public static final String HOTBAR_AXIOM_SLOT = "hotbar_axiom_slot";
     public static final String NO_EXPERIMENTAL_WARNINGS = "no_experimental_warnings";
     public static final String ELYTRA_SWAP = "elytra_swap";
-    public static final String CLEAN_NAME_TAGS = "clean_name_tags";
     public static final String KEY_OVERLAY = "key_overlay";
     public static final String LOCATOR_ON_XP_BAR = "locator_on_xp_bar";
     /** The values of {@code key_overlay}, in the order the settings button cycles through them. */
@@ -113,12 +109,11 @@ public final class Tweaks {
     /** The values of {@code hotbar_scroll}, in the order the settings button cycles through them. */
     public static final java.util.List<String> HOTBAR_SCROLL_VALUES = java.util.List.of("off", "hotbar", "axiom");
     /**
-     * Switches whose button names what the tweak removes, so the button shows OFF while the tweak is on: the name tag
-     * background, your own effect particles, the experimental warnings, the screenshot chat message and endermen taking
-     * blocks.
+     * Switches whose button names what the tweak removes, so the button shows OFF while the tweak is on: the
+     * experimental warnings, the screenshot chat message and endermen taking blocks.
      */
-    public static final java.util.Set<String> SHOWN_INVERTED = java.util.Set.of("clean_name_tags",
-            "hide_own_effect_particles", "no_experimental_warnings", "silent_screenshots", "no_enderman_grief");
+    public static final java.util.Set<String> SHOWN_INVERTED = java.util.Set.of("no_experimental_warnings",
+            "silent_screenshots", "no_enderman_grief");
     /** Chat lines (and sent messages) kept with {@code longer_chat_history}; the game keeps 100. */
     public static final int CHAT_HISTORY_LINES = 1000;
     /** Commands kept in command_history.txt with {@code longer_command_history}; the game keeps 50. */
@@ -134,7 +129,6 @@ public final class Tweaks {
     public static final String OWN_NAME_TAG_SHOWN = "own_name_tag_shown";
 
     private static volatile boolean keepSearches;
-    private static volatile boolean hideOwnEffectParticles;
     private static volatile boolean stripLogsOnlyWithShift;
     private static volatile boolean doubleDoors;
     private static volatile boolean ghostIngredientRecipes;
@@ -143,7 +137,6 @@ public final class Tweaks {
     private static volatile boolean hotbarAxiomSlot;
     private static volatile boolean noExperimentalWarnings;
     private static volatile boolean elytraSwap;
-    private static volatile boolean cleanNameTags;
     private static volatile String keyOverlay = "top_left";
     private static volatile boolean locatorOnXpBar;
     private static volatile String locatorMarkers = LOCATOR_MARKERS_ALL;
@@ -172,11 +165,6 @@ public final class Tweaks {
     public static boolean keepSearches() {
         ensureLoaded();
         return keepSearches;
-    }
-
-    public static boolean hideOwnEffectParticles() {
-        ensureLoaded();
-        return hideOwnEffectParticles;
     }
 
     public static boolean stripLogsOnlyWithShift() {
@@ -217,11 +205,6 @@ public final class Tweaks {
     public static boolean elytraSwap() {
         ensureLoaded();
         return elytraSwap;
-    }
-
-    public static boolean cleanNameTags() {
-        ensureLoaded();
-        return cleanNameTags;
     }
 
     /** Where the hotbar key labels go: "off", "top_left" or "top_right". */
@@ -385,7 +368,6 @@ public final class Tweaks {
     public static boolean isOn(String key) {
         return switch (key) {
             case KEEP_SEARCHES -> keepSearches();
-            case HIDE_OWN_EFFECT_PARTICLES -> hideOwnEffectParticles();
             case STRIP_LOGS_ONLY_WITH_SHIFT -> stripLogsOnlyWithShift();
             case DOUBLE_DOORS -> doubleDoors();
             case GHOST_INGREDIENT_RECIPES -> ghostIngredientRecipes();
@@ -394,7 +376,6 @@ public final class Tweaks {
             case HOTBAR_AXIOM_SLOT -> hotbarAxiomSlot();
             case NO_EXPERIMENTAL_WARNINGS -> noExperimentalWarnings();
             case ELYTRA_SWAP -> elytraSwap();
-            case CLEAN_NAME_TAGS -> cleanNameTags();
             case KEY_OVERLAY -> !"off".equals(keyOverlay());
             case LOCATOR_ON_XP_BAR -> locatorOnXpBar();
             case LOCATOR_MARKERS -> !"off".equals(locatorMarkers());
@@ -445,9 +426,9 @@ public final class Tweaks {
     }
 
     /** All switches, in the order they are written to the settings file. */
-    public static final java.util.List<String> KEYS = java.util.List.of(KEEP_SEARCHES, HIDE_OWN_EFFECT_PARTICLES,
+    public static final java.util.List<String> KEYS = java.util.List.of(KEEP_SEARCHES,
             STRIP_LOGS_ONLY_WITH_SHIFT, DOUBLE_DOORS, GHOST_INGREDIENT_RECIPES, KEEP_FLYING_ON_GROUND, NO_HOTBAR_WRAP,
-            HOTBAR_AXIOM_SLOT, NO_EXPERIMENTAL_WARNINGS, ELYTRA_SWAP, CLEAN_NAME_TAGS, KEY_OVERLAY, LOCATOR_ON_XP_BAR,
+            HOTBAR_AXIOM_SLOT, NO_EXPERIMENTAL_WARNINGS, ELYTRA_SWAP, KEY_OVERLAY, LOCATOR_ON_XP_BAR,
             LOCATOR_MARKERS, SILENT_SCREENSHOTS,
             STATS_SEARCH, LONGER_CHAT_HISTORY, LONGER_COMMAND_HISTORY, NEW_ITEM_MARKS, ITEM_HIGHLIGHTS,
             ENCHANTMENT_ORDER,
@@ -460,7 +441,6 @@ public final class Tweaks {
     public static synchronized void reload() {
         TweaksSettings.writeMissing(KEYS);
         keepSearches = read(KEEP_SEARCHES);
-        hideOwnEffectParticles = read(HIDE_OWN_EFFECT_PARTICLES);
         stripLogsOnlyWithShift = read(STRIP_LOGS_ONLY_WITH_SHIFT);
         doubleDoors = read(DOUBLE_DOORS);
         ghostIngredientRecipes = read(GHOST_INGREDIENT_RECIPES);
@@ -469,7 +449,6 @@ public final class Tweaks {
         hotbarAxiomSlot = read(HOTBAR_AXIOM_SLOT);
         noExperimentalWarnings = read(NO_EXPERIMENTAL_WARNINGS);
         elytraSwap = read(ELYTRA_SWAP);
-        cleanNameTags = read(CLEAN_NAME_TAGS);
         keyOverlay = readKeyOverlay();
         locatorOnXpBar = read(LOCATOR_ON_XP_BAR);
         locatorMarkers = readLocatorMarkers();
