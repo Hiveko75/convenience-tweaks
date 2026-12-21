@@ -35,8 +35,9 @@
   sister mod is for. The two name tag keys (Hide name tags, Show own name tag) stay here. The old lines in
   `config/convenience-tweaks.properties` are left in place and no longer read; Presentation Tweaks takes their
   values over at its first start. Without Presentation Tweaks installed the two tweaks are gone.
-- **Mod icon:** a gear (Microsoft's Fluent Emoji, 3D, MIT; the notice is in the jar as
-  `assets/convenience-tweaks/icon-LICENSE.txt`). Mod Menu showed its default picture before. (20 Dec; not built yet.)
+- **Mod icon:** a wrench (Microsoft's Fluent Emoji, 3D, MIT; the notice is in the jar as
+  `assets/convenience-tweaks/icon-LICENSE.txt`), the pair of Presentation Tweaks' paintbrush. Mod Menu showed its
+  default picture before. (21 Dec, was a gear from 20 Dec; not built yet.)
 - **Less work per frame for item highlights:** an item's name, tags and rarity are no longer turned into text
   again for every rule in every slot on every frame; the name is worked out once per item type. Rules and results
   are the same. The settings file is read once when the switches are loaded, not once per switch.

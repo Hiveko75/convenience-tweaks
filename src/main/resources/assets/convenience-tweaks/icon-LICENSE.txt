@@ -1,9 +1,6 @@
-The mod icon (assets/convenience-tweaks/icon.png) is "Gear" (3D) from Microsoft's Fluent Emoji,
+The mod icon (assets/convenience-tweaks/icon.png) is "Wrench" (3D) from Microsoft's Fluent Emoji,
 https://github.com/microsoft/fluentui-emoji, used unchanged under the MIT License below.
 The rest of Convenience Tweaks is all rights reserved (see LICENSE).
-
-MIT License below.
-The rest of Keycaps is all rights reserved (see LICENSE).
 
 MIT License
 
