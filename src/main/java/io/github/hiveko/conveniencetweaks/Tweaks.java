@@ -9,7 +9,7 @@ import net.minecraft.world.inventory.RecipeBookType;
 
 /**
  * Convenience Tweaks: small gameplay tweaks, each with its own switch in config/convenience-tweaks.properties
- * (all on by default; the file is written with every switch the first time the game starts):
+ * (all on by default except {@code pvp_mode}; the file is written with every switch the first time the game starts):
  * <ul>
  *   <li>{@code keep_searches}: the creative inventory's and the recipe book's search keep their text until the game
  *       closes, and a right click on the search field empties it;</li>
@@ -55,7 +55,7 @@ import net.minecraft.world.inventory.RecipeBookType;
  *       then by name in the game's language, sorted on the player's side so it works on servers too
  *       ({@link EnchantmentOrder});</li>
  *   <li>{@code pvp_mode}: with the elytra swap, a jump while gliding brings the chestplate back at once,
- *       which ends the glide; the next jump in the air glides again ({@link ElytraSwap});</li>
+ *       which ends the glide; the next jump in the air glides again; off at first ({@link ElytraSwap});</li>
  *   <li>{@code fly_speed_scroll}: in creative mode, holding a key (Left Alt at first) while flying and scrolling
  *       changes the flying speed, counted from the game's normal speed ({@link FlySpeed});</li>
  *   <li>{@code walk_speed_scroll}: on foot, holding a key (Caps Lock at first) and scrolling makes walking slower
@@ -281,6 +281,7 @@ public final class Tweaks {
     /** What a setting is written as when it is missing from the settings file. */
     static String defaultValue(String key) {
         if (LOCATOR_MARKERS.equals(key)) return LOCATOR_MARKERS_ALL;
+        if (PVP_MODE.equals(key)) return "false";
         return KEY_OVERLAY.equals(key) ? "top_left" : "true";
     }
 
@@ -480,7 +481,7 @@ public final class Tweaks {
         hotbarAxiomSlot = read(HOTBAR_AXIOM_SLOT);
         noExperimentalWarnings = read(NO_EXPERIMENTAL_WARNINGS);
         elytraSwap = read(ELYTRA_SWAP);
-        pvpMode = read(PVP_MODE);
+        pvpMode = readState(PVP_MODE); // off unless switched on
         keyOverlay = readKeyOverlay();
         locatorOnXpBar = read(LOCATOR_ON_XP_BAR);
         locatorMarkers = readLocatorMarkers();

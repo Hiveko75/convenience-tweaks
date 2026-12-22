@@ -16,11 +16,11 @@ import org.slf4j.LoggerFactory;
 /**
  * The settings file, config/convenience-tweaks.properties: one line per switch, {@code key=true} or
  * {@code key=false} ({@code key_overlay} takes {@code off}, {@code top_left} or {@code top_right}). A missing key
- * counts as on (top_left). The first time the game starts the file is written with every
+ * counts as on (top_left), except {@code pvp_mode}, which is off. The first time the game starts the file is written with every
  * switch, so the switches can be found and changed by hand; later only keys that are missing are added and the
  * player's own values stay. Whenever the mod writes the file it writes it anew, so comment lines added by hand are
  * not kept. The file is read and written as UTF-8, and a backslash in a hand-added line survives a rewrite.
- * A file that cannot be read (a broken {@code \\u} escape, say) is left alone: the switches count as on and the
+ * A file that cannot be read (a broken {@code \\u} escape, say) is left alone: the switches count as they are at first and the
  * file is only written again when a switch is changed in the game.
  */
 public final class TweaksSettings {
@@ -52,7 +52,7 @@ public final class TweaksSettings {
         write(p);
     }
 
-    /** Adds the keys that are not in the file yet, switched on ({@link Tweaks#defaultValue}). */
+    /** Adds the keys that are not in the file yet, with their first value ({@link Tweaks#defaultValue}). */
     static synchronized void writeMissing(List<String> keys) {
         Properties p = load();
         boolean missing = false;
@@ -74,7 +74,7 @@ public final class TweaksSettings {
                 // bytes that are not UTF-8 become a replacement character instead of an error
                 loaded.load(new StringReader(new String(Files.readAllBytes(file), StandardCharsets.UTF_8)));
             } catch (IOException | IllegalArgumentException e) { // IllegalArgumentException: a malformed unicode escape
-                LOGGER.warn("Could not read {}; every switch counts as on until it is fixed", file, e);
+                LOGGER.warn("Could not read {}; every switch counts as it is at first until this is fixed", file, e);
                 loaded = new Properties();
                 unreadable = true;
             }

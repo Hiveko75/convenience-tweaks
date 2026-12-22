@@ -12,7 +12,7 @@
   gliding with an elytra the swap put on, a press of jump brings the best chestplate back at once, so the glide
   ends and you fall, which the mace's smash attack needs; the next jump in the air puts the elytra on and glides
   again. Nothing happens without a chestplate in the inventory or with an elytra put on by hand. Needs Auto swap
-  elytra.
+  elytra. Off at first since 22 Dec: a jump pressed by mistake drops you.
 - **Walking speed on scroll** (`walk_speed_scroll`, In the world group; 20 Dec, not built yet, not tried in the
   game): on foot, hold the new "Walking speed" key (Caps Lock at first) and scroll to walk at 1.0x, 0.8x, 0.6x or
   0.4x the normal speed. The speed shows above the hotbar, also when the key is pressed, and a change eases in.
