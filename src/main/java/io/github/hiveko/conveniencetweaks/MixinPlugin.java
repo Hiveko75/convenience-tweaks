@@ -27,6 +27,7 @@ public class MixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (mixinClassName.contains(".mixin.ghast.")) return Overlaps.installed(Overlaps.GHAST) == null;
         if (mixinClassName.contains(".mixin.doors.")) return Overlaps.installed(Overlaps.DOORS) == null;
         if (mixinClassName.contains(".mixin.elytra.")) return Overlaps.installed(Overlaps.ELYTRA) == null;
         if (mixinClassName.contains(".mixin.xpbar.")) return Overlaps.installed(Overlaps.XP_BAR) == null;

@@ -11,6 +11,7 @@ import net.minecraft.world.item.Items;
 
 /** What differs between Minecraft versions for the elytra swap, the keys and the name tags (this one: 1.21.1). */
 public final class GameCompat {
+    public static final boolean HAPPY_GHAST = false;
     private GameCompat() {}
 
     /** The mod's own section in the Controls menu. */

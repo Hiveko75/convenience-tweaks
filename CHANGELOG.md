@@ -2,18 +2,30 @@
 
 ## 1.0.0
 
+- **Happy Ghast** (new group; `happy_ghast_controls`, `happy_ghast_speed_boost`, `happy_ghast_prevent_roaming`;
+  21 Dec, tested by Hiveko on 22 Dec). Flight controls for the pilot (hold Sneak to descend,
+  press it twice quickly to dismount, Jump rises at full speed, Sprint or a double tap of Walk Forward boosts,
+  full speed backwards), a boost factor from 1× to 5× (3× at first), and a switch that keeps a harnessed, riderless
+  Happy Ghast from floating off in worlds you host. For Minecraft 1.21.11 and 26.x; left out while Better Happy
+  Ghast Controls is installed. Patch by Codex, reviewed against the game files here, with these changes:
+  - With Sneak set to Toggle the double press never dismounted, because the game reports the second press as a
+    release. Each press counts now.
+  - Only the server takes a rider off, and it could miss a request that lasted one tick. The request is now
+    repeated until the mount is gone, for at most a second.
+  - Texts in all 17 languages (the patch had two); Hungarian uses the pack's name, Boldog Ghast. The boost shows
+    as 3×, not 3.0×.
 - **Armor bars** (`armor_bars`, Screen group; 21 Dec, in a test build, not tried in the game yet): a tiny
   durability bar for each worn armor piece above the middle of the hotbar, boots at the bottom and helmet at the
   top, with the length and colour of the bar on the item. Not in creative or spectator mode. It is what the
   separate microDurability Armor Bars mod of the Vanilla Finest packs draws (based on microDurability by pajic,
   MIT; the notices are in the jar's licenses folder), now with a switch and for all six Minecraft versions. Left
   out while that mod or a microDurability mod is installed.
-- **PvP mode** (`pvp_mode`, next to Auto swap elytra; 20 Dec, not built yet, not tried in the game): while
+- **PvP mode** (`pvp_mode`, next to Auto swap elytra; 20 Dec, tested by Hiveko on 22 Dec): while
   gliding with an elytra the swap put on, a press of jump brings the best chestplate back at once, so the glide
   ends and you fall, which the mace's smash attack needs; the next jump in the air puts the elytra on and glides
   again. Nothing happens without a chestplate in the inventory or with an elytra put on by hand. Needs Auto swap
   elytra. Off at first since 22 Dec: a jump pressed by mistake drops you.
-- **Walking speed on scroll** (`walk_speed_scroll`, In the world group; 20 Dec, not built yet, not tried in the
+- **Walking speed on scroll** (`walk_speed_scroll`, In the world group; 20 Dec, tested by Hiveko in the
   game): on foot, hold the new "Walking speed" key (Caps Lock at first) and scroll to walk at 1.0x, 0.8x, 0.6x or
   0.4x the normal speed. The speed shows above the hotbar, also when the key is pressed, and a change eases in.
   Sprinting slows down by the same share. It replaces the Scroll Walk mod in the Vanilla Finest packs, with the
@@ -25,11 +37,10 @@
   - "Flying speed" and "Walking speed" can share one key: the mod now asks its other keys on the same key too,
     which Minecraft 1.21.1 needs, as it tells only one key binding per key that the key is down.
   - Left out while Scroll Walk is installed.
-- **Item highlights in the creative item list with a newer Smooth Scrolling** (20 Dec; a test build only, not
-  tried in the game): Smooth Scrolling's build from its commit 71c8354 (for Minecraft 26.4) draws the rows it
-  scrolls as slots, so the highlights cover them, and the list is highlighted again. That build still calls
-  itself 3.1.2, so it is told apart by looking into its files. With an older build the list stays without
-  highlights, as before.
+- **Item highlights in the creative item list work with Smooth Scrolling again** (22 Dec): Smooth Scrolling 3.1.3
+  (26.4) and 3.0.4 (26.3) draw the rows they scroll through the list's own slots, so the highlights cover them. The
+  mod recognises such a version by looking into its files. With older versions, and those for 26.2 and 26.1.2, the
+  list stays without highlights, as before. (First seen in a build Smooth Scrolling's author made for this on 20 Dec.)
 - **Two switches moved to Presentation Tweaks** (20 Dec; not built yet): `clean_name_tags` (name tags without
   their dark background) and `hide_own_effect_particles`. They only change how the game looks, which is what the
   sister mod is for. The two name tag keys (Hide name tags, Show own name tag) stay here. The old lines in

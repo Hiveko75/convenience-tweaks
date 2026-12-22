@@ -112,6 +112,9 @@ public final class Tweaks {
     public static final String COMMANDS_IN_HARDCORE = "commands_in_hardcore";
     public static final String BACKUP_BEFORE_UPGRADE = "backup_before_upgrade";
     public static final String NO_ENDERMAN_GRIEF = "no_enderman_grief";
+    public static final String GHAST_CONTROLS = "happy_ghast_controls";
+    public static final String GHAST_BOOST = "happy_ghast_speed_boost";
+    public static final String GHAST_PARK = "happy_ghast_prevent_roaming";
     /** The settings screen's single button for {@code no_hotbar_wrap} and {@code hotbar_axiom_slot}; not in the file. */
     public static final String HOTBAR_SCROLL = "hotbar_scroll";
     /** The values of {@code hotbar_scroll}, in the order the settings button cycles through them. */
@@ -162,6 +165,8 @@ public final class Tweaks {
     private static volatile boolean commandsInHardcore;
     private static volatile boolean backupBeforeUpgrade;
     private static volatile boolean noEndermanGrief;
+    private static volatile boolean ghastControls, ghastPark;
+    private static volatile double ghastBoost;
     private static volatile boolean nameTagsHidden;
     private static volatile boolean ownNameTagShown;
     private static volatile boolean loaded;
@@ -231,11 +236,13 @@ public final class Tweaks {
 
     /** Whether a setting has more than two values (a button that cycles through them, not an on/off switch). */
     public static boolean isChoice(String key) {
-        return KEY_OVERLAY.equals(key) || HOTBAR_SCROLL.equals(key) || LOCATOR_MARKERS.equals(key);
+        return KEY_OVERLAY.equals(key) || HOTBAR_SCROLL.equals(key) || LOCATOR_MARKERS.equals(key)
+                || GHAST_BOOST.equals(key);
     }
 
     /** The current value of a setting with several values. */
     public static String value(String key) {
+        if (GHAST_BOOST.equals(key)) return Double.toString(happyGhastBoost());
         if (KEY_OVERLAY.equals(key)) return keyOverlay();
         if (LOCATOR_MARKERS.equals(key)) return locatorMarkers();
         if (HOTBAR_SCROLL.equals(key)) {
@@ -247,6 +254,12 @@ public final class Tweaks {
 
     /** Moves a setting with several values to the next one and writes it to the settings file. */
     public static void cycle(String key) {
+        if (GHAST_BOOST.equals(key)) {
+            double old = happyGhastBoost();
+            TweaksSettings.set(key, Double.toString(old >= 5.0 ? 1.0 : Math.floor(old) + 1.0));
+            reload();
+            return;
+        }
         if (HOTBAR_SCROLL.equals(key)) {
             // off -> hotbar -> axiom (only with Axiom) -> off
             switch (value(HOTBAR_SCROLL)) {
@@ -280,6 +293,7 @@ public final class Tweaks {
 
     /** What a setting is written as when it is missing from the settings file. */
     static String defaultValue(String key) {
+        if (GHAST_BOOST.equals(key)) return "3.0";
         if (LOCATOR_MARKERS.equals(key)) return LOCATOR_MARKERS_ALL;
         if (PVP_MODE.equals(key)) return "false";
         return KEY_OVERLAY.equals(key) ? "top_left" : "true";
@@ -381,6 +395,31 @@ public final class Tweaks {
         return noEndermanGrief;
     }
 
+    public static boolean happyGhastControls() {
+        ensureLoaded();
+        return ghastControls;
+    }
+
+    public static boolean happyGhastPreventRoaming() {
+        ensureLoaded();
+        return ghastPark;
+    }
+
+    public static double happyGhastBoost() {
+        ensureLoaded();
+        return ghastBoost;
+    }
+
+    private static double readGhastBoost() {
+        try {
+            double n = Double.parseDouble(TweaksSettings.get(GHAST_BOOST, defaultValue(GHAST_BOOST)));
+            if (Double.isFinite(n)) return Math.max(1.0, Math.min(5.0, n));
+        } catch (NumberFormatException ignored) {
+            // Leave a hand-edited value intact and use the pack default for this session.
+        }
+        return 3.0;
+    }
+
     public static boolean nameTagsHidden() {
         ensureLoaded();
         return nameTagsHidden;
@@ -421,6 +460,9 @@ public final class Tweaks {
             case COMMANDS_IN_HARDCORE -> commandsInHardcore();
             case BACKUP_BEFORE_UPGRADE -> backupBeforeUpgrade();
             case NO_ENDERMAN_GRIEF -> noEndermanGrief();
+            case GHAST_CONTROLS -> happyGhastControls();
+            case GHAST_BOOST -> happyGhastBoost() > 1.0;
+            case GHAST_PARK -> happyGhastPreventRoaming();
             case NAME_TAGS_HIDDEN -> nameTagsHidden();
             case OWN_NAME_TAG_SHOWN -> ownNameTagShown();
             default -> false;
@@ -433,7 +475,8 @@ public final class Tweaks {
      */
     public static Component unavailable(String key) {
         // PvP mode is part of the elytra swap and is off with the same mods
-        String other = Overlaps.installedName(PVP_MODE.equals(key) ? ELYTRA_SWAP : key);
+        String overlap = (GHAST_BOOST.equals(key) || GHAST_PARK.equals(key)) ? GHAST_CONTROLS : key;
+        String other = Overlaps.installedName(PVP_MODE.equals(key) ? ELYTRA_SWAP : overlap);
         if (other != null) return Component.translatable("convenience-tweaks.unavailable.other_mod", other);
         if (STATS_SEARCH.equals(key) && !GameCompat.STATS_TABS) {
             return Component.translatable("convenience-tweaks.unavailable.version");
@@ -457,14 +500,20 @@ public final class Tweaks {
     }
 
     /** All switches, in the order they are written to the settings file. */
-    public static final java.util.List<String> KEYS = java.util.List.of(KEEP_SEARCHES,
+    public static final java.util.List<String> KEYS = settingsKeys();
+
+    private static java.util.List<String> settingsKeys() {
+        var keys = new java.util.ArrayList<>(java.util.List.of(KEEP_SEARCHES,
             STRIP_LOGS_ONLY_WITH_SHIFT, DOUBLE_DOORS, GHOST_INGREDIENT_RECIPES, KEEP_FLYING_ON_GROUND, NO_HOTBAR_WRAP,
             HOTBAR_AXIOM_SLOT, NO_EXPERIMENTAL_WARNINGS, ELYTRA_SWAP, PVP_MODE, KEY_OVERLAY,
             LOCATOR_ON_XP_BAR,
             LOCATOR_MARKERS, SILENT_SCREENSHOTS, ARMOR_BARS,
             STATS_SEARCH, LONGER_CHAT_HISTORY, LONGER_COMMAND_HISTORY, NEW_ITEM_MARKS, ITEM_HIGHLIGHTS,
             ENCHANTMENT_ORDER,
-            FLY_SPEED_SCROLL, WALK_SPEED_SCROLL, NO_ENDERMAN_GRIEF, COMMANDS_IN_HARDCORE, BACKUP_BEFORE_UPGRADE);
+            FLY_SPEED_SCROLL, WALK_SPEED_SCROLL, NO_ENDERMAN_GRIEF, COMMANDS_IN_HARDCORE, BACKUP_BEFORE_UPGRADE));
+        if (GameCompat.HAPPY_GHAST) keys.addAll(java.util.List.of(GHAST_CONTROLS, GHAST_BOOST, GHAST_PARK));
+        return java.util.List.copyOf(keys);
+    }
 
     /** The key-switched states, written after the switches. */
     public static final java.util.List<String> STATES = java.util.List.of(NAME_TAGS_HIDDEN, OWN_NAME_TAG_SHOWN);
@@ -498,6 +547,11 @@ public final class Tweaks {
         commandsInHardcore = read(COMMANDS_IN_HARDCORE);
         backupBeforeUpgrade = read(BACKUP_BEFORE_UPGRADE);
         noEndermanGrief = read(NO_ENDERMAN_GRIEF);
+        if (GameCompat.HAPPY_GHAST) {
+            ghastControls = read(GHAST_CONTROLS);
+            ghastBoost = readGhastBoost();
+            ghastPark = read(GHAST_PARK);
+        }
         nameTagsHidden = readState(NAME_TAGS_HIDDEN);
         ownNameTagShown = readState(OWN_NAME_TAG_SHOWN);
         loaded = true;

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import io.github.hiveko.conveniencetweaks.ScreenCompat;
+import io.github.hiveko.conveniencetweaks.GameCompat;
 import io.github.hiveko.conveniencetweaks.Tweaks;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -35,6 +36,7 @@ public class TweaksScreen extends OptionsSubScreen {
             new Group("world", List.of(Tweaks.DOUBLE_DOORS, Tweaks.STRIP_LOGS_ONLY_WITH_SHIFT,
                     Tweaks.KEEP_FLYING_ON_GROUND, Tweaks.FLY_SPEED_SCROLL, Tweaks.WALK_SPEED_SCROLL,
                     Tweaks.NO_ENDERMAN_GRIEF)),
+            new Group("ghast", List.of(Tweaks.GHAST_CONTROLS, Tweaks.GHAST_BOOST, Tweaks.GHAST_PARK)),
             new Group("screen", List.of(Tweaks.LOCATOR_ON_XP_BAR, Tweaks.LOCATOR_MARKERS, Tweaks.ARMOR_BARS,
                     Tweaks.SILENT_SCREENSHOTS)),
             new Group("chat", List.of(Tweaks.LONGER_CHAT_HISTORY, Tweaks.LONGER_COMMAND_HISTORY, Tweaks.STATS_SEARCH,
@@ -50,6 +52,7 @@ public class TweaksScreen extends OptionsSubScreen {
     @Override
     protected void addOptions() {
         for (Group group : GROUPS) {
+            if (!GameCompat.HAPPY_GHAST && group.name().equals("ghast")) continue;
             ScreenCompat.addHeader(list, Component.translatable("convenience-tweaks.group." + group.name()), font);
             List<AbstractWidget> buttons = new ArrayList<>();
             for (String key : group.keys()) buttons.add(button(key));
@@ -74,7 +77,12 @@ public class TweaksScreen extends OptionsSubScreen {
         if (Tweaks.SHOWN_INVERTED.contains(key)) on = !on;
         Component value = on ? CommonComponents.OPTION_ON : CommonComponents.OPTION_OFF;
         // a setting with several values shows its value's name, "off" as the game's own OFF
-        if (Tweaks.isChoice(key) && !"off".equals(Tweaks.value(key))) {
+        if (Tweaks.GHAST_BOOST.equals(key)) {
+            // 3.0 shows as 3×; a hand-written 2.5 stays 2.5×
+            double boost = Tweaks.happyGhastBoost();
+            value = Component.literal(
+                    (boost == Math.rint(boost) ? Integer.toString((int) boost) : Double.toString(boost)) + "×");
+        } else if (Tweaks.isChoice(key) && !"off".equals(Tweaks.value(key))) {
             value = Component.translatable("convenience-tweaks.value." + Tweaks.value(key));
         }
         return CommonComponents.optionNameValue(Component.translatable("convenience-tweaks.option." + key), value);

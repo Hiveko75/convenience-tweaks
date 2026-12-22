@@ -49,6 +49,7 @@ public final class Overlaps {
     public static final String SCREENSHOTS = "silent_screenshots";
     public static final String FLY_SPEED = "fly_speed_scroll";
     public static final String WALK_SPEED = "walk_speed_scroll";
+    public static final String GHAST = "happy_ghast_controls";
     public static final String ARMOR_BARS = "armor_bars";
     /**
      * The locator bar's face drawing (player faces, letters, the raiders' pillager head); not a switch of its own.
@@ -84,6 +85,7 @@ public final class Overlaps {
             // id read from the fabric.mod.json of Scroll Walk 1.0 and 1.2+26.1 (Naw7, Modrinth) and of the four
             // Hiveko port builds, 20 Dec 2026
             Map.entry(WALK_SPEED, List.of("scrollwalk")),
+            Map.entry(GHAST, List.of("ghastcontrols")),
             // ids read from each mod's fabric.mod.json on 21 Dec 2026: microDurability Armor Bars 1.0.3 (Hiveko), and
             // microDurability 0.4.0 (ReviversMC), MicroDurability Maintained 1.0.0 and pajic's microDurability, which
             // share one id

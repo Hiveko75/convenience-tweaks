@@ -153,26 +153,28 @@ public final class ItemHighlights {
      * Whether the installed Smooth Scrolling draws rows of the creative item list outside the game's slots.
      * <p>
      * Smooth Scrolling (its versions for 26.1.2 and later) draws some rows of the creative item list itself while the
-     * list scrolls. Up to its released 3.1.2 it draws their items directly, without the game's slot drawing, so
-     * those rows would have no highlight while the others have one. With such a build the items of the creative
-     * item list get no highlight at all (the hotbar row below them and every other screen keep theirs).
+     * list scrolls. Up to 3.1.2 (26.4), 3.0.3 (26.3) and in its versions for 26.2 and 26.1.2 it draws their items
+     * directly, without the game's slot drawing, so those rows would have no highlight while the others have one.
+     * With such a build the items of the creative item list get no highlight at all (the hotbar row below them and
+     * every other screen keep theirs).
      * <p>
-     * From its commit 71c8354 (20 Dec 2026, for Minecraft 26.4) it draws those rows as slot widgets, which the
-     * highlight hook covers like any other slot; then this is false and the list is highlighted. That build still
-     * reports 3.1.2, so the version number cannot tell the two apart: its creative screen mixin is looked at as a
-     * file (nothing is loaded) for the slot widget's class name.
+     * From 3.1.3 (26.4) and 3.0.4 (26.3), both of 22 Dec 2026, it draws those rows through the list's own slots,
+     * which the highlight hook covers like any other; then this is false and the list is highlighted. The two lines
+     * have their own version numbers and more may follow, so the code is asked instead: its creative screen mixin
+     * is looked at as a file (nothing is loaded) for the direct item drawing.
      */
     public static final boolean SMOOTH_SCROLLING = smoothScrollingDrawsOutsideSlots();
 
     private static final String SMOOTH_SCROLLING_CREATIVE =
             "io/github/smajloslovakian/smoothscroll/mixin/client/CreativeScreen/CreativeModeInventoryScreenMixin.class";
-    private static final String SLOT_WIDGET = "net/minecraft/client/gui/components/inventory/SlotWidget";
+    /** The arguments of {@code GuiGraphicsExtractor.item(stack, x, y)}, which that mixin uses only to draw items directly. */
+    private static final String DIRECT_ITEM = "(Lnet/minecraft/world/item/ItemStack;II)V";
 
     private static boolean smoothScrollingDrawsOutsideSlots() {
         if (!FabricLoader.getInstance().isModLoaded("smoothscroll")) return false;
         try (InputStream in = ItemHighlights.class.getClassLoader().getResourceAsStream(SMOOTH_SCROLLING_CREATIVE)) {
             // not found (an older build keeps the class elsewhere) or not readable: as before, no highlights there
-            return in == null || !hasConstant(in.readAllBytes(), SLOT_WIDGET);
+            return in == null || hasConstant(in.readAllBytes(), DIRECT_ITEM);
         } catch (IOException e) {
             return true;
         }
