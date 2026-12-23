@@ -158,7 +158,8 @@ there, so they can be used without the modpack.
 - **Log stripping only with Shift** (`strip_logs_only_with_shift`).
 - **Double doors** (`double_doors`): opening or closing one door of a pair by hand also clicks the other door,
   from your game, so it works on servers without the mod and never through redstone; copper doors pair whatever
-  their oxidation or wax.
+  their oxidation or wax. Pairs that builders placed from the side, which look closed while the game calls them open,
+  move together too.
 - **Ghost ingredients show their recipe** (`ghost_ingredient_recipes`): a click with an empty cursor on a missing
   ingredient in the crafting grid places that ingredient's recipe, a key (Backspace at first) goes back. For a group
   such as "any planks" every item of the group counts: a recipe you can craft now first, then one for the item shown,
