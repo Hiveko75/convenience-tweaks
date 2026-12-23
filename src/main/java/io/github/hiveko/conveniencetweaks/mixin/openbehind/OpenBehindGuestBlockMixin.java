@@ -17,7 +17,7 @@ public abstract class OpenBehindGuestBlockMixin {
     @ModifyVariable(method = "useItemOn", at = @At("HEAD"), argsOnly = true)
     private BlockHitResult convenienceTweaks$blockBehind(BlockHitResult hit, ServerPlayer player, Level level,
             ItemStack stack, InteractionHand hand) {
-        BlockHitResult behind = OpenBehind.onServer(player, hand) ? OpenBehind.block(player, hand, hit) : null;
+        BlockHitResult behind = OpenBehind.block(player, hand, hit);
         return behind != null ? behind : hit;
     }
 }

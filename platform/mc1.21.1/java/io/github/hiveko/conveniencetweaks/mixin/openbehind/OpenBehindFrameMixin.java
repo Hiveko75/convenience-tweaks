@@ -22,11 +22,9 @@ public abstract class OpenBehindFrameMixin {
             target = "Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;interactAt(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/EntityHitResult;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;"))
     private InteractionResult convenienceTweaks$frameBehind(MultiPlayerGameMode gameMode, Player player,
             Entity entity, EntityHitResult hit, InteractionHand hand, Operation<InteractionResult> original) {
-        if (player instanceof LocalPlayer local
-                && OpenBehind.handCounts(hand, ((Minecraft) (Object) this).hasSingleplayerServer())) {
+        if (player instanceof LocalPlayer local) {
             BlockHitResult behind = OpenBehind.entity(player, hand, entity);
-            // the main hand's click opens it, also when the free off hand led here
-            if (behind != null) return gameMode.useItemOn(local, InteractionHand.MAIN_HAND, behind);
+            if (behind != null) return gameMode.useItemOn(local, hand, behind);
         }
         return original.call(gameMode, player, entity, hit, hand);
     }

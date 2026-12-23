@@ -20,7 +20,7 @@
   "convenience-tweaks.option.double_doors": "両開きドアを同時に",
   "convenience-tweaks.option.double_doors.tooltip": "ペアのドアの片方を手で開け閉めすると、もう片方も一緒に動きます。ゲームがもう片方に通常の2回目のクリックを送るので、このModがないサーバーでも動き、レッドストーンでは決して動きません。銅のドアは酸化や蝋引きの状態に関係なくペアになります。チート対策プラグインや厳しいルールのあるサーバーでは、追加のクリックが嫌がられることがあります。",
   "convenience-tweaks.option.open_behind_signs": "看板の奥を開く",
-  "convenience-tweaks.option.open_behind_signs.tooltip": "何も持たない手で、壁の看板、旗、額縁を右クリックすると、それが付いているチェストやかまどなどのブロックが開きます。看板、旗、額縁そのものを使うにはスニークを押しながらクリックします。このModがないサーバーでも使えます。",
+  "convenience-tweaks.option.open_behind_signs.tooltip": "壁の看板、旗、額縁を右クリックすると、手に何を持っていても、それが付いているチェストやかまどなどのブロックが開きます。額縁、旗、看板そのものを使うにはスニークを押しながらクリックします。染料とイカスミは今までどおり看板に使えます。このModがないサーバーでも使えます。",
   "convenience-tweaks.option.hit_through_plants": "植物越しに攻撃",
   "convenience-tweaks.option.hit_through_plants.tooltip": "草や花など、通り抜けられるブロックが、その奥のMobへの攻撃をさえぎらなくなり、植物も壊れません。奥にMobがいなければ、いつもどおり植物を壊します。倒れたばかりのMobも攻撃をさえぎりません。サーバーでも使えます。",
   "convenience-tweaks.option.ghost_ingredient_recipes": "足りない材料のレシピ",

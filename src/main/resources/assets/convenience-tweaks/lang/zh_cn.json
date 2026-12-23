@@ -20,7 +20,7 @@
   "convenience-tweaks.option.double_doors": "双开门同开",
   "convenience-tweaks.option.double_doors.tooltip": "手动打开或关上成对的门中的一扇时，另一扇也会跟着打开或关上。游戏会为它发送一次普通的第二次点击，所以在没有此模组的服务器上也能用，红石永远不会触发它。铜门无论氧化程度或是否涂蜡都能配对。少数装有反作弊插件或规则严格的服务器可能不接受这次额外点击。",
   "convenience-tweaks.option.open_behind_signs": "打开告示牌后的方块",
-  "convenience-tweaks.option.open_behind_signs.tooltip": "空手右键点击墙上的告示牌、旗帜或物品展示框，即可打开它所挂的箱子、熔炉或其他方块。按住潜行可使用告示牌、旗帜或物品展示框本身。在没有此模组的服务器上也能用。",
+  "convenience-tweaks.option.open_behind_signs.tooltip": "右键点击墙上的告示牌、旗帜或物品展示框，无论手持什么，都会打开它所挂的箱子、熔炉或其他方块。按住潜行可使用物品展示框、旗帜或告示牌本身。染料和墨囊仍会用在告示牌上。在没有此模组的服务器上也能用。",
   "convenience-tweaks.option.hit_through_plants": "隔着植物攻击",
   "convenience-tweaks.option.hit_through_plants.tooltip": "草、花和其他可以穿过的方块不再挡住你对其后生物的攻击，植物也不会被破坏。如果后面没有生物，则照常破坏植物。刚死亡的生物也不会再挡住攻击。在服务器上也能用。",
   "convenience-tweaks.option.ghost_ingredient_recipes": "缺少材料的配方",

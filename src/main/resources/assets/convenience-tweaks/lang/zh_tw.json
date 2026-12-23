@@ -20,7 +20,7 @@
   "convenience-tweaks.option.double_doors": "雙開門同開",
   "convenience-tweaks.option.double_doors.tooltip": "用手打開或關上成對的門中的一扇時，另一扇也會跟著打開或關上。遊戲會為它送出一次普通的第二次點擊，所以在沒有此模組的伺服器上也能用，紅石永遠不會觸發它。銅門無論氧化程度或是否上蠟都能配對。少數裝有反作弊外掛或規則嚴格的伺服器可能不接受這次額外點擊。",
   "convenience-tweaks.option.open_behind_signs": "打開告示牌後的方塊",
-  "convenience-tweaks.option.open_behind_signs.tooltip": "空手右鍵點擊牆上的告示牌、旗幟或物品展示框，即可打開它所掛的儲物箱、熔爐或其他方塊。按住潛行可使用告示牌、旗幟或物品展示框本身。在沒有此模組的伺服器上也能用。",
+  "convenience-tweaks.option.open_behind_signs.tooltip": "右鍵點擊牆上的告示牌、旗幟或物品展示框，無論手持什麼，都會打開它所掛的儲物箱、熔爐或其他方塊。按住潛行可使用物品展示框、旗幟或告示牌本身。染料和墨囊仍會用在告示牌上。在沒有此模組的伺服器上也能用。",
   "convenience-tweaks.option.hit_through_plants": "隔著植物攻擊",
   "convenience-tweaks.option.hit_through_plants.tooltip": "草、花和其他可以穿過的方塊不再擋住你對其後生物的攻擊，植物也不會被破壞。如果後面沒有生物，則照常破壞植物。剛死亡的生物也不會再擋住攻擊。在伺服器上也能用。",
   "convenience-tweaks.option.ghost_ingredient_recipes": "缺少材料的配方",

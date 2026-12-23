@@ -64,8 +64,8 @@ import net.minecraft.world.inventory.RecipeBookType;
  *       also with shader packs that support Night Vision; off at first ({@link SeeInTheDark});</li>
  *   <li>{@code hit_through_plants}: tall grass and other blocks you can walk through don't stop a hit on the mob behind
  *       them ({@link HitThroughPlants});</li>
- *   <li>{@code open_behind_signs}: a right click with an empty hand on a wall sign, banner or item frame opens the
- *       chest or other block with a screen that it hangs on ({@link OpenBehind});</li>
+ *   <li>{@code open_behind_signs}: a right click on a wall sign, banner or item frame opens the chest or other block
+ *       with a screen that it hangs on ({@link OpenBehind});</li>
  *   <li>{@code no_enderman_grief}: endermen don't pick up blocks, in singleplayer and worlds opened to LAN, where the
  *       world's server runs in this game ({@code mixin.enderman}); on other servers the server decides;</li>
  *   <li>{@code backup_before_upgrade}: a world last played in an older Minecraft version gets the game's backup

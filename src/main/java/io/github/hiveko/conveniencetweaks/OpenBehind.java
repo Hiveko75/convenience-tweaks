@@ -5,11 +5,11 @@ import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.SignApplicator;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
@@ -17,9 +17,9 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * {@code open_behind_signs}: a right click with an empty hand on a wall sign, a banner or an item frame opens the
- * chest, barrel, furnace or other block with a screen of its own that it hangs on. The same behaviour as the Reach
- * Behind mod by Fuzs with the settings of the Vanilla Finest packs, written here on its own.
+ * {@code open_behind_signs}: a right click on a wall sign, a banner or an item frame opens the chest, barrel, furnace
+ * or other block with a screen of its own that it hangs on, whatever is in the hand. The idea is the Reach Behind
+ * mod's by Fuzs, written here on its own; there the Vanilla Finest packs needed an empty hand.
  * <p>
  * The click on the sign becomes a click on the block behind it. That is done
  * <ul>
@@ -28,7 +28,8 @@ import net.minecraft.world.phys.Vec3;
  *   <li>in the server inside the player's own game (ServerPlayerGameMode, Player), for guests in a world opened to
  *       others who don't have this tweak. A click that already points at the block behind is left alone there.</li>
  * </ul>
- * Sneaking, an item in the hand, or nothing to open behind it: the click stays on the sign, banner or frame.
+ * While sneaking, or with nothing to open behind it, the click stays on the sign, banner or frame. Dye, ink, glow ink
+ * and honeycomb stay on a sign without sneaking too: while sneaking, the game doesn't use an item on a sign.
  * <p>
  * Left out while Reach Behind is installed ({@link Overlaps#OPEN_BEHIND}).
  */
@@ -43,7 +44,9 @@ public final class OpenBehind {
         if (!Tweaks.openBehindSigns() || hit == null) return null;
         BlockPos pos = hit.getBlockPos();
         BlockState state = player.level().getBlockState(pos);
-        if (!state.is(BlockTags.WALL_SIGNS) && !state.is(BlockTags.BANNERS)) return null;
+        boolean sign = state.is(BlockTags.WALL_SIGNS);
+        if (!sign && !state.is(BlockTags.BANNERS)) return null;
+        if (sign && player.getItemInHand(hand).getItem() instanceof SignApplicator) return null;
         BlockPos behind = pos.relative(facing(state, hit.getDirection()).getOpposite());
         return opens(player, hand, behind) ? hit.withPosition(behind) : null;
     }
@@ -55,19 +58,6 @@ public final class OpenBehind {
         Direction facing = entity.getDirection();
         BlockPos behind = pos.relative(facing.getOpposite());
         return opens(player, hand, behind) ? new BlockHitResult(Vec3.atCenterOf(pos), facing, behind, false) : null;
-    }
-
-    /**
-     * Whether this hand may click through, on the player's own side. In your own world only the main hand does. On
-     * another server the free off hand does too, after the item in the main hand found nothing to do.
-     */
-    public static boolean handCounts(InteractionHand hand, boolean ownWorld) {
-        return hand == InteractionHand.MAIN_HAND || !ownWorld;
-    }
-
-    /** Whether the server in the player's own game is to look behind for this click: a player's main hand. */
-    public static boolean onServer(Player player, InteractionHand hand) {
-        return player instanceof ServerPlayer && hand == InteractionHand.MAIN_HAND;
     }
 
     private static boolean isFrame(Entity entity) {
@@ -82,9 +72,9 @@ public final class OpenBehind {
         return clicked;
     }
 
-    /** Not sneaking, nothing in that hand, and a block with a screen of its own that can be opened now. */
+    /** The main hand's click (the game tries that hand first), not sneaking, on a block with a screen that can open now. */
     private static boolean opens(Player player, InteractionHand hand, BlockPos pos) {
-        if (player.isSecondaryUseActive() || !player.getItemInHand(hand).isEmpty()) return false;
+        if (hand != InteractionHand.MAIN_HAND || player.isSecondaryUseActive()) return false;
         Level level = player.level();
         return level.getBlockState(pos).getMenuProvider(level, pos) != null;
     }

@@ -20,7 +20,7 @@
   "convenience-tweaks.option.double_doors": "Dubbele deuren samen",
   "convenience-tweaks.option.double_doors.tooltip": "Open of sluit je met de hand één deur van een paar, dan gaat de andere mee. Je spel stuurt er een gewone tweede klik voor, dus het werkt ook op servers zonder deze mod, en redstone zet het nooit in gang. Koperen deuren vormen een paar, hoe geoxideerd of gewaxt ook. Sommige servers met anticheat of strenge regels vinden de extra klik misschien niet goed.",
   "convenience-tweaks.option.open_behind_signs": "Achter borden openen",
-  "convenience-tweaks.option.open_behind_signs.tooltip": "Rechtsklik met een lege hand op een bord aan de muur, een banier of een voorwerplijst om de kist, de oven of het andere blok erachter te openen. Houd Sluipen ingedrukt om het bord, de banier of de lijst zelf te gebruiken. Werkt ook op servers zonder deze mod.",
+  "convenience-tweaks.option.open_behind_signs.tooltip": "Rechtsklik op een bord aan de muur, een banier of een voorwerplijst om de kist, de oven of het andere blok erachter te openen, wat je ook vasthoudt. Houd Sluipen ingedrukt om de lijst, de banier of het bord zelf te gebruiken. Kleurstof en inkt komen nog steeds op het bord. Werkt ook op servers zonder deze mod.",
   "convenience-tweaks.option.hit_through_plants": "Slaan door planten",
   "convenience-tweaks.option.hit_through_plants.tooltip": "Gras, bloemen en andere blokken waar je doorheen kunt lopen, houden je slag op het wezen erachter niet meer tegen, en de plant blijft heel. Staat er geen wezen achter, dan breek je de plant zoals altijd. Wezens die net dood zijn, vangen je slagen ook niet op. Werkt ook op servers.",
   "convenience-tweaks.option.ghost_ingredient_recipes": "Recept bij ontbrekend",

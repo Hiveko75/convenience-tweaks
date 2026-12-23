@@ -20,7 +20,7 @@
   "convenience-tweaks.option.double_doors": "Double doors together",
   "convenience-tweaks.option.double_doors.tooltip": "Opening or closing one door of a pair by hand also opens or closes the other one. Your game sends an ordinary second click for it, so it works on servers without this mod too, and redstone never triggers it. Copper doors pair whatever their oxidation or wax. A few servers with anti-cheat plugins or strict rules may not like the extra click.",
   "convenience-tweaks.option.open_behind_signs": "Open behind signs",
-  "convenience-tweaks.option.open_behind_signs.tooltip": "Right-click a wall sign, banner or item frame with an empty hand to open the chest, furnace or other block it hangs on. Hold Sneak to use the sign, banner or item frame itself. Works on servers without this mod too.",
+  "convenience-tweaks.option.open_behind_signs.tooltip": "Right-click a wall sign, banner or item frame to open the chest, furnace or other block it hangs on, whatever you are holding. Hold Sneak to use the item frame, banner or sign itself. Dye and ink still go on the sign. Works on servers without this mod too.",
   "convenience-tweaks.option.hit_through_plants": "Hit through plants",
   "convenience-tweaks.option.hit_through_plants.tooltip": "Grass, flowers and other blocks you can walk through no longer stop your hit on the mob behind them, and the plant stays whole. With no mob behind it, you break the plant as usual. Mobs that have just died don't catch your hits either. Works on servers too.",
   "convenience-tweaks.option.ghost_ingredient_recipes": "Recipes for missing items",

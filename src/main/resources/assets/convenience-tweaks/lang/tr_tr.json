@@ -20,7 +20,7 @@
   "convenience-tweaks.option.double_doors": "Çift kapılar birlikte",
   "convenience-tweaks.option.double_doors.tooltip": "Bir kapı çiftinin bir kapısını elle açar ya da kapatırsan diğeri de onunla birlikte hareket eder. Oyunun onun için sıradan ikinci bir tıklama gönderir; bu yüzden bu modu olmayan sunucularda da çalışır ve kızıltaş onu hiçbir zaman tetiklemez. Bakır kapılar paslanma ya da cilalanmalarına bakılmaksızın çift oluşturur. Hile önleyicisi veya katı kuralları olan bazı sunucular fazladan tıklamayı hoş karşılamayabilir.",
   "convenience-tweaks.option.open_behind_signs": "Tabela arkasını aç",
-  "convenience-tweaks.option.open_behind_signs.tooltip": "Boş elle bir duvar tabelasına, sancağa veya eşya çerçevesine sağ tıklayınca asılı olduğu sandık, ocak ya da başka blok açılır. Tabelanın, sancağın veya çerçevenin kendisini kullanmak için Eğilme tuşunu basılı tut. Bu modu olmayan sunucularda da çalışır.",
+  "convenience-tweaks.option.open_behind_signs.tooltip": "Bir duvar tabelasına, sancağa veya eşya çerçevesine sağ tıklayınca, elinde ne olursa olsun, asılı olduğu sandık, ocak ya da başka blok açılır. Çerçevenin, sancağın veya tabelanın kendisini kullanmak için Eğilme tuşunu basılı tut. Boya ve mürekkep yine tabelaya uygulanır. Bu modu olmayan sunucularda da çalışır.",
   "convenience-tweaks.option.hit_through_plants": "Bitkilerin içinden vur",
   "convenience-tweaks.option.hit_through_plants.tooltip": "Çimen, çiçekler ve içinden geçilebilen diğer bloklar artık arkalarındaki yaratığa vuruşunu engellemez, bitki de sağlam kalır. Arkasında yaratık yoksa bitkiyi her zamanki gibi kırarsın. Yeni ölmüş yaratıklar da vuruşlarını engellemez. Sunucularda da çalışır.",
   "convenience-tweaks.option.ghost_ingredient_recipes": "Eksik malzeme tarifi",

@@ -20,7 +20,7 @@
   "convenience-tweaks.option.double_doors": "양쪽 문 함께",
   "convenience-tweaks.option.double_doors.tooltip": "짝을 이룬 문 하나를 손으로 열거나 닫으면 다른 문도 함께 움직입니다. 게임이 다른 문에 평범한 두 번째 클릭을 보내므로 이 모드가 없는 서버에서도 작동하며, 레드스톤으로는 절대 작동하지 않습니다. 구리 문은 산화나 밀랍 칠과 상관없이 짝이 됩니다. 안티치트 플러그인이나 엄격한 규칙이 있는 일부 서버는 추가 클릭을 좋아하지 않을 수 있습니다.",
   "convenience-tweaks.option.open_behind_signs": "표지판 뒤 열기",
-  "convenience-tweaks.option.open_behind_signs.tooltip": "빈손으로 벽 표지판, 현수막, 아이템 액자를 우클릭하면 그것이 걸린 상자, 화로 등의 블록이 열립니다. 표지판, 현수막, 아이템 액자 자체를 사용하려면 웅크리기를 누른 채 클릭하세요. 이 모드가 없는 서버에서도 작동합니다.",
+  "convenience-tweaks.option.open_behind_signs.tooltip": "벽 표지판, 현수막, 아이템 액자를 우클릭하면 손에 무엇을 들고 있든 그것이 걸린 상자, 화로 등의 블록이 열립니다. 아이템 액자, 현수막, 표지판 자체를 사용하려면 웅크리기를 누른 채 클릭하세요. 염료와 먹물은 그대로 표지판에 사용됩니다. 이 모드가 없는 서버에서도 작동합니다.",
   "convenience-tweaks.option.hit_through_plants": "식물 너머 공격",
   "convenience-tweaks.option.hit_through_plants.tooltip": "잔디, 꽃처럼 지나갈 수 있는 블록이 더 이상 그 뒤에 있는 몹을 향한 공격을 막지 않으며, 식물도 부서지지 않습니다. 뒤에 몹이 없으면 평소처럼 식물을 부숩니다. 방금 죽은 몹도 공격을 막지 않습니다. 서버에서도 작동합니다.",
   "convenience-tweaks.option.ghost_ingredient_recipes": "빠진 재료 제작법",

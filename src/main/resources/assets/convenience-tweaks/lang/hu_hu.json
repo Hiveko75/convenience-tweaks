@@ -20,7 +20,7 @@
   "convenience-tweaks.option.double_doors": "Dupla ajtó együtt nyílik",
   "convenience-tweaks.option.double_doors.tooltip": "Ha egy ajtópár egyik ajtaját kézzel kinyitod vagy becsukod, a másik is vele mozdul. A játék egy szokásos második kattintást küld rá, ezért a mod nélküli szervereken is működik, és vöröskő soha nem indítja el. A rézajtók oxidációtól és viaszolástól függetlenül párt alkotnak. Néhány csalásvédelemmel vagy szigorú szabályokkal működő szervernek nem tetszhet a plusz kattintás.",
   "convenience-tweaks.option.open_behind_signs": "Nyitás táblán át",
-  "convenience-tweaks.option.open_behind_signs.tooltip": "Kattints üres kézzel, jobb gombbal egy falitáblára, zászlóra vagy eszközkeretre, és kinyílik a láda, kemence vagy más blokk, amelyen lóg. Lopakodva magát a táblát, zászlót vagy eszközkeretet használod. A mod nélküli szervereken is működik.",
+  "convenience-tweaks.option.open_behind_signs.tooltip": "Kattints jobb gombbal egy falitáblára, zászlóra vagy eszközkeretre, és kinyílik a láda, kemence vagy más blokk, amelyen lóg, bármi van a kezedben. Lopakodva magát az eszközkeretet, zászlót vagy táblát használod. A festék és a tinta továbbra is a táblára kerül. A mod nélküli szervereken is működik.",
   "convenience-tweaks.option.hit_through_plants": "Ütés növényeken át",
   "convenience-tweaks.option.hit_through_plants.tooltip": "A fű, a virágok és más blokkok, amelyeken át tudsz menni, nem fogják fel a mögöttük álló mobnak szánt ütést, és a növény is épen marad. Ha nincs mögötte mob, a növényt töröd ki, ahogy eddig. Az éppen elpusztult mobok sem fogják fel az ütéseidet. Szervereken is működik.",
   "convenience-tweaks.option.ghost_ingredient_recipes": "Recept hiányzó tárgyhoz",

@@ -20,7 +20,7 @@
   "convenience-tweaks.option.double_doors": "Dvojité dveře spolu",
   "convenience-tweaks.option.double_doors.tooltip": "Když rukou otevřeš nebo zavřeš jedny dveře z páru, druhé se pohnou s nimi. Hra pro ně pošle obyčejné druhé kliknutí, takže to funguje i na serverech bez tohoto modu a ruditový signál to nikdy nespustí. Měděné dveře tvoří pár bez ohledu na oxidaci nebo voskování. Některým serverům s anti-cheatem nebo přísnými pravidly se další kliknutí nemusí líbit.",
   "convenience-tweaks.option.open_behind_signs": "Otevírat za cedulí",
-  "convenience-tweaks.option.open_behind_signs.tooltip": "Klikni prázdnou rukou pravým tlačítkem na ceduli na zdi, prapor nebo rámeček a otevře se truhla, pec nebo jiný blok, na kterém visí. Při držení Plížení použiješ samotnou ceduli, prapor nebo rámeček. Funguje i na serverech bez tohoto modu.",
+  "convenience-tweaks.option.open_behind_signs.tooltip": "Klikni pravým tlačítkem na ceduli na zdi, prapor nebo rámeček a otevře se truhla, pec nebo jiný blok, na kterém visí, ať držíš cokoli. Při držení Plížení použiješ samotný rámeček, prapor nebo ceduli. Barvivo a inkoust se dál použijí na ceduli. Funguje i na serverech bez tohoto modu.",
   "convenience-tweaks.option.hit_through_plants": "Údery skrz rostliny",
   "convenience-tweaks.option.hit_through_plants.tooltip": "Tráva, květiny a další bloky, kterými se dá projít, už nezastaví tvůj úder na stvoření za nimi a rostlina zůstane celá. Když za ní žádné stvoření není, rostlinu zničíš jako obvykle. Údery nezastaví ani stvoření, která právě zemřela. Funguje i na serverech.",
   "convenience-tweaks.option.ghost_ingredient_recipes": "Recepty na chybějící",

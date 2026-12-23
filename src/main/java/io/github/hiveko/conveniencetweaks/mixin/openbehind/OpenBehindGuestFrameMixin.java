@@ -22,11 +22,9 @@ public abstract class OpenBehindGuestFrameMixin {
     @Inject(method = "interactOn", at = @At("HEAD"), cancellable = true)
     private void convenienceTweaks$blockBehind(CallbackInfoReturnable<InteractionResult> cir,
             @Local(argsOnly = true) Entity entity, @Local(argsOnly = true) InteractionHand hand) {
-        Player self = (Player) (Object) this;
-        if (!OpenBehind.onServer(self, hand)) return;
-        BlockHitResult behind = OpenBehind.entity(self, hand, entity);
+        if (!((Object) this instanceof ServerPlayer player)) return;
+        BlockHitResult behind = OpenBehind.entity(player, hand, entity);
         if (behind == null) return;
-        ServerPlayer player = (ServerPlayer) self;
         cir.setReturnValue(player.gameMode.useItemOn(player, player.level(), player.getItemInHand(hand), hand, behind));
     }
 }
