@@ -33,14 +33,4 @@ public final class SeeInTheDark {
     public static boolean activeFor(LivingEntity entity) {
         return active() && entity == Minecraft.getInstance().player;
     }
-
-    /**
-     * The brightness for the light texture, as if the setting were at 100%.
-     *
-     * @param setting the player's brightness setting, 0 to 1
-     * @param used    what the game made of it: the setting less the Darkness effect's share, never below 0
-     */
-    public static float fullBrightness(float setting, float used) {
-        return Math.max(used, 1.0F - Math.max(0.0F, setting - used));
-    }
 }
