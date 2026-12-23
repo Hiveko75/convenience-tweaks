@@ -43,6 +43,8 @@ public class MixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.contains(".mixin.seeinthedark.")) {
             return Overlaps.installed(Overlaps.SEE_IN_THE_DARK) == null;
         }
+        if (mixinClassName.contains(".mixin.hitthrough.")) return Overlaps.installed(Overlaps.HIT_THROUGH) == null;
+        if (mixinClassName.contains(".mixin.openbehind.")) return Overlaps.installed(Overlaps.OPEN_BEHIND) == null;
         if (mixinClassName.contains(".mixin.armorbars.")) return Overlaps.installed(Overlaps.ARMOR_BARS) == null;
         if (mixinClassName.contains(".mixin.locatorheads.")) {
             return Overlaps.installed(Overlaps.LOCATOR_HEADS) == null;

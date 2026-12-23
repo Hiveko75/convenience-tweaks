@@ -2,6 +2,15 @@
 
 ## 1.0.0
 
+- **Open behind signs** (`open_behind_signs`) and **Hit through plants** (`hit_through_plants`), both In the world
+  group and on at first (23 Dec, not built, not tried in the game yet). They do what Reach Behind and Cut Through by
+  Fuzs do, with the settings of the Vanilla Finest packs, in own code and without Puzzles Lib.
+  - Open behind signs: a right click with an empty hand on a wall sign, banner or item frame opens the chest, furnace
+    or other block it hangs on; Sneak uses the sign itself. On servers too, and for guests in a world you open to
+    others. A key without a default switches it on and off.
+  - Hit through plants: grass, flowers and other blocks you can walk through don't stop a hit on the mob behind them,
+    and mobs that have just died don't catch hits.
+  - Left out while Reach Behind or Cut Through is installed.
 - **See in the dark** (`see_in_the_dark`, In the world group; 23 Dec, not built, not tried in the game yet): a key
   (G at first) lights up everything you see, at night, in caves and in every dimension, and a second press brings
   the normal light back. Off at first: the switch makes the key work. In every game mode. It does what the Vanilla

@@ -62,6 +62,10 @@ import net.minecraft.world.inventory.RecipeBookType;
  *       or normal again, 1.0x to 0.4x in steps of 0.2, on the player's own side only ({@link WalkSpeed});</li>
  *   <li>{@code see_in_the_dark}: a key (G at first) lights up everything the player sees, and switches it off again,
  *       also with shader packs that support Night Vision; off at first ({@link SeeInTheDark});</li>
+ *   <li>{@code hit_through_plants}: tall grass and other blocks you can walk through don't stop a hit on the mob behind
+ *       them ({@link HitThroughPlants});</li>
+ *   <li>{@code open_behind_signs}: a right click with an empty hand on a wall sign, banner or item frame opens the
+ *       chest or other block with a screen that it hangs on ({@link OpenBehind});</li>
  *   <li>{@code no_enderman_grief}: endermen don't pick up blocks, in singleplayer and worlds opened to LAN, where the
  *       world's server runs in this game ({@code mixin.enderman}); on other servers the server decides;</li>
  *   <li>{@code backup_before_upgrade}: a world last played in an older Minecraft version gets the game's backup
@@ -113,6 +117,8 @@ public final class Tweaks {
     public static final String FLY_SPEED_SCROLL = "fly_speed_scroll";
     public static final String WALK_SPEED_SCROLL = "walk_speed_scroll";
     public static final String SEE_IN_THE_DARK = "see_in_the_dark";
+    public static final String HIT_THROUGH_PLANTS = "hit_through_plants";
+    public static final String OPEN_BEHIND_SIGNS = "open_behind_signs";
     public static final String COMMANDS_IN_HARDCORE = "commands_in_hardcore";
     public static final String BACKUP_BEFORE_UPGRADE = "backup_before_upgrade";
     public static final String NO_ENDERMAN_GRIEF = "no_enderman_grief";
@@ -168,6 +174,8 @@ public final class Tweaks {
     private static volatile boolean flySpeedScroll;
     private static volatile boolean walkSpeedScroll;
     private static volatile boolean seeInTheDark;
+    private static volatile boolean hitThroughPlants;
+    private static volatile boolean openBehindSigns;
     private static volatile boolean commandsInHardcore;
     private static volatile boolean backupBeforeUpgrade;
     private static volatile boolean noEndermanGrief;
@@ -399,6 +407,18 @@ public final class Tweaks {
         return seeingInTheDark;
     }
 
+    /** Whether plants and the like let a hit on a mob through. */
+    public static boolean hitThroughPlants() {
+        ensureLoaded();
+        return hitThroughPlants;
+    }
+
+    /** Whether a click on a sign, banner or item frame opens the block behind it. */
+    public static boolean openBehindSigns() {
+        ensureLoaded();
+        return openBehindSigns;
+    }
+
     public static boolean commandsInHardcore() {
         ensureLoaded();
         return commandsInHardcore;
@@ -477,6 +497,8 @@ public final class Tweaks {
             case FLY_SPEED_SCROLL -> flySpeedScroll();
             case WALK_SPEED_SCROLL -> walkSpeedScroll();
             case SEE_IN_THE_DARK -> seeInTheDark();
+            case HIT_THROUGH_PLANTS -> hitThroughPlants();
+            case OPEN_BEHIND_SIGNS -> openBehindSigns();
             case COMMANDS_IN_HARDCORE -> commandsInHardcore();
             case BACKUP_BEFORE_UPGRADE -> backupBeforeUpgrade();
             case NO_ENDERMAN_GRIEF -> noEndermanGrief();
@@ -531,7 +553,8 @@ public final class Tweaks {
             LOCATOR_MARKERS, SILENT_SCREENSHOTS, ARMOR_BARS,
             STATS_SEARCH, LONGER_CHAT_HISTORY, LONGER_COMMAND_HISTORY, NEW_ITEM_MARKS, ITEM_HIGHLIGHTS,
             ENCHANTMENT_ORDER,
-            FLY_SPEED_SCROLL, WALK_SPEED_SCROLL, SEE_IN_THE_DARK, NO_ENDERMAN_GRIEF, COMMANDS_IN_HARDCORE,
+            FLY_SPEED_SCROLL, WALK_SPEED_SCROLL, SEE_IN_THE_DARK, HIT_THROUGH_PLANTS, OPEN_BEHIND_SIGNS,
+            NO_ENDERMAN_GRIEF, COMMANDS_IN_HARDCORE,
             BACKUP_BEFORE_UPGRADE));
         if (GameCompat.HAPPY_GHAST) keys.addAll(java.util.List.of(GHAST_CONTROLS, GHAST_BOOST, GHAST_PARK));
         return java.util.List.copyOf(keys);
@@ -568,6 +591,8 @@ public final class Tweaks {
         flySpeedScroll = read(FLY_SPEED_SCROLL);
         walkSpeedScroll = read(WALK_SPEED_SCROLL);
         seeInTheDark = readState(SEE_IN_THE_DARK); // off unless switched on
+        hitThroughPlants = read(HIT_THROUGH_PLANTS);
+        openBehindSigns = read(OPEN_BEHIND_SIGNS);
         commandsInHardcore = read(COMMANDS_IN_HARDCORE);
         backupBeforeUpgrade = read(BACKUP_BEFORE_UPGRADE);
         noEndermanGrief = read(NO_ENDERMAN_GRIEF);

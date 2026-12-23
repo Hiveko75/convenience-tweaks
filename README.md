@@ -28,6 +28,8 @@ Chinese (simplified and traditional), with the game's own words for its things i
 | `keep_searches` | The creative inventory's search and each recipe book's search (crafting, furnace, blast furnace, smoker) keep their text until the game closes. A right click on the search field empties it. |
 | `strip_logs_only_with_shift` | An axe strips a log, wood, stem, hyphae or bamboo block only while Shift is held. Scraping and unwaxing copper are not affected. Works on servers too. |
 | `double_doors` | Opening or closing one door of a pair by hand also opens or closes the other one. The partner is the door on the side away from the hinge, the same door block (copper doors pair whatever their oxidation or wax), with the same facing and half, the hinge on the other side and the same state the clicked door had. Your game sends an ordinary second click for it, the same as clicking it yourself, so it works in singleplayer and on servers without this mod, and redstone never triggers it. It follows the game's own rules: iron doors don't open by hand, and sneaking with an item in hand uses the item. The second click is only sent when the server will accept it from where you stand. Servers with anti-cheat plugins may notice a click on a block you are not looking at, and some servers forbid mods that send extra actions; switch it off there. |
+| `open_behind_signs` | A right click with an empty hand on a wall sign, a banner or an item frame opens the chest, furnace or other block with a screen that it hangs on. While you sneak, with an item in the hand, or with nothing to open behind it, the click stays on the sign, banner or frame. A chest that can't open (a block on top) and an ender chest are not opened. The game sends an ordinary click on the block behind, so it works on servers too. In a world you open to others, it also works for guests who don't have this mod. On other servers an empty off hand opens it as well, when the item in the main hand has nothing to do there. |
+| `hit_through_plants` | Tall grass, flowers and other blocks you can walk through don't stop a hit on the mob behind them, and the plant stays whole. When there is no mob within reach behind it, the plant is the target as usual. A mob that has just died and only plays its death animation is no target either, so it doesn't catch hits meant for the next one. Only your own choice of target changes, so it works on servers too. |
 | `ghost_ingredient_recipes` | When a recipe is missing ingredients, clicking a missing ("ghost") ingredient in the crafting grid with an empty cursor places that ingredient's recipe, like clicking it in the recipe book (Shift: as many as possible). For a group such as "any planks" every item of the group counts. With no crafting recipe for it (a smelted item, say) the click does nothing. The "Recipes for missing items: back" key (Backspace at first) goes back. Only recipes of the open recipe book are used, and one you can craft now is preferred. Not on 1.21.1 (its recipe book has no ghost slots). |
 | `keep_flying_on_ground` | In creative mode, touching the ground does not end flying, as in Bedrock Edition; you fly along the floor at flying speed until you double jump. Only your own player on your side is changed, so it works on servers too. |
 | `no_hotbar_wrap` | Scrolling the mouse wheel past the first or last hotbar slot stops there instead of jumping to the other end. Choosing an item in a bundle with the wheel still wraps. |
@@ -79,7 +81,7 @@ does). Nothing is saved on the Happy Ghast, and nothing is changed on a remote s
 
 ## Keys
 
-In Controls, in their own "Convenience Tweaks" section, all changeable there. The first three start without a key so
+In Controls, in their own "Convenience Tweaks" section, all changeable there. The first four start without a key so
 they never clash with another mod's key (the Vanilla Finest packs set Left Alt + F9 and Left Alt + F10 for the name
 tag keys through Multi Key Bindings). A press of one of them switches a state and shows it above the hotbar; the
 states are kept in `config/convenience-tweaks.properties` (`name_tags_hidden`, `own_name_tag_shown`, both off at
@@ -90,6 +92,7 @@ first).
 | Hide name tags | none | No name tags at all, for players, named mobs and armour stands, and your own too, even with "Show own name tag" on. Fewer name tags also means less to draw. |
 | Show own name tag | none | Your own name tag above your head in third person (the game never shows it). Not in first person and not with the HUD hidden (F1). |
 | Auto swap elytra on/off | none | Switches `elytra_swap`, as the settings screen does. |
+| Open behind signs on/off | none | Switches `open_behind_signs`, as the settings screen does. |
 | Flying speed (hold and scroll) | Left Alt | Held while scrolling in creative flight: changes the flying speed (`fly_speed_scroll`). Left Alt as in Fly Speed Modifier, which the Vanilla Finest packs used before. Not there while another flying speed mod is installed. |
 | Walking speed (hold and scroll) | Caps Lock | Held while scrolling on foot: changes the walking speed (`walk_speed_scroll`). Caps Lock as the Vanilla Finest packs had it for Scroll Walk. It can be set to the same key as "Flying speed": only one of the two applies at a time. Not there while Scroll Walk is installed. |
 | See in the dark on/off | G | Lights up everything you see, or brings the normal light back (`see_in_the_dark`; works only while that switch is on). G as the Vanilla Finest packs had it for Lumina and Gamma Utils. |
@@ -134,6 +137,8 @@ These are checked by mod id (read from each mod's own files on 16 Dec 2026; a fe
   or multiply each other's speed.
 - Walking speed on scroll (and its key): Scroll Walk, which writes the same walking speed value every tick.
 - See in the dark (and its key): Lumina and Gamma Utils, which change the same light with a key of their own.
+- Open behind signs (and its key): Reach Behind. Hit through plants: Cut Through. Each does the same in the same places, with
+  its own settings.
 - Armor bars: microDurability Armor Bars and the microDurability mods (the original, MicroDurability Maintained and
   pajic's share one mod id); the same bars drawn twice on the same spot.
 
@@ -144,7 +149,8 @@ Screenshots, Remember My Txt, Better Enchantment Order (the tweak's list replace
 and Chat Patches, which change the same limits in the same way: the higher limit wins.
 
 The ideas for the first four come from Client Tweaks by BlayTheNinth, the elytra swap from JJElytraSwap by
-JumperOnJava and the name tag keys from Toggle Nametags by Greek; the code is written here on its own.
+JumperOnJava, the name tag keys from Toggle Nametags by Greek, and open behind signs and hit through plants from Reach
+Behind and Cut Through by Fuzs; the code is written here on its own.
 
 ## Highlight rules
 

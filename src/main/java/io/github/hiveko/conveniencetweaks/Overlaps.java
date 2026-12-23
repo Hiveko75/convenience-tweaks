@@ -30,6 +30,8 @@ import net.fabricmc.loader.api.ModContainer;
  *       overwrite each other;</li>
  *   <li>see in the dark: Lumina and Gamma Utils change the same light with a key of their own, G in the Vanilla
  *       Finest packs too, so one press would switch both;</li>
+ *   <li>hit through plants and open behind signs: Cut Through and Reach Behind do the same at the same places, with
+ *       settings and, for Reach Behind, a key of their own, so switching the tweak off would change nothing;</li>
  *   <li>armor bars: microDurability and microDurability Armor Bars draw the same bars on the same spot.</li>
  * </ul>
  * Tweaks that only do the same thing twice (no hotbar wrap, flying on the ground, the experimental warnings, name
@@ -52,6 +54,8 @@ public final class Overlaps {
     public static final String FLY_SPEED = "fly_speed_scroll";
     public static final String WALK_SPEED = "walk_speed_scroll";
     public static final String SEE_IN_THE_DARK = "see_in_the_dark";
+    public static final String HIT_THROUGH = "hit_through_plants";
+    public static final String OPEN_BEHIND = "open_behind_signs";
     public static final String GHAST = "happy_ghast_controls";
     public static final String ARMOR_BARS = "armor_bars";
     /**
@@ -91,6 +95,9 @@ public final class Overlaps {
             // ids read from the fabric.mod.json of Lumina 0.2.0 and of the Gamma Utils file of the 1.21.11 pack,
             // 23 Dec 2026
             Map.entry(SEE_IN_THE_DARK, List.of("lumina", "gammautils")),
+            // ids read from the fabric.mod.json of Cut Through and Reach Behind (Fuzs) in all six packs, 23 Dec 2026
+            Map.entry(HIT_THROUGH, List.of("cutthrough")),
+            Map.entry(OPEN_BEHIND, List.of("reachbehind")),
             Map.entry(GHAST, List.of("ghastcontrols")),
             // ids read from each mod's fabric.mod.json on 21 Dec 2026: microDurability Armor Bars 1.0.3 (Hiveko), and
             // microDurability 0.4.0 (ReviversMC), MicroDurability Maintained 1.0.0 and pajic's microDurability, which
