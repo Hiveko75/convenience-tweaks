@@ -54,6 +54,8 @@
     "newitems.NewItemSlotWidgetMixin",
     "options.KeepUnusedOptionsMixin",
     "screenshot.SilentScreenshotsMixin",
+    "seeinthedark.LightmapStateMixin",
+    "seeinthedark.NightVisionScaleLateMixin",
     "stats.GeneralEntryAccessor",
     "stats.GeneralListSearchMixin",
     "stats.ItemListSearchMixin",

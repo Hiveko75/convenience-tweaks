@@ -18,10 +18,12 @@ import net.minecraft.network.chat.Component;
  *       packs used before; read by {@link FlySpeed}, left out with another flying speed mod);</li>
  *   <li>walking speed: held while scrolling on foot (Caps Lock at first, as the Vanilla Finest packs had it for
  *       Scroll Walk; read by {@link WalkSpeed}, left out with Scroll Walk);</li>
+ *   <li>see in the dark on or off (G at first, as the Vanilla Finest packs had it for Lumina and Gamma Utils; works
+ *       only while {@code see_in_the_dark} is on, left out with those mods);</li>
  *   <li>back to the previous recipe after a ghost ingredient click (Backspace at first; read by the ghost ingredient
  *       mixins in the crafting screen, only on versions with ghost ingredients).</li>
  * </ul>
- * The first three flip a state in the settings file and show the new state above the hotbar. The keys are added to
+ * The first three and see in the dark flip a state in the settings file and show the new state above the hotbar. The keys are added to
  * the game's key list when the options are loaded ({@code OptionsKeysMixin}) and read once per tick
  * ({@code ClientTickMixin}). The elytra swap key is left out while a mod that clashes with the elytra swap is
  * installed ({@link Overlaps}), as the swap itself is then off.
@@ -33,6 +35,7 @@ public final class KeyBinds {
     private static KeyMapping hideNameTags;
     private static KeyMapping ownNameTag;
     private static KeyMapping elytraSwap;
+    private static KeyMapping seeInTheDark;
     private static KeyMapping ghostBack;
     private static List<KeyMapping> all;
 
@@ -59,6 +62,10 @@ public final class KeyBinds {
                 KeyMapping walkSpeed = GameCompat.key("key.convenience-tweaks.walk_speed", InputConstants.KEY_CAPSLOCK);
                 WalkSpeed.setKey(walkSpeed);
                 list.add(walkSpeed);
+            }
+            if (Overlaps.installed(Overlaps.SEE_IN_THE_DARK) == null) {
+                seeInTheDark = GameCompat.key("key.convenience-tweaks.see_in_the_dark", InputConstants.KEY_G);
+                list.add(seeInTheDark);
             }
             if (ScreenCompat.GHOST_INGREDIENTS) {
                 ghostBack = GameCompat.key("key.convenience-tweaks.ghost_back", InputConstants.KEY_BACKSPACE);
@@ -96,6 +103,9 @@ public final class KeyBinds {
         if (hideNameTags != null && hideNameTags.consumeClick()) flip(mc, Tweaks.NAME_TAGS_HIDDEN);
         if (ownNameTag != null && ownNameTag.consumeClick()) flip(mc, Tweaks.OWN_NAME_TAG_SHOWN);
         if (elytraSwap != null && elytraSwap.consumeClick()) flip(mc, Tweaks.ELYTRA_SWAP);
+        if (seeInTheDark != null && Tweaks.seeInTheDark() && seeInTheDark.consumeClick()) {
+            flip(mc, Tweaks.SEEING_IN_THE_DARK);
+        }
         // a key pressed several times within one tick counts once; the ghost key is read in the crafting screen
         for (KeyMapping k : all) {
             while (k.consumeClick()) {

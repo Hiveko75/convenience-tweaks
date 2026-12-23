@@ -2,6 +2,17 @@
 
 ## 1.0.0
 
+- **See in the dark** (`see_in_the_dark`, In the world group; 23 Dec, not built, not tried in the game yet): a key
+  (G at first) lights up everything you see, at night, in caves and in every dimension, and a second press brings
+  the normal light back. Off at first: the switch makes the key work. In every game mode. It does what the Vanilla
+  Finest packs use Lumina and Gamma Utils for.
+  - Without a shader pack the game's own light is made as with Night Vision at full strength and the brightness
+    setting at 100%. The setting itself is not changed. The sky and the fog keep their colours, which a real Night
+    Vision potion brightens too.
+  - With a shader pack, Iris hands the pack the same Night Vision value as with the potion; how bright it gets is up
+    to the pack.
+  - No effect icon, and nothing is sent to the server. The Darkness effect still darkens the view.
+  - Left out while Lumina or Gamma Utils is installed.
 - **Happy Ghast** (new group; `happy_ghast_controls`, `happy_ghast_speed_boost`, `happy_ghast_prevent_roaming`;
   21 Dec, tested by Hiveko on 22 Dec). Flight controls for the pilot (hold Sneak to descend,
   press it twice quickly to dismount, Jump rises at full speed, Sprint or a double tap of Walk Forward boosts,

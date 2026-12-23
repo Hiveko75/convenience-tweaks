@@ -9,7 +9,7 @@ import net.minecraft.world.inventory.RecipeBookType;
 
 /**
  * Convenience Tweaks: small gameplay tweaks, each with its own switch in config/convenience-tweaks.properties
- * (all on by default except {@code pvp_mode}; the file is written with every switch the first time the game starts):
+ * (all on by default except {@code pvp_mode} and {@code see_in_the_dark}; the file is written with every switch the first time the game starts):
  * <ul>
  *   <li>{@code keep_searches}: the creative inventory's and the recipe book's search keep their text until the game
  *       closes, and a right click on the search field empties it;</li>
@@ -60,6 +60,8 @@ import net.minecraft.world.inventory.RecipeBookType;
  *       changes the flying speed, counted from the game's normal speed ({@link FlySpeed});</li>
  *   <li>{@code walk_speed_scroll}: on foot, holding a key (Caps Lock at first) and scrolling makes walking slower
  *       or normal again, 1.0x to 0.4x in steps of 0.2, on the player's own side only ({@link WalkSpeed});</li>
+ *   <li>{@code see_in_the_dark}: a key (G at first) lights up everything the player sees, and switches it off again,
+ *       also with shader packs that support Night Vision; off at first ({@link SeeInTheDark});</li>
  *   <li>{@code no_enderman_grief}: endermen don't pick up blocks, in singleplayer and worlds opened to LAN, where the
  *       world's server runs in this game ({@code mixin.enderman}); on other servers the server decides;</li>
  *   <li>{@code backup_before_upgrade}: a world last played in an older Minecraft version gets the game's backup
@@ -70,12 +72,13 @@ import net.minecraft.world.inventory.RecipeBookType;
  * </ul>
  * On the settings screen the two hotbar switches are one button, {@value #HOTBAR_SCROLL}: off ({@code no_hotbar_wrap}
  * off), hotbar ({@code no_hotbar_wrap} on, {@code hotbar_axiom_slot} off) or axiom (both on; offered only with Axiom).
- * Two states are switched with keys and kept in the same file, both off at first: {@code name_tags_hidden} (no
- * name tags at all) and {@code own_name_tag_shown} (your own name tag in third person) ({@link KeyBinds}).
+ * Three states are switched with keys and kept in the same file, all off at first: {@code name_tags_hidden} (no
+ * name tags at all), {@code own_name_tag_shown} (your own name tag in third person) and {@code seeing_in_the_dark}
+ * (what the key of {@code see_in_the_dark} switches) ({@link KeyBinds}).
  * The switches are read once and kept in memory, so the checks in the game cost one field read. Double doors, the
  * elytra swap, locator on XP bar, key overlay, new item marks, item highlights, search in statistics, backup
- * before upgrade, silent screenshots, the flying speed scroll and the walking speed scroll are left off while a mod
- * that clashes with them is installed
+ * before upgrade, silent screenshots, the flying speed scroll, the walking speed scroll and see in the dark are left
+ * off while a mod that clashes with them is installed
  * ({@link Overlaps}); the other tweaks run whatever else is installed.
  */
 public final class Tweaks {
@@ -109,6 +112,7 @@ public final class Tweaks {
     public static final String ENCHANTMENT_ORDER = "enchantment_order";
     public static final String FLY_SPEED_SCROLL = "fly_speed_scroll";
     public static final String WALK_SPEED_SCROLL = "walk_speed_scroll";
+    public static final String SEE_IN_THE_DARK = "see_in_the_dark";
     public static final String COMMANDS_IN_HARDCORE = "commands_in_hardcore";
     public static final String BACKUP_BEFORE_UPGRADE = "backup_before_upgrade";
     public static final String NO_ENDERMAN_GRIEF = "no_enderman_grief";
@@ -138,6 +142,7 @@ public final class Tweaks {
     /** States switched with keys, not on the settings screen; off when missing from the file. */
     public static final String NAME_TAGS_HIDDEN = "name_tags_hidden";
     public static final String OWN_NAME_TAG_SHOWN = "own_name_tag_shown";
+    public static final String SEEING_IN_THE_DARK = "seeing_in_the_dark";
 
     private static volatile boolean keepSearches;
     private static volatile boolean stripLogsOnlyWithShift;
@@ -162,6 +167,7 @@ public final class Tweaks {
     private static volatile boolean enchantmentOrder;
     private static volatile boolean flySpeedScroll;
     private static volatile boolean walkSpeedScroll;
+    private static volatile boolean seeInTheDark;
     private static volatile boolean commandsInHardcore;
     private static volatile boolean backupBeforeUpgrade;
     private static volatile boolean noEndermanGrief;
@@ -169,6 +175,7 @@ public final class Tweaks {
     private static volatile double ghastBoost;
     private static volatile boolean nameTagsHidden;
     private static volatile boolean ownNameTagShown;
+    private static volatile boolean seeingInTheDark;
     private static volatile boolean loaded;
 
     /** The last creative search, kept while the game runs. */
@@ -295,7 +302,7 @@ public final class Tweaks {
     static String defaultValue(String key) {
         if (GHAST_BOOST.equals(key)) return "3.0";
         if (LOCATOR_MARKERS.equals(key)) return LOCATOR_MARKERS_ALL;
-        if (PVP_MODE.equals(key)) return "false";
+        if (PVP_MODE.equals(key) || SEE_IN_THE_DARK.equals(key)) return "false";
         return KEY_OVERLAY.equals(key) ? "top_left" : "true";
     }
 
@@ -380,6 +387,18 @@ public final class Tweaks {
         return walkSpeedScroll;
     }
 
+    /** Whether the key that lights up the dark works. */
+    public static boolean seeInTheDark() {
+        ensureLoaded();
+        return seeInTheDark;
+    }
+
+    /** What that key last switched; counts only while {@link #seeInTheDark()} is on. */
+    public static boolean seeingInTheDark() {
+        ensureLoaded();
+        return seeingInTheDark;
+    }
+
     public static boolean commandsInHardcore() {
         ensureLoaded();
         return commandsInHardcore;
@@ -457,6 +476,7 @@ public final class Tweaks {
             case ENCHANTMENT_ORDER -> enchantmentOrder();
             case FLY_SPEED_SCROLL -> flySpeedScroll();
             case WALK_SPEED_SCROLL -> walkSpeedScroll();
+            case SEE_IN_THE_DARK -> seeInTheDark();
             case COMMANDS_IN_HARDCORE -> commandsInHardcore();
             case BACKUP_BEFORE_UPGRADE -> backupBeforeUpgrade();
             case NO_ENDERMAN_GRIEF -> noEndermanGrief();
@@ -465,6 +485,7 @@ public final class Tweaks {
             case GHAST_PARK -> happyGhastPreventRoaming();
             case NAME_TAGS_HIDDEN -> nameTagsHidden();
             case OWN_NAME_TAG_SHOWN -> ownNameTagShown();
+            case SEEING_IN_THE_DARK -> seeingInTheDark();
             default -> false;
         };
     }
@@ -510,13 +531,15 @@ public final class Tweaks {
             LOCATOR_MARKERS, SILENT_SCREENSHOTS, ARMOR_BARS,
             STATS_SEARCH, LONGER_CHAT_HISTORY, LONGER_COMMAND_HISTORY, NEW_ITEM_MARKS, ITEM_HIGHLIGHTS,
             ENCHANTMENT_ORDER,
-            FLY_SPEED_SCROLL, WALK_SPEED_SCROLL, NO_ENDERMAN_GRIEF, COMMANDS_IN_HARDCORE, BACKUP_BEFORE_UPGRADE));
+            FLY_SPEED_SCROLL, WALK_SPEED_SCROLL, SEE_IN_THE_DARK, NO_ENDERMAN_GRIEF, COMMANDS_IN_HARDCORE,
+            BACKUP_BEFORE_UPGRADE));
         if (GameCompat.HAPPY_GHAST) keys.addAll(java.util.List.of(GHAST_CONTROLS, GHAST_BOOST, GHAST_PARK));
         return java.util.List.copyOf(keys);
     }
 
     /** The key-switched states, written after the switches. */
-    public static final java.util.List<String> STATES = java.util.List.of(NAME_TAGS_HIDDEN, OWN_NAME_TAG_SHOWN);
+    public static final java.util.List<String> STATES = java.util.List.of(NAME_TAGS_HIDDEN, OWN_NAME_TAG_SHOWN,
+            SEEING_IN_THE_DARK);
 
     /** Reads the switches from the settings file again. */
     public static synchronized void reload() {
@@ -544,6 +567,7 @@ public final class Tweaks {
         enchantmentOrder = read(ENCHANTMENT_ORDER);
         flySpeedScroll = read(FLY_SPEED_SCROLL);
         walkSpeedScroll = read(WALK_SPEED_SCROLL);
+        seeInTheDark = readState(SEE_IN_THE_DARK); // off unless switched on
         commandsInHardcore = read(COMMANDS_IN_HARDCORE);
         backupBeforeUpgrade = read(BACKUP_BEFORE_UPGRADE);
         noEndermanGrief = read(NO_ENDERMAN_GRIEF);
@@ -554,6 +578,7 @@ public final class Tweaks {
         }
         nameTagsHidden = readState(NAME_TAGS_HIDDEN);
         ownNameTagShown = readState(OWN_NAME_TAG_SHOWN);
+        seeingInTheDark = readState(SEEING_IN_THE_DARK);
         loaded = true;
         if (!keepSearches) {
             creativeSearch = "";

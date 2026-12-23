@@ -33,6 +33,8 @@
     "newitems.NewItemScreenMixin",
     "options.KeepUnusedOptionsMixin",
     "screenshot.SilentScreenshotsMixin",
+    "seeinthedark.LightTextureMixin",
+    "seeinthedark.NightVisionScaleMixin",
     "tooltip.EnchantmentOrderMixin",
     "walkspeed.WalkSpeedScrollMixin",
     "walkspeed.WalkSpeedTickMixin"

@@ -35,7 +35,7 @@ public class TweaksScreen extends OptionsSubScreen {
                     Tweaks.ENCHANTMENT_ORDER)),
             new Group("world", List.of(Tweaks.DOUBLE_DOORS, Tweaks.STRIP_LOGS_ONLY_WITH_SHIFT,
                     Tweaks.KEEP_FLYING_ON_GROUND, Tweaks.FLY_SPEED_SCROLL, Tweaks.WALK_SPEED_SCROLL,
-                    Tweaks.NO_ENDERMAN_GRIEF)),
+                    Tweaks.SEE_IN_THE_DARK, Tweaks.NO_ENDERMAN_GRIEF)),
             new Group("ghast", List.of(Tweaks.GHAST_CONTROLS, Tweaks.GHAST_BOOST, Tweaks.GHAST_PARK)),
             new Group("screen", List.of(Tweaks.LOCATOR_ON_XP_BAR, Tweaks.LOCATOR_MARKERS, Tweaks.ARMOR_BARS,
                     Tweaks.SILENT_SCREENSHOTS)),
