@@ -3,7 +3,7 @@
 ## 1.0.0
 
 - **Open behind signs** (`open_behind_signs`) and **Hit through plants** (`hit_through_plants`), both In the world
-  group and on at first (23 Dec, not built, not tried in the game yet). They do what Reach Behind and Cut Through by
+  group and on at first (23 Dec, tested by Hiveko on 26.3). They do what Reach Behind and Cut Through by
   Fuzs do, in own code and without Puzzles Lib.
   - Open behind signs: a right click on a wall sign, banner or item frame opens the chest, furnace or other block it
     hangs on, with anything in the hand (Reach Behind needed an empty hand in the Vanilla Finest packs). Sneak uses
@@ -12,7 +12,7 @@
   - Hit through plants: grass, flowers and other blocks you can walk through don't stop a hit on the mob behind them,
     and mobs that have just died don't catch hits.
   - Left out while Reach Behind or Cut Through is installed.
-- **See in the dark** (`see_in_the_dark`, In the world group; 23 Dec, not built, not tried in the game yet): a key
+- **See in the dark** (`see_in_the_dark`, In the world group; 23 Dec, tested by Hiveko on 26.3): a key
   (G at first) lights up everything you see, at night, in caves and in every dimension, and a second press brings
   the normal light back. Off at first: the switch makes the key work. In every game mode. It does what the Vanilla
   Finest packs use Lumina and Gamma Utils for.
@@ -35,7 +35,7 @@
     repeated until the mount is gone, for at most a second.
   - Texts in all 17 languages (the patch had two); Hungarian uses the pack's name, Boldog Ghast. The boost shows
     as 3×, not 3.0×.
-- **Armor bars** (`armor_bars`, Screen group; 21 Dec, in a test build, not tried in the game yet): a tiny
+- **Armor bars** (`armor_bars`, Screen group; 21 Dec): a tiny
   durability bar for each worn armor piece above the middle of the hotbar, boots at the bottom and helmet at the
   top, with the length and colour of the bar on the item. Not in creative or spectator mode. It is what the
   separate microDurability Armor Bars mod of the Vanilla Finest packs draws (based on microDurability by pajic,
@@ -62,14 +62,13 @@
   (26.4) and 3.0.4 (26.3) draw the rows they scroll through the list's own slots, so the highlights cover them. The
   mod recognises such a version by looking into its files. With older versions, and those for 26.2 and 26.1.2, the
   list stays without highlights, as before. (First seen in a build Smooth Scrolling's author made for this on 20 Dec.)
-- **Two switches moved to Presentation Tweaks** (20 Dec; not built yet): `clean_name_tags` (name tags without
+- **Two switches moved to Presentation Tweaks** (20 Dec): `clean_name_tags` (name tags without
   their dark background) and `hide_own_effect_particles`. They only change how the game looks, which is what the
   sister mod is for. The two name tag keys (Hide name tags, Show own name tag) stay here. The old lines in
   `config/convenience-tweaks.properties` are left in place and no longer read; Presentation Tweaks takes their
   values over at its first start. Without Presentation Tweaks installed the two tweaks are gone.
 - **Mod icon:** a wrench on blue, own pixel drawing in the style of the Sky Fade icon, matching Presentation Tweaks and
-  Keycaps. (22 Dec, not built yet; the released files still have the Fluent Emoji wrench of 21 Dec, whose licence
-  notice leaves the jar with it.)
+  Keycaps. (22 Dec)
 - **Less work per frame for item highlights:** an item's name, tags and rarity are no longer turned into text
   again for every rule in every slot on every frame; the name is worked out once per item type. Rules and results
   are the same. The settings file is read once when the switches are loaded, not once per switch.
