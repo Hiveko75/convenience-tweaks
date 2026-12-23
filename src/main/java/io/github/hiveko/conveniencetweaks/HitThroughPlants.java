@@ -2,8 +2,11 @@ package io.github.hiveko.conveniencetweaks;
 
 import java.util.function.Predicate;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -31,11 +34,23 @@ public final class HitThroughPlants {
     public static HitResult solidBehind(HitResult found, Entity camera, double range, float partialTick) {
         if (!Tweaks.hitThroughPlants()) return null;
         Vec3 eye = camera.getEyePosition(partialTick);
+        if (nothingFarther(found, camera.level(), eye, range)) return null;
         Vec3 view = camera.getViewVector(partialTick);
         Vec3 end = eye.add(view.x * range, view.y * range, view.z * range);
         HitResult solid = camera.level().clip(
                 new ClipContext(eye, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, camera));
         return solid.getLocation().distanceToSqr(eye) > found.getLocation().distanceToSqr(eye) ? solid : null;
+    }
+
+    /**
+     * Whether the second look can be left out, because it would not get past what the game found: nothing within the
+     * range, or a block that is a full cube to walk against, such as stone. This runs every frame.
+     */
+    private static boolean nothingFarther(HitResult found, Level level, Vec3 eye, double range) {
+        if (found.getLocation().distanceToSqr(eye) >= range * range) return true;
+        if (found.getType() != HitResult.Type.BLOCK || !(found instanceof BlockHitResult hit)) return false;
+        BlockPos pos = hit.getBlockPos();
+        return level.getBlockState(pos).isCollisionShapeFullBlock(level, pos);
     }
 
     /**
