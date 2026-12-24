@@ -35,7 +35,8 @@ import net.minecraft.world.phys.Vec3;
  * half, looking the way the clicked door did before the click. The clicked door has to have changed: the game's own
  * rules decide that (iron doors do not open by hand, sneaking with an item in hand uses the item), so this follows them
  * without repeating them. The second click is sent only when the server will accept it from where the player stands
- * ({@link GameCompat#canReach}).
+ * ({@link GameCompat#canReach}), or when the clicked door was out of reach too and still moved: then another mod reaches
+ * that far (Axiom's Infinite Reach) and takes the second click as well.
  */
 public final class DoubleDoors {
     /** True while the partner's click is being sent, so that click does not look for a partner of its own. */
@@ -62,7 +63,7 @@ public final class DoubleDoors {
             return;
         }
         BlockPos partner = partner(level, pos, before);
-        if (partner == null || !GameCompat.canReach(player, partner)) return;
+        if (partner == null || !GameCompat.canReach(player, partner) && GameCompat.canReach(player, pos)) return;
         partnerClick = true;
         try {
             BlockHitResult partnerHit = new BlockHitResult(Vec3.atCenterOf(partner), hit.getDirection(), partner, false);

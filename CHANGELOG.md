@@ -85,6 +85,8 @@
     survive. Comment lines added by hand are still not kept when the mod writes the file.
   - Elytra swap only picks gliders that are worn on the chest (a modded glider for another slot was picked and
     then refused by the game).
+  - Double doors: both doors also open when Axiom sends the click itself (Force Place, No Updates, a symmetry, or
+    Infinite Reach on doors further away). Until 24 Dec only the clicked door moved then.
   - Double doors: the door's state from before the click belongs to that one click, so a click another mod
     starts in the middle of it can't make the second door stay shut.
 - **Flying speed** works in spectator mode too: hold the Flying speed key and scroll, from 0.05x to 20x. The game's
