@@ -11,9 +11,9 @@ import net.minecraft.world.item.ItemStack;
  * game draws on the item itself; armor that has not been damaged yet shows a full bar. The bars move up when the
  * level number is shown, and are not drawn in creative or spectator mode, which have no hearts either.
  * <p>
- * Taken from microDurability Armor Bars (Hiveko, MIT), which is based on microDurability by pajic (MIT): the same
- * place and look. The notice is in the jar's licenses folder. Drawn from each version's hotbar hook
- * ({@code mixin.armorbars}); left out while a microDurability mod is installed ({@link Overlaps}).
+ * Based on microDurability by pajic. See licenses/microdurability.txt for the MIT notice.
+ * Each version's hotbar hook ({@code mixin.armorbars}) draws the bars unless a microDurability mod
+ * is installed ({@link Overlaps}).
  */
 public final class ArmorBars {
     /** Fills a rectangle; the game's GUI drawing class has a different name in older versions. */

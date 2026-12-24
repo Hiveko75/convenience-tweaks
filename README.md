@@ -247,7 +247,6 @@ licences. The JAR includes the full notices in `licenses/`.
   player heads and compass letters on the locator bar.
 - [Locator Lodestones](src/main/resources/licenses/locator-lodestones.txt) by Pneumono_ provided the
   compass markers and their artwork.
-- The armour bars come from [microDurability Armor Bars](src/main/resources/licenses/microdurability.txt)
-  by Hiveko, based on microDurability by pajic. The file contains both notices.
+- The armour bars are based on [microDurability](src/main/resources/licenses/microdurability.txt) by pajic.
 
 Bug reports and questions are welcome as issues.

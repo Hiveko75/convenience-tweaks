@@ -99,7 +99,7 @@ public final class Overlaps {
             Map.entry(HIT_THROUGH, List.of("cutthrough")),
             Map.entry(OPEN_BEHIND, List.of("reachbehind")),
             Map.entry(GHAST, List.of("ghastcontrols")),
-            // ids read from each mod's fabric.mod.json on 21 Dec 2026: microDurability Armor Bars 1.0.3 (Hiveko), and
+            // ids read from each mod's fabric.mod.json on 21 Dec 2026: microDurability Armor Bars 1.0.3, and
             // microDurability 0.4.0 (ReviversMC), MicroDurability Maintained 1.0.0 and pajic's microDurability, which
             // share one id
             Map.entry(ARMOR_BARS, List.of("microdurability-armor-bars", "microdurability")),
