@@ -34,7 +34,7 @@
   "convenience-tweaks.option.no_experimental_warnings": "実験的要素",
   "convenience-tweaks.option.no_experimental_warnings.tooltip": "実験的なデータパックを選んだときや、そのようなワールドを作成したり開いたりするときに、実験的な設定の警告画面を表示しません。",
   "convenience-tweaks.option.elytra_swap": "エリトラ自動着用",
-  "convenience-tweaks.option.elytra_swap.tooltip": "空中でジャンプすると、インベントリで一番良いエリトラがチェストプレートと入れ替わり、すぐに滑空を始めます。着地すると一番良いチェストプレートに戻ります。自分で着たエリトラはそのままです。すり減ったエリトラは次に空中でジャンプしたときに交換します。キーでオン・オフできます(操作設定、Convenience Tweaks。最初はキーなし)。",
+  "convenience-tweaks.option.elytra_swap.tooltip": "空中でジャンプすると、インベントリで一番良いエリトラがチェストプレートと入れ替わり、すぐに滑空を始めます。着地すると一番良いチェストプレートに戻ります。自分で着たエリトラはそのままです。飛行中にすり減ったエリトラは、自分で着たものでも一番良い別のエリトラと交換し、そのまま滑空を続けます。キーでオン・オフできます(操作設定、Convenience Tweaks。最初はキーなし)。",
   "convenience-tweaks.option.pvp_mode": "PvPモード",
   "convenience-tweaks.option.pvp_mode.tooltip": "空中戦向けです。「エリトラ自動着用」が着せたエリトラで滑空中にジャンプを押すと、すぐに一番良いチェストプレートに戻り、滑空をやめて落下します。メイスの振り下ろしには落下が必要です。空中でもう一度ジャンプすると、また滑空します。インベントリにチェストプレートがないときや、自分で着たエリトラのときは何も起こりません。「エリトラ自動着用」が必要です。",
   "convenience-tweaks.option.key_overlay": "ホットバーのキー表示",

@@ -34,7 +34,7 @@
   "convenience-tweaks.option.no_experimental_warnings": "Funkcje eksperym.",
   "convenience-tweaks.option.no_experimental_warnings.tooltip": "Brak ekranów ostrzeżeń o ustawieniach eksperymentalnych, gdy wybierasz takie paczki danych, tworzysz lub otwierasz taki świat.",
   "convenience-tweaks.option.elytra_swap": "Automatyczne elytry",
-  "convenience-tweaks.option.elytra_swap.tooltip": "Skocz w powietrzu, a najlepsze elytry z ekwipunku zajmą miejsce napierśnika i od razu zaczniesz szybować. Po wylądowaniu wraca najlepszy napierśnik. Elytry założone przez ciebie zostają. Zużyte elytry są wymieniane przy następnym skoku w powietrzu. Klawisz włącza i wyłącza zamianę (Sterowanie, Convenience Tweaks; na początku brak).",
+  "convenience-tweaks.option.elytra_swap.tooltip": "Skocz w powietrzu, a najlepsze elytry z ekwipunku zajmą miejsce napierśnika i od razu zaczniesz szybować. Po wylądowaniu wraca najlepszy napierśnik. Elytry założone przez ciebie zostają. Elytry, które zużyją się w locie, także te założone przez ciebie, są wymieniane na najlepsze inne i szybujesz dalej. Klawisz włącza i wyłącza zamianę (Sterowanie, Convenience Tweaks; na początku brak).",
   "convenience-tweaks.option.pvp_mode": "Tryb PvP",
   "convenience-tweaks.option.pvp_mode.tooltip": "Do walki w powietrzu. Gdy szybujesz na elytrach założonych przez „Automatyczne elytry”, naciśnij skok, a najlepszy napierśnik wróci od razu: przestajesz szybować i spadasz, czego wymaga miażdżący cios buzdyganem. Skocz ponownie w powietrzu, aby znów szybować. Bez napierśnika w ekwipunku albo z elytrami założonymi przez ciebie nic się nie dzieje. Wymaga „Automatycznych elytr”.",
   "convenience-tweaks.option.key_overlay": "Klawisze paska narzędzi",

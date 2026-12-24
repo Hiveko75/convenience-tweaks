@@ -170,9 +170,10 @@ there, so they can be used without the modpack.
   builder tool slot and stops there (`hotbar_axiom_slot`).
 - **No experimental settings warnings** (`no_experimental_warnings`).
 - **Elytra swap** (`elytra_swap`): a jump in the air puts on the best elytra from the inventory in place of the
-  chestplate, so the same jump starts the glide; landing puts the best chestplate back (scored as in JJElytraSwap: enchantments count). A worn-out elytra
-  is replaced at the next jump in the air. A key switches it on and
+  chestplate, so the same jump starts the glide; landing puts the best chestplate back (scored as in JJElytraSwap: enchantments count). A key switches it on and
   off.
+  - An elytra that fails in flight is replaced with the best other one from the inventory and the glide goes on, also
+    when you put it on yourself (24 Dec, not built, not tried in the game yet). Until now it took a jump in the air.
 - **Clean name tags** (`clean_name_tags`): name tags without their dark background.
 - **Hotbar keys** (`key_overlay`): each hotbar slot shows its key, small, at top left (default) or top right, or
   not at all; labels are the same in every language and only rebuilt when a key changes.

@@ -4,6 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -17,11 +18,18 @@ import net.minecraft.world.item.enchantment.Enchantments;
 
 /**
  * Elytra swap: a jump in the air while wearing something other than an elytra puts on the best elytra from the
- * inventory, just before the game checks whether gliding can start, so the same jump starts the glide. A worn-out
- * elytra in the chest slot (one that would break on the next use, so the game stops the glide) is replaced the same
- * way at the next jump in the air; whether the chestplate comes back at the landing stays as it was. After a swap,
+ * inventory, just before the game checks whether gliding can start, so the same jump starts the glide. After a swap,
  * the first tick the player stands on the ground or is in water or lava without gliding puts the best chestplate back.
- * An elytra the player put on by hand is never taken off.
+ * An elytra the player put on by hand is never taken off for a chestplate.
+ * <p>
+ * An elytra that fails in flight is replaced with the best other one from the inventory, also when the player put it
+ * on by hand, and the glide goes on ({@link #replaceInFlight}). The server takes a point off a worn elytra every 20
+ * ticks and ends the glide on the tick after only one point is left ({@code LivingEntity.updateFallFlying}, read in
+ * 1.21.1, 1.21.11 and 26.1.2 to 26.4). So the change is made at two points left, before anything stops. When it comes too late (a slow
+ * connection, or an item on the cursor), the elytra is replaced as soon as it can be, while the player is still in
+ * the air, and the glide is started again the way a jump does it. A worn-out elytra that never started a glide is
+ * replaced at the jump in the air. Whether the chestplate comes back at the landing stays as it was in all three
+ * cases.
  * <p>
  * With {@code pvp_mode} on, a jump while gliding with an elytra that this swap put on brings the best
  * chestplate back at once, as the landing would: the glide ends because no elytra is worn any more (the server
@@ -41,8 +49,8 @@ import net.minecraft.world.item.enchantment.Enchantments;
  * is held on the cursor. The best item is picked by the same scores as JJElytraSwap: an elytra by 3 x Mending + 1 +
  * Unbreaking (elytras that would break on the next use are skipped, and on a tie the one with more durability left
  * wins), a chestplate by armour + armour toughness + 2 x Protection + 0.5 x Mending + 0.08 x Unbreaking + 0.25 for a
- * custom name. Per tick this costs a few checks only while a swap is pending; the inventory is searched only at the
- * jump and at the landing.
+ * custom name. Per tick this costs a few checks, more only while gliding or while a swap is pending; the inventory is
+ * searched at the jump, at the landing, and at most four times a second while the worn elytra is about to fail.
  */
 public final class ElytraSwap {
     /** The chest armour slot in the player's inventory menu (armour slots: head, chest, legs, feet). */
@@ -50,7 +58,25 @@ public final class ElytraSwap {
     /** Hotbar (0-8) and main inventory (9-35). */
     private static final int INVENTORY_SLOTS = 36;
 
+    /** Points left at which a gliding elytra is replaced: the next use would leave one, which ends the glide. */
+    private static final int LAST_USE = 2;
+    /**
+     * Ticks until the next try in flight: after a change (a server may refuse it; shorter than a slow connection's round
+     * trip, an old answer would look like a refusal and swap the worn one back in), and when there was no other elytra.
+     */
+    private static final int AFTER_CHANGE = 40, NONE_FOUND = 5;
+    /** Ticks after a replacement in which a glide the server ended is started again, and how often at most. */
+    private static final int RESUME_TICKS = 60, RESUMES = 2;
+
     private static LocalPlayer swappedFor;
+    /** The player while gliding and, after a glide ended, until the next landing. */
+    private static LocalPlayer glidedFor;
+    private static int nextTry, resumeUntil, resumesLeft;
+
+    /** With another elytra swap mod the jump hook is left out ({@code MixinPlugin}); the tick then has to rest too. */
+    private static final class OtherMod {
+        static final boolean INSTALLED = Overlaps.installed(Overlaps.ELYTRA) != null;
+    }
 
     private ElytraSwap() {}
 
@@ -70,28 +96,19 @@ public final class ElytraSwap {
         ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
         boolean wornOut = GameCompat.isGlider(chest, false) && !GameCompat.isGlider(chest, true);
         if (GameCompat.isGlider(chest, false) && !wornOut) return; // a usable elytra is already on
-        Inventory inv = player.getInventory();
-        int best = -1, bestScore = -1, bestLeft = -1;
-        for (int i = 0; i < INVENTORY_SLOTS; i++) {
-            ItemStack s = inv.getItem(i);
-            // only gliders worn on the chest: the game refuses any other in that slot
-            if (!GameCompat.isGlider(s, true) || player.getEquipmentSlotForItem(s) != EquipmentSlot.CHEST) continue;
-            int score = 3 * level(player, Enchantments.MENDING, s) + 1 + level(player, Enchantments.UNBREAKING, s);
-            int left = s.isDamageableItem() ? s.getMaxDamage() - s.getDamageValue() : Integer.MAX_VALUE;
-            if (score > bestScore || (score == bestScore && left > bestLeft)) {
-                best = i;
-                bestScore = score;
-                bestLeft = left;
-            }
-        }
+        int best = bestElytra(player, 0);
         if (best < 0) return;
         swap(mc, player, best);
         // replacing a worn-out elytra keeps the landing as it was: the chestplate comes back only after our own swap
         if (!wornOut) swappedFor = player;
     }
 
-    /** Called at the end of every client tick: puts the chestplate back after a swap once the player has landed. */
+    /**
+     * Called at the end of every client tick: replaces an elytra that fails in flight, and puts the chestplate back
+     * after a swap once the player has landed.
+     */
     public static void tick(Minecraft mc) {
+        replaceInFlight(mc);
         if (swappedFor == null) return;
         LocalPlayer player = mc.player;
         if (player != swappedFor || !Tweaks.elytraSwap() || mc.gameMode == null) {
@@ -107,6 +124,75 @@ public final class ElytraSwap {
         int best = bestChestplate(player);
         if (best >= 0) swap(mc, player, best);
         swappedFor = null;
+    }
+
+    /** See the class comment: keeps a glide going when the worn elytra is at its last use or worn out. */
+    private static void replaceInFlight(Minecraft mc) {
+        LocalPlayer player = mc.player;
+        if (player == null || mc.gameMode == null || !Tweaks.elytraSwap() || OtherMod.INSTALLED) {
+            glidedFor = null;
+            return;
+        }
+        boolean gliding = player.isFallFlying();
+        if (gliding) {
+            if (glidedFor != player) {
+                glidedFor = player;
+                nextTry = resumesLeft = 0;
+            }
+        } else if (glidedFor == null) {
+            return;
+        } else if (glidedFor != player || !player.isAlive() || player.isSpectator() || player.onGround()
+                || player.isInLiquid() || player.isPassenger() || player.getAbilities().flying) {
+            glidedFor = null; // landed, or the flight ended some other way
+            return;
+        }
+        ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
+        if (!GameCompat.isGlider(chest, false)) return;
+        if (pointsLeft(chest) <= LAST_USE && player.tickCount >= nextTry && canClick(player)
+                && player.inventoryMenu.getSlot(CHEST_SLOT).mayPickup(player)) { // not with Curse of Binding
+            int best = bestElytra(player, LAST_USE + 1);
+            // one that is at its last use itself only helps when the worn one is already finished
+            if (best < 0 && !GameCompat.isGlider(chest, true)) best = bestElytra(player, 0);
+            nextTry = player.tickCount + (best >= 0 ? AFTER_CHANGE : NONE_FOUND);
+            if (best >= 0) {
+                swap(mc, player, best);
+                resumeUntil = player.tickCount + RESUME_TICKS;
+                resumesLeft = RESUMES;
+            }
+        }
+        if (!gliding && resumesLeft > 0 && player.tickCount <= resumeUntil
+                && GameCompat.isGlider(player.getItemBySlot(EquipmentSlot.CHEST), true) && player.tryToStartFallFlying()) {
+            resumesLeft--;
+            // as LocalPlayer does it after a jump in the air
+            player.connection.send(new ServerboundPlayerCommandPacket(player, ServerboundPlayerCommandPacket.Action.START_FALL_FLYING));
+        }
+    }
+
+    /**
+     * The inventory slot (0-35) of the best usable elytra with at least {@code minLeft} points left, or -1. Only
+     * gliders worn on the chest: the game refuses any other in that slot.
+     */
+    private static int bestElytra(LocalPlayer player, int minLeft) {
+        Inventory inv = player.getInventory();
+        int best = -1, bestScore = -1, bestLeft = -1;
+        for (int i = 0; i < INVENTORY_SLOTS; i++) {
+            ItemStack s = inv.getItem(i);
+            if (!GameCompat.isGlider(s, true) || player.getEquipmentSlotForItem(s) != EquipmentSlot.CHEST) continue;
+            int left = pointsLeft(s);
+            if (left < minLeft) continue;
+            int score = 3 * level(player, Enchantments.MENDING, s) + 1 + level(player, Enchantments.UNBREAKING, s);
+            if (score > bestScore || (score == bestScore && left > bestLeft)) {
+                best = i;
+                bestScore = score;
+                bestLeft = left;
+            }
+        }
+        return best;
+    }
+
+    /** Durability left; an item that does not wear out never runs low. */
+    private static int pointsLeft(ItemStack stack) {
+        return stack.isDamageableItem() ? stack.getMaxDamage() - stack.getDamageValue() : Integer.MAX_VALUE;
     }
 
     /**

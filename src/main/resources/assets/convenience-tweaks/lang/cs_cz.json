@@ -34,7 +34,7 @@
   "convenience-tweaks.option.no_experimental_warnings": "Experimentální funkce",
   "convenience-tweaks.option.no_experimental_warnings.tooltip": "Žádné obrazovky s varováním o experimentálních nastaveních, když vybereš takové datové balíčky nebo vytvoříš či otevřeš takový svět.",
   "convenience-tweaks.option.elytra_swap": "Automatické krovky",
-  "convenience-tweaks.option.elytra_swap.tooltip": "Vyskoč ve vzduchu a nejlepší krovky z inventáře zaujmou místo brnění, takže hned plachtíš. Po přistání se vrátí nejlepší brnění. Krovky, které si nasadíš sám, zůstanou. Opotřebované krovky se vymění při dalším skoku ve vzduchu. Klávesa výměnu zapíná a vypíná (Ovládání, Convenience Tweaks; zpočátku žádná).",
+  "convenience-tweaks.option.elytra_swap.tooltip": "Vyskoč ve vzduchu a nejlepší krovky z inventáře zaujmou místo brnění, takže hned plachtíš. Po přistání se vrátí nejlepší brnění. Krovky, které si nasadíš sám, zůstanou. Krovky, které se opotřebují za letu, i ty, které sis nasadil sám, se vymění za nejlepší jiné a plachtíš dál. Klávesa výměnu zapíná a vypíná (Ovládání, Convenience Tweaks; zpočátku žádná).",
   "convenience-tweaks.option.pvp_mode": "PVP režim",
   "convenience-tweaks.option.pvp_mode.tooltip": "Pro souboje ve vzduchu. Když plachtíš s krovkami, které nasadily Automatické krovky, stiskni skok a hned se vrátí tvoje nejlepší brnění: přestaneš plachtit a padáš, což potřebuje drtivý úder palcátem. Dalším skokem ve vzduchu plachtíš znovu. Bez brnění v inventáři nebo s krovkami, které sis nasadil sám, se nestane nic. Vyžaduje Automatické krovky.",
   "convenience-tweaks.option.key_overlay": "Klávesy lišty",

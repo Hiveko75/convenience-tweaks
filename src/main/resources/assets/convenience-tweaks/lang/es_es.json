@@ -34,7 +34,7 @@
   "convenience-tweaks.option.no_experimental_warnings": "Características experim.",
   "convenience-tweaks.option.no_experimental_warnings.tooltip": "No aparecen avisos de ajustes experimentales al elegir esos paquetes de datos ni al crear o abrir un mundo así.",
   "convenience-tweaks.option.elytra_swap": "Élitros automáticos",
-  "convenience-tweaks.option.elytra_swap.tooltip": "Salta en el aire y los mejores élitros de tu inventario ocupan el lugar del peto, así planeas al instante. Al aterrizar, vuelve el mejor peto. Los élitros que te pongas tú se quedan puestos. Unos élitros gastados se cambian en el siguiente salto en el aire. Una tecla lo activa y desactiva (Controles, Convenience Tweaks; al principio sin tecla).",
+  "convenience-tweaks.option.elytra_swap.tooltip": "Salta en el aire y los mejores élitros de tu inventario ocupan el lugar del peto, así planeas al instante. Al aterrizar, vuelve el mejor peto. Los élitros que te pongas tú se quedan puestos. Si unos élitros se gastan en pleno vuelo, aunque te los hayas puesto tú, se cambian por los mejores que te queden y sigues planeando. Una tecla lo activa y desactiva (Controles, Convenience Tweaks; al principio sin tecla).",
   "convenience-tweaks.option.pvp_mode": "Modo JcJ (PvP)",
   "convenience-tweaks.option.pvp_mode.tooltip": "Para combates en el aire. Mientras planeas con unos élitros que puso «Élitros automáticos», pulsa saltar y tu mejor peto vuelve al instante: dejas de planear y caes, que es lo que necesita el mazazo con la maza. Salta otra vez en el aire para volver a planear. Sin un peto en tu inventario, o con élitros que te pusiste tú, no pasa nada. Necesita «Élitros automáticos».",
   "convenience-tweaks.option.key_overlay": "Teclas de la barra",

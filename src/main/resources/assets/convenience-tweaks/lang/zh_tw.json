@@ -34,7 +34,7 @@
   "convenience-tweaks.option.no_experimental_warnings": "實驗性功能",
   "convenience-tweaks.option.no_experimental_warnings.tooltip": "選擇這類資料包、建立或開啟這樣的世界時，不顯示實驗性設定的警告畫面。",
   "convenience-tweaks.option.elytra_swap": "自動換鞘翅",
-  "convenience-tweaks.option.elytra_swap.tooltip": "在空中跳躍時，物品欄中最好的鞘翅會替換胸甲，你會立即開始滑翔。落地後換回最好的胸甲。你自己穿上的鞘翅不會被換下。磨損的鞘翅會在你下次空中跳躍時被替換。可用按鍵開關（按鍵設定，Convenience Tweaks；預設無按鍵）。",
+  "convenience-tweaks.option.elytra_swap.tooltip": "在空中跳躍時，物品欄中最好的鞘翅會替換胸甲，你會立即開始滑翔。落地後換回最好的胸甲。你自己穿上的鞘翅不會被換下。飛行中磨損的鞘翅，即使是你自己穿上的，也會換成最好的另一副，你會繼續滑翔。可用按鍵開關（按鍵設定，Convenience Tweaks；預設無按鍵）。",
   "convenience-tweaks.option.pvp_mode": "PvP 模式",
   "convenience-tweaks.option.pvp_mode.tooltip": "用於空中戰鬥。用「自動換鞘翅」換上的鞘翅滑翔時，按下跳躍會立即換回最好的胸甲：你會停止滑翔並下落，重錘重擊需要下落。在空中再次跳躍可重新滑翔。物品欄中沒有胸甲，或鞘翅是你自己穿上的時，不會發生任何事。需要開啟「自動換鞘翅」。",
   "convenience-tweaks.option.key_overlay": "顯示快捷欄按鍵",
