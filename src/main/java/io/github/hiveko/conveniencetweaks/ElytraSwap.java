@@ -47,9 +47,9 @@ import net.minecraft.world.item.enchantment.Enchantments;
  * The swap uses the same clicks as the player's own inventory (one click with a hotbar item, three with an item in
  * the inventory), so servers see normal inventory clicks. Nothing happens while another container is open or an item
  * is held on the cursor. The best item is picked by the same scores as JJElytraSwap: an elytra by 3 x Mending + 1 +
- * Unbreaking (elytras that would break on the next use are skipped, and on a tie the one with more durability left
- * wins), a chestplate by armour + armour toughness + 2 x Protection + 0.5 x Mending + 0.08 x Unbreaking + 0.25 for a
- * custom name. Per tick this costs a few checks, more only while gliding or while a swap is pending; the inventory is
+ * Unbreaking (elytras that would break on the next use are skipped, one with fewer than five points left is only
+ * taken when there is no other, and on a tie the one with more durability left wins), a chestplate by armour + armour
+ * toughness + 2 x Protection + 0.5 x Mending + 0.08 x Unbreaking + 0.25 for a custom name. Per tick this costs a few checks, more only while gliding or while a swap is pending; the inventory is
  * searched at the jump, at the landing, and at most four times a second while the worn elytra is about to fail.
  */
 public final class ElytraSwap {
@@ -60,6 +60,13 @@ public final class ElytraSwap {
 
     /** Points left at which a gliding elytra is replaced: the next use would leave one, which ends the glide. */
     private static final int LAST_USE = 2;
+    /**
+     * Points left with which an elytra is taken before any with fewer, whatever the enchantments. It has to outlast the
+     * wait after a change ({@link #AFTER_CHANGE}) while it loses up to a point every 20 ticks: with three it can be
+     * worn out during the wait, and the glide ends with a better one in the inventory; with four it lasts just to the
+     * end of the wait; with five it is not at its last use before that.
+     */
+    private static final int ENOUGH = 5;
     /**
      * Ticks until the next try in flight: after a change (a server may refuse it; shorter than a slow connection's round
      * trip, an old answer would look like a refusal and swap the worn one back in), and when there was no other elytra.
@@ -96,7 +103,7 @@ public final class ElytraSwap {
         ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
         boolean wornOut = GameCompat.isGlider(chest, false) && !GameCompat.isGlider(chest, true);
         if (GameCompat.isGlider(chest, false) && !wornOut) return; // a usable elytra is already on
-        int best = bestElytra(player, 0);
+        int best = bestElytra(player, true);
         if (best < 0) return;
         swap(mc, player, best);
         // replacing a worn-out elytra keeps the landing as it was: the chestplate comes back only after our own swap
@@ -150,9 +157,8 @@ public final class ElytraSwap {
         if (!GameCompat.isGlider(chest, false)) return;
         if (pointsLeft(chest) <= LAST_USE && player.tickCount >= nextTry && canClick(player)
                 && player.inventoryMenu.getSlot(CHEST_SLOT).mayPickup(player)) { // not with Curse of Binding
-            int best = bestElytra(player, LAST_USE + 1);
             // one that is at its last use itself only helps when the worn one is already finished
-            if (best < 0 && !GameCompat.isGlider(chest, true)) best = bestElytra(player, 0);
+            int best = bestElytra(player, !GameCompat.isGlider(chest, true));
             nextTry = player.tickCount + (best >= 0 ? AFTER_CHANGE : NONE_FOUND);
             if (best >= 0) {
                 swap(mc, player, best);
@@ -166,6 +172,16 @@ public final class ElytraSwap {
             // as LocalPlayer does it after a jump in the air
             player.connection.send(new ServerboundPlayerCommandPacket(player, ServerboundPlayerCommandPacket.Action.START_FALL_FLYING));
         }
+    }
+
+    /**
+     * The inventory slot (0-35) of the best elytra, or -1: one that lasts for a while if there is one, then one that is
+     * not at its last use yet, and with {@code lastUseToo} any that is usable.
+     */
+    private static int bestElytra(LocalPlayer player, boolean lastUseToo) {
+        int best = bestElytra(player, ENOUGH);
+        if (best < 0) best = bestElytra(player, LAST_USE + 1);
+        return best < 0 && lastUseToo ? bestElytra(player, 0) : best;
     }
 
     /**
