@@ -178,7 +178,7 @@ there, so they can be used without the modpack.
     when you put it on yourself (24 Dec, not built, not tried in the game yet). Until now it took a jump in the air.
   - A nearly worn-out elytra (fewer than five durability points) is only put on when there is no other, whatever its
     enchantments (24 Dec, not built, not tried in the game yet). One with Mending and three points left could end the
-    glide for up to a second while a good one was in the inventory.
+    glide for up to a second while a good one was in the inventory. If all are that worn, four points go before three.
 - **Clean name tags** (`clean_name_tags`): name tags without their dark background.
 - **Hotbar keys** (`key_overlay`): each hotbar slot shows its key, small, at top left (default) or top right, or
   not at all; labels are the same in every language and only rebuilt when a key changes.

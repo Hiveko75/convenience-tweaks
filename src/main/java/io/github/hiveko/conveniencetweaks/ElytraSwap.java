@@ -48,7 +48,7 @@ import net.minecraft.world.item.enchantment.Enchantments;
  * the inventory), so servers see normal inventory clicks. Nothing happens while another container is open or an item
  * is held on the cursor. The best item is picked by the same scores as JJElytraSwap: an elytra by 3 x Mending + 1 +
  * Unbreaking (elytras that would break on the next use are skipped, one with fewer than five points left is only
- * taken when there is no other, and on a tie the one with more durability left wins), a chestplate by armour + armour
+ * taken when there is no other, four before three, and on a tie the one with more durability left wins), a chestplate by armour + armour
  * toughness + 2 x Protection + 0.5 x Mending + 0.08 x Unbreaking + 0.25 for a custom name. Per tick this costs a few checks, more only while gliding or while a swap is pending; the inventory is
  * searched at the jump, at the landing, and at most four times a second while the worn elytra is about to fail.
  */
@@ -175,12 +175,12 @@ public final class ElytraSwap {
     }
 
     /**
-     * The inventory slot (0-35) of the best elytra, or -1: one that lasts for a while if there is one, then one that is
-     * not at its last use yet, and with {@code lastUseToo} any that is usable.
+     * The inventory slot (0-35) of the best elytra, or -1: one with {@link #ENOUGH} points if there is one, then one
+     * with a point less and so on down to the last use, and with {@code lastUseToo} any that is usable.
      */
     private static int bestElytra(LocalPlayer player, boolean lastUseToo) {
-        int best = bestElytra(player, ENOUGH);
-        if (best < 0) best = bestElytra(player, LAST_USE + 1);
+        int best = -1;
+        for (int left = ENOUGH; best < 0 && left > LAST_USE; left--) best = bestElytra(player, left);
         return best < 0 && lastUseToo ? bestElytra(player, 0) : best;
     }
 
