@@ -67,7 +67,7 @@
   sister mod is for. The two name tag keys (Hide name tags, Show own name tag) stay here. The old lines in
   `config/convenience-tweaks.properties` are left in place and no longer read; Presentation Tweaks takes their
   values over at its first start. Without Presentation Tweaks installed the two tweaks are gone.
-- **Mod icon:** a wrench on blue, own pixel drawing in the style of the Sky Fade icon, matching Presentation Tweaks and
+- **Mod icon:** a silver gear on blue, own pixel drawing in the style of the Sky Fade icon, matching Presentation Tweaks and
   Keycaps. (22 Dec)
 - **Less work per frame for item highlights:** an item's name, tags and rarity are no longer turned into text
   again for every rule in every slot on every frame; the name is worked out once per item type. Rules and results
