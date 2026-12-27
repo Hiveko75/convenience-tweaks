@@ -2,6 +2,10 @@
 
 ## 1.0.0
 
+- **Next music track** key (27 Dec, not tried in the game in this mod): stops the background music and starts a new
+  track at once, picked by the game from the music that fits the moment. No key at first. It was in Modpack Patches
+  until now, with the same code and the same names in all 17 languages; a key you had set there has to be set again
+  under Convenience Tweaks. Left out while Simple Music Control is installed.
 - **Open behind signs** (`open_behind_signs`) and **Hit through plants** (`hit_through_plants`), both In the world
   group and on at first (23 Dec, tested by Hiveko on 26.3). They do what Reach Behind and Cut Through by
   Fuzs do, in own code and without Puzzles Lib.

@@ -32,7 +32,8 @@ import net.fabricmc.loader.api.ModContainer;
  *       Finest packs too, so one press would switch both;</li>
  *   <li>hit through plants and open behind signs: Cut Through and Reach Behind do the same at the same places, with
  *       settings and, for Reach Behind, a key of their own, so switching the tweak off would change nothing;</li>
- *   <li>armor bars: microDurability and microDurability Armor Bars draw the same bars on the same spot.</li>
+ *   <li>armor bars: microDurability and microDurability Armor Bars draw the same bars on the same spot;</li>
+ *   <li>next music track: Simple Music Control has a key for the same, so ours is left out.</li>
  * </ul>
  * Tweaks that only do the same thing twice (no hotbar wrap, flying on the ground, the experimental warnings, name
  * tags, the Client Tweaks features, keep unused options, longer chat history, Silent Screenshots) run alongside the
@@ -58,6 +59,8 @@ public final class Overlaps {
     public static final String OPEN_BEHIND = "open_behind_signs";
     public static final String GHAST = "happy_ghast_controls";
     public static final String ARMOR_BARS = "armor_bars";
+    /** The "Next music track" key; not a switch of its own. */
+    public static final String NEXT_TRACK = "next_music_track";
     /**
      * The locator bar's face drawing (player faces, letters, the raiders' pillager head); not a switch of its own.
      * Locator Heads replaces the same dot drawing call outright (@Redirect), so the two can't both hook it.
@@ -103,6 +106,9 @@ public final class Overlaps {
             // microDurability 0.4.0 (ReviversMC), MicroDurability Maintained 1.0.0 and pajic's microDurability, which
             // share one id
             Map.entry(ARMOR_BARS, List.of("microdurability-armor-bars", "microdurability")),
+            // Simple Music Control has its own key for the next track (id as Modpack Patches, where this key was
+            // until 27 Dec 2026, checked for it)
+            Map.entry(NEXT_TRACK, List.of("simple_music_control")),
             // id read from its fabric.mod.json on 19 Dec 2026: Locator Heads
             Map.entry(LOCATOR_HEADS, List.of("locator-heads")));
 

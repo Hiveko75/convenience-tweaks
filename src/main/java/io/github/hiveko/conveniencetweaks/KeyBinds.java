@@ -7,6 +7,8 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
+import net.minecraft.client.sounds.MusicManager;
+import net.minecraft.sounds.Music;
 
 /**
  * The mod's keys, in the game's Controls menu in their own "Convenience Tweaks" section, all changeable there:
@@ -22,7 +24,11 @@ import net.minecraft.network.chat.Component;
  *       only while {@code see_in_the_dark} is on, left out with those mods);</li>
  *   <li>open behind signs on or off (no key at first, left out with Reach Behind);</li>
  *   <li>back to the previous recipe after a ghost ingredient click (Backspace at first; read by the ghost ingredient
- *       mixins in the crafting screen, only on versions with ghost ingredients).</li>
+ *       mixins in the crafting screen, only on versions with ghost ingredients);</li>
+ *   <li>next music track (no key at first, left out with Simple Music Control): stops the background music and starts
+ *       a new track at once, picked by the game from the music that fits the moment, as it picks the next one by
+ *       itself, so resource packs that change the music lists apply. It came from Modpack Patches on 27 December
+ *       2026.</li>
  * </ul>
  * The first three, open behind signs and see in the dark flip a state in the settings file and show the new state
  * above the hotbar. The keys are added to the game's key list when the options are loaded ({@code OptionsKeysMixin}) and read once per tick
@@ -39,6 +45,7 @@ public final class KeyBinds {
     private static KeyMapping seeInTheDark;
     private static KeyMapping openBehind;
     private static KeyMapping ghostBack;
+    private static KeyMapping nextTrack;
     private static List<KeyMapping> all;
 
     private KeyBinds() {}
@@ -72,6 +79,10 @@ public final class KeyBinds {
             if (Overlaps.installed(Overlaps.OPEN_BEHIND) == null) {
                 openBehind = GameCompat.key("key.convenience-tweaks.open_behind_signs", NONE);
                 list.add(openBehind);
+            }
+            if (Overlaps.installed(Overlaps.NEXT_TRACK) == null) {
+                nextTrack = GameCompat.key("key.convenience-tweaks.next_music_track", NONE);
+                list.add(nextTrack);
             }
             if (ScreenCompat.GHOST_INGREDIENTS) {
                 ghostBack = GameCompat.key("key.convenience-tweaks.ghost_back", InputConstants.KEY_BACKSPACE);
@@ -113,12 +124,21 @@ public final class KeyBinds {
         if (seeInTheDark != null && Tweaks.seeInTheDark() && seeInTheDark.consumeClick()) {
             flip(mc, Tweaks.SEEING_IN_THE_DARK);
         }
+        if (nextTrack != null && nextTrack.consumeClick()) nextTrack(mc);
         // a key pressed several times within one tick counts once; the ghost key is read in the crafting screen
         for (KeyMapping k : all) {
             while (k.consumeClick()) {
                 // drop the extra presses
             }
         }
+    }
+
+    /** Stops the music playing now and starts a track that fits the moment, as the game picks one itself. */
+    private static void nextTrack(Minecraft mc) {
+        MusicManager manager = mc.getMusicManager();
+        manager.stopPlaying();
+        Music music = mc.getSituationalMusic();
+        if (music != null) manager.startPlaying(music);
     }
 
     private static void flip(Minecraft mc, String key) {

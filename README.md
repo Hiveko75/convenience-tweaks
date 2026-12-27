@@ -97,6 +97,7 @@ first).
 | Walking speed (hold and scroll) | Caps Lock | Held while scrolling on foot: changes the walking speed (`walk_speed_scroll`). Caps Lock as the Vanilla Finest packs had it for Scroll Walk. It can be set to the same key as "Flying speed": only one of the two applies at a time. Not there while Scroll Walk is installed. |
 | See in the dark on/off | G | Lights up everything you see, or brings the normal light back (`see_in_the_dark`; works only while that switch is on). G as the Vanilla Finest packs had it for Lumina and Gamma Utils. |
 | Recipes for missing items: back | Backspace | In a crafting screen after a ghost ingredient click: back to the recipe before. Not while the recipe book's search field is being typed in. Not on 1.21.1. |
+| Next music track | none | Stops the background music and starts a new track at once. The game picks it from the music that fits the moment (biome, dimension, creative mode), as it picks the next track by itself, so resource packs that change the music lists apply. Not there while Simple Music Control is installed, which has its own key for this. It came from Modpack Patches on 27 December 2026. |
 
 Always on, without a switch: `options.txt` only keeps what the installed mods read, so the keys and settings of a mod you
 remove for a while, or one that isn't in this edition, would be gone after the next save. Convenience Tweaks writes them
