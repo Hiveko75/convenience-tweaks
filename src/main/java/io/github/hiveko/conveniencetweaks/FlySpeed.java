@@ -46,7 +46,7 @@ public final class FlySpeed {
 
     private static KeyMapping key;
     /** The chosen multiple of the normal speed, or 0 when the player has not scrolled in this world. */
-    private static double chosen;
+    private static double chosen = 0.0;
     /** The flying speed before the first scroll in this world, put back when the tweak is switched off. */
     private static float before;
     /** Scroll that has not made a whole step yet (touchpads send small amounts). */

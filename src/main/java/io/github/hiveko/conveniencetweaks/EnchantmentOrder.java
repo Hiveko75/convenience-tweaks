@@ -25,9 +25,9 @@ import net.minecraft.world.item.enchantment.Enchantment;
  * reload) change. Called on the render thread, from {@code mixin.tooltip.EnchantmentOrderMixin}.
  */
 public final class EnchantmentOrder {
-    private static HolderLookup.Provider cachedRegistries;
-    private static Language cachedLanguage;
-    private static HolderSet<Enchantment> cached;
+    private static HolderLookup.Provider cachedRegistries = null;
+    private static Language cachedLanguage = null;
+    private static HolderSet<Enchantment> cached = null;
 
     private EnchantmentOrder() {}
 

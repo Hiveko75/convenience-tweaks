@@ -75,9 +75,9 @@ public final class ElytraSwap {
     /** Ticks after a replacement in which a glide the server ended is started again, and how often at most. */
     private static final int RESUME_TICKS = 60, RESUMES = 2;
 
-    private static LocalPlayer swappedFor;
+    private static LocalPlayer swappedFor = null;
     /** The player while gliding and, after a glide ended, until the next landing. */
-    private static LocalPlayer glidedFor;
+    private static LocalPlayer glidedFor = null;
     private static int nextTry, resumeUntil, resumesLeft;
 
     /** With another elytra swap mod the jump hook is left out ({@code MixinPlugin}); the tick then has to rest too. */

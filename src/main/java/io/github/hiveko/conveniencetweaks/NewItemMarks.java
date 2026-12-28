@@ -56,7 +56,7 @@ public final class NewItemMarks {
     private static final List<Pending> PENDING = new ArrayList<>();
     /** Marks whose item left its slot and has not been found in another one yet. */
     private static final List<Pending> MOVING = new ArrayList<>();
-    private static int markCount;
+    private static int markCount = 0;
     /**
      * The inventory as it was at the end of the last tick with marks or pickups: each slot's item (count 1) and count.
      * A mark that leaves its slot only moves to a slot that has gained that item since then, so a stack that was
@@ -65,7 +65,7 @@ public final class NewItemMarks {
     private static final ItemStack[] PREV = new ItemStack[SLOTS];
     private static final int[] PREV_COUNT = new int[SLOTS];
     /** The world or server the marks belong to. */
-    private static ClientPacketListener connection;
+    private static ClientPacketListener connection = null;
 
     /**
      * A pickup waiting for the changed slots (the item, its count in each slot at pickup, ticks left), or a mark

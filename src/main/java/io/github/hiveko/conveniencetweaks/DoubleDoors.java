@@ -40,7 +40,7 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class DoubleDoors {
     /** True while the partner's click is being sent, so that click does not look for a partner of its own. */
-    private static boolean partnerClick;
+    private static boolean partnerClick = false;
 
     private DoubleDoors() {}
 

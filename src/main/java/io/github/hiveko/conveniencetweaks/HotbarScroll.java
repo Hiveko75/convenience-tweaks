@@ -20,8 +20,13 @@ import org.slf4j.LoggerFactory;
  * not found, the scroll just stops at slots 1 and 9.
  */
 public final class HotbarScroll {
-    private static boolean looked;
-    private static MethodHandle toolSlotActive, toolSlotSelected, toolForIndex, toolScroll, flightSpeed;
+    private static boolean looked = false;
+    // The active check is assigned last. Until then the entire integration is unavailable.
+    private static MethodHandle toolSlotActive = null;
+    private static MethodHandle toolSlotSelected = null;
+    private static MethodHandle toolForIndex = null;
+    private static MethodHandle toolScroll = null;
+    private static MethodHandle flightSpeed = null;
 
     private HotbarScroll() {}
 

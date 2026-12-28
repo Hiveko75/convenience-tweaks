@@ -80,9 +80,9 @@ public final class LocatorMarkers {
     private record RaiderMark(UUID id, BlockPos pos) {}
 
     private static boolean dirty = true;
-    private static ClientWaypointManager manager;
-    private static LocalPlayer player;
-    private static Level level;
+    private static ClientWaypointManager manager = null;
+    private static LocalPlayer player = null;
+    private static Level level = null;
 
     private LocatorMarkers() {}
 

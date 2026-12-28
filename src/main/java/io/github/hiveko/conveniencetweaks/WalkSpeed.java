@@ -55,7 +55,7 @@ public final class WalkSpeed {
     /** A gap smaller than this (in multiples of the normal speed) is closed at once. */
     private static final double CLOSE = 1.0E-3;
 
-    private static KeyMapping key;
+    private static KeyMapping key = null;
     /** The chosen stop in fifths; {@link #UNITS} is the normal speed. */
     private static int chosen = UNITS;
     /** The multiple of the real speed in use right now; follows {@link #chosen} with the easing. */
@@ -65,7 +65,7 @@ public final class WalkSpeed {
     /** The base value this tweak wrote last, or NaN while it leaves the attribute alone. */
     private static double written = Double.NaN;
     /** The player object {@link #written} belongs to; a new one comes after dying and changing dimension. */
-    private static LocalPlayer owner;
+    private static LocalPlayer owner = null;
     /** Scroll that has not made a whole step yet (touchpads send small amounts). */
     private static double pending;
     private static boolean keyWasDown;

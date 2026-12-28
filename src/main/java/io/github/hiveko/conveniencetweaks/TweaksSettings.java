@@ -5,7 +5,9 @@ import java.io.IOException;
 import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.LinkOption;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.List;
 import java.util.Properties;
 
@@ -16,18 +18,15 @@ import org.slf4j.LoggerFactory;
 /**
  * The settings file, config/convenience-tweaks.properties: one line per switch, {@code key=true} or
  * {@code key=false} ({@code key_overlay} takes {@code off}, {@code top_left} or {@code top_right}). A missing key
- * counts as on (top_left), except {@code pvp_mode}, which is off. The first time the game starts the file is written with every
- * switch, so the switches can be found and changed by hand; later only keys that are missing are added and the
- * player's own values stay. Whenever the mod writes the file it writes it anew, so comment lines added by hand are
- * not kept. The file is read and written as UTF-8, and a backslash in a hand-added line survives a rewrite.
- * A file that cannot be read (a broken {@code \\u} escape, say) is left alone: the switches count as they are at first and the
- * file is only written again when a switch is changed in the game.
+ * normally starts on. PvP mode and See in the dark start off. The game adds missing keys at startup.
+ * If the file cannot be read, keep the last working settings and remember changes in memory. Only the
+ * switches the player changed are merged into the file once it can be read again.
  */
 public final class TweaksSettings {
     private static final Logger LOGGER = LoggerFactory.getLogger("Convenience Tweaks");
-    private static Properties props;
-    /** The file is there but could not be read: don't write over it just to add missing keys. */
-    private static boolean unreadable;
+    /** Player edits only. Never copy a failed read or a full fallback file over recovered settings. */
+    private static final Properties PENDING = new Properties();
+    private static Properties props = null;
 
     private TweaksSettings() {}
 
@@ -35,60 +34,66 @@ public final class TweaksSettings {
         return FabricLoader.getInstance().getConfigDir().resolve("convenience-tweaks.properties");
     }
 
-    /**
-     * The value of a key, or the fallback when the key is not in the file. Uses the file as it was last read:
-     * {@link #writeMissing} (the first step of every reload) and {@link #set} read it anew, so a reload reads the
-     * file once and not once per switch.
-     */
+    /** All getters share the same snapshot between reloads. */
     public static synchronized String get(String key, String fallback) {
-        Properties p = props != null ? props : load();
-        return p.getProperty(key, fallback);
+        if (props == null) refresh(List.of());
+        return props.getProperty(key, fallback);
     }
 
-    /** Sets a key and writes the file. */
+    /** Keep an unsaved change active across reloads, even when the file is temporarily inaccessible. */
     public static synchronized void set(String key, String value) {
-        Properties p = load();
-        p.setProperty(key, value == null ? "" : value);
-        write(p);
+        PENDING.setProperty(key, value == null ? "" : value);
+        refresh(List.of());
     }
 
-    /** Adds the keys that are not in the file yet, with their first value ({@link Tweaks#defaultValue}). */
     static synchronized void writeMissing(List<String> keys) {
-        Properties p = load();
-        boolean missing = false;
-        for (String k : keys) {
-            if (!p.containsKey(k)) {
-                p.setProperty(k, Tweaks.defaultValue(k));
-                missing = true;
-            }
-        }
-        if (missing && !unreadable) write(p);
+        refresh(keys);
     }
 
-    private static Properties load() {
-        Properties loaded = new Properties();
-        Path file = file();
-        unreadable = false;
-        if (Files.isRegularFile(file)) {
-            try {
-                // bytes that are not UTF-8 become a replacement character instead of an error
-                loaded.load(new StringReader(new String(Files.readAllBytes(file), StandardCharsets.UTF_8)));
-            } catch (IOException | IllegalArgumentException e) { // IllegalArgumentException: a malformed unicode escape
-                LOGGER.warn("Could not read {}; every switch counts as it is at first until this is fixed", file, e);
-                loaded = new Properties();
-                unreadable = true;
-            }
-        }
-        props = loaded;
-        return props;
-    }
-
-    /** Writes the file in the switches' order, with a short explanation, keeping keys the mod does not know. */
-    private static void write(Properties p) {
-        Path file = file();
+    private static void refresh(List<String> keys) {
+        Path path = file();
+        String original = null;
+        Properties current = new Properties();
         try {
-            Files.createDirectories(file.getParent());
-            try (BufferedWriter w = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
+            // Only a confirmed missing file is a first run. Preserve a link to a shared config.
+            if (!Files.notExists(path, LinkOption.NOFOLLOW_LINKS)) {
+                path = path.toRealPath();
+                if (!Files.isRegularFile(path)) throw new IOException("Expected a regular settings file");
+                original = Files.readString(path, StandardCharsets.UTF_8);
+                current.load(new StringReader(original));
+            }
+        } catch (IOException | IllegalArgumentException | SecurityException e) {
+            // Properties.load can fail after reading some of the keys. Discard that partial result.
+            if (props == null) props = new Properties();
+            props.putAll(PENDING);
+            LOGGER.warn("Could not read {}. Keeping changes in memory and leaving the file alone.", path, e);
+            return;
+        }
+
+        current.putAll(PENDING);
+        boolean changed = !PENDING.isEmpty();
+        for (String key : keys) {
+            if (!current.containsKey(key)) {
+                current.setProperty(key, Tweaks.defaultValue(key));
+                changed = true;
+            }
+        }
+        props = current;
+        if (!changed) return;
+        try {
+            write(path, current, original);
+            PENDING.clear();
+        } catch (IOException | SecurityException e) {
+            LOGGER.warn("Could not save {}. Keeping changes in memory until a later save succeeds.", path, e);
+        }
+    }
+
+    /** Finish and close the new file before replacing a readable, unchanged original. */
+    private static void write(Path file, Properties p, String original) throws IOException {
+        Files.createDirectories(file.getParent());
+        Path temp = Files.createTempFile(file.getParent(), "convenience-tweaks-", ".tmp");
+        try {
+            try (BufferedWriter w = Files.newBufferedWriter(temp, StandardCharsets.UTF_8)) {
                 w.write("# Convenience Tweaks: true = on, false = off; key_overlay = off, top_left or top_right."
                         + " Read when the game starts.\n");
                 for (String k : Tweaks.KEYS) {
@@ -101,8 +106,17 @@ public final class TweaksSettings {
                     if (!Tweaks.KEYS.contains(k) && !Tweaks.STATES.contains(k)) w.write(line(k, p.getProperty(k)));
                 }
             }
-        } catch (IOException e) {
-            LOGGER.warn("Could not write {}", file, e);
+            if (original == null) {
+                // Refuse to replace a file another writer created during the first save.
+                Files.move(temp, file);
+            } else {
+                if (!Files.isWritable(file) || !original.equals(Files.readString(file, StandardCharsets.UTF_8))) {
+                    throw new IOException("Settings changed or became read-only during save");
+                }
+                Files.move(temp, file, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            }
+        } finally {
+            Files.deleteIfExists(temp);
         }
     }
 

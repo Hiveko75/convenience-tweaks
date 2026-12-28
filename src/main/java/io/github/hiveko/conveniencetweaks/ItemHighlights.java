@@ -2,7 +2,6 @@ package io.github.hiveko.conveniencetweaks;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -93,9 +92,10 @@ public final class ItemHighlights {
     private static volatile List<Rule> rules = List.of();
     private static volatile Style style = Style.FILL;
     private static volatile boolean fileEnabled = true;
-    private static boolean loaded;
-    private static FileTime lastModified;
-    private static int ticks;
+    private static boolean loaded = false;
+    /** Null until the first read and after a temporary failure. Retry only on the next periodic check. */
+    private static FileTime lastModified = null;
+    private static int ticks = 0;
     /**
      * The id of each item type as text ("minecraft:diamond"), worked out once: every occupied slot on screen is
      * matched against every rule on every frame, and building the text anew for each rule was most of that work.
@@ -122,8 +122,8 @@ public final class ItemHighlights {
         try {
             FileTime now = Files.getLastModifiedTime(file());
             if (!now.equals(lastModified)) load();
-        } catch (IOException e) {
-            load(); // the file is gone: write the defaults again
+        } catch (IOException | SecurityException e) {
+            load();
         }
     }
 
@@ -288,17 +288,16 @@ public final class ItemHighlights {
 
     /** Reads the rule file, writing the default one first when there is none. */
     private static synchronized void load() {
-        loaded = true;
         Path path = file();
         try {
-            if (!Files.exists(path)) writeDefaults(path);
-            lastModified = Files.getLastModifiedTime(path);
-            JsonObject root;
-            try (Reader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
-                root = JsonParser.parseReader(reader).getAsJsonObject();
-            }
-            fileEnabled = !root.has("enabled") || root.get("enabled").getAsBoolean();
-            style = parseStyle(root.has("style") ? root.get("style").getAsString() : null);
+            if (Files.notExists(path)) writeDefaults(path);
+            FileTime modified = Files.getLastModifiedTime(path);
+            String json = Files.readString(path, StandardCharsets.UTF_8);
+            // An invalid document waits for an edit. A failed read must retry even at the same timestamp.
+            lastModified = modified;
+            JsonObject root = JsonParser.parseString(json).getAsJsonObject();
+            boolean enabled = !root.has("enabled") || root.get("enabled").getAsBoolean();
+            Style nextStyle = parseStyle(root.has("style") ? root.get("style").getAsString() : null);
             List<Rule> read = new ArrayList<>();
             JsonArray list = root.has("rules") ? root.getAsJsonArray("rules") : new JsonArray();
             for (int i = 0; i < list.size(); i++) {
@@ -311,20 +310,33 @@ public final class ItemHighlights {
             }
             // higher priority first; equal priorities keep their order in the file (the sort is stable)
             read.sort((a, b) -> Integer.compare(b.priority(), a.priority()));
+            fileEnabled = enabled;
+            style = nextStyle;
             rules = List.copyOf(read);
             LOGGER.info("Item highlights: {} rule(s) read from {}", rules.size(), FILE_NAME);
-        } catch (IOException | RuntimeException e) {
+        } catch (IOException | SecurityException e) {
+            if (!loaded || lastModified != null) {
+                LOGGER.warn("Item highlights: could not read {}. Will retry on the next file check.", FILE_NAME, e);
+            }
+            lastModified = null;
+        } catch (RuntimeException e) {
             rules = List.of();
-            LOGGER.warn("Item highlights: {} could not be read, no highlights until it is fixed: {}", FILE_NAME,
-                    e.getMessage());
+            LOGGER.warn("Item highlights: invalid {}. Waiting for an edit. {}", FILE_NAME, e.getMessage());
         }
+        loaded = true; // do not retry once per visible slot
     }
 
     private static void writeDefaults(Path path) throws IOException {
         try (InputStream in = ItemHighlights.class.getResourceAsStream(DEFAULT_RESOURCE)) {
             if (in == null) throw new IOException("default rules missing from the mod");
             Files.createDirectories(path.getParent());
-            Files.copy(in, path);
+            Path temp = Files.createTempFile(path.getParent(), "convenience-tweaks-highlights-", ".tmp");
+            try {
+                Files.write(temp, in.readAllBytes());
+                Files.move(temp, path);
+            } finally {
+                Files.deleteIfExists(temp);
+            }
         }
     }
 

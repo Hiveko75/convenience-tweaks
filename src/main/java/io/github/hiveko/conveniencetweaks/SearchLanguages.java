@@ -35,9 +35,9 @@ import org.slf4j.LoggerFactory;
 final class SearchLanguages {
     private static final Logger LOGGER = LoggerFactory.getLogger("Convenience Tweaks");
 
-    private static boolean checked;
+    private static boolean checked = false;
     private static List<String> codes = List.of();
-    private static List<String> loadedFor;
+    private static List<String> loadedFor = null;
     private static List<Map<String, String>> loaded = List.of();
 
     private SearchLanguages() {}
