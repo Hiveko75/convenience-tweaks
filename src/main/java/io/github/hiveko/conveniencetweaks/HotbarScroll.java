@@ -43,28 +43,36 @@ public final class HotbarScroll {
         if (!Tweaks.hotbarAxiomSlot() || !axiom()) return clamped;
         try {
             if ((boolean) toolSlotActive.invokeExact()) {
-                if (dir >= 0 || (boolean) flightSpeed.invokeExact()) {
-                    return original.getAsInt(); // to the left: Axiom goes back to slot 9 or the tool uses the wheel
-                }
-                // to the right: stay in Axiom's slot; the tool still gets the wheel step
-                Object tool = toolForIndex.invoke((int) toolSlotSelected.invokeExact());
-                toolScroll.invoke(tool, dir);
-                return current;
+                return scrollToolSlot(current, dir, original);
             }
-            if (current == count - 1 && dir < 0) {
-                int r = original.getAsInt(); // Axiom opens its slot here when it can
-                return (boolean) toolSlotActive.invokeExact() ? r : current;
-            }
-            if (current == 0 && dir > 0 && !(boolean) flightSpeed.invokeExact()) {
-                return 0; // Axiom would open its slot from the left: stop at slot 1
-            }
-            int r = original.getAsInt(); // in between: the same as vanilla, or Axiom's flight speed
-            return r >= 0 && r < count ? r : clamped;
+            return scrollHotbar(current, dir, count, original, clamped);
         } catch (Throwable t) {
             LoggerFactory.getLogger("Convenience Tweaks").warn("Axiom's builder tool slot could not be reached", t);
             toolSlotActive = null;
             return clamped;
         }
+    }
+
+    private static int scrollToolSlot(int current, int dir, IntSupplier original) throws Throwable {
+        if (dir >= 0 || (boolean) flightSpeed.invokeExact()) {
+            return original.getAsInt(); // to the left: Axiom goes back to slot 9 or the tool uses the wheel
+        }
+        // to the right: stay in Axiom's slot; the tool still gets the wheel step
+        Object tool = toolForIndex.invoke((int) toolSlotSelected.invokeExact());
+        toolScroll.invoke(tool, dir);
+        return current;
+    }
+
+    private static int scrollHotbar(int current, int dir, int count, IntSupplier original, int clamped) throws Throwable {
+        if (current == count - 1 && dir < 0) {
+            int r = original.getAsInt(); // Axiom opens its slot here when it can
+            return (boolean) toolSlotActive.invokeExact() ? r : current;
+        }
+        if (current == 0 && dir > 0 && !(boolean) flightSpeed.invokeExact()) {
+            return 0; // Axiom would open its slot from the left: stop at slot 1
+        }
+        int r = original.getAsInt(); // in between: the same as vanilla, or Axiom's flight speed
+        return r >= 0 && r < count ? r : clamped;
     }
 
     private static boolean axiom() {

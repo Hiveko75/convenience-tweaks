@@ -77,19 +77,18 @@ public final class GhostIngredients {
             return null;
         }
         ContextMap context = SlotDisplayContext.fromLevel(level);
+        return chooseRecipe(component, recipes, items, context);
+    }
+
+    private static Found chooseRecipe(RecipeBookComponentAccessor component, ClientRecipeBook recipes,
+            List<ItemStack> items, ContextMap context) {
         ItemStack shown = items.get(0);
         Found forShown = null;
         Found firstMatch = null;
         for (RecipeCollection collection : collectionsOf(component, recipes)) {
             for (RecipeDisplayEntry entry : collection.getRecipes()) {
                 for (ItemStack result : entry.resultItems(context)) {
-                    ItemStack match = null;
-                    for (ItemStack item : items) {
-                        if (ItemStack.isSameItemSameComponents(result, item)) {
-                            match = item;
-                            break;
-                        }
-                    }
+                    ItemStack match = matchingIngredient(result, items);
                     if (match == null) {
                         continue;
                     }
@@ -108,6 +107,14 @@ public final class GhostIngredients {
             }
         }
         return forShown != null ? forShown : firstMatch;
+    }
+
+    /** Return the ingredient itself so the caller can recognise the displayed choice by identity. */
+    private static ItemStack matchingIngredient(ItemStack result, List<ItemStack> items) {
+        for (ItemStack item : items) {
+            if (ItemStack.isSameItemSameComponents(result, item)) return item;
+        }
+        return null;
     }
 
     /** The collection that holds a recipe, or null (for going back to a recipe placed earlier). */

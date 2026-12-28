@@ -123,7 +123,21 @@ public final class NewItemMarks {
             clear();
             return;
         }
+        updateMarks(self);
+    }
+
+    private static void updateMarks(LocalPlayer self) {
         Inventory inventory = self.getInventory();
+        markPickups(inventory);
+        queueMovedMarks(inventory);
+        ItemStack carried = self.containerMenu == null ? ItemStack.EMPTY : self.containerMenu.getCarried();
+        restoreMovedMarks(inventory, carried);
+        int selected = GameCompat.selectedSlot(inventory);
+        if (selected >= 0 && selected < 9) unmark(selected);
+        remember(inventory);
+    }
+
+    private static void markPickups(Inventory inventory) {
         for (Iterator<Pending> it = PENDING.iterator(); it.hasNext(); ) {
             Pending pickup = it.next();
             boolean found = false;
@@ -135,9 +149,10 @@ public final class NewItemMarks {
             }
             if (found || --pickup.ticksLeft <= 0) it.remove();
         }
-        // a mark whose slot lost its item looks for a slot without a mark that has gained the item since the tick
-        // before (it was empty, held something else, or held fewer); while the item is on the cursor (ClientSort
-        // moves stacks through it, and so does the player) it waits, otherwise for MOVE_TICKS, then it is dropped
+    }
+
+    /** Remember the previous counts when a marked item leaves its slot. */
+    private static void queueMovedMarks(Inventory inventory) {
         for (int i = 0; i < SLOTS; i++) {
             ItemStack item = MARKS[i];
             if (item == null || countOf(inventory.getItem(i), item) > 0) continue;
@@ -150,19 +165,13 @@ public final class NewItemMarks {
             before[i] = 0; // its own slot is empty of it now: putting the item back there counts as gaining it
             MOVING.add(moving);
         }
-        ItemStack carried = self.containerMenu == null ? ItemStack.EMPTY : self.containerMenu.getCarried();
+    }
+
+    /** Pause the timeout while the player or ClientSort holds the stack on the cursor. */
+    private static void restoreMovedMarks(Inventory inventory, ItemStack carried) {
         for (Iterator<Pending> it = MOVING.iterator(); it.hasNext(); ) {
             Pending moving = it.next();
-            int to = -1;
-            boolean exact = false;
-            for (int j = 0; j < SLOTS && !exact; j++) {
-                // The client tick moves marks between existing slots. skipcq: JAVA-E1053
-                if (MARKS[j] != null) continue;
-                int gained = countOf(inventory.getItem(j), moving.item) - moving.before[j];
-                if (gained <= 0) continue;
-                exact = gained == moving.lost;
-                if (to < 0 || exact) to = j;
-            }
+            int to = destinationSlot(inventory, moving);
             if (to >= 0) {
                 mark(to, moving.item);
                 it.remove();
@@ -170,9 +179,20 @@ public final class NewItemMarks {
                 it.remove();
             }
         }
-        int selected = GameCompat.selectedSlot(inventory);
-        if (selected >= 0 && selected < 9) unmark(selected);
-        remember(inventory);
+    }
+
+    /** Prefer the first exact gain, then the first positive gain in an unmarked slot. */
+    private static int destinationSlot(Inventory inventory, Pending moving) {
+        int to = -1;
+        for (int j = 0; j < SLOTS; j++) {
+            // The client tick moves marks between existing slots. skipcq: JAVA-E1053
+            if (MARKS[j] != null) continue;
+            int gained = countOf(inventory.getItem(j), moving.item) - moving.before[j];
+            if (gained <= 0) continue;
+            if (gained == moving.lost) return j;
+            if (to < 0) to = j;
+        }
+        return to;
     }
 
     /** Notes the inventory for the next tick (36 slot checks, only while there are marks or pickups). */

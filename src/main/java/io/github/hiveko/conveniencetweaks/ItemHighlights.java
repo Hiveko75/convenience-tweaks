@@ -355,6 +355,16 @@ public final class ItemHighlights {
         if (json.has("enabled") && !json.get("enabled").getAsBoolean()) return null;
         String typeName = json.get("type").getAsString().strip().toUpperCase(Locale.ROOT);
         Type type = "ITEM_TAG".equals(typeName) ? Type.HAS_TAG : Type.valueOf(typeName);
+        List<String> values = parseValues(json, name, type);
+        int colour = parseColour(json.has("color") ? json.get("color") : null);
+        int opacity = json.has("opacity") ? json.get("opacity").getAsInt() : 30;
+        int priority = json.has("priority") ? json.get("priority").getAsInt() : 0;
+        boolean hotbar = !json.has("renderInHotbar") || json.get("renderInHotbar").getAsBoolean();
+        int minLevel = json.has("min_level") ? json.get("min_level").getAsInt() : 1;
+        return new Rule(name, colour, opacity, priority, hotbar, type, List.copyOf(values), minLevel);
+    }
+
+    private static List<String> parseValues(JsonObject json, String name, Type type) {
         List<String> values = new ArrayList<>();
         if (json.has("value")) {
             JsonElement value = json.get("value");
@@ -367,12 +377,7 @@ public final class ItemHighlights {
         if (values.isEmpty() && type != Type.ALWAYS && type != Type.HAS_ENCHANTMENT) {
             throw new IllegalArgumentException("'" + name + "' has no value");
         }
-        int colour = parseColour(json.has("color") ? json.get("color") : null);
-        int opacity = json.has("opacity") ? json.get("opacity").getAsInt() : 30;
-        int priority = json.has("priority") ? json.get("priority").getAsInt() : 0;
-        boolean hotbar = !json.has("renderInHotbar") || json.get("renderInHotbar").getAsBoolean();
-        int minLevel = json.has("min_level") ? json.get("min_level").getAsInt() : 1;
-        return new Rule(name, colour, opacity, priority, hotbar, type, List.copyOf(values), minLevel);
+        return values;
     }
 
     private static void addValues(List<String> values, String text, Type type) {
