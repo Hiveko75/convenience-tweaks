@@ -1,6 +1,7 @@
 package io.github.hiveko.conveniencetweaks;
 
 import java.util.Locale;
+import java.util.Map;
 
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -21,6 +22,24 @@ import net.minecraft.client.Minecraft;
 public final class HotbarKeyLabels {
     public static final int COLOUR = 0xFFCCCCCC;
     public static final float SCALE = 0.7F;
+
+    private static final Map<String, String> ABBREVIATIONS = Map.ofEntries(
+            Map.entry("key.keyboard.space", "SPC"),
+            Map.entry("key.keyboard.left.shift", "LSH"),
+            Map.entry("key.keyboard.right.shift", "RSH"),
+            Map.entry("key.keyboard.left.control", "LCT"),
+            Map.entry("key.keyboard.right.control", "RCT"),
+            Map.entry("key.keyboard.left.alt", "LAL"),
+            Map.entry("key.keyboard.right.alt", "RAL"),
+            Map.entry("key.keyboard.enter", "ENT"),
+            Map.entry("key.keyboard.keypad.enter", "ENT"),
+            Map.entry("key.keyboard.escape", "ESC"),
+            Map.entry("key.keyboard.tab", "TAB"),
+            Map.entry("key.keyboard.caps.lock", "CAP"),
+            Map.entry("key.keyboard.backspace", "BSP"),
+            Map.entry("key.mouse.left", "LMB"),
+            Map.entry("key.mouse.right", "RMB"),
+            Map.entry("key.mouse.middle", "MMB"));
 
     private static final String[] KEYS = new String[9];
     private static final String[] LABELS = new String[9];
@@ -56,24 +75,8 @@ public final class HotbarKeyLabels {
 
     private static String make(KeyMapping key, String saved) {
         if (key.isUnbound()) return "";
-        switch (saved) {
-            case "key.keyboard.space": return "SPC";
-            case "key.keyboard.left.shift": return "LSH";
-            case "key.keyboard.right.shift": return "RSH";
-            case "key.keyboard.left.control": return "LCT";
-            case "key.keyboard.right.control": return "RCT";
-            case "key.keyboard.left.alt": return "LAL";
-            case "key.keyboard.right.alt": return "RAL";
-            case "key.keyboard.enter", "key.keyboard.keypad.enter": return "ENT";
-            case "key.keyboard.escape": return "ESC";
-            case "key.keyboard.tab": return "TAB";
-            case "key.keyboard.caps.lock": return "CAP";
-            case "key.keyboard.backspace": return "BSP";
-            case "key.mouse.left": return "LMB";
-            case "key.mouse.right": return "RMB";
-            case "key.mouse.middle": return "MMB";
-            default: break;
-        }
+        String abbreviation = ABBREVIATIONS.get(saved);
+        if (abbreviation != null) return abbreviation;
         String keypad = numberAfter(saved, "key.keyboard.keypad.");
         if (keypad != null) return keypad;
         String function = numberAfter(saved, "key.keyboard.f");

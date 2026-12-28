@@ -2,6 +2,7 @@ package io.github.hiveko.conveniencetweaks;
 
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.function.BooleanSupplier;
 
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.network.chat.Component;
@@ -479,47 +480,51 @@ public final class Tweaks {
         return ownNameTagShown;
     }
 
+    /** Build the lookup on first use. The getters read the current settings even after a reload. */
+    private static final class SwitchReaders {
+        static final Map<String, BooleanSupplier> BY_KEY = Map.ofEntries(
+                Map.entry(KEEP_SEARCHES, Tweaks::keepSearches),
+                Map.entry(STRIP_LOGS_ONLY_WITH_SHIFT, Tweaks::stripLogsOnlyWithShift),
+                Map.entry(DOUBLE_DOORS, Tweaks::doubleDoors),
+                Map.entry(GHOST_INGREDIENT_RECIPES, Tweaks::ghostIngredientRecipes),
+                Map.entry(KEEP_FLYING_ON_GROUND, Tweaks::keepFlyingOnGround),
+                Map.entry(NO_HOTBAR_WRAP, Tweaks::noHotbarWrap),
+                Map.entry(HOTBAR_AXIOM_SLOT, Tweaks::hotbarAxiomSlot),
+                Map.entry(NO_EXPERIMENTAL_WARNINGS, Tweaks::noExperimentalWarnings),
+                Map.entry(ELYTRA_SWAP, Tweaks::elytraSwap),
+                Map.entry(PVP_MODE, Tweaks::pvpMode),
+                Map.entry(KEY_OVERLAY, () -> !"off".equals(keyOverlay())),
+                Map.entry(LOCATOR_ON_XP_BAR, Tweaks::locatorOnXpBar),
+                Map.entry(LOCATOR_MARKERS, () -> !"off".equals(locatorMarkers())),
+                Map.entry(SILENT_SCREENSHOTS, Tweaks::silentScreenshots),
+                Map.entry(ARMOR_BARS, Tweaks::armorBars),
+                Map.entry(STATS_SEARCH, Tweaks::statsSearch),
+                Map.entry(LONGER_CHAT_HISTORY, Tweaks::longerChatHistory),
+                Map.entry(LONGER_COMMAND_HISTORY, Tweaks::longerCommandHistory),
+                Map.entry(HOTBAR_SCROLL, Tweaks::noHotbarWrap),
+                Map.entry(NEW_ITEM_MARKS, Tweaks::newItemMarks),
+                Map.entry(ITEM_HIGHLIGHTS, Tweaks::itemHighlights),
+                Map.entry(ENCHANTMENT_ORDER, Tweaks::enchantmentOrder),
+                Map.entry(FLY_SPEED_SCROLL, Tweaks::flySpeedScroll),
+                Map.entry(WALK_SPEED_SCROLL, Tweaks::walkSpeedScroll),
+                Map.entry(SEE_IN_THE_DARK, Tweaks::seeInTheDark),
+                Map.entry(HIT_THROUGH_PLANTS, Tweaks::hitThroughPlants),
+                Map.entry(OPEN_BEHIND_SIGNS, Tweaks::openBehindSigns),
+                Map.entry(COMMANDS_IN_HARDCORE, Tweaks::commandsInHardcore),
+                Map.entry(BACKUP_BEFORE_UPGRADE, Tweaks::backupBeforeUpgrade),
+                Map.entry(NO_ENDERMAN_GRIEF, Tweaks::noEndermanGrief),
+                Map.entry(GHAST_CONTROLS, Tweaks::happyGhastControls),
+                Map.entry(GHAST_BOOST, () -> happyGhastBoost() > 1.0),
+                Map.entry(GHAST_PARK, Tweaks::happyGhastPreventRoaming),
+                Map.entry(NAME_TAGS_HIDDEN, Tweaks::nameTagsHidden),
+                Map.entry(OWN_NAME_TAG_SHOWN, Tweaks::ownNameTagShown),
+                Map.entry(SEEING_IN_THE_DARK, Tweaks::seeingInTheDark));
+    }
+
     /** The current value of a switch, by its key. */
     public static boolean isOn(String key) {
-        return switch (key) {
-            case KEEP_SEARCHES -> keepSearches();
-            case STRIP_LOGS_ONLY_WITH_SHIFT -> stripLogsOnlyWithShift();
-            case DOUBLE_DOORS -> doubleDoors();
-            case GHOST_INGREDIENT_RECIPES -> ghostIngredientRecipes();
-            case KEEP_FLYING_ON_GROUND -> keepFlyingOnGround();
-            case NO_HOTBAR_WRAP -> noHotbarWrap();
-            case HOTBAR_AXIOM_SLOT -> hotbarAxiomSlot();
-            case NO_EXPERIMENTAL_WARNINGS -> noExperimentalWarnings();
-            case ELYTRA_SWAP -> elytraSwap();
-            case PVP_MODE -> pvpMode();
-            case KEY_OVERLAY -> !"off".equals(keyOverlay());
-            case LOCATOR_ON_XP_BAR -> locatorOnXpBar();
-            case LOCATOR_MARKERS -> !"off".equals(locatorMarkers());
-            case SILENT_SCREENSHOTS -> silentScreenshots();
-            case ARMOR_BARS -> armorBars();
-            case STATS_SEARCH -> statsSearch();
-            case LONGER_CHAT_HISTORY -> longerChatHistory();
-            case LONGER_COMMAND_HISTORY -> longerCommandHistory();
-            case HOTBAR_SCROLL -> noHotbarWrap();
-            case NEW_ITEM_MARKS -> newItemMarks();
-            case ITEM_HIGHLIGHTS -> itemHighlights();
-            case ENCHANTMENT_ORDER -> enchantmentOrder();
-            case FLY_SPEED_SCROLL -> flySpeedScroll();
-            case WALK_SPEED_SCROLL -> walkSpeedScroll();
-            case SEE_IN_THE_DARK -> seeInTheDark();
-            case HIT_THROUGH_PLANTS -> hitThroughPlants();
-            case OPEN_BEHIND_SIGNS -> openBehindSigns();
-            case COMMANDS_IN_HARDCORE -> commandsInHardcore();
-            case BACKUP_BEFORE_UPGRADE -> backupBeforeUpgrade();
-            case NO_ENDERMAN_GRIEF -> noEndermanGrief();
-            case GHAST_CONTROLS -> happyGhastControls();
-            case GHAST_BOOST -> happyGhastBoost() > 1.0;
-            case GHAST_PARK -> happyGhastPreventRoaming();
-            case NAME_TAGS_HIDDEN -> nameTagsHidden();
-            case OWN_NAME_TAG_SHOWN -> ownNameTagShown();
-            case SEEING_IN_THE_DARK -> seeingInTheDark();
-            default -> false;
-        };
+        BooleanSupplier reader = SwitchReaders.BY_KEY.get(key);
+        return reader != null && reader.getAsBoolean();
     }
 
     /**

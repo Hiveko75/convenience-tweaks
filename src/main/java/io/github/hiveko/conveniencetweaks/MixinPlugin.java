@@ -17,6 +17,28 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
  * outright. Every other tweak is applied whatever else is installed.
  */
 public class MixinPlugin implements IMixinConfigPlugin {
+    private record Conflict(String packagePart, String tweak) {}
+
+    /** Check packages in order and ask the loader only about the first match. */
+    private static final List<Conflict> CONFLICTS = List.of(
+            new Conflict(".mixin.ghast.", Overlaps.GHAST),
+            new Conflict(".mixin.doors.", Overlaps.DOORS),
+            new Conflict(".mixin.elytra.", Overlaps.ELYTRA),
+            new Conflict(".mixin.xpbar.", Overlaps.XP_BAR),
+            new Conflict(".mixin.keyoverlay.", Overlaps.KEYS),
+            new Conflict(".mixin.newitems.", Overlaps.NEW_ITEMS),
+            new Conflict(".mixin.highlights.", Overlaps.HIGHLIGHTS),
+            new Conflict(".mixin.backup.", Overlaps.BACKUP),
+            new Conflict(".mixin.stats.", Overlaps.STATS),
+            new Conflict(".mixin.screenshot.", Overlaps.SCREENSHOTS),
+            new Conflict(".mixin.flyspeed.", Overlaps.FLY_SPEED),
+            new Conflict(".mixin.walkspeed.", Overlaps.WALK_SPEED),
+            new Conflict(".mixin.seeinthedark.", Overlaps.SEE_IN_THE_DARK),
+            new Conflict(".mixin.hitthrough.", Overlaps.HIT_THROUGH),
+            new Conflict(".mixin.openbehind.", Overlaps.OPEN_BEHIND),
+            new Conflict(".mixin.armorbars.", Overlaps.ARMOR_BARS),
+            new Conflict(".mixin.locatorheads.", Overlaps.LOCATOR_HEADS));
+
     @Override
     public void onLoad(String mixinPackage) {
     }
@@ -28,26 +50,10 @@ public class MixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-        if (mixinClassName.contains(".mixin.ghast.")) return Overlaps.installed(Overlaps.GHAST) == null;
-        if (mixinClassName.contains(".mixin.doors.")) return Overlaps.installed(Overlaps.DOORS) == null;
-        if (mixinClassName.contains(".mixin.elytra.")) return Overlaps.installed(Overlaps.ELYTRA) == null;
-        if (mixinClassName.contains(".mixin.xpbar.")) return Overlaps.installed(Overlaps.XP_BAR) == null;
-        if (mixinClassName.contains(".mixin.keyoverlay.")) return Overlaps.installed(Overlaps.KEYS) == null;
-        if (mixinClassName.contains(".mixin.newitems.")) return Overlaps.installed(Overlaps.NEW_ITEMS) == null;
-        if (mixinClassName.contains(".mixin.highlights.")) return Overlaps.installed(Overlaps.HIGHLIGHTS) == null;
-        if (mixinClassName.contains(".mixin.backup.")) return Overlaps.installed(Overlaps.BACKUP) == null;
-        if (mixinClassName.contains(".mixin.stats.")) return Overlaps.installed(Overlaps.STATS) == null;
-        if (mixinClassName.contains(".mixin.screenshot.")) return Overlaps.installed(Overlaps.SCREENSHOTS) == null;
-        if (mixinClassName.contains(".mixin.flyspeed.")) return Overlaps.installed(Overlaps.FLY_SPEED) == null;
-        if (mixinClassName.contains(".mixin.walkspeed.")) return Overlaps.installed(Overlaps.WALK_SPEED) == null;
-        if (mixinClassName.contains(".mixin.seeinthedark.")) {
-            return Overlaps.installed(Overlaps.SEE_IN_THE_DARK) == null;
-        }
-        if (mixinClassName.contains(".mixin.hitthrough.")) return Overlaps.installed(Overlaps.HIT_THROUGH) == null;
-        if (mixinClassName.contains(".mixin.openbehind.")) return Overlaps.installed(Overlaps.OPEN_BEHIND) == null;
-        if (mixinClassName.contains(".mixin.armorbars.")) return Overlaps.installed(Overlaps.ARMOR_BARS) == null;
-        if (mixinClassName.contains(".mixin.locatorheads.")) {
-            return Overlaps.installed(Overlaps.LOCATOR_HEADS) == null;
+        for (Conflict conflict : CONFLICTS) {
+            if (mixinClassName.contains(conflict.packagePart())) {
+                return Overlaps.installed(conflict.tweak()) == null;
+            }
         }
         return true;
     }

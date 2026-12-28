@@ -117,10 +117,10 @@ public final class KeyBinds {
     /** Called at the end of every client tick: handles the key presses of this tick. */
     public static void tick(Minecraft mc) {
         if (all == null || mc.player == null) return;
-        if (hideNameTags != null && hideNameTags.consumeClick()) flip(mc, Tweaks.NAME_TAGS_HIDDEN);
-        if (ownNameTag != null && ownNameTag.consumeClick()) flip(mc, Tweaks.OWN_NAME_TAG_SHOWN);
-        if (elytraSwap != null && elytraSwap.consumeClick()) flip(mc, Tweaks.ELYTRA_SWAP);
-        if (openBehind != null && openBehind.consumeClick()) flip(mc, Tweaks.OPEN_BEHIND_SIGNS);
+        flipIfPressed(mc, hideNameTags, Tweaks.NAME_TAGS_HIDDEN);
+        flipIfPressed(mc, ownNameTag, Tweaks.OWN_NAME_TAG_SHOWN);
+        flipIfPressed(mc, elytraSwap, Tweaks.ELYTRA_SWAP);
+        flipIfPressed(mc, openBehind, Tweaks.OPEN_BEHIND_SIGNS);
         if (seeInTheDark != null && Tweaks.seeInTheDark() && seeInTheDark.consumeClick()) {
             flip(mc, Tweaks.SEEING_IN_THE_DARK);
         }
@@ -139,6 +139,10 @@ public final class KeyBinds {
         manager.stopPlaying();
         Music music = mc.getSituationalMusic();
         if (music != null) manager.startPlaying(music);
+    }
+
+    private static void flipIfPressed(Minecraft mc, KeyMapping binding, String key) {
+        if (binding != null && binding.consumeClick()) flip(mc, key);
     }
 
     private static void flip(Minecraft mc, String key) {
