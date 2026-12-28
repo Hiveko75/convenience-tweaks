@@ -15,6 +15,7 @@ import org.spongepowered.asm.mixin.Mixin;
 @Mixin(MultiPlayerGameMode.class)
 public abstract class ElytraUseMixin {
     @WrapMethod(method = "useItem")
+    // MixinExtras calls this wrapper around MultiPlayerGameMode.useItem. skipcq: JAVA-W0324
     private InteractionResult convenienceTweaks$checkEquipment(Player player, InteractionHand hand,
             Operation<InteractionResult> original) {
         ItemStack before = player.getItemBySlot(EquipmentSlot.CHEST);

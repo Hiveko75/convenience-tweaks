@@ -279,6 +279,7 @@ public final class ElytraSwap {
 
     /** Compare only across a local input. A server update for wear or Mending may replace the stack too. */
     public static void afterInput(Player player, ItemStack previousChest) {
+        // Local inventory clicks, item use and restoration run on the client thread. skipcq: JAVA-E1053
         if (player instanceof LocalPlayer && player == swappedFor && !automaticClick
                 && player.getItemBySlot(EquipmentSlot.CHEST) != previousChest) {
             swappedFor = null;
