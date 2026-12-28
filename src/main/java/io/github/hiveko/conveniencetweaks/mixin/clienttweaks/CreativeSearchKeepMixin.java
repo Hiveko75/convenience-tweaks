@@ -40,8 +40,8 @@ public abstract class CreativeSearchKeepMixin {
                     || searchBox == null) {
                 return;
             }
-            String kept = Tweaks.creativeSearch;
-            if (kept != null && !kept.isBlank() && !kept.equals(searchBox.getValue())) {
+            String kept = Tweaks.creativeSearch();
+            if (!kept.isBlank() && !kept.equals(searchBox.getValue())) {
                 searchBox.setValue(kept);
                 refreshSearchResults();
             }
@@ -56,6 +56,6 @@ public abstract class CreativeSearchKeepMixin {
                 || selectedTab.getType() != CreativeModeTab.Type.SEARCH) {
             return;
         }
-        Tweaks.creativeSearch = searchBox.getValue();
+        Tweaks.setCreativeSearch(searchBox.getValue());
     }
 }

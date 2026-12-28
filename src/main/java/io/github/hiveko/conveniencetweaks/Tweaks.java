@@ -187,11 +187,19 @@ public final class Tweaks {
     private static volatile boolean loaded;
 
     /** The last creative search, kept while the game runs. */
-    public static String creativeSearch = "";
+    private static String creativeSearch = "";
     /** The last recipe book search per book (crafting, furnace, blast furnace, smoker). */
     public static final Map<RecipeBookType, String> RECIPE_SEARCHES = new EnumMap<>(RecipeBookType.class);
 
     private Tweaks() {}
+
+    public static String creativeSearch() {
+        return creativeSearch;
+    }
+
+    public static void setCreativeSearch(String text) {
+        creativeSearch = text == null ? "" : text;
+    }
 
     public static boolean keepSearches() {
         ensureLoaded();

@@ -45,10 +45,10 @@ public abstract class LocatorHeadsMixin {
             PlayerFaceExtractor.extractRenderState(graphics, LocatorHeads.skin(player), l[4], l[5], l[6], player.showHat(), false, -1);
         } else {
             int[] l = LocatorHeads.raiderLayout(x, y, box, scale);
-            float[] f = LocatorHeads.PILLAGER_FACE_UV;
-            float[] n = LocatorHeads.PILLAGER_NOSE_UV;
-            graphics.blit(LocatorHeads.PILLAGER, l[0], l[1], l[2], l[3], f[0], f[1], f[2], f[3]);
-            graphics.blit(LocatorHeads.PILLAGER, l[4], l[5], l[6], l[7], n[0], n[1], n[2], n[3]);
+            LocatorHeads.TextureRegion face = LocatorHeads.PILLAGER_FACE_UV;
+            LocatorHeads.TextureRegion nose = LocatorHeads.PILLAGER_NOSE_UV;
+            graphics.blit(LocatorHeads.PILLAGER, l[0], l[1], l[2], l[3], face.u0(), face.u1(), face.v0(), face.v1());
+            graphics.blit(LocatorHeads.PILLAGER, l[4], l[5], l[6], l[7], nose.u0(), nose.u1(), nose.v0(), nose.v1());
         }
         graphics.pose().popMatrix();
     }
@@ -61,7 +61,7 @@ public abstract class LocatorHeadsMixin {
         Minecraft mc = Minecraft.getInstance();
         int top = graphics.guiHeight() - 24 - 5;
         int middle = Mth.ceil((graphics.guiWidth() - 9) / 2.0F);
-        for (int i = 0; i < LocatorHeads.LETTERS.length; i++) {
+        for (int i = 0; i < LocatorHeads.letterCount(); i++) {
             int offset = LocatorHeads.letterOffset(i, yaw);
             if (offset == LocatorHeads.HIDDEN) continue;
             String letter = LocatorHeads.letter(i);

@@ -43,17 +43,19 @@ import net.minecraft.world.waypoints.TrackedWaypoint;
  */
 public final class LocatorHeads {
     /** The language keys of the letters, and below the direction each one faces, as a camera yaw. */
-    public static final String[] LETTERS = {"convenience-tweaks.locator.north", "convenience-tweaks.locator.east",
-            "convenience-tweaks.locator.south", "convenience-tweaks.locator.west"};
+    private static final List<String> LETTERS = List.of("convenience-tweaks.locator.north", "convenience-tweaks.locator.east",
+            "convenience-tweaks.locator.south", "convenience-tweaks.locator.west");
     private static final float[] YAWS = {180.0F, -90.0F, 0.0F, 90.0F};
     /** Returned by {@link #letterOffset} for a letter outside the bar. */
     public static final int HIDDEN = Integer.MIN_VALUE;
 
+    public record TextureRegion(float u0, float u1, float v0, float v1) {}
+
     /** The game's pillager texture (64x64 in the game; a resource pack's larger one works the same). */
     public static final Identifier PILLAGER = Identifier.withDefaultNamespace("textures/entity/illager/pillager.png");
     /** The pillager's face without its two top rows (u 8 to 16, v 10 to 18 of 64) and its nose box front (u 26 to 28, v 2 to 6). */
-    public static final float[] PILLAGER_FACE_UV = {8 / 64F, 16 / 64F, 10 / 64F, 18 / 64F};
-    public static final float[] PILLAGER_NOSE_UV = {26 / 64F, 28 / 64F, 2 / 64F, 6 / 64F};
+    public static final TextureRegion PILLAGER_FACE_UV = new TextureRegion(8 / 64F, 16 / 64F, 10 / 64F, 18 / 64F);
+    public static final TextureRegion PILLAGER_NOSE_UV = new TextureRegion(26 / 64F, 28 / 64F, 2 / 64F, 6 / 64F);
 
     /** Whether the locator on XP bar switch can't work (a mod that clashes with it is installed). */
     private static final boolean ELSEWHERE = Overlaps.installed(Overlaps.XP_BAR) != null;
@@ -129,9 +131,13 @@ public final class LocatorHeads {
                 left + Math.round(3 * unit), by + Math.round(5 * unit), left + Math.round(5 * unit), by + height};
     }
 
+    public static int letterCount() {
+        return LETTERS.size();
+    }
+
     /** A letter in the game's language (N, E, S, W in English). */
     public static String letter(int index) {
-        return I18n.get(LETTERS[index]);
+        return I18n.get(LETTERS.get(index));
     }
 
     /** Whether the letters are drawn now. */

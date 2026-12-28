@@ -74,20 +74,22 @@ public final class HotbarKeyLabels {
             case "key.mouse.middle": return "MMB";
             default: break;
         }
-        String rest;
-        if (saved.startsWith("key.keyboard.keypad.") && isNumber(rest = saved.substring(20))) return rest;
-        if (saved.startsWith("key.keyboard.f") && isNumber(rest = saved.substring(14))) return "F" + rest;
-        if (saved.startsWith("key.mouse.") && isNumber(rest = saved.substring(10))) return "M" + rest;
+        String keypad = numberAfter(saved, "key.keyboard.keypad.");
+        if (keypad != null) return keypad;
+        String function = numberAfter(saved, "key.keyboard.f");
+        if (function != null) return "F" + function;
+        String mouse = numberAfter(saved, "key.mouse.");
+        if (mouse != null) return "M" + mouse;
         String name = key.getTranslatedKeyMessage().getString().strip();
         if (name.codePointCount(0, name.length()) > 3) name = name.substring(0, name.offsetByCodePoints(0, 3));
         return name.toUpperCase(Locale.ROOT);
     }
 
-    private static boolean isNumber(String text) {
-        if (text.isEmpty()) return false;
-        for (int i = 0; i < text.length(); i++) {
-            if (!Character.isDigit(text.charAt(i))) return false;
+    private static String numberAfter(String saved, String prefix) {
+        if (!saved.startsWith(prefix) || saved.length() == prefix.length()) return null;
+        for (int i = prefix.length(); i < saved.length(); i++) {
+            if (!Character.isDigit(saved.charAt(i))) return null;
         }
-        return true;
+        return saved.substring(prefix.length());
     }
 }
