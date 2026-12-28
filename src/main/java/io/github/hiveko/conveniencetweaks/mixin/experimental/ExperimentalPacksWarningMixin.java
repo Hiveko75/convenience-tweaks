@@ -13,6 +13,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 @Mixin(CreateWorldScreen.class)
 public abstract class ExperimentalPacksWarningMixin {
     @ModifyVariable(method = "tryApplyNewDataPacks", at = @At("HEAD"), argsOnly = true)
+    // Called by Mixin. skipcq: JAVA-W0324
     private boolean convenienceTweaks$noConfirmation(boolean askFirst) {
         return askFirst && !Tweaks.noExperimentalWarnings();
     }

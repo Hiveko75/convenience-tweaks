@@ -23,6 +23,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class HardcoreCommandsLanMixin {
     @ModifyExpressionValue(method = "init", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/server/IntegratedServer;isHardcore()Z"))
+    // Called by Mixin. skipcq: JAVA-W0324
     private boolean convenienceTweaks$allowInHardcore(boolean hardcore) {
         return hardcore && !Tweaks.commandsInHardcore();
     }

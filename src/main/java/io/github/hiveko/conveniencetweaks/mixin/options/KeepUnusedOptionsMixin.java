@@ -34,6 +34,7 @@ public abstract class KeepUnusedOptionsMixin {
 
     @ModifyExpressionValue(method = "load", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/Options;dataFix(Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/nbt/CompoundTag;"))
+    // Called by Mixin. skipcq: JAVA-W0324
     private CompoundTag convenienceTweaks$noteLoadedOptions(CompoundTag options) {
         convenienceTweaks$loadedOptions = GameCompat.optionLines(options);
         return options;

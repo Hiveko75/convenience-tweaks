@@ -17,6 +17,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class HotbarNoWrap121Mixin {
     @WrapOperation(method = "onScroll", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/entity/player/Inventory;swapPaint(D)V"))
+    // Called by Mixin. skipcq: JAVA-W0324
     private void convenienceTweaks$stopAtEnds(Inventory inventory, double delta, Operation<Void> original) {
         if (!Tweaks.noHotbarWrap()) {
             original.call(inventory, delta);

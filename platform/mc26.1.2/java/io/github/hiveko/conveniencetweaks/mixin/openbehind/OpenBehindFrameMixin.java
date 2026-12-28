@@ -20,6 +20,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class OpenBehindFrameMixin {
     @WrapOperation(method = "startUseItem", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;interact(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/EntityHitResult;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;"))
+    // Called by Mixin. skipcq: JAVA-W0324
     private InteractionResult convenienceTweaks$frameBehind(MultiPlayerGameMode gameMode, Player player,
             Entity entity, EntityHitResult hit, InteractionHand hand, Operation<InteractionResult> original) {
         if (player instanceof LocalPlayer local) {

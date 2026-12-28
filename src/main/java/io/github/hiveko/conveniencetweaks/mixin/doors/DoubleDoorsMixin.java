@@ -22,6 +22,7 @@ import org.spongepowered.asm.mixin.Mixin;
 @Mixin(MultiPlayerGameMode.class)
 public abstract class DoubleDoorsMixin {
     @WrapMethod(method = "useItemOn")
+    // Called by Mixin. skipcq: JAVA-W0324
     private InteractionResult convenienceTweaks$bothDoors(LocalPlayer player, InteractionHand hand, BlockHitResult hit,
             Operation<InteractionResult> original) {
         BlockState before = DoubleDoors.before(player, hit);

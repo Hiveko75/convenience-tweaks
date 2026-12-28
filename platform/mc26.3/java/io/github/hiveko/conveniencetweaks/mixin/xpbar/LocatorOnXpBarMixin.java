@@ -57,12 +57,14 @@ public abstract class LocatorOnXpBarMixin {
      */
     @ModifyExpressionValue(method = "nextContextualInfoState", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/waypoints/ClientWaypointManager;hasWaypoints()Z"))
+    // Called by Mixin. skipcq: JAVA-W0324
     private boolean convenienceTweaks$alwaysLocator(boolean original) {
         return original || Tweaks.locatorOnXpBar();
     }
 
     @ModifyExpressionValue(method = "nextContextualInfoState",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Hud;willPrioritizeJumpInfo()Z"))
+    // Called by Mixin. skipcq: JAVA-W0324
     private boolean convenienceTweaks$jumpWithLocator(boolean original) {
         if (Tweaks.locatorOnXpBar()) convenienceTweaks$locatorWanted = true;
         return original;
@@ -70,6 +72,7 @@ public abstract class LocatorOnXpBarMixin {
 
     @ModifyExpressionValue(method = "nextContextualInfoState",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Hud;willPrioritizeExperienceInfo()Z"))
+    // Called by Mixin. skipcq: JAVA-W0324
     private boolean convenienceTweaks$preferXp(boolean original) {
         if (!Tweaks.locatorOnXpBar()) return original;
         convenienceTweaks$locatorWanted = true;

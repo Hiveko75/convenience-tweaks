@@ -45,6 +45,7 @@ public abstract class CommandHistoryMixin {
     }
 
     @ModifyExpressionValue(method = "addCommand", at = @At(value = "CONSTANT", args = "intValue=50"))
+    // Called by Mixin. skipcq: JAVA-W0324
     private int convenienceTweaks$savedCommandsLimit(int limit) {
         return Tweaks.longerCommandHistory() ? Math.max(limit, Tweaks.SAVED_COMMANDS) : limit;
     }

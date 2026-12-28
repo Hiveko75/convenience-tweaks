@@ -18,6 +18,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class ChatHistoryMixin {
     @ModifyExpressionValue(method = {"addMessageToDisplayQueue", "addMessageToQueue", "addRecentChat"},
             at = @At(value = "CONSTANT", args = "intValue=100"))
+    // Called by Mixin. skipcq: JAVA-W0324
     private int convenienceTweaks$chatHistoryLimit(int limit) {
         return Tweaks.longerChatHistory() ? Math.max(limit, Tweaks.CHAT_HISTORY_LINES) : limit;
     }

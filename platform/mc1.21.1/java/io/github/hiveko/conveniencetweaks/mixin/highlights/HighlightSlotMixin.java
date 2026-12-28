@@ -17,6 +17,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class HighlightSlotMixin {
     @WrapOperation(method = "renderSlot", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/gui/GuiGraphics;renderItem(Lnet/minecraft/world/item/ItemStack;III)V"))
+    // Called by Mixin. skipcq: JAVA-W0324
     private void convenienceTweaks$highlightItem(GuiGraphics graphics, ItemStack stack, int x, int y, int seed,
             Operation<Void> original) {
         ItemHighlights.draw(graphics::fill, stack, x, y, false);
@@ -25,6 +26,7 @@ public abstract class HighlightSlotMixin {
 
     @WrapOperation(method = "renderSlot", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/gui/GuiGraphics;renderFakeItem(Lnet/minecraft/world/item/ItemStack;III)V"))
+    // Called by Mixin. skipcq: JAVA-W0324
     private void convenienceTweaks$highlightFakeItem(GuiGraphics graphics, ItemStack stack, int x, int y, int seed,
             Operation<Void> original) {
         ItemHighlights.draw(graphics::fill, stack, x, y, false);

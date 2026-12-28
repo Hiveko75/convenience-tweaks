@@ -22,6 +22,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class HotbarNoWrapMixin {
     @WrapOperation(method = "onScroll", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/ScrollWheelHandler;getNextScrollWheelSelection(DII)I"))
+    // Called by Mixin. skipcq: JAVA-W0324
     private int convenienceTweaks$stopAtEnds(double delta, int current, int count, Operation<Integer> original) {
         if (!Tweaks.noHotbarWrap() || count <= 0) {
             return original.call(delta, current, count);

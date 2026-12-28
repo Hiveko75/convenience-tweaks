@@ -22,6 +22,7 @@ public abstract class LightmapStateMixin {
             slice = @Slice(from = @At(value = "INVOKE",
                     target = "Lnet/minecraft/client/Options;gamma()Lnet/minecraft/client/OptionInstance;")),
             at = @At(value = "INVOKE", ordinal = 0, target = "Ljava/lang/Double;floatValue()F"))
+    // Called by Mixin. skipcq: JAVA-W0324
     private float convenienceTweaks$brightness(float setting) {
         return SeeInTheDark.active() ? Math.max(setting, 1.0F) : setting;
     }

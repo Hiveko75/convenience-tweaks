@@ -17,6 +17,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class OpenBehindBlockMixin {
     @WrapOperation(method = "startUseItem", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;useItemOn(Lnet/minecraft/client/player/LocalPlayer;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/InteractionResult;"))
+    // Called by Mixin. skipcq: JAVA-W0324
     private InteractionResult convenienceTweaks$blockBehind(MultiPlayerGameMode gameMode, LocalPlayer player,
             InteractionHand hand, BlockHitResult hit, Operation<InteractionResult> original) {
         BlockHitResult behind = OpenBehind.block(player, hand, hit);

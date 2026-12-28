@@ -16,6 +16,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class HardcoreCommandsMixin {
     @ModifyExpressionValue(method = "createAllowCommandsButton", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/server/IntegratedServer;isHardcore()Z"))
+    // Called by Mixin. skipcq: JAVA-W0324
     private boolean convenienceTweaks$allowInHardcore(boolean hardcore) {
         return hardcore && !Tweaks.commandsInHardcore();
     }

@@ -18,6 +18,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class HighlightHotbarMixin {
     @WrapOperation(method = "extractSlot", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;item(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;III)V"))
+    // Called by Mixin. skipcq: JAVA-W0324
     private void convenienceTweaks$highlightHotbarItem(GuiGraphicsExtractor graphics, LivingEntity entity, ItemStack stack, int x,
             int y, int seed, Operation<Void> original) {
         ItemHighlights.draw(graphics::fill, stack, x, y, true);

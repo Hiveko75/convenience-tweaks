@@ -24,6 +24,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class LocatorHeadsMixin {
     @WrapOperation(method = "*", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIIII)V"))
+    // Called by Mixin. skipcq: JAVA-W0324
     private void convenienceTweaks$head(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier sprite, int x, int y,
             int width, int height, int colour, Operation<Void> original, @Local TrackedWaypoint waypoint) {
         PlayerInfo player = width == 9 && height == 9 ? LocatorHeads.player(waypoint) : null;

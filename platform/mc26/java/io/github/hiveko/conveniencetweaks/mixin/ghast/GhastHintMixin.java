@@ -13,6 +13,7 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 public abstract class GhastHintMixin {
     @ModifyConstant(method = "handleSetEntityPassengersPacket", constant = @Constant(stringValue = "mount.onboard"),
             require = 0)
+    // Called by Mixin. skipcq: JAVA-W0324
     private String convenienceTweaks$pilotHint(String original) {
         LocalPlayer player = Minecraft.getInstance().player;
         return player != null && player.getVehicle() instanceof HappyGhast mount

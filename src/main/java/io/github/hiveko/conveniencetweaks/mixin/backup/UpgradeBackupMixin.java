@@ -24,6 +24,7 @@ public abstract class UpgradeBackupMixin {
     @ModifyExpressionValue(method = "openWorldCheckVersionCompatibility", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/level/storage/LevelSummary;backupStatus()"
             + "Lnet/minecraft/world/level/storage/LevelSummary$BackupStatus;"))
+    // Called by Mixin. skipcq: JAVA-W0324
     private LevelSummary.BackupStatus convenienceTweaks$askBeforeUpgrade(LevelSummary.BackupStatus status,
             @Local(argsOnly = true) LevelSummary summary) {
         if (status != LevelSummary.BackupStatus.NONE || !Tweaks.backupBeforeUpgrade()) return status;

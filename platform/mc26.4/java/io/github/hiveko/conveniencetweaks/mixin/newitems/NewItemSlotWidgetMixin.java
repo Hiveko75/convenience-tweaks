@@ -20,6 +20,7 @@ public abstract class NewItemSlotWidgetMixin {
     @WrapOperation(method = "extractWidgetRenderState", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;itemDecorations"
             + "(Lnet/minecraft/client/gui/Font;Lnet/minecraft/world/item/ItemStack;IILjava/lang/String;)V"))
+    // Called by Mixin. skipcq: JAVA-W0324
     private void convenienceTweaks$drawNewItemMark(GuiGraphicsExtractor graphics, Font font, ItemStack stack, int x,
             int y, String count, Operation<Void> original) {
         original.call(graphics, font, stack, x, y, count);

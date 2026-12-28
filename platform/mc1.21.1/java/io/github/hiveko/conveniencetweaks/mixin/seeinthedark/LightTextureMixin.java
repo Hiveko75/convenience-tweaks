@@ -16,6 +16,7 @@ public abstract class LightTextureMixin {
     /** The first question about an effect is the one about Night Vision (the second is Conduit Power). */
     @ModifyExpressionValue(method = "updateLightTexture", at = @At(value = "INVOKE", ordinal = 0,
             target = "Lnet/minecraft/client/player/LocalPlayer;hasEffect(Lnet/minecraft/core/Holder;)Z"))
+    // Called by Mixin. skipcq: JAVA-W0324
     private boolean convenienceTweaks$nightVision(boolean has) {
         return has || SeeInTheDark.active();
     }
@@ -24,6 +25,7 @@ public abstract class LightTextureMixin {
             slice = @Slice(from = @At(value = "INVOKE",
                     target = "Lnet/minecraft/client/Options;gamma()Lnet/minecraft/client/OptionInstance;")),
             at = @At(value = "INVOKE", ordinal = 0, target = "Ljava/lang/Double;floatValue()F"))
+    // Called by Mixin. skipcq: JAVA-W0324
     private float convenienceTweaks$brightness(float setting) {
         return SeeInTheDark.active() ? Math.max(setting, 1.0F) : setting;
     }

@@ -16,6 +16,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class NameTagShow121Mixin {
     @WrapOperation(method = "render", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/renderer/entity/EntityRenderer;shouldShowName(Lnet/minecraft/world/entity/Entity;)Z"))
+    // Called by Mixin. skipcq: JAVA-W0324
     private boolean convenienceTweaks$nameTag(EntityRenderer<?> renderer, Entity entity, Operation<Boolean> original) {
         return NameTags.show(entity, original.call(renderer, entity));
     }

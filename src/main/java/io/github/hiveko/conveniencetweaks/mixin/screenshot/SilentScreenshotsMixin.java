@@ -21,6 +21,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 public abstract class SilentScreenshotsMixin {
     @ModifyVariable(method = "grab(Ljava/io/File;Lcom/mojang/blaze3d/pipeline/RenderTarget;Ljava/util/function/Consumer;)V",
             at = @At("HEAD"), argsOnly = true)
+    // Called by Mixin. skipcq: JAVA-W0324
     private static Consumer<Component> convenienceTweaks$silentScreenshot(Consumer<Component> messages) {
         return Tweaks.silentScreenshots() ? SilentScreenshots.wrap(messages) : messages;
     }

@@ -15,6 +15,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 @Mixin(ServerPlayerGameMode.class)
 public abstract class OpenBehindGuestBlockMixin {
     @ModifyVariable(method = "useItemOn", at = @At("HEAD"), argsOnly = true)
+    // Called by Mixin. skipcq: JAVA-W0324
     private BlockHitResult convenienceTweaks$blockBehind(BlockHitResult hit, ServerPlayer player, Level level,
             ItemStack stack, InteractionHand hand) {
         BlockHitResult behind = OpenBehind.block(player, hand, hit);

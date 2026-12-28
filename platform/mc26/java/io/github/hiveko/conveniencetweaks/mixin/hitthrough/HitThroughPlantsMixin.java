@@ -28,6 +28,7 @@ public abstract class HitThroughPlantsMixin {
 
     @ModifyExpressionValue(method = PICK, at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/entity/Entity;pick(DFZ)Lnet/minecraft/world/phys/HitResult;"))
+    // Called by Mixin. skipcq: JAVA-W0324
     private static HitResult convenienceTweaks$setBlockAside(HitResult found, Entity camera, double blockRange,
             double entityRange, float partialTick, @Share("setAside") LocalRef<HitResult> setAside) {
         HitResult solid = HitThroughPlants.solidBehind(found, camera, entityRange, partialTick);
@@ -38,6 +39,7 @@ public abstract class HitThroughPlantsMixin {
 
     /** The last return of the method is the one without a mob. */
     @ModifyReturnValue(method = PICK, at = @At("TAIL"))
+    // Called by Mixin. skipcq: JAVA-W0324
     private static HitResult convenienceTweaks$blockAfterAll(HitResult target, Entity camera, double blockRange,
             double entityRange, float partialTick, @Share("setAside") LocalRef<HitResult> setAside) {
         return HitThroughPlants.blockAfterAll(target, setAside.get(), camera, partialTick);
@@ -45,6 +47,7 @@ public abstract class HitThroughPlantsMixin {
 
     @ModifyArg(method = PICK, at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/entity/projectile/ProjectileUtil;getEntityHitResult(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;D)Lnet/minecraft/world/phys/EntityHitResult;"))
+    // Called by Mixin. skipcq: JAVA-W0324
     private static Predicate<Entity> convenienceTweaks$alive(Predicate<Entity> targets) {
         return HitThroughPlants.alive(targets);
     }
@@ -52,6 +55,7 @@ public abstract class HitThroughPlantsMixin {
     /** Items with an attack range of their own, such as spears, look for their target here. */
     @ModifyArg(method = "raycastHitResult", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/item/component/AttackRange;getClosesetHit(Lnet/minecraft/world/entity/Entity;FLjava/util/function/Predicate;)Lnet/minecraft/world/phys/HitResult;"))
+    // Called by Mixin. skipcq: JAVA-W0324
     private static Predicate<Entity> convenienceTweaks$aliveForSpear(Predicate<Entity> targets) {
         return HitThroughPlants.alive(targets);
     }

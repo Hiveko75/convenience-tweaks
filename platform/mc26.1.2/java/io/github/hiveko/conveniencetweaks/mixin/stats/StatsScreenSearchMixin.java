@@ -37,6 +37,7 @@ public abstract class StatsScreenSearchMixin extends Screen {
 
     @WrapOperation(method = "init", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/gui/layouts/HeaderAndFooterLayout;addToFooter(Lnet/minecraft/client/gui/layouts/LayoutElement;)Lnet/minecraft/client/gui/layouts/LayoutElement;"))
+    // Called by Mixin. skipcq: JAVA-W0324
     private LayoutElement convenienceTweaks$addSearchBox(HeaderAndFooterLayout layout, LayoutElement done,
             Operation<LayoutElement> original) {
         if (!Tweaks.statsSearch()) return original.call(layout, done);
