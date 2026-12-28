@@ -26,7 +26,9 @@ public final class TweaksSettings {
     private static final Logger LOGGER = LoggerFactory.getLogger("Convenience Tweaks");
     /** Player edits only. Never copy a failed read or a full fallback file over recovered settings. */
     private static final Properties PENDING = new Properties();
-    private static Properties props = null;
+    private static Properties props = new Properties();
+    // An empty snapshot is valid even after the first read fails.
+    private static boolean initialized = false;
 
     private TweaksSettings() {}
 
@@ -36,7 +38,7 @@ public final class TweaksSettings {
 
     /** All getters share the same snapshot between reloads. */
     public static synchronized String get(String key, String fallback) {
-        if (props == null) refresh(List.of());
+        if (!initialized) refresh(List.of());
         return props.getProperty(key, fallback);
     }
 
@@ -64,9 +66,8 @@ public final class TweaksSettings {
             }
         } catch (IOException | IllegalArgumentException | SecurityException e) {
             // Properties.load can fail after reading some of the keys. Discard that partial result.
-            // All three callers hold the TweaksSettings class lock. skipcq: JAVA-E1053
-            if (props == null) props = new Properties();
             props.putAll(PENDING);
+            initialized = true;
             LOGGER.warn("Could not read {}. Keeping changes in memory and leaving the file alone.", path, e);
             return;
         }
@@ -80,6 +81,7 @@ public final class TweaksSettings {
             }
         }
         props = current;
+        initialized = true;
         if (!changed) return;
         try {
             write(path, current, original);
