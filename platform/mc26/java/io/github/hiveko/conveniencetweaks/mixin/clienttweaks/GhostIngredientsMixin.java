@@ -48,7 +48,7 @@ public abstract class GhostIngredientsMixin {
             return; // an item on the cursor goes into the slot as usual
         }
         List<ItemStack> ghost = GhostIngredients.ghostItemsIn(book, ((HoveredSlotAccessor) this).convenienceTweaks$hoveredSlot());
-        if (ghost == null) {
+        if (ghost.isEmpty()) {
             return;
         }
         GhostIngredients.Found found = GhostIngredients.recipeFor(book, ghost, mc.level);

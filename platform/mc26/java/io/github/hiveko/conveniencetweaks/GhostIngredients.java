@@ -34,20 +34,20 @@ public final class GhostIngredients {
 
     /**
      * The items a ghost ingredient in this slot of the crafting grid can be (one, or several for a group such as
-     * "any planks"), the one shown right now first; null when the slot shows no ghost ingredient.
+     * "any planks"), with the displayed item first. Returns an empty list when there is no usable ingredient.
      */
     public static List<ItemStack> ghostItemsIn(RecipeBookComponent<?> book, Slot slot) {
         if (book == null || slot == null || slot.hasItem()) {
-            return null; // a real item covers the ghost one
+            return List.of(); // a real item covers the ghost one
         }
         GhostSlots ghostSlots = ((RecipeBookComponentAccessor) book).convenienceTweaks$ghostSlots();
         if (ghostSlots == null) {
-            return null;
+            return List.of();
         }
         GhostSlotsAccessor ghosts = (GhostSlotsAccessor) ghostSlots;
         Object ghost = ghosts.convenienceTweaks$ingredients().get(slot);
         if (ghost == null || ((GhostSlotAccessor) ghost).convenienceTweaks$isResultSlot()) {
-            return null;
+            return List.of();
         }
         List<ItemStack> items = new ArrayList<>();
         ItemStack shown = ((GhostSlotAccessor) ghost).convenienceTweaks$getItem(ghosts.convenienceTweaks$slotSelectTime().currentIndex());
@@ -59,7 +59,7 @@ public final class GhostIngredients {
                 items.add(item);
             }
         }
-        return items.isEmpty() ? null : items;
+        return items;
     }
 
     /**

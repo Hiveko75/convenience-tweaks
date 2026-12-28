@@ -47,7 +47,7 @@ public abstract class GhostIngredients264Mixin {
         }
         SlotWidget hovered = ((HoveredSlot264Invoker) this).convenienceTweaks$getHoveredSlot();
         List<ItemStack> ghost = GhostIngredients.ghostItemsIn(book, hovered == null ? null : hovered.slot());
-        if (ghost == null) {
+        if (ghost.isEmpty()) {
             return;
         }
         GhostIngredients.Found found = GhostIngredients.recipeFor(book, ghost, mc.level);
