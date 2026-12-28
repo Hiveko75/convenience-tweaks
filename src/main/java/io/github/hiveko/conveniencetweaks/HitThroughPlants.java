@@ -59,10 +59,14 @@ public final class HitThroughPlants {
      * @param target   what the game chose, without that block
      * @param setAside the block set aside by {@link #solidBehind}, or null when there was none
      */
-    public static HitResult blockAfterAll(HitResult target, HitResult setAside, Entity camera, float partialTick) {
+    public static HitResult blockAfterAll(HitResult target, HitResult setAside, Entity camera, double blockRange,
+            float partialTick) {
         if (setAside == null || target.getType() == HitResult.Type.ENTITY) return target;
         Vec3 eye = camera.getEyePosition(partialTick);
-        return setAside.getLocation().distanceToSqr(eye) < target.getLocation().distanceToSqr(eye) ? setAside : target;
+        // The entity ray may extend beyond the game's strict block reach limit.
+        double distanceSqr = setAside.getLocation().distanceToSqr(eye);
+        return distanceSqr < blockRange * blockRange && distanceSqr < target.getLocation().distanceToSqr(eye)
+                ? setAside : target;
     }
 
     /** The game's choice of possible targets, without mobs that have died and only play their death animation. */

@@ -47,8 +47,21 @@ public final class OpenBehind {
         boolean sign = state.is(BlockTags.WALL_SIGNS);
         if (!sign && !state.is(BlockTags.BANNERS)) return null;
         if (sign && player.getItemInHand(hand).getItem() instanceof SignApplicator) return null;
-        BlockPos behind = pos.relative(facing(state, hit.getDirection()).getOpposite());
-        return opens(player, hand, behind) ? hit.withPosition(behind) : null;
+        Direction face = facing(state, hit.getDirection());
+        BlockPos behind = pos.relative(face.getOpposite());
+        if (!opens(player, hand, behind)) return null;
+        return redirect(hit, face, behind);
+    }
+
+    /** A standing banner can put the hit more than one block from the target centre, outside server limits. */
+    private static BlockHitResult redirect(BlockHitResult hit, Direction face, BlockPos behind) {
+        Vec3 center = Vec3.atCenterOf(behind);
+        Vec3 point = hit.getLocation();
+        Direction.Axis axis = face.getAxis();
+        if (Math.abs(point.get(axis) - center.get(axis)) <= 1.0) return hit.withPosition(behind);
+        // Project onto the exposed face, keeping the other two coordinates of the click.
+        Vec3 onFace = point.with(axis, center.relative(face, 0.5).get(axis));
+        return new BlockHitResult(onFace, face, behind, hit.isInside());
     }
 
     /** The click on the block behind the clicked item frame, or null when the click stays as it is. */

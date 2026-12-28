@@ -85,8 +85,9 @@ public final class GhostIngredients {
         ItemStack shown = items.get(0);
         Found forShown = null;
         Found firstMatch = null;
+        // ANY includes missing ingredients, but only among recipes selected for this grid.
         for (RecipeCollection collection : collectionsOf(component, recipes)) {
-            for (RecipeDisplayEntry entry : collection.getRecipes()) {
+            for (RecipeDisplayEntry entry : collection.getSelectedRecipes(RecipeCollection.CraftableStatus.ANY)) {
                 for (ItemStack result : entry.resultItems(context)) {
                     ItemStack match = matchingIngredient(result, items);
                     if (match == null) {
@@ -127,8 +128,9 @@ public final class GhostIngredients {
         if (recipes == null) {
             return null;
         }
+        // ANY includes missing ingredients, but only among recipes selected for this grid.
         for (RecipeCollection collection : collectionsOf(component, recipes)) {
-            for (RecipeDisplayEntry entry : collection.getRecipes()) {
+            for (RecipeDisplayEntry entry : collection.getSelectedRecipes(RecipeCollection.CraftableStatus.ANY)) {
                 if (id.equals(entry.id())) {
                     return new Found(collection, id);
                 }

@@ -10,6 +10,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -76,6 +77,7 @@ public final class ElytraSwap {
     private static final int RESUME_TICKS = 60, RESUMES = 2;
 
     private static LocalPlayer swappedFor = null;
+    private static boolean automaticClick = false;
     /** The player while gliding and, after a glide ended, until the next landing. */
     private static LocalPlayer glidedFor = null;
     private static int nextTry, resumeUntil, resumesLeft;
@@ -95,7 +97,8 @@ public final class ElytraSwap {
             if (Tweaks.pvpMode()) chestplateBackInFlight(mc, player);
             return;
         }
-        if (jumpSwapBlocked(mc, player)) return;
+        // The game can check for a glider on the initial ground jump, before applying the jump motion.
+        if (player.onGround() || jumpSwapBlocked(mc, player)) return;
         ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
         boolean wornOut = GameCompat.isGlider(chest, false) && !GameCompat.isGlider(chest, true);
         if (GameCompat.isGlider(chest, false) && !wornOut) return; // a usable elytra is already on
@@ -274,8 +277,25 @@ public final class ElytraSwap {
         return player.containerMenu == player.inventoryMenu && player.inventoryMenu.getCarried().isEmpty();
     }
 
+    /** Compare only across a local input. A server update for wear or Mending may replace the stack too. */
+    public static void afterInput(Player player, ItemStack previousChest) {
+        if (player instanceof LocalPlayer && player == swappedFor && !automaticClick
+                && player.getItemBySlot(EquipmentSlot.CHEST) != previousChest) {
+            swappedFor = null;
+        }
+    }
+
     /** Swaps the chest slot with inventory slot {@code index} (0-35). */
     private static void swap(Minecraft mc, LocalPlayer player, int index) {
+        automaticClick = true;
+        try {
+            clickSwap(mc, player, index);
+        } finally {
+            automaticClick = false;
+        }
+    }
+
+    private static void clickSwap(Minecraft mc, LocalPlayer player, int index) {
         int id = player.inventoryMenu.containerId;
         if (index < 9) {
             GameCompat.click(mc, player, id, CHEST_SLOT, index, true); // like pressing the hotbar number over the slot

@@ -1,5 +1,6 @@
 package io.github.hiveko.conveniencetweaks.mixin.newitems;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -11,10 +12,7 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * New item marks in container screens: a marked inventory slot gets the frame around its item, drawn right after
@@ -24,9 +22,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(AbstractContainerScreen.class)
 public abstract class NewItemScreenMixin {
-    @Shadow
-    protected Slot hoveredSlot;
-
     @WrapOperation(method = "renderSlot", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/gui/GuiGraphics;renderItemDecorations"
             + "(Lnet/minecraft/client/gui/Font;Lnet/minecraft/world/item/ItemStack;IILjava/lang/String;)V"))
@@ -40,9 +35,11 @@ public abstract class NewItemScreenMixin {
         graphics.pose().popMatrix();
     }
 
-    @Inject(method = "mouseClicked", at = @At("HEAD"))
-    private void convenienceTweaks$clearNewItemMark(MouseButtonEvent event, boolean doubleClick,
-            CallbackInfoReturnable<Boolean> cir) {
-        if (event.button() <= 1) NewItemMarks.clicked(hoveredSlot);
+    // Use the slot resolved by this click, even when the pointer moved since the last frame.
+    @ModifyExpressionValue(method = "mouseClicked", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;getHoveredSlot(DD)Lnet/minecraft/world/inventory/Slot;"))
+    private Slot convenienceTweaks$clearNewItemMark(Slot slot, @Local(argsOnly = true) MouseButtonEvent event) {
+        if (event.button() <= 1) NewItemMarks.clicked(slot);
+        return slot;
     }
 }

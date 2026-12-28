@@ -47,7 +47,8 @@ public abstract class GhostIngredientsMixin {
         if (mc.player != null && !mc.player.containerMenu.getCarried().isEmpty()) {
             return; // an item on the cursor goes into the slot as usual
         }
-        List<ItemStack> ghost = GhostIngredients.ghostItemsIn(book, ((HoveredSlotAccessor) this).convenienceTweaks$hoveredSlot());
+        List<ItemStack> ghost = GhostIngredients.ghostItemsIn(book,
+                ((HoveredSlotAccessor) this).convenienceTweaks$hoveredSlot(event.x(), event.y()));
         if (ghost.isEmpty()) {
             return;
         }

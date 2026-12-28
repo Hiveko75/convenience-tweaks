@@ -42,7 +42,7 @@ public abstract class HitThroughPlantsMixin {
     // Called by Mixin. skipcq: JAVA-W0324
     private static HitResult convenienceTweaks$blockAfterAll(HitResult target, Entity camera, double blockRange,
             double entityRange, float partialTick, @Share("setAside") LocalRef<HitResult> setAside) {
-        return HitThroughPlants.blockAfterAll(target, setAside.get(), camera, partialTick);
+        return HitThroughPlants.blockAfterAll(target, setAside.get(), camera, blockRange, partialTick);
     }
 
     @ModifyArg(method = PICK, at = @At(value = "INVOKE",

@@ -128,8 +128,9 @@ public final class NewItemMarks {
 
     private static void updateMarks(LocalPlayer self) {
         Inventory inventory = self.getInventory();
-        markPickups(inventory);
+        // A pickup can reuse a marked stack's old slot in the same tick that the stack moves.
         queueMovedMarks(inventory);
+        markPickups(inventory);
         ItemStack carried = self.containerMenu == null ? ItemStack.EMPTY : self.containerMenu.getCarried();
         restoreMovedMarks(inventory, carried);
         int selected = GameCompat.selectedSlot(inventory);

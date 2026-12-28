@@ -40,7 +40,7 @@ public abstract class HitThroughPlantsMixin {
     @ModifyReturnValue(method = PICK, at = @At("TAIL"))
     private HitResult convenienceTweaks$blockAfterAll(HitResult target, Entity camera, double blockRange,
             double entityRange, float partialTick, @Share("setAside") LocalRef<HitResult> setAside) {
-        return HitThroughPlants.blockAfterAll(target, setAside.get(), camera, partialTick);
+        return HitThroughPlants.blockAfterAll(target, setAside.get(), camera, blockRange, partialTick);
     }
 
     @ModifyArg(method = PICK, at = @At(value = "INVOKE",
