@@ -112,6 +112,7 @@ public final class NewItemMarks {
     /** Every client tick: marks the slots that took a picked up item, moves marks after their items, clears marks. */
     public static void tick(Minecraft mc) {
         // let go of a world or server that was left, also while there is nothing to mark (it would stay in memory)
+        // Client tick cleanup on disconnect. skipcq: JAVA-E1053
         if (connection != null && mc.getConnection() != connection) {
             clear();
             connection = mc.getConnection();
@@ -155,6 +156,7 @@ public final class NewItemMarks {
             int to = -1;
             boolean exact = false;
             for (int j = 0; j < SLOTS && !exact; j++) {
+                // The client tick moves marks between existing slots. skipcq: JAVA-E1053
                 if (MARKS[j] != null) continue;
                 int gained = countOf(inventory.getItem(j), moving.item) - moving.before[j];
                 if (gained <= 0) continue;
@@ -238,6 +240,7 @@ public final class NewItemMarks {
     /** Whether the marks still belong to this world or server; when not, they are dropped and start anew here. */
     private static boolean sameWorld(Minecraft mc) {
         ClientPacketListener now = mc.getConnection();
+        // Both pickup and tick handle marks on the client thread. skipcq: JAVA-E1053
         if (now == connection) return true;
         clear();
         connection = now;

@@ -64,6 +64,7 @@ public final class TweaksSettings {
             }
         } catch (IOException | IllegalArgumentException | SecurityException e) {
             // Properties.load can fail after reading some of the keys. Discard that partial result.
+            // All three callers hold the TweaksSettings class lock. skipcq: JAVA-E1053
             if (props == null) props = new Properties();
             props.putAll(PENDING);
             LOGGER.warn("Could not read {}. Keeping changes in memory and leaving the file alone.", path, e);

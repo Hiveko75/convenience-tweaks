@@ -116,6 +116,7 @@ public final class ElytraSwap {
      */
     public static void tick(Minecraft mc) {
         replaceInFlight(mc);
+        // The client tick checks for a pending swap. skipcq: JAVA-E1053
         if (swappedFor == null) return;
         LocalPlayer player = mc.player;
         if (player != swappedFor || !Tweaks.elytraSwap() || mc.gameMode == null) {
@@ -142,6 +143,7 @@ public final class ElytraSwap {
         }
         boolean gliding = player.isFallFlying();
         if (gliding) {
+            // Only the client tick tracks the gliding player. skipcq: JAVA-E1053
             if (glidedFor != player) {
                 glidedFor = player;
                 nextTry = resumesLeft = 0;
@@ -216,6 +218,7 @@ public final class ElytraSwap {
      * goes back on now. Nothing is pending afterwards, so the landing changes nothing more.
      */
     private static void chestplateBackInFlight(Minecraft mc, LocalPlayer player) {
+        // The jump handler and swap tick share the client thread. skipcq: JAVA-E1053
         if (swappedFor != player || mc.gameMode == null || player.isSpectator() || !canClick(player)) return;
         if (!GameCompat.isGlider(player.getItemBySlot(EquipmentSlot.CHEST), false)) {
             swappedFor = null; // the player changed the chest slot by hand

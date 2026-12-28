@@ -101,8 +101,10 @@ public final class WalkSpeed {
      * normal.
      */
     public static void playerTick(LocalPlayer player) {
+        // The client registers the key before ticking the player. skipcq: JAVA-E1053
         if (key == null) return;
         if (!Tweaks.walkSpeedScroll()) chosen = UNITS;
+        // Only the client tick replaces the player reference. skipcq: JAVA-E1053
         if (player != owner) {
             owner = player;
             written = Double.NaN;

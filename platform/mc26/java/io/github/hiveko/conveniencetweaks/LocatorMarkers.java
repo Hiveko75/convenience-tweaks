@@ -124,6 +124,7 @@ public final class LocatorMarkers {
             return;
         }
         ClientWaypointManager waypoints = connection.getWaypointManager();
+        // Only the client tick updates the waypoint manager. skipcq: JAVA-E1053
         if (waypoints != manager) {
             manager = waypoints;
             COMPASSES.clear();
@@ -131,6 +132,7 @@ public final class LocatorMarkers {
             RAIDER_IDS.clear();
             dirty = true;
         }
+        // The client tick checks for a respawn or dimension change. skipcq: JAVA-E1053
         if (self != player || self.level() != level) {
             // respawn or another dimension
             player = self;
