@@ -140,6 +140,10 @@ public final class LocatorMarkers {
             dirty = true;
             RAIDERS.keySet().removeIf(r -> r.level() != level);
         }
+        updateMarkers(mc, self, waypoints);
+    }
+
+    private static void updateMarkers(Minecraft mc, LocalPlayer self, ClientWaypointManager waypoints) {
         String mode = Tweaks.locatorMarkers();
         boolean on = !"off".equals(mode);
 
