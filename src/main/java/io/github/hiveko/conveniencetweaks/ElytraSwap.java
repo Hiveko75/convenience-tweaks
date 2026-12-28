@@ -95,11 +95,7 @@ public final class ElytraSwap {
             if (Tweaks.pvpMode()) chestplateBackInFlight(mc, player);
             return;
         }
-        if (mc.gameMode == null || player.isSpectator() || player.isInWater()
-                || player.isPassenger() || player.getAbilities().flying || player.hasEffect(MobEffects.LEVITATION)
-                || !canClick(player)) {
-            return;
-        }
+        if (jumpSwapBlocked(mc, player)) return;
         ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
         boolean wornOut = GameCompat.isGlider(chest, false) && !GameCompat.isGlider(chest, true);
         if (GameCompat.isGlider(chest, false) && !wornOut) return; // a usable elytra is already on
@@ -108,6 +104,12 @@ public final class ElytraSwap {
         swap(mc, player, best);
         // replacing a worn-out elytra keeps the landing as it was: the chestplate comes back only after our own swap
         if (!wornOut) swappedFor = player;
+    }
+
+    private static boolean jumpSwapBlocked(Minecraft mc, LocalPlayer player) {
+        return mc.gameMode == null || player.isSpectator() || player.isInWater()
+                || player.isPassenger() || player.getAbilities().flying || player.hasEffect(MobEffects.LEVITATION)
+                || !canClick(player);
     }
 
     /**
@@ -142,6 +144,15 @@ public final class ElytraSwap {
             return;
         }
         boolean gliding = player.isFallFlying();
+        if (!trackFlight(player, gliding)) return;
+        ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
+        if (!GameCompat.isGlider(chest, false)) return;
+        replaceWornGlider(mc, player, chest);
+        if (!gliding) tryResumeGlide(player);
+    }
+
+    /** Keep tracking a recently interrupted glide while the same player is still in the air. */
+    private static boolean trackFlight(LocalPlayer player, boolean gliding) {
         if (gliding) {
             // Only the client tick tracks the gliding player. skipcq: JAVA-E1053
             if (glidedFor != player) {
@@ -149,14 +160,20 @@ public final class ElytraSwap {
                 nextTry = resumesLeft = 0;
             }
         } else if (glidedFor == null) {
-            return;
-        } else if (glidedFor != player || !player.isAlive() || player.isSpectator() || player.onGround()
-                || player.isInLiquid() || player.isPassenger() || player.getAbilities().flying) {
+            return false;
+        } else if (glidedFor != player || flightEnded(player)) {
             glidedFor = null; // landed, or the flight ended some other way
-            return;
+            return false;
         }
-        ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
-        if (!GameCompat.isGlider(chest, false)) return;
+        return true;
+    }
+
+    private static boolean flightEnded(LocalPlayer player) {
+        return !player.isAlive() || player.isSpectator() || player.onGround()
+                || player.isInLiquid() || player.isPassenger() || player.getAbilities().flying;
+    }
+
+    private static void replaceWornGlider(Minecraft mc, LocalPlayer player, ItemStack chest) {
         if (pointsLeft(chest) <= LAST_USE && player.tickCount >= nextTry && canClick(player)
                 && player.inventoryMenu.getSlot(CHEST_SLOT).mayPickup(player)) { // not with Curse of Binding
             // one that is at its last use itself only helps when the worn one is already finished
@@ -168,7 +185,11 @@ public final class ElytraSwap {
                 resumesLeft = RESUMES;
             }
         }
-        if (!gliding && resumesLeft > 0 && player.tickCount <= resumeUntil
+    }
+
+    /** Read the chest slot again because the replacement may have just changed it. */
+    private static void tryResumeGlide(LocalPlayer player) {
+        if (resumesLeft > 0 && player.tickCount <= resumeUntil
                 && GameCompat.isGlider(player.getItemBySlot(EquipmentSlot.CHEST), true) && player.tryToStartFallFlying()) {
             resumesLeft--;
             // as LocalPlayer does it after a jump in the air

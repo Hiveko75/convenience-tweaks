@@ -44,21 +44,29 @@ public final class GhastKeys {
         if (sneakAge < Integer.MAX_VALUE) sneakAge++;
         if (forwardAge < Integer.MAX_VALUE) forwardAge++;
         if (leaving > 0) leaving--;
+        checkDismount(sneak, toggleSneak);
+        updateBoost(forward, sprint, sprintWindow);
+        descending = sneak && leaving == 0;
+        previousSneak = sneak;
+        previousForward = forward;
+        return leaving > 0;
+    }
+
+    private void checkDismount(boolean sneak, boolean toggleSneak) {
         boolean pressed = toggleSneak ? sneak != previousSneak : sneak && !previousSneak;
         if (pressed) {
             boolean second = sneakAge <= DISMOUNT_TICKS;
             sneakAge = second ? Integer.MAX_VALUE : 0;
             if (second) leaving = LEAVE_TICKS;
         }
+    }
+
+    private void updateBoost(boolean forward, boolean sprint, int sprintWindow) {
         if (forward && !previousForward) {
             boosting = sprintWindow > 0 && forwardAge <= sprintWindow;
             forwardAge = boosting ? Integer.MAX_VALUE : 0;
         }
         boosting = forward && (sprint || boosting);
-        descending = sneak && leaving == 0;
-        previousSneak = sneak;
-        previousForward = forward;
-        return leaving > 0;
     }
 
     public boolean descending() { return descending; }

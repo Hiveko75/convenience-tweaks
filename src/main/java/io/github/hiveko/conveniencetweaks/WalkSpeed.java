@@ -114,6 +114,11 @@ public final class WalkSpeed {
         if (idle && target == 1.0 && eased == 1.0) return;
         AttributeInstance speed = player.getAttribute(Attributes.MOVEMENT_SPEED);
         if (speed == null) return;
+        applySpeed(speed, target, idle);
+    }
+
+    /** Ease toward the chosen speed using the latest base value from the game or server. */
+    private static void applySpeed(AttributeInstance speed, double target, boolean idle) {
         double base = speed.getBaseValue();
         if (idle || base != written) real = base; // untouched so far, or set anew from outside
         double gap = target - eased;

@@ -110,6 +110,11 @@ public final class FlySpeed {
             savedChecked = true;
             resetSaved(mc, player);
         }
+        showSpeedOnPress(player);
+        applyChosenSpeed(player);
+    }
+
+    private static void showSpeedOnPress(LocalPlayer player) {
         boolean down = key != null && KeyBinds.down(key);
         if (down && !keyWasDown && Tweaks.flySpeedScroll() && ScreenCompat.open() == null
                 && player.getAbilities().flying && player.getAbilities().mayfly) {
@@ -117,6 +122,9 @@ public final class FlySpeed {
             GameCompat.message(player, Component.translatable("convenience-tweaks.message.fly_speed", format(shown)));
         }
         keyWasDown = down;
+    }
+
+    private static void applyChosenSpeed(LocalPlayer player) {
         boolean plainScroll = plainSpectatorScroll;
         plainSpectatorScroll = false;
         if (chosen == 0) return;
