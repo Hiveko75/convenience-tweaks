@@ -531,19 +531,21 @@ public final class Tweaks {
         String overlap = (GHAST_BOOST.equals(key) || GHAST_PARK.equals(key)) ? GHAST_CONTROLS : key;
         String other = Overlaps.installedName(PVP_MODE.equals(key) ? ELYTRA_SWAP : overlap);
         if (other != null) return Component.translatable("convenience-tweaks.unavailable.other_mod", other);
-        if (STATS_SEARCH.equals(key) && !GameCompat.STATS_TABS) {
-            return Component.translatable("convenience-tweaks.unavailable.version");
-        }
-        if ((LOCATOR_ON_XP_BAR.equals(key) || LOCATOR_MARKERS.equals(key)) && !GameCompat.LOCATOR_BAR) {
-            return Component.translatable("convenience-tweaks.unavailable.version");
-        }
-        if (COMMANDS_IN_HARDCORE.equals(key) && !ScreenCompat.HARDCORE_COMMANDS_LOCKED) {
+        if (supportedByGame(key)) return null;
+        if (COMMANDS_IN_HARDCORE.equals(key)) {
             return Component.translatable("convenience-tweaks.unavailable.not_needed");
         }
-        if (GHOST_INGREDIENT_RECIPES.equals(key) && !io.github.hiveko.conveniencetweaks.ScreenCompat.GHOST_INGREDIENTS) {
-            return Component.translatable("convenience-tweaks.unavailable.version");
-        }
-        return null;
+        return Component.translatable("convenience-tweaks.unavailable.version");
+    }
+
+    private static boolean supportedByGame(String key) {
+        return switch (key) {
+            case STATS_SEARCH -> GameCompat.STATS_TABS;
+            case LOCATOR_ON_XP_BAR, LOCATOR_MARKERS -> GameCompat.LOCATOR_BAR;
+            case COMMANDS_IN_HARDCORE -> ScreenCompat.HARDCORE_COMMANDS_LOCKED;
+            case GHOST_INGREDIENT_RECIPES -> ScreenCompat.GHOST_INGREDIENTS;
+            default -> true;
+        };
     }
 
     /** Sets a switch, writes it to the settings file and uses it at once. */

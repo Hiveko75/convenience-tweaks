@@ -141,7 +141,7 @@ public final class LocatorMarkers {
             RAIDERS.keySet().removeIf(r -> r.level() != level);
         }
         String mode = Tweaks.locatorMarkers();
-        boolean on = GameCompat.LOCATOR_BAR && !"off".equals(mode);
+        boolean on = !"off".equals(mode);
 
         if (on) {
             if (dirty) {

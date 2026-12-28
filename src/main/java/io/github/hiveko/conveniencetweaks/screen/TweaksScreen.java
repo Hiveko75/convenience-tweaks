@@ -37,14 +37,19 @@ public class TweaksScreen extends OptionsSubScreen {
                     Tweaks.HIT_THROUGH_PLANTS, Tweaks.STRIP_LOGS_ONLY_WITH_SHIFT,
                     Tweaks.KEEP_FLYING_ON_GROUND, Tweaks.FLY_SPEED_SCROLL, Tweaks.WALK_SPEED_SCROLL,
                     Tweaks.SEE_IN_THE_DARK, Tweaks.NO_ENDERMAN_GRIEF)),
-            new Group("ghast", List.of(Tweaks.GHAST_CONTROLS, Tweaks.GHAST_BOOST, Tweaks.GHAST_PARK)),
+            new Group("ghast", List.of(Tweaks.GHAST_CONTROLS, Tweaks.GHAST_BOOST, Tweaks.GHAST_PARK),
+                    GameCompat.HAPPY_GHAST),
             new Group("screen", List.of(Tweaks.LOCATOR_ON_XP_BAR, Tweaks.LOCATOR_MARKERS, Tweaks.ARMOR_BARS,
                     Tweaks.SILENT_SCREENSHOTS)),
             new Group("chat", List.of(Tweaks.LONGER_CHAT_HISTORY, Tweaks.LONGER_COMMAND_HISTORY, Tweaks.STATS_SEARCH,
                     Tweaks.NO_EXPERIMENTAL_WARNINGS, Tweaks.COMMANDS_IN_HARDCORE,
                     Tweaks.BACKUP_BEFORE_UPGRADE)));
 
-    private record Group(String name, List<String> keys) {}
+    private record Group(String name, List<String> keys, boolean visible) {
+        Group(String name, List<String> keys) {
+            this(name, keys, true);
+        }
+    }
 
     public TweaksScreen(Screen parent) {
         super(parent, Minecraft.getInstance().options, Component.translatable("convenience-tweaks.title"));
@@ -53,7 +58,7 @@ public class TweaksScreen extends OptionsSubScreen {
     @Override
     protected void addOptions() {
         for (Group group : GROUPS) {
-            if (!GameCompat.HAPPY_GHAST && group.name().equals("ghast")) continue;
+            if (!group.visible()) continue;
             ScreenCompat.addHeader(list, Component.translatable("convenience-tweaks.group." + group.name()), font);
             List<AbstractWidget> buttons = new ArrayList<>();
             for (String key : group.keys()) buttons.add(button(key));
