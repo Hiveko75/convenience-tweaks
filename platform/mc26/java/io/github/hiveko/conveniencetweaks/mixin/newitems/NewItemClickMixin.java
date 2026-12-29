@@ -2,6 +2,7 @@ package io.github.hiveko.conveniencetweaks.mixin.newitems;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
+import com.mojang.blaze3d.platform.InputConstants;
 import io.github.hiveko.conveniencetweaks.NewItemMarks;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -17,7 +18,9 @@ public abstract class NewItemClickMixin {
             target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;getHoveredSlot(DD)Lnet/minecraft/world/inventory/Slot;"))
     // MixinExtras calls this at the hovered-slot lookup in mouseClicked. skipcq: JAVA-W0324
     private Slot convenienceTweaks$clearNewItemMark(Slot slot, @Local(argsOnly = true) MouseButtonEvent event) {
-        if (event.button() <= 1) NewItemMarks.clicked(slot);
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT || event.button() == InputConstants.MOUSE_BUTTON_RIGHT) {
+            NewItemMarks.clicked(slot);
+        }
         return slot;
     }
 }

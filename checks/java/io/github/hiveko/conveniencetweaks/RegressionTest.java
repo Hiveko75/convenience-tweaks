@@ -2,7 +2,6 @@ package io.github.hiveko.conveniencetweaks;
 
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
-import java.lang.invoke.MethodType;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.nio.file.Files;
@@ -298,6 +297,10 @@ class RegressionTest {
             verify(chest).set(before);
             when(chest.get()).thenReturn(before);
             invoke(ElytraInventoryMixin.class, hook, "convenienceTweaks$afterClick", callback, player, chest);
+            Player remote = mock(Player.class);
+            invoke(ElytraInventoryMixin.class, hook, "convenienceTweaks$beforeClick", callback, remote, chest);
+            invoke(ElytraInventoryMixin.class, hook, "convenienceTweaks$afterClick", callback, remote, chest);
+            verifyNoInteractions(remote);
             assertSame(player, pending.get(null));
             Operation<InteractionResult> change = args -> {
                 when(player.getItemBySlot(EquipmentSlot.CHEST)).thenReturn(ItemStack.EMPTY);

@@ -4,6 +4,7 @@ import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import io.github.hiveko.conveniencetweaks.mixin.clienttweaks.AbstractRecipeBookScreenAccessor;
 import io.github.hiveko.conveniencetweaks.mixin.clienttweaks.GhostIngredientsMixin;
 import io.github.hiveko.conveniencetweaks.mixin.clienttweaks.GhostRecipeAccess264Mixin;
@@ -14,6 +15,7 @@ import io.github.hiveko.conveniencetweaks.mixin.clienttweaks.RecipeBookComponent
 import io.github.hiveko.conveniencetweaks.mixin.clienttweaks.RecipePlace264Invoker;
 import io.github.hiveko.conveniencetweaks.mixin.clienttweaks.RecipePlaceInvoker;
 import io.github.hiveko.conveniencetweaks.mixin.newitems.NewItemClickMixin;
+import io.github.hiveko.conveniencetweaks.mixin.newitems.NewItemScreenMixin;
 
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.SharedConstants;
@@ -60,10 +62,23 @@ class InputTest {
                 cleared.add(call.getArgument(0));
                 return null;
             });
-            for (int button = 0; button < 3; button++) {
+            SlotWidget widget = mock(SlotWidget.class);
+            when(widget.slot()).thenReturn(slot);
+            NewItemScreenMixin screen = new NewItemScreenMixin() {
+                @Override
+                protected SlotWidget getHoveredSlot() {
+                    return widget;
+                }
+            };
+            Method widgetClick = NewItemScreenMixin.class.getDeclaredMethod("convenienceTweaks$clearNewItemMark",
+                    MouseButtonEvent.class, boolean.class, CallbackInfoReturnable.class);
+            widgetClick.setAccessible(true);
+            for (int button : List.of(InputConstants.MOUSE_BUTTON_LEFT, InputConstants.MOUSE_BUTTON_RIGHT,
+                    InputConstants.MOUSE_BUTTON_MIDDLE)) {
                 MouseButtonEvent event = new MouseButtonEvent(8, 12, new MouseButtonInfo(button, 0));
                 assertSame(slot, handle.invoke(click, slot, event));
-                assertEquals(button < 2 ? List.of(slot) : List.of(), cleared);
+                widgetClick.invoke(screen, event, false, new CallbackInfoReturnable<Boolean>("mouseClicked", true));
+                assertEquals(button == InputConstants.MOUSE_BUTTON_MIDDLE ? List.of() : List.of(slot, slot), cleared);
                 cleared.clear();
             }
         }
@@ -118,7 +133,7 @@ class InputTest {
             ghosts.when(() -> GhostIngredients.ghostItemsIn(screen.book, screen.slot)).thenReturn(items);
             ghosts.when(() -> GhostIngredients.recipeFor(screen.book, items, mc.level)).thenReturn(next);
             ghosts.when(() -> GhostIngredients.find(screen.book, previous.id())).thenReturn(previous);
-            MouseButtonEvent event = new MouseButtonEvent(2, 4, new MouseButtonInfo(0, 1));
+            MouseButtonEvent event = new MouseButtonEvent(2, 4, new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 1));
             assertEquals(true, open.invoke(screen, mc, event));
             assertSame(next, screen.placed);
             assertTrue(screen.placeAll);
@@ -137,7 +152,7 @@ class InputTest {
         Slot slot = mock(Slot.class);
         SlotWidget widget = mock(SlotWidget.class);
         when(widget.slot()).thenReturn(slot);
-        var event = new MouseButtonEvent(20, 45, new MouseButtonInfo(0, 0));
+        var event = new MouseButtonEvent(20, 45, new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0));
         GhostRecipeAccessMixin legacy = mock(GhostRecipeAccessMixin.class,
                 withSettings().extraInterfaces(HoveredSlotAccessor.class).defaultAnswer(CALLS_REAL_METHODS));
         when(((HoveredSlotAccessor) legacy).convenienceTweaks$hoveredSlot(20, 45)).thenReturn(slot);
@@ -181,8 +196,8 @@ class InputTest {
         mc.level = mock(ClientLevel.class);
         mc.player = mock(LocalPlayer.class);
         mc.player.containerMenu = mock(AbstractContainerMenu.class);
-        var left = new MouseButtonEvent(1, 1, new MouseButtonInfo(0, 0));
-        var right = new MouseButtonEvent(1, 1, new MouseButtonInfo(1, 0));
+        var left = new MouseButtonEvent(1, 1, new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0));
+        var right = new MouseButtonEvent(1, 1, new MouseButtonInfo(InputConstants.MOUSE_BUTTON_RIGHT, 0));
         var backspace = new KeyEvent(259, 0, 0, false);
         var binding = mock(KeyMapping.class);
         when(binding.matchesMouse(right)).thenReturn(true);
@@ -209,6 +224,12 @@ class InputTest {
                 assertFalse(click(screen, right)); // no history
                 assertFalse(press(screen, backspace));
                 assertFalse(press(screen, new KeyEvent(65, 0, 0, false)));
+                LocalPlayer local = mc.player;
+                mc.player = null;
+                assertFalse(click(screen, left));
+                mc.player = local;
+                when(local.isSpectator()).thenReturn(true, false);
+                assertFalse(click(screen, left));
                 assertFalse(click(screen, left)); // hidden book
                 when(screen.book.isVisible()).thenReturn(true);
                 assertFalse(click(screen, left)); // empty slot
@@ -218,11 +239,19 @@ class InputTest {
                 ghosts.when(() -> GhostIngredients.recipeFor(screen.book, items, mc.level)).thenReturn(next);
                 ghosts.when(() -> GhostIngredients.find(screen.book, previous.id())).thenReturn(previous);
                 assertTrue(click(screen, left));
+                when(screen.book.isVisible()).thenReturn(false, true);
+                assertFalse(press(screen, backspace)); // keep history until the book is visible
                 assertTrue(press(screen, backspace));
                 assertSame(previous, screen.placed);
                 assertTrue(click(screen, left));
                 assertTrue(click(screen, right));
                 assertSame(previous, screen.placed);
+                when(((RecipeBookComponentAccessor) screen.book).convenienceTweaks$lastPlacedRecipe())
+                        .thenReturn(next.id()).thenReturn(null);
+                assertTrue(click(screen, left));
+                assertFalse(press(screen, backspace)); // already showing this recipe
+                assertTrue(click(screen, left));
+                assertFalse(press(screen, backspace)); // no previous recipe
             }
         }
     }

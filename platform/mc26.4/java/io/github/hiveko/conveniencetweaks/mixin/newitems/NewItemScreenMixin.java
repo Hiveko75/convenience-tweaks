@@ -1,5 +1,6 @@
 package io.github.hiveko.conveniencetweaks.mixin.newitems;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import io.github.hiveko.conveniencetweaks.NewItemMarks;
 import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -24,7 +25,7 @@ public abstract class NewItemScreenMixin {
     @Inject(method = "mouseClicked", at = @At("HEAD"))
     private void convenienceTweaks$clearNewItemMark(MouseButtonEvent event, boolean doubleClick,
             CallbackInfoReturnable<Boolean> cir) {
-        if (event.button() > 1) return;
+        if (event.button() != InputConstants.MOUSE_BUTTON_LEFT && event.button() != InputConstants.MOUSE_BUTTON_RIGHT) return;
         SlotWidget hovered = getHoveredSlot();
         if (hovered != null) NewItemMarks.clicked(hovered.slot());
     }
