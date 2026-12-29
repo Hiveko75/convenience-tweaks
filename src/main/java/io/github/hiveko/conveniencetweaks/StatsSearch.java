@@ -15,8 +15,8 @@ import net.minecraft.network.chat.contents.TranslatableContents;
  * Search in statistics ({@code stats_search}): a search box next to Done on the statistics screen filters its three
  * lists (General, Items, Mobs) by the names shown in them, ignoring case. Each list keeps all of its rows from when the
  * game built it and shows the matching ones ({@code mixin.stats}); the open tab and the item list's sort order stay as
- * they are. The text is kept while the screen is open (also when the game rebuilds the lists, for example after a
- * resize) and starts empty each time the screen is opened. With Language Reload's multilingual search, a row also
+ * they are. Resizing lays out the same filtered lists again. The search starts empty each time the screen opens.
+ * With Language Reload's multilingual search, a row also
  * matches by its name in the other selected languages ({@link SearchLanguages}). Not in 1.21.1, whose statistics screen
  * is the older kind without tabs ({@link GameCompat#STATS_TABS}).
  */
@@ -47,7 +47,7 @@ public final class StatsSearch {
     }
 
     private static String query = "";
-    /** The current list of each kind; the game builds new ones when the statistics arrive or the screen is resized. */
+    /** The game builds all three lists when the statistics arrive in onStatsUpdated. */
     private static final Map<Class<?>, WeakReference<SearchableList>> LISTS = new LinkedHashMap<>();
 
     private StatsSearch() {}
@@ -68,7 +68,7 @@ public final class StatsSearch {
         LISTS.put(list.getClass(), new WeakReference<>(list));
     }
 
-    /** Restore a search entered while waiting for the server or before a screen rebuild. */
+    /** Restore a search entered while waiting for the server. */
     public static void listsReady() {
         if (!isBlank(query)) applyQuery();
     }

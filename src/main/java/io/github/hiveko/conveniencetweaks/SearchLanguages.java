@@ -44,19 +44,19 @@ final class SearchLanguages {
     private SearchLanguages() {}
 
     /** A new statistics screen: Language Reload's config is read again on the first search. */
-    static void recheck() {
+    static synchronized void recheck() {
         checked = false;
     }
 
     /** The translations of each other selected language, in Language Reload's order; empty when there are none. */
-    static List<Map<String, String>> others() {
+    static synchronized List<Map<String, String>> others() {
         // A resource reload can change translations without changing a single pack ID.
         Language current = Language.getInstance();
         if (language != current) {
             language = current;
             loadedFor = null;
             loaded = List.of();
-            recheck();
+            checked = false;
         }
         if (!checked) {
             checked = true;
