@@ -75,4 +75,31 @@ class BindingTest extends ClientFixture {
         assertFalse(RecipeSearch.restore(type, null));
         assertFalse(RecipeSearch.restore(RecipeBookType.values()[1], box));
     }
+    @Test
+    void keyRegistrationIsIdempotent() throws Exception {
+        Class<?> type = io.github.hiveko.conveniencetweaks.mixin.keys.OptionsKeysMixin.class;
+        Object options = mock(type,CALLS_REAL_METHODS);
+        java.lang.reflect.Method append = type.getDeclaredMethod("convenienceTweaks$addKeys", org.spongepowered.asm.mixin.injection.callback.CallbackInfo.class);
+        append.setAccessible(true);
+        java.lang.reflect.Field bindings = type.getField("keyMappings");
+        var old = mock(net.minecraft.client.KeyMapping.class);
+        var extra = mock(net.minecraft.client.KeyMapping.class);
+        bindings.set(options,new net.minecraft.client.KeyMapping[]{old});
+        try (var keys = mockStatic(KeyBinds.class)) {
+            keys.when(KeyBinds::mappings).thenReturn(List.of(old,extra));
+            append.invoke(options,new Object[]{null});
+            Object first = bindings.get(options);
+            assertArrayEquals(new Object[]{old,extra},(Object[]) first);
+            append.invoke(options,new Object[]{null});
+            assertSame(first,bindings.get(options));
+        }
+    }
+
+
+    @Test
+    void keyCategoryIsReusable() {
+        var key = GameCompat.key("key.convenience-tweaks.test_one",-1);
+        assertTrue(key.isUnbound());
+        assertNotSame(key,GameCompat.key("key.convenience-tweaks.test_two",-1));
+    }
 }

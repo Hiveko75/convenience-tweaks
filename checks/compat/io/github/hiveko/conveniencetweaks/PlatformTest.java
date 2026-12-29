@@ -446,21 +446,97 @@ class PlatformTest {
     }
 
     @Test
-    void keyRegistrationIsIdempotent() throws Exception {
-        Class<?> type = mixin("keys.OptionsKeysMixin");
-        Object options = mock(type,CALLS_REAL_METHODS);
-        Method append = callback(type,"addKeys");
-        Field bindings = type.getField("keyMappings");
-        var old = mock(net.minecraft.client.KeyMapping.class);
-        var extra = mock(net.minecraft.client.KeyMapping.class);
-        bindings.set(options,new net.minecraft.client.KeyMapping[]{old});
-        try (var keys = mockStatic(KeyBinds.class)) {
-            keys.when(KeyBinds::mappings).thenReturn(List.of(old,extra));
-            append.invoke(options,new Object[]{null});
-            Object first = bindings.get(options);
-            assertArrayEquals(new Object[]{old,extra},(Object[]) first);
-            append.invoke(options,new Object[]{null});
-            assertSame(first,bindings.get(options));
+    void directionsUseCameraYawAndOnlyRenderWhenEnabled() throws Exception {
+        if (!GameCompat.LOCATOR_BAR) return;
+        Class<?> type = mixin("locatorheads.LocatorHeadsMixin");
+        Object layer = mock(type,CALLS_REAL_METHODS);
+        Method letters = callback(type,"letters");
+        Object[] args = new Object[letters.getParameterCount()];
+        args[0] = graphics(letters);
+        Minecraft client = mock(Minecraft.class);
+        Font font = mock(Font.class);
+        setClientField(client,"font",font);
+        setClientField(client,"gameRenderer",mock(Minecraft.class.getDeclaredField("gameRenderer").getType(),RETURNS_DEEP_STUBS));
+        FabricLoader loader = mock(FabricLoader.class);
+        try (var game = mockStatic(Minecraft.class); var fabric = mockStatic(FabricLoader.class);
+                var settings = mockStatic(Tweaks.class)) {
+            fabric.when(FabricLoader::getInstance).thenReturn(loader);
+            game.when(Minecraft::getInstance).thenReturn(client);
+            letters.invoke(layer,args);
+            settings.when(Tweaks::locatorOnXpBar).thenReturn(true);
+            letters.invoke(layer,args);
+            verifyNoInteractions(font);
+            LocalPlayer camera = mock(LocalPlayer.class);
+            when(client.getCameraEntity()).thenReturn(camera);
+            letters.invoke(layer,args);
+            verify(font).width(anyString());
+        }
+    }
+
+    @Test
+    void decorationRunsBeforeOverlayAndOnlyMarkedSlotsDraw() throws Exception {
+        Class<?> type = mixin("newitems.NewItemScreenMixin");
+        if (Arrays.stream(type.getDeclaredMethods()).noneMatch(m -> m.getName().endsWith("$drawNewItemMark"))) return;
+        Method draw = callback(type,"drawNewItemMark");
+        Object screen = mock(type,CALLS_REAL_METHODS);
+        Object graphics = graphics(draw);
+        var slot = mock(net.minecraft.world.inventory.Slot.class);
+        List<String> order = new ArrayList<>();
+        com.llamalad7.mixinextras.injector.wrapoperation.Operation<Void> original = args -> {
+            order.add("item");
+            return null;
+        };
+        try (var marks = mockStatic(NewItemMarks.class)) {
+            marks.when(() -> NewItemMarks.isMarked(slot)).thenReturn(false,true);
+            marks.when(() -> NewItemMarks.drawMark(any(),eq(ItemStack.EMPTY))).thenAnswer(i -> {
+                order.add("mark");
+                return null;
+            });
+            for (int i = 0; i < 2; i++) draw.invoke(screen,graphics,null,ItemStack.EMPTY,3,7,"",original,slot);
+            assertEquals(List.of("item","item","mark"),order);
+        }
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void pickingStoresOnlyDisplacedBlocksAndPreservesBlockReach() throws Exception {
+        Class<?> type = mixin("hitthrough.HitThroughPlantsMixin");
+        Object picker = mock(type,CALLS_REAL_METHODS);
+        Method pick = callback(type,"setBlockAside");
+        Method finish = callback(type,"blockAfterAll");
+        var camera = mock(LocalPlayer.class);
+        var plant = mock(net.minecraft.world.phys.BlockHitResult.class);
+        var wall = mock(net.minecraft.world.phys.BlockHitResult.class);
+        var saved = mock(com.llamalad7.mixinextras.sugar.ref.LocalRef.class);
+        double reach = GameCompat.LOCATOR_BAR ? 3 : 5;
+        try (var plants = mockStatic(HitThroughPlants.class)) {
+            plants.when(() -> HitThroughPlants.solidBehind(plant,camera,reach,1F)).thenReturn(null,wall);
+            plants.when(() -> HitThroughPlants.blockAfterAll(wall,plant,camera,5,1F)).thenReturn(plant);
+            assertSame(plant,pick.invoke(picker,plant,camera,5D,3D,1F,saved));
+            verifyNoInteractions(saved);
+            assertSame(wall,pick.invoke(picker,plant,camera,5D,3D,1F,saved));
+            verify(saved).set(plant);
+            when(saved.get()).thenReturn(plant);
+            assertSame(plant,finish.invoke(picker,wall,camera,5D,3D,1F,saved));
+        }
+    }
+
+
+    @Test
+    void legacyScreenShowsTheRequestedMenu() {
+        var client = mock(Minecraft.class);
+        try (var game = mockStatic(Minecraft.class)) {
+            game.when(Minecraft::getInstance).thenReturn(client);
+            if (!ScreenCompat.HARDCORE_COMMANDS_LOCKED) {
+                var screen = mock(net.minecraft.client.gui.screens.Screen.class);
+                assertNull(ScreenCompat.open());
+                ScreenCompat.show(screen);
+                assertTrue(mockingDetails(client).getInvocations().stream()
+                        .anyMatch(i -> Arrays.asList(i.getArguments()).contains(screen)));
+                var options = mock(net.minecraft.client.gui.components.OptionsList.class);
+                ScreenCompat.addHeader(options,Component.literal("test"),mock(Font.class));
+                assertFalse(mockingDetails(options).getInvocations().isEmpty());
+            }
         }
     }
 
