@@ -17,10 +17,10 @@ base {
 def shared = new File(root, 'shared')
 def sourceGroups = new groovy.json.JsonSlurper().parse(new File(shared, 'versions.json'))
 sourceSets.main {
+    java.srcDirs = [new File(root, 'src/main/java'), new File(root, 'platform/mc26/java'), new File(root, 'platform/mc1.21.11/java')]
     sourceGroups.each { folder, targets ->
         if (targets.contains('1.21.11')) java.srcDir(new File(shared, "$folder/java"))
     }
-    java.srcDirs = [new File(root, 'src/main/java'), new File(root, 'platform/mc26/java'), new File(root, 'platform/mc1.21.11/java')]
     resources.srcDirs = [new File(root, 'src/main/resources'), new File(root, 'platform/mc1.21.11/resources')]
 }
 
