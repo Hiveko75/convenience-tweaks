@@ -218,4 +218,85 @@ class LocatorTest extends ClientFixture {
         }
     }
 
+
+    @Test
+    void unknownIconsAndDisconnectedPlayersUseVanillaMarkers() {
+        var named = mock(TrackedWaypoint.class);
+        when(named.id()).thenReturn(com.mojang.datafixers.util.Either.right("server"));
+        assertFalse(LocatorHeads.raider(named));
+        assertNull(LocatorHeads.player(named));
+        var regular = TrackedWaypoint.empty(UUID.randomUUID());
+        try (var compat = mockStatic(GameCompat.class)) {
+            assertEquals(9, LocatorHeads.box(regular, LocatorHeads.PILLAGER));
+        }
+        var window = mock(com.mojang.blaze3d.platform.Window.class);
+        when(mc.getWindow()).thenReturn(window);
+        when(window.getGuiScale()).thenReturn(0, 3);
+        assertEquals(1, LocatorHeads.scale());
+        assertEquals(3, LocatorHeads.scale());
+        when(mc.getConnection()).thenReturn(null);
+        GameCompat.locatorTick(mc);
+        assertNull(LocatorHeads.player(regular));
+        Tweaks.set(Tweaks.LOCATOR_ON_XP_BAR, false);
+        assertFalse(LocatorHeads.lettersShown());
+        assertNull(LocatorHeads.player(regular));
+    }
+
+    @Test
+    void nestedCompassesStopAtTheDepthLimitAndRecolourWhenRenamed() {
+        ItemStack compass = stack(1);
+        var target = GlobalPos.of(Level.OVERWORLD, BlockPos.ZERO);
+        when(compass.get(DataComponents.LODESTONE_TRACKER)).thenReturn(new LodestoneTracker(Optional.of(target), true));
+        when(compass.get(DataComponents.CUSTOM_NAME)).thenReturn(Component.literal("home"));
+        contents.add(compass);
+        try (var compat = mockStatic(GameCompat.class)) {
+            compat.when(() -> GameCompat.bundleItems(compass)).thenReturn(List.of(compass));
+            LocatorMarkers.tick(mc);
+            verify(manager).trackWaypoint(any());
+            when(compass.get(DataComponents.CUSTOM_NAME)).thenReturn(Component.literal("home #ff0011"));
+            LocatorMarkers.inventoryChanged();
+            LocatorMarkers.tick(mc);
+            var markers = ArgumentCaptor.forClass(TrackedWaypoint.class);
+            verify(manager, times(2)).trackWaypoint(markers.capture());
+            assertEquals(Optional.of(0xffff0011), markers.getValue().icon().color);
+            when(compass.get(DataComponents.LODESTONE_TRACKER)).thenReturn(new LodestoneTracker(Optional.empty(), false));
+            LocatorMarkers.inventoryChanged();
+            LocatorMarkers.tick(mc);
+            verify(manager).untrackWaypoint(any());
+            TweaksSettings.set(Tweaks.LOCATOR_MARKERS, "compasses");
+            Tweaks.reload();
+            LocatorMarkers.tick(mc);
+            TweaksSettings.set(Tweaks.LOCATOR_MARKERS, "off");
+            Tweaks.reload();
+            LocatorMarkers.tick(mc);
+            verifyNoMoreInteractions(manager);
+        }
+    }
+
+    @Test
+    void crossingWorldsRemovesRaidersFromOldLevels() {
+        var raider = mock(Raider.class);
+        var next = mock(Level.class);
+        when(next.dimension()).thenReturn(Level.NETHER);
+        when(raider.level()).thenReturn(world);
+        when(raider.isAlive()).thenReturn(true);
+        when(raider.blockPosition()).thenReturn(BlockPos.ZERO);
+        when(raider.getUUID()).thenReturn(UUID.randomUUID());
+        var other = mock(LerpingBossEvent.class);
+        var raid = mock(LerpingBossEvent.class);
+        when(other.getName()).thenReturn(Component.translatable("event.example.other"));
+        when(raid.getName()).thenReturn(Component.translatable("event.minecraft.raid"));
+        try (var compat = mockStatic(GameCompat.class)) {
+            compat.when(() -> GameCompat.bossEvents(mc)).thenReturn(List.of(other, raid));
+            LocatorMarkers.entityTracked(raider, true);
+            LocatorMarkers.tick(mc);
+            when(player.level()).thenReturn(next);
+            LocatorMarkers.tick(mc);
+            LocatorMarkers.entityTracked(raider, true);
+            LocatorMarkers.tick(mc);
+            verify(manager).trackWaypoint(any());
+            verify(manager).untrackWaypoint(any());
+        }
+    }
+
 }

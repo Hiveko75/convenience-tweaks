@@ -164,4 +164,26 @@ class BindingTest extends ClientFixture {
         }
     }
 
+
+    @Test
+    void tabTransitionsDoNotSaveWhenTheSearchWidgetIsMissingOrDisabled() throws Exception {
+        var type = io.github.hiveko.conveniencetweaks.mixin.clienttweaks.CreativeSearchKeepMixin.class;
+        var screen = mock(type, CALLS_REAL_METHODS);
+        var tab = mock(net.minecraft.world.item.CreativeModeTab.class);
+        when(tab.getType()).thenReturn(net.minecraft.world.item.CreativeModeTab.Type.SEARCH);
+        String restore = "convenienceTweaks$restore";
+        String save = "convenienceTweaks$save";
+        Tweaks.setCreativeSearch("stone");
+        invoke(type, screen, restore, null, null);
+        invoke(type, screen, restore, tab, null);
+        invoke(type, screen, save, (Object) null);
+        field(type, "searchBox").set(screen, mock(EditBox.class));
+        invoke(type, screen, save, (Object) null);
+        assertEquals("stone", Tweaks.creativeSearch());
+        Tweaks.set(Tweaks.KEEP_SEARCHES, false);
+        invoke(type, screen, restore, tab, null);
+        invoke(type, screen, save, (Object) null);
+        assertEquals("", Tweaks.creativeSearch());
+    }
+
 }

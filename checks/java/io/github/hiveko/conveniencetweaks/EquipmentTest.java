@@ -238,4 +238,69 @@ class EquipmentTest extends ClientFixture {
         verifyNoInteractions(mc.gameMode);
     }
 
+
+    @Test
+    void armourScoringAddsOnlyDefensiveModifiers() throws Exception {
+        ItemStack coat = stack(1);
+        var modifier = mock(net.minecraft.world.entity.ai.attributes.AttributeModifier.class);
+        when(modifier.amount()).thenReturn(2.5);
+        doAnswer(i -> {
+            java.util.function.BiConsumer<net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute>,
+                    net.minecraft.world.entity.ai.attributes.AttributeModifier> entry = i.getArgument(1);
+            entry.accept(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR, modifier);
+            entry.accept(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS, modifier);
+            entry.accept(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, modifier);
+            return null;
+        }).when(coat).forEachModifier(eq(EquipmentSlot.CHEST), any());
+        assertEquals(5.0, call(SWAP, "chestplateScore", player, coat));
+    }
+
+    @Test
+    void failedOrExpiredResumeNeverSendsAFlightRequest() throws Exception {
+        set(SWAP, "resumesLeft", 2);
+        set(SWAP, "resumeUntil", 10);
+        player.tickCount = 11;
+        equipped = wings(60);
+        call(SWAP, "tryResumeGlide", player);
+        player.tickCount = 9;
+        equipped = ItemStack.EMPTY;
+        call(SWAP, "tryResumeGlide", player);
+        verify(player, never()).tryToStartFallFlying();
+        equipped = wings(60);
+        call(SWAP, "tryResumeGlide", player);
+        verify(player).tryToStartFallFlying();
+        verifyNoInteractions(player.connection);
+        assertEquals(2, get(SWAP, "resumesLeft"));
+    }
+
+    @Test
+    void changingWorldOrLosingGameModeDiscardsFlightTracking() throws Exception {
+        set(SWAP, "glidedFor", mock(LocalPlayer.class));
+        ElytraSwap.tick(mc);
+        assertNull(get(SWAP, "glidedFor"));
+        when(player.isFallFlying()).thenReturn(true, false);
+        ElytraSwap.tick(mc);
+        assertSame(player, get(SWAP, "glidedFor"));
+        set(SWAP, "swappedFor", player);
+        mc.gameMode = null;
+        ElytraSwap.tick(mc);
+        assertNull(get(SWAP, "glidedFor"));
+        assertNull(get(SWAP, "swappedFor"));
+    }
+
+    @Test
+    void landingInWaterWithoutArmourAndBusyCursorAreSafe() throws Exception {
+        equipped = wings(30);
+        set(SWAP, "swappedFor", player);
+        when(player.isInLiquid()).thenReturn(true);
+        ElytraSwap.tick(mc);
+        assertNull(get(SWAP, "swappedFor"));
+        when(player.isFallFlying()).thenReturn(true);
+        equipped = wings(1);
+        player.containerMenu = mock(InventoryMenu.class);
+        ElytraSwap.tick(mc);
+        assertEquals(0, get(SWAP, "nextTry"));
+        verifyNoInteractions(mc.gameMode);
+    }
+
 }

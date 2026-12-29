@@ -111,4 +111,26 @@ class PreferenceTest extends ClientFixture {
                     "convenienceTweaks$noConfirmation", false));
         }
     }
+
+    @Test
+    void conflictsApplyToBothRecipeAdaptersAndLeaveOtherMixinsAlone() {
+        var plugin = new MixinPlugin();
+        String root = "io.github.hiveko.conveniencetweaks.mixin";
+        plugin.onLoad(root);
+        assertTrue(plugin.getMixins().isEmpty());
+        assertNull(plugin.getRefMapperConfig());
+        java.util.Set<String> targets = new java.util.HashSet<>(java.util.Set.of("recipe"));
+        plugin.acceptTargets(targets, java.util.Set.of("input"));
+        assertEquals(java.util.Set.of("recipe"), targets);
+        try (var conflicts = mockStatic(Overlaps.class)) {
+            conflicts.when(() -> Overlaps.installed(Overlaps.SEARCHES)).thenReturn("owner");
+            conflicts.when(() -> Overlaps.installed(Overlaps.HIDE_NAMES)).thenReturn("hide");
+            for (String part : java.util.List.of("Memory", "264", "121", "")) {
+                assertFalse(plugin.shouldApplyMixin("recipe", root + ".clienttweaks.RecipeSearch" + part + "Mixin"));
+            }
+            assertTrue(plugin.shouldApplyMixin("names", root + ".nametags.NameTagShowMixin"));
+            assertTrue(plugin.shouldApplyMixin("armor", root + ".armorbars.ArmorBarsMixin"));
+        }
+    }
+
 }

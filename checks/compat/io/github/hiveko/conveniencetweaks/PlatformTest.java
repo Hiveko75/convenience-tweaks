@@ -722,4 +722,79 @@ class PlatformTest {
         }
     }
 
+
+    @Test
+    void classicAxeRegistryDistinguishesStrippableBlocks() throws Exception {
+        Class<?> accessor;
+        try {
+            accessor = mixin("clienttweaks.AxeItemAccessor");
+        } catch (ClassNotFoundException transformerVersion) {
+            return;
+        }
+        var world = mock(net.minecraft.world.level.Level.class);
+        var item = mock(ItemStack.class);
+        var axe = mock(Class.forName("net.minecraft.world.item.AxeItem"));
+        doReturn(axe).when(item).getItem();
+        var log = net.minecraft.world.level.block.Blocks.OAK_LOG;
+        var stripped = net.minecraft.world.level.block.Blocks.STRIPPED_OAK_LOG;
+        when(world.getBlockState(BlockPos.ZERO)).thenReturn(log.defaultBlockState(), stripped.defaultBlockState());
+        try (var registry = mockStatic(accessor, invocation -> Map.of(log, stripped))) {
+            assertTrue(AxeStrip.wouldStrip(item, world, BlockPos.ZERO));
+            assertFalse(AxeStrip.wouldStrip(item, world, BlockPos.ZERO));
+        }
+    }
+
+    @Test
+    void legacyNameTagAndVisionRespectVanillaWhenNoSwitchIsActive() throws Exception {
+        if (ScreenCompat.HARDCORE_COMMANDS_LOCKED) return;
+        var loader = mock(FabricLoader.class);
+        var player = mock(LocalPlayer.class);
+        var client = mock(Minecraft.class);
+        client.player = player;
+        try (var settings = mockStatic(Tweaks.class); var fabric = mockStatic(FabricLoader.class);
+                var game = mockStatic(Minecraft.class)) {
+            fabric.when(FabricLoader::getInstance).thenReturn(loader);
+            game.when(Minecraft::getInstance).thenReturn(client);
+            Class<?> type = mixin("nametags.NameTagShow" + (GameCompat.LOCATOR_BAR ? "" : "121") + "Mixin");
+            Method show = callback(type, "nameTag");
+            var renderer = mock(type, CALLS_REAL_METHODS);
+            com.llamalad7.mixinextras.injector.wrapoperation.Operation<Boolean> visible = args -> true;
+            Object[] args = GameCompat.LOCATOR_BAR ? new Object[]{null, player, 5D, visible}
+                    : new Object[]{null, player, visible};
+            assertEquals(true, show.invoke(renderer, args));
+            settings.when(Tweaks::nameTagsHidden).thenReturn(true);
+            assertEquals(false, show.invoke(renderer, args));
+            Method night = callback(mixin("seeinthedark.NightVisionScaleMixin"), "fullNightVision");
+            var result = new org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Float>("scale", true, 0.1F);
+            night.invoke(null, player, 0F, result);
+            assertFalse(result.isCancelled());
+            settings.when(Tweaks::seeInTheDark).thenReturn(true);
+            settings.when(Tweaks::seeingInTheDark).thenReturn(true);
+            night.invoke(null, player, 0F, result);
+            assertEquals(1F, result.getReturnValue().floatValue());
+        }
+    }
+
+
+    @Test
+    void legacyHudAndGliderChecksUseThisVersionsData() throws Exception {
+        if (ScreenCompat.HARDCORE_COMMANDS_LOCKED) return;
+        var client = mock(Minecraft.class);
+        var options = mock(net.minecraft.client.Options.class);
+        setClientField(client, "options", options);
+        var hidden = net.minecraft.client.Options.class.getField("hideGui");
+        assertFalse(GameCompat.hudHidden(client));
+        hidden.setBoolean(options, true);
+        assertTrue(GameCompat.hudHidden(client));
+        if (!GameCompat.LOCATOR_BAR) {
+            var wings = mock(ItemStack.class);
+            when(wings.is(net.minecraft.world.item.Items.ELYTRA)).thenReturn(true);
+            when(wings.getMaxDamage()).thenReturn(100);
+            when(wings.getDamageValue()).thenReturn(0, 99);
+            assertTrue(GameCompat.isGlider(wings, false));
+            assertTrue(GameCompat.isGlider(wings, true));
+            assertFalse(GameCompat.isGlider(wings, true));
+        }
+    }
+
 }
