@@ -116,6 +116,11 @@ on the next launch. Server-only installations and standalone data packs are invi
 
 | Setting | Other mods and reason |
 | --- | --- |
+| Show previous searches | Persistent Inventory Search 3.0 controls both searches and right-click clearing. Restoring our copy would ignore its choices. Earlier creative-only versions keep control of creative text alone. Keep Recipe Search uses one query across books, so we stop saving and restoring our per-book queries with it. Right-click clearing stays available when only text restoration is taken over. |
+| Longer chat history | Chat Patches supplies its configured length for all three lists, including limits below 1,000. Its setting takes precedence. |
+| More saved commands | Extended Command History and CommandHistoryContext replace the method that evicts old commands. The switch becomes **Filter login commands** and keeps its saved value. When enabled it still filters commands on entry and removes login commands loaded from the vanilla file. It does not clean other mods’ private history files. |
+| Hide name tags | Toggle Nametags can cancel name tag drawing even after our key turns names back on. It takes over both name tag keys. |
+| Show own name tag | Toggle Nametags, Third Person Nametags, SelfNametag and My Name Tag can each force the local name to appear even when our key turns it off. Mods that only show your own name leave Hide name tags available. |
 | Double doors together | Double Doors, Open Together, Double Doors Lite, Smooth Double Doors, Assorted Double Doors, Connected Doors and Continued, KS Double Doors, Geo's Double Doors, Twin Doors, Better Doors, Doorchestra and DoorsReloaded. Our second click can undo the other mod's action. The checks include mod versions of door data packs. Turn this off manually on a server that already opens pairs. |
 | Auto swap elytra and PvP mode | JJElytraSwap, Auto Elytra, Quick Elytra (including its earlier Quick Hotkeys ID), ElytraWEEE, Legit Elytra Swap, Elytra Assistant, NC Elytra Utils, NCControlUtils, Utils Swap, ElytraFlow, Elytra Regear and Elytra Replacer can act on the same chest slot during takeoff, landing or replacement. This covers the whole setting even if the other mod handles just one of these actions. |
 | Locator on XP bar | DualBar, XDBar, Always On Locator Bar, Dont Disrupt My Locator Bar, Toggleable Locator, Locator Compass, RPG Locator Bar, Locator Bar (reworked), Reworked Locator, Locator Tweaks, Locator Border, CardinalHUD, Player Locator Plus and CrowBar can draw a second overlay or override which bar is shown. Head Locator, Locator Heads, Player Locator Bar Heads, Locator Colors, LocatorBar Extended, Face Bar and Locator Bar Skins can draw letters twice or replace the same player icons. Locator Menu GUI shares an ID with Reworked Locator and stays compatible. |
@@ -139,9 +144,8 @@ The [conflict list](src/main/java/io/github/hiveko/conveniencetweaks/Overlaps.ja
 Client Tweaks can run alongside the search, potion particle, log stripping and ghost ingredient tweaks.
 If both mods handle a ghost ingredient click or the back key, they place the same recipe twice with the same result.
 
-Other compatible mods include A Minor Convenience, Disable Hotbar Wrap, Yeetus Experimentus, Toggle Nametags, Silent
-Screenshots, Remember My Txt, Better Enchantment Order (the tweak's list replaces its tag where tooltips are written). The longer chat and command history chain with More Chat History, Longer Chat History
-and Chat Patches, which change the same limits in the same way: the higher limit wins.
+Other compatible mods include A Minor Convenience, Disable Hotbar Wrap, Yeetus Experimentus, Silent
+Screenshots, Remember My Txt, Better Enchantment Order (the tweak's list replaces its tag where tooltips are written). More Chat History and Longer Chat History can still raise the chat limit above 1,000.
 
 ## Highlight rules
 

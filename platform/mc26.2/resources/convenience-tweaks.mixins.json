@@ -8,6 +8,7 @@
     "backup.UpgradeBackupMixin",
     "chat.ChatHistoryMixin",
     "chat.CommandHistoryMixin",
+    "chat.CommandLimitMixin",
     "clienttweaks.AbstractRecipeBookScreenAccessor",
     "clienttweaks.AxeItemAccessor",
     "clienttweaks.CreativeSearchClickMixin",

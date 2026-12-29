@@ -15,6 +15,13 @@ import net.fabricmc.loader.api.ModContainer;
  * Uses no game classes: {@code MixinPlugin} calls it before the mixins are applied.
  */
 public final class Overlaps {
+    public static final String SEARCHES = "keep_searches";
+    public static final String CREATIVE_SEARCH = "creative_search";
+    public static final String RECIPE_SEARCH = "recipe_search";
+    public static final String CHAT_HISTORY = "longer_chat_history";
+    public static final String COMMAND_LIMIT = "command_limit";
+    public static final String HIDE_NAMES = "name_tags_hidden";
+    public static final String OWN_NAME = "own_name_tag_shown";
     public static final String DOORS = "double_doors";
     public static final String ELYTRA = "elytra_swap";
     public static final String XP_BAR = "locator_on_xp_bar";
@@ -39,6 +46,17 @@ public final class Overlaps {
     public static final String LOCATOR_HEADS = "locator_heads";
 
     private static final Map<String, List<String>> MODS = Map.ofEntries(
+            // Persistent Inventory Search 1.x only restores creative text. 3.0 owns both fields and clearing.
+            Map.entry(SEARCHES, List.of("persistentinventorysearch@com/serilum/"
+                    + "persistentinventorysearch_common_fabric/mixin/RecipeBookComponentMixin.class")),
+            Map.entry(CREATIVE_SEARCH, List.of("persistentinventorysearch")),
+            Map.entry(RECIPE_SEARCH, List.of("keep-recipe-search")),
+            Map.entry(CHAT_HISTORY, List.of("chatpatches@obro1961/chatpatches/mixin/gui/ChatComponentMixin.class")),
+            // Both overwrites remove the constant 50. Login filtering still applies to addCommand.
+            Map.entry(COMMAND_LIMIT, List.of("extended-command-history", "commandhistorycontext")),
+            Map.entry(HIDE_NAMES, List.of("togglenametags@sh/ndy/mixin/client/MixinRenderNameTag.class")),
+            Map.entry(OWN_NAME, List.of("togglenametags@sh/ndy/mixin/client/MixinRenderSelfNameTag.class",
+                    "thirdpersonnametags", "selfnametag", "mynametag")),
             Map.entry(DOORS, List.of("doubledoors", "opentogether", "doubledoorslite", "smooth-double-doors",
                     "assorteddoubledoors", "connected-doors", "connected-doors-continued", "mr_ks_doubledoors",
                     "mr_double_doorsdp", "geos_double_doors", "twindoors", "better-doors", "betterdoors",

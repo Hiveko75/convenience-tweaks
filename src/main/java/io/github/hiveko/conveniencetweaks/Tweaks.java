@@ -190,6 +190,9 @@ public final class Tweaks {
     /** The last recipe book search per book (crafting, furnace, blast furnace, smoker). */
     public static final Map<RecipeBookType, String> RECIPE_SEARCHES = new EnumMap<>(RecipeBookType.class);
 
+    // Keep Recipe Search manages the text but leaves right-click clearing to us.
+    private static final boolean RECIPE_SEARCH_AVAILABLE = Overlaps.installed(Overlaps.RECIPE_SEARCH) == null;
+
     private Tweaks() {}
 
     public static String creativeSearch() {
@@ -198,6 +201,10 @@ public final class Tweaks {
 
     public static void setCreativeSearch(String text) {
         creativeSearch = text == null ? "" : text;
+    }
+
+    public static boolean keepRecipeSearches() {
+        return RECIPE_SEARCH_AVAILABLE && keepSearches();
     }
 
     public static boolean keepSearches() {

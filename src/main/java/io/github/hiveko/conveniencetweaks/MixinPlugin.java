@@ -19,6 +19,11 @@ public class MixinPlugin implements IMixinConfigPlugin {
             // The roaming goal is independent of steering. Match it before the rest of the package.
             new Conflict(".mixin.ghast.GhastRoamingMixin", Overlaps.GHAST_PARK),
             new Conflict(".mixin.ghast.", Overlaps.GHAST),
+            new Conflict(".mixin.clienttweaks.CreativeSearchKeepMixin", Overlaps.CREATIVE_SEARCH),
+            new Conflict(".mixin.clienttweaks.CreativeSearchClick", Overlaps.SEARCHES),
+            new Conflict(".mixin.clienttweaks.RecipeSearch", Overlaps.SEARCHES),
+            new Conflict(".mixin.chat.ChatHistoryMixin", Overlaps.CHAT_HISTORY),
+            new Conflict(".mixin.chat.CommandLimitMixin", Overlaps.COMMAND_LIMIT),
             new Conflict(".mixin.doors.", Overlaps.DOORS),
             new Conflict(".mixin.elytra.", Overlaps.ELYTRA),
             new Conflict(".mixin.xpbar.", Overlaps.XP_BAR),
@@ -48,6 +53,10 @@ public class MixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        // The same rendering hooks implement both keys. A self-only mod still needs our global hide switch.
+        if (mixinClassName.contains(".mixin.nametags.")) {
+            return Overlaps.installed(Overlaps.HIDE_NAMES) == null || Overlaps.installed(Overlaps.OWN_NAME) == null;
+        }
         for (Conflict conflict : CONFLICTS) {
             if (mixinClassName.contains(conflict.packagePart())) {
                 return Overlaps.installed(conflict.tweak()) == null;

@@ -31,7 +31,7 @@ public abstract class RecipeSearch121Mixin {
     @Inject(method = "initVisuals", at = @At("TAIL"))
     private void convenienceTweaks$restore(CallbackInfo ci) {
         RecipeBookType type = convenienceTweaks$type();
-        if (!Tweaks.keepSearches() || searchBox == null || type == null) {
+        if (!Tweaks.keepRecipeSearches() || searchBox == null || type == null) {
             return;
         }
         String kept = Tweaks.RECIPE_SEARCHES.get(type);
@@ -44,7 +44,7 @@ public abstract class RecipeSearch121Mixin {
     @Inject(method = "checkSearchStringUpdate", at = @At("TAIL"))
     private void convenienceTweaks$save(CallbackInfo ci) {
         RecipeBookType type = convenienceTweaks$type();
-        if (Tweaks.keepSearches() && searchBox != null && type != null) {
+        if (Tweaks.keepRecipeSearches() && searchBox != null && type != null) {
             Tweaks.RECIPE_SEARCHES.put(type, searchBox.getValue());
         }
     }

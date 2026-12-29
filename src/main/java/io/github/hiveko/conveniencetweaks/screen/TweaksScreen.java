@@ -3,6 +3,7 @@ package io.github.hiveko.conveniencetweaks.screen;
 import java.util.ArrayList;
 import java.util.List;
 
+import io.github.hiveko.conveniencetweaks.Overlaps;
 import io.github.hiveko.conveniencetweaks.ScreenCompat;
 import io.github.hiveko.conveniencetweaks.GameCompat;
 import io.github.hiveko.conveniencetweaks.Tweaks;
@@ -91,12 +92,30 @@ public class TweaksScreen extends OptionsSubScreen {
         } else if (Tweaks.isChoice(key) && !"off".equals(Tweaks.value(key))) {
             value = Component.translatable("convenience-tweaks.value." + Tweaks.value(key));
         }
-        return CommonComponents.optionNameValue(Component.translatable("convenience-tweaks.option." + key), value);
+        String label = Tweaks.LONGER_COMMAND_HISTORY.equals(key) && Overlaps.installed(Overlaps.COMMAND_LIMIT) != null
+                ? "filter_login_commands" : key;
+        return CommonComponents.optionNameValue(Component.translatable("convenience-tweaks.option." + label), value);
     }
 
     private static Component tooltip(String key, Component why) {
+        if (Tweaks.LONGER_COMMAND_HISTORY.equals(key)) {
+            String owner = Overlaps.installedName(Overlaps.COMMAND_LIMIT);
+            if (owner != null) {
+                return Component.translatable("convenience-tweaks.option.filter_login_commands.tooltip", owner);
+            }
+        }
         MutableComponent text = Component.translatable("convenience-tweaks.option." + key + ".tooltip");
-        if (why != null) text = text.append("\n\n").append(why);
+        if (why != null) return text.append("\n\n").append(why);
+        if (Tweaks.KEEP_SEARCHES.equals(key)) {
+            String creative = Overlaps.installedName(Overlaps.CREATIVE_SEARCH);
+            String recipe = Overlaps.installedName(Overlaps.RECIPE_SEARCH);
+            if (creative != null) {
+                text.append("\n").append(Component.translatable("convenience-tweaks.search.creative", creative));
+            }
+            if (recipe != null) {
+                text.append("\n").append(Component.translatable("convenience-tweaks.search.recipe", recipe));
+            }
+        }
         return text;
     }
 }

@@ -54,10 +54,14 @@ public final class KeyBinds {
     public static synchronized List<KeyMapping> mappings() {
         if (all == null) {
             List<KeyMapping> list = new ArrayList<>();
-            hideNameTags = GameCompat.key("key.convenience-tweaks.hide_name_tags", NONE);
-            ownNameTag = GameCompat.key("key.convenience-tweaks.own_name_tag", NONE);
-            list.add(hideNameTags);
-            list.add(ownNameTag);
+            if (NameTags.HIDE_AVAILABLE) {
+                hideNameTags = GameCompat.key("key.convenience-tweaks.hide_name_tags", NONE);
+                list.add(hideNameTags);
+            }
+            if (NameTags.OWN_AVAILABLE) {
+                ownNameTag = GameCompat.key("key.convenience-tweaks.own_name_tag", NONE);
+                list.add(ownNameTag);
+            }
             if (Overlaps.installed(Overlaps.ELYTRA) == null) {
                 elytraSwap = GameCompat.key("key.convenience-tweaks.elytra_swap", NONE);
                 list.add(elytraSwap);

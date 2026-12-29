@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
  * three limits are {@link Tweaks#CHAT_HISTORY_LINES}. The lists stay in memory only and are emptied when the player
  * leaves a world or server, as without the tweak. Only the visible lines are drawn, so a longer list costs memory,
  * not drawing time. A ModifyExpressionValue, so it chains with other mods that change the same limits (More
- * Chat History, Longer Chat History, Chat Patches use the same kind of hook): the higher limit wins.
+ * Chat History and Longer Chat History). Chat Patches sets its own absolute limit and takes over instead.
  */
 @Mixin(ChatComponent.class)
 public abstract class ChatHistoryMixin {
