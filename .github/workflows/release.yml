@@ -16,7 +16,9 @@ on:
         default: false
 
 # Serialize manual releases so two runs cannot replace the same tag concurrently.
-concurrency: convenience-tweaks-release
+concurrency:
+  group: convenience-tweaks-release
+  queue: max
 
 permissions:
   contents: write
