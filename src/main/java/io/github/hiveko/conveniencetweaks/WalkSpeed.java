@@ -61,7 +61,7 @@ public final class WalkSpeed {
     /** The multiple of the real speed in use right now; follows {@link #chosen} with the easing. */
     private static double eased = 1.0;
     /** The base value the game or the server gave, which is multiplied. */
-    private static double real;
+    private static double real = NORMAL;
     /** The base value this tweak wrote last, or NaN while it leaves the attribute alone. */
     private static double written = Double.NaN;
     /** The player object {@link #written} belongs to; a new one comes after dying and changing dimension. */
