@@ -4,6 +4,9 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import io.github.hiveko.conveniencetweaks.LocatorVisibility;
 import net.minecraft.client.gui.Hud;
 import org.spongepowered.asm.mixin.Mixin;
+import net.minecraft.client.gui.contextualbar.LocatorBar;
+import com.mojang.datafixers.util.Pair;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -25,6 +28,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(Hud.class)
 public abstract class LocatorVisibilityMixin implements LocatorVisibility {
+    @Shadow private Pair<?, ?> contextualInfoBar;
+
     @Unique
     private final LocatorVisibility.Selection convenienceTweaks$selection = new LocatorVisibility.Selection();
 
@@ -60,6 +65,7 @@ public abstract class LocatorVisibilityMixin implements LocatorVisibility {
 
     @Override
     public boolean convenienceTweaks$drawWaypoints() {
-        return convenienceTweaks$selection.draw();
+        return convenienceTweaks$selection.draw() && contextualInfoBar != null
+                && !(contextualInfoBar.getSecond() instanceof LocatorBar);
     }
 }

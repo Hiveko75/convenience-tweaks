@@ -11,6 +11,11 @@ import net.minecraft.world.inventory.RecipeBookType;
 public final class RecipeSearch {
     private RecipeSearch() {}
 
+    public interface Book {
+        RecipeBookType convenienceTweaks$type();
+        void convenienceTweaks$refresh();
+    }
+
     public static boolean restore(RecipeBookType type, EditBox box) {
         if (!Tweaks.keepRecipeSearches() || box == null || type == null) return false;
         String kept = Tweaks.RECIPE_SEARCHES.get(type);

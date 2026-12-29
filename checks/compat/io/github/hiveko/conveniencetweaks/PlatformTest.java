@@ -97,6 +97,9 @@ class PlatformTest {
         try (var fabric = mockStatic(FabricLoader.class)) {
             fabric.when(FabricLoader::getInstance).thenReturn(loader);
             try (var tweaks = mockStatic(Tweaks.class)) {
+                Field active = type.getDeclaredField("contextualInfoBar");
+                active.setAccessible(true);
+                Method pair = active.getType().getMethod("of", Object.class, Object.class);
                 assertEquals(false, xp.invoke(bar, false));
                 assertEquals(true, xp.invoke(bar, true));
                 assertEquals(false, always.invoke(bar, false));
@@ -106,6 +109,11 @@ class PlatformTest {
                 assertEquals(true, always.invoke(bar, false));
                 assertEquals(true, always.invoke(bar, true));
                 assertEquals(false, jump.invoke(bar, false));
+                assertEquals(false, wanted.invoke(bar));
+                var overlay = mixin("xpbar.LocatorOnXpBarMixin").getDeclaredField("convenienceTweaks$locator");
+                active.set(bar, pair.invoke(null, "locator", mock(overlay.getType())));
+                assertEquals(false, wanted.invoke(bar));
+                active.set(bar, pair.invoke(null, "xp", new Object()));
                 assertEquals(true, wanted.invoke(bar));
                 reset.invoke(bar, new Object[]{null});
                 assertEquals(false, wanted.invoke(bar));
@@ -307,19 +315,12 @@ class PlatformTest {
         Method draw = callback(type,"drawLocator");
         Object[] args = new Object[draw.getParameterCount()];
         args[0] = graphics(draw);
-        Field current = type.getDeclaredField("contextualInfoBar");
-        current.setAccessible(true);
         Field overlay = type.getDeclaredField("convenienceTweaks$locator");
         overlay.setAccessible(true);
         Object locator = mock(overlay.getType());
         overlay.set(bar,locator);
         draw.invoke(bar,args);
-        draw.invoke(bar,args);
-        Method pair = current.getType().getMethod("of",Object.class,Object.class);
-        current.set(bar,pair.invoke(null,"locator",locator));
-        draw.invoke(bar,args);
         verifyNoInteractions(locator);
-        current.set(bar,pair.invoke(null,"xp",new Object()));
         draw.invoke(bar,args);
         var calls = mockingDetails(locator).getInvocations();
         assertEquals(1,calls.size());
@@ -355,26 +356,34 @@ class PlatformTest {
                     : "clienttweaks.RecipeSearch121Mixin");
         }
         Object book = mock(type,CALLS_REAL_METHODS);
-        Method restore = callback(type,"restore");
-        Method save = callback(type,"save");
+        Class<?> memory = mixin("clienttweaks.RecipeSearchMemoryMixin");
+        var state = (RecipeSearch.Book) mock(memory, withSettings().extraInterfaces(RecipeSearch.Book.class));
+        Method restore = callback(memory,"restore");
+        Method save = callback(memory,"save");
         Field menu = type.getDeclaredField("menu");
         menu.setAccessible(true);
         var inventory = mock(net.minecraft.world.inventory.RecipeBookMenu.class);
         var kind = net.minecraft.world.inventory.RecipeBookType.values()[0];
         when(inventory.getRecipeBookType()).thenReturn(kind);
-        Field box = type.getDeclaredField("searchBox");
+        Field box = memory.getDeclaredField("searchBox");
         box.setAccessible(true);
         var search = mock(net.minecraft.client.gui.components.EditBox.class);
         when(search.getValue()).thenReturn("oak");
         try (var settings = mockStatic(Tweaks.class)) {
             settings.when(Tweaks::keepRecipeSearches).thenReturn(true);
-            restore.invoke(book,new Object[]{null});
+            restore.invoke(state,new Object[]{null});
             menu.set(book,inventory);
-            box.set(book,search);
-            save.invoke(book,new Object[save.getParameterCount()]);
+            assertEquals(kind, ((RecipeSearch.Book) book).convenienceTweaks$type());
+            when(state.convenienceTweaks$type()).thenReturn(kind);
+            box.set(state,search);
+            save.invoke(state,new Object[save.getParameterCount()]);
             assertEquals("oak",Tweaks.RECIPE_SEARCHES.get(kind));
-            restore.invoke(book,new Object[]{null});
+            restore.invoke(state,new Object[]{null});
             verify(search,never()).setValue(anyString());
+            when(search.getValue()).thenReturn("");
+            restore.invoke(state, new Object[]{null});
+            verify(search).setValue("oak");
+            verify(state).convenienceTweaks$refresh();
             Method clear = callback(type,"rightClickClears");
             var result = new org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean>("mouseClicked",true);
             if (clear.getParameterCount() == 4) clear.invoke(book,0D,0D,1,result);

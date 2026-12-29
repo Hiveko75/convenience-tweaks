@@ -74,7 +74,7 @@ class PreferenceTest extends ClientFixture {
         assertEquals("4", call(labels, "make", key, "key.keyboard.keypad.4"));
         assertEquals("M5", call(labels, "make", key, "key.mouse.5"));
         when(key.getTranslatedKeyMessage()).thenReturn(Component.literal("a\ud83d\udc1dbcd"), Component.literal(" x "));
-        assertEquals("A\ud83d\udc1bB", call(labels, "make", key, "key.mouse.5a"));
+        assertEquals("A\ud83d\udc1dB", call(labels, "make", key, "key.mouse.5a"));
         assertEquals("X", call(labels, "make", key, "key.mouse."));
     }
 

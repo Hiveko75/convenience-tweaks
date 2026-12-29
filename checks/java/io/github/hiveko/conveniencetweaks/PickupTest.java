@@ -161,4 +161,26 @@ class PickupTest extends ClientFixture {
             }
         }
     }
+
+    @Test
+    void boundsAndDisconnectedPlayersCannotConsumeASlotMark() {
+        var slot = new Slot(inventory, 4, 0, 0, Slot.Section.INVENTORY);
+        assertFalse(NewItemMarks.isMarked(slot));
+        collect(4);
+        for (int index : new int[]{-1, 9, 36}) {
+            assertFalse(NewItemMarks.isMarked(index));
+            assertNull(NewItemMarks.markedItem(index));
+        }
+        NewItemMarks.clicked(new Slot(inventory, -1, 0, 0, Slot.Section.INVENTORY));
+        mc.player = null;
+        assertFalse(NewItemMarks.isMarked(slot));
+        NewItemMarks.clicked(slot);
+        NewItemMarks.pickedUp(pickup);
+        mc.player = player;
+        assertTrue(NewItemMarks.isMarked(slot));
+        assertFalse(NewItemMarks.isMarked(new Slot(inventory, 5, 0, 0, Slot.Section.INVENTORY)));
+        NewItemMarks.clicked(slot);
+        assertFalse(NewItemMarks.isMarked(4));
+    }
+
 }

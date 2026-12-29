@@ -14,7 +14,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
@@ -23,18 +22,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * visibility comes from AbstractWidget.
  */
 @Mixin(RecipeBookComponent.class)
-public abstract class RecipeSearch264Mixin {
+public abstract class RecipeSearch264Mixin implements RecipeSearch.Book {
     @Shadow private EditBox searchBox;
     @Shadow @Final protected RecipeBookMenu menu;
 
-    @Inject(method = "initVisuals", at = @At("TAIL"))
-    private void convenienceTweaks$restore(CallbackInfo ci) {
-        RecipeSearch.restore(convenienceTweaks$type(), searchBox);
-    }
-
-    @Inject(method = "checkSearchStringUpdate", at = @At("TAIL"))
-    private void convenienceTweaks$save(String text, CallbackInfo ci) {
-        RecipeSearch.save(convenienceTweaks$type(), searchBox);
+    @Override
+    public void convenienceTweaks$refresh() {
+        // On 26.4 the text responder already updated the recipe list.
     }
 
     @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
@@ -47,7 +41,8 @@ public abstract class RecipeSearch264Mixin {
         }
     }
 
-    private RecipeBookType convenienceTweaks$type() {
+    @Override
+    public RecipeBookType convenienceTweaks$type() {
         return menu == null ? null : menu.getRecipeBookType();
     }
 }

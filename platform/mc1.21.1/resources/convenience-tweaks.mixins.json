@@ -12,6 +12,7 @@
     "clienttweaks.AxeItemAccessor",
     "clienttweaks.CreativeSearchClick121Mixin",
     "clienttweaks.CreativeSearchKeepMixin",
+    "clienttweaks.RecipeSearchMemoryMixin",
     "clienttweaks.RecipeSearch121Mixin",
     "clienttweaks.StripLogsMixin",
     "doors.DoubleDoorsMixin",

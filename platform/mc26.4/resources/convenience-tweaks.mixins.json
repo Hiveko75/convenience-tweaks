@@ -19,6 +19,7 @@
     "clienttweaks.HoveredSlot264Invoker",
     "clienttweaks.RecipeBookComponentAccessor",
     "clienttweaks.RecipePlace264Invoker",
+    "clienttweaks.RecipeSearchMemoryMixin",
     "clienttweaks.RecipeSearch264Mixin",
     "clienttweaks.StripLogsMixin",
     "doors.DoubleDoorsMixin",

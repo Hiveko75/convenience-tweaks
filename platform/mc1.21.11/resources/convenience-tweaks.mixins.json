@@ -20,6 +20,7 @@
     "clienttweaks.HoveredSlotAccessor",
     "clienttweaks.RecipeBookComponentAccessor",
     "clienttweaks.RecipePlaceInvoker",
+    "clienttweaks.RecipeSearchMemoryMixin",
     "clienttweaks.RecipeSearchMixin",
     "clienttweaks.StripLogsMixin",
     "doors.DoubleDoorsMixin",
