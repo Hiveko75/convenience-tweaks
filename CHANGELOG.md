@@ -11,6 +11,7 @@
   replacement of worn wings still lets you get your chestplate back.
 - **Mark new items** clears the mark on the slot you actually click, even if the pointer has moved since
   the last frame. Marks follow moved stacks when you pick up another item in the same slot at the same time.
+  On 26.3 and 26.4 a right-click now clears the mark too. Before, only a left-click did.
 - **Recipes for missing items** looks for recipes that fit the open crafting grid. A mouse button bound
   to Back now works even while the recipe search field has focus. You can still edit the search with the
   keyboard and click normally while holding an item on the cursor.
