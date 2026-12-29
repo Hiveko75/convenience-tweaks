@@ -551,8 +551,12 @@ class PlatformTest {
                 .invoke(null,java.util.UUID.randomUUID());
         Class<?> heads = Class.forName("io.github.hiveko.conveniencetweaks.LocatorHeads");
         Object player = mock(net.minecraft.client.multiplayer.PlayerInfo.class);
-        Class<?> face = Class.forName("net.minecraft.client.gui.components.PlayerFace" +
-                (head.getParameterTypes()[0].getSimpleName().equals("GuiGraphics") ? "Renderer" : "Extractor"));
+        Class<?> face;
+        try {
+            face = Class.forName("net.minecraft.client.gui.components.PlayerFaceExtractor");
+        } catch (ClassNotFoundException legacy) {
+            face = Class.forName("net.minecraft.client.gui.components.PlayerFaceRenderer");
+        }
         List<Object> vanilla = new ArrayList<>();
         com.llamalad7.mixinextras.injector.wrapoperation.Operation<Void> original = args -> {
             vanilla.add(args[0]);
@@ -576,6 +580,25 @@ class PlatformTest {
             var calls = mockingDetails(graphics).getInvocations();
             assertEquals(2,calls.stream().filter(i -> i.getMethod().getName().equals("blit")).count());
             assertEquals(2,calls.stream().filter(i -> i.getMethod().getName().equals("fill")).count());
+        }
+    }
+
+
+    @Test
+    void hiddenLabelsApplyAcrossRendererOverrides() throws Exception {
+        if (!ScreenCompat.HARDCORE_COMMANDS_LOCKED) return;
+        var loader = mock(FabricLoader.class);
+        try (var fabric = mockStatic(FabricLoader.class); var settings = mockStatic(Tweaks.class)) {
+            fabric.when(FabricLoader::getInstance).thenReturn(loader);
+            settings.when(Tweaks::nameTagsHidden).thenReturn(true);
+            for (String kind : List.of("ArmorStand","Avatar","ItemFrame","Late","Living","Mob")) {
+                Class<?> type = mixin("nametags.NameTagShow"+kind+"Mixin");
+                Method show = callback(type,"nameTag");
+                Object renderer = mock(type,CALLS_REAL_METHODS);
+                var result = new org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean>("show",true,true);
+                show.invoke(renderer,null,2D,result);
+                assertFalse(result.getReturnValueZ(),kind);
+            }
         }
     }
 
