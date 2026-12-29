@@ -24,7 +24,7 @@ public abstract class InventoryChangedMixin {
     @Final
     public Player player;
 
-    @Inject(method = "setChanged", at = @At("RETURN"))
+    @Inject(method = {"setChanged", "setItem"}, at = @At("RETURN"))
     private void convenienceTweaks$changed(CallbackInfo ci) {
         if (player instanceof LocalPlayer) LocatorMarkers.inventoryChanged();
     }

@@ -89,6 +89,7 @@ public final class OpenBehind {
     private static boolean opens(Player player, InteractionHand hand, BlockPos pos) {
         if (hand != InteractionHand.MAIN_HAND || player.isSecondaryUseActive()) return false;
         Level level = player.level();
-        return level.getBlockState(pos).getMenuProvider(level, pos) != null;
+        // On the integrated server the original click was checked before we changed its target.
+        return level.mayInteract(player, pos) && level.getBlockState(pos).getMenuProvider(level, pos) != null;
     }
 }

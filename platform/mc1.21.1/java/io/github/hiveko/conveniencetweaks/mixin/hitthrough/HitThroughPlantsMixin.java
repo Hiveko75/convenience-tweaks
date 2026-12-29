@@ -36,8 +36,8 @@ public abstract class HitThroughPlantsMixin {
         return solid;
     }
 
-    /** The last return of the method is the one without a mob. */
-    @ModifyReturnValue(method = PICK, at = @At("TAIL"))
+    /** A mob beyond entity reach also returns a miss, before the final block return. */
+    @ModifyReturnValue(method = PICK, at = @At("RETURN"))
     private HitResult convenienceTweaks$blockAfterAll(HitResult target, Entity camera, double blockRange,
             double entityRange, float partialTick, @Share("setAside") LocalRef<HitResult> setAside) {
         return HitThroughPlants.blockAfterAll(target, setAside.get(), camera, blockRange, partialTick);

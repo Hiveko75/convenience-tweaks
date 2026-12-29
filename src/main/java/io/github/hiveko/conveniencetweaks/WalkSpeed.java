@@ -117,6 +117,14 @@ public final class WalkSpeed {
         applySpeed(speed, target, idle);
     }
 
+    /** Respawn copies attributes before the next tick. Preserve any newer value sent by the server. */
+    public static void beforeAttributeCopy() {
+        if (owner == null || Double.isNaN(written)) return;
+        AttributeInstance speed = owner.getAttribute(Attributes.MOVEMENT_SPEED);
+        if (speed != null && speed.getBaseValue() == written) speed.setBaseValue(real);
+        written = Double.NaN;
+    }
+
     /** Ease toward the chosen speed using the latest base value from the game or server. */
     private static void applySpeed(AttributeInstance speed, double target, boolean idle) {
         double base = speed.getBaseValue();

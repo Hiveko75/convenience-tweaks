@@ -44,6 +44,7 @@
     "seeinthedark.LightTextureMixin",
     "seeinthedark.NightVisionScaleMixin",
     "tooltip.EnchantmentOrderMixin",
+    "walkspeed.WalkSpeedRespawnMixin",
     "walkspeed.WalkSpeedScrollMixin",
     "walkspeed.WalkSpeedTickMixin"
   ],

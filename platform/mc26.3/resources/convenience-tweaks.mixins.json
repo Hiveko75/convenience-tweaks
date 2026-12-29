@@ -71,6 +71,7 @@
     "stats.MobRowAccessor",
     "stats.StatsScreenSearchMixin",
     "tooltip.EnchantmentOrderMixin",
+    "walkspeed.WalkSpeedRespawnMixin",
     "walkspeed.WalkSpeedScrollMixin",
     "walkspeed.WalkSpeedTickMixin",
     "xpbar.LocatorOnXpBarMixin"

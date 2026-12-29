@@ -46,9 +46,12 @@ public final class HotbarScroll {
                 return scrollToolSlot(current, dir, original);
             }
             return scrollHotbar(current, dir, count, original, clamped);
-        } catch (Throwable t) {
-            LoggerFactory.getLogger("Convenience Tweaks").warn("Axiom's builder tool slot could not be reached", t);
-            toolSlotActive = null;
+        } catch (RuntimeException | Error failure) {
+            // The original scroll step runs game and mod code. Preserve its failures.
+            throw failure;
+        } catch (Throwable failure) {
+            // MethodHandle can also throw checked exceptions. Fall back for this step only.
+            LoggerFactory.getLogger("Convenience Tweaks").warn("Axiom could not scroll its builder tool slot", failure);
             return clamped;
         }
     }
@@ -59,7 +62,7 @@ public final class HotbarScroll {
         }
         // to the right: stay in Axiom's slot; the tool still gets the wheel step
         Object tool = toolForIndex.invoke((int) toolSlotSelected.invokeExact());
-        toolScroll.invoke(tool, dir);
+        if (tool != null) toolScroll.invoke(tool, dir);
         return current;
     }
 
@@ -89,7 +92,7 @@ public final class HotbarScroll {
                     toolScroll = l.findVirtual(tool, "scroll", MethodType.methodType(boolean.class, int.class));
                     flightSpeed = l.findStatic(flight, "isEnabled", MethodType.methodType(boolean.class));
                     toolSlotActive = l.findStatic(manager, "isToolSlotActive", MethodType.methodType(boolean.class));
-                } catch (Throwable t) {
+                } catch (ReflectiveOperationException | LinkageError | SecurityException t) {
                     toolSlotActive = null;
                     LoggerFactory.getLogger("Convenience Tweaks").warn("Axiom found, but not its builder tool slot; the hotbar stops at slot 9", t);
                 }

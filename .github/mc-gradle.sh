@@ -7,7 +7,7 @@
 set -euo pipefail
 mc="$1"; shift
 prop() { grep "^$1=" gradle.properties | cut -d= -f2; }
-if [ "$mc" = "26.4" ]; then
+if [[ "$mc" == "26.4" ]]; then
   wrapper=gradle/wrapper/gradle-wrapper.properties
   gradle_version=$(prop gradle_version_mc26_4)
   loom_version=$(prop loom_version_mc26_4)

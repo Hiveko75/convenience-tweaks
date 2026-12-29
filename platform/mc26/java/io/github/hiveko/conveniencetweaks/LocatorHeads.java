@@ -10,7 +10,6 @@ import net.minecraft.client.resources.language.I18n;
 import net.minecraft.client.resources.WaypointStyle;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.waypoints.TrackedWaypoint;
 
 /**
@@ -142,14 +141,6 @@ public final class LocatorHeads {
     /** Whether the letters are drawn now. */
     public static boolean lettersShown() {
         return !ELSEWHERE && Tweaks.locatorOnXpBar();
-    }
-
-    /** The camera's yaw for this frame, or NaN without a camera. */
-    public static float cameraYaw() {
-        Minecraft mc = Minecraft.getInstance();
-        Entity camera = mc.getCameraEntity();
-        if (camera == null) return Float.NaN;
-        return camera.getViewYRot(mc.getDeltaTracker().getGameTimeDeltaPartialTick(true));
     }
 
     /**

@@ -5,6 +5,7 @@ import io.github.hiveko.conveniencetweaks.Tweaks;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.events.ContainerEventHandler;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.world.inventory.RecipeBookMenu;
@@ -56,7 +57,7 @@ public abstract class RecipeSearch264Mixin {
                 && mc.player != null && !mc.player.isSpectator() && searchBox != null && searchBox.isVisible()
                 && searchBox.isMouseOver(event.x(), event.y())) {
             searchBox.setValue("");
-            searchBox.setFocused(true);
+            ((ContainerEventHandler) (Object) this).setFocused(searchBox);
             cir.setReturnValue(true);
         }
     }

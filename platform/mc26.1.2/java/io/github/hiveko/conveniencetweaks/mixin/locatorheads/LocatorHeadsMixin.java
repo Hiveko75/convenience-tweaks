@@ -57,9 +57,9 @@ public abstract class LocatorHeadsMixin {
     @Inject(method = "extractRenderState", at = @At("TAIL"))
     private void convenienceTweaks$letters(GuiGraphicsExtractor graphics, DeltaTracker delta, CallbackInfo ci) {
         if (!LocatorHeads.lettersShown()) return;
-        float yaw = LocatorHeads.cameraYaw();
-        if (Float.isNaN(yaw)) return;
         Minecraft mc = Minecraft.getInstance();
+        if (mc.getCameraEntity() == null) return;
+        float yaw = mc.gameRenderer.getMainCamera().yaw();
         int top = graphics.guiHeight() - 24 - 5;
         int middle = Mth.ceil((graphics.guiWidth() - 9) / 2.0F);
         for (int i = 0; i < LocatorHeads.letterCount(); i++) {
