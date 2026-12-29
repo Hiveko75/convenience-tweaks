@@ -176,6 +176,7 @@ class DisplayTest extends ClientFixture {
             invoke(type, screen, "convenienceTweaks$filterLists", (Object) null);
             assertEquals(List.of("ore", "ore"), changes);
         } finally {
+            java.lang.ref.Reference.reachabilityFence(listener);
             StatsSearch.reset();
         }
     }
