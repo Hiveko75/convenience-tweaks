@@ -142,6 +142,40 @@ class InteractionsTest extends ClientFixture {
     }
 
     @Test
+    void failedAxiomChecksDoNotReplayOrDisableScrolling() throws Exception {
+        Class<?> type = HotbarScroll.class;
+        Object looked = get(type, "looked");
+        Object active = get(type, "toolSlotActive");
+        try {
+            set(type, "looked", true);
+            var broken = MethodHandles.throwException(boolean.class, Throwable.class);
+            set(type, "toolSlotActive", broken.bindTo(new IllegalStateException("builder not ready")));
+            assertEquals(5, HotbarScroll.next(4, -1, 9, () -> fail("unexpected scroll")));
+
+            AtomicBoolean scrolled = new AtomicBoolean();
+            java.util.function.BooleanSupplier probe = () -> {
+                if (scrolled.get()) throw new NoSuchMethodError("Axiom API changed");
+                return false;
+            };
+            set(type, "toolSlotActive", MethodHandles.lookup().findVirtual(java.util.function.BooleanSupplier.class,
+                    "getAsBoolean", MethodType.methodType(boolean.class)).bindTo(probe));
+            assertEquals(8, HotbarScroll.next(8, -1, 9, () -> {
+                assertFalse(scrolled.getAndSet(true));
+                return 9;
+            }));
+            assertTrue(scrolled.get());
+            scrolled.set(false);
+            assertEquals(3, HotbarScroll.next(4, -1, 9, () -> 3));
+            var failure = new AssertionError("game scroll");
+            assertSame(failure, assertThrows(AssertionError.class,
+                    () -> HotbarScroll.next(8, -1, 9, () -> { throw failure; })));
+        } finally {
+            set(type, "toolSlotActive", active);
+            set(type, "looked", looked);
+        }
+    }
+
+    @Test
     void builderToolConsumesOnlyRightwardScrollWhenActive() throws Exception {
         Class<?> type = HotbarScroll.class;
         String[] fields = {"looked", "toolSlotActive", "flightSpeed", "toolSlotSelected", "toolForIndex", "toolScroll"};
@@ -158,6 +192,10 @@ class InteractionsTest extends ClientFixture {
                     "add", MethodType.methodType(boolean.class, Object.class)));
             assertEquals(9, HotbarScroll.next(9, -1, 9, () -> 0));
             assertEquals(java.util.List.of(-1), events);
+            var broken = MethodHandles.throwException(boolean.class, IllegalArgumentException.class)
+                    .bindTo(new IllegalArgumentException("tool unavailable"));
+            set(type, "toolScroll", MethodHandles.dropArguments(broken, 0, Object.class, int.class));
+            assertEquals(8, HotbarScroll.next(9, -1, 9, () -> fail("unexpected scroll")));
             set(type, "toolForIndex", MethodHandles.dropArguments(MethodHandles.constant(Object.class, null), 0, int.class));
             assertEquals(9, HotbarScroll.next(9, -1, 9, () -> 0));
             assertEquals(1, events.size());

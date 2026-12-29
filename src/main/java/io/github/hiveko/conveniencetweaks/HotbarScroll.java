@@ -41,41 +41,47 @@ public final class HotbarScroll {
     public static int next(int current, int dir, int count, IntSupplier original) {
         int clamped = Math.max(0, Math.min(count - 1, current - dir));
         if (!Tweaks.hotbarAxiomSlot() || !axiom()) return clamped;
+        boolean active;
         try {
-            if ((boolean) toolSlotActive.invokeExact()) {
-                return scrollToolSlot(current, dir, original);
+            active = (boolean) toolSlotActive.invokeExact();
+            if (active && dir < 0 && !(boolean) flightSpeed.invokeExact()) {
+                scrollTool(dir);
+                return current;
             }
-            return scrollHotbar(current, dir, count, original, clamped);
-        } catch (RuntimeException | Error failure) {
-            // The original scroll step runs game and mod code. Preserve its failures.
-            throw failure;
+            if (!active && current == 0 && dir > 0 && !(boolean) flightSpeed.invokeExact()) {
+                return 0; // Do not open the builder slot from the left.
+            }
         } catch (Throwable failure) {
-            // MethodHandle can also throw checked exceptions. Fall back for this step only.
-            LoggerFactory.getLogger("Convenience Tweaks").warn("Axiom could not scroll its builder tool slot", failure);
-            return clamped;
+            return fallback(failure, clamped);
         }
+
+        // Game and mod code can change the selection. Never catch or replay this step.
+        int result = original.getAsInt();
+        if (active) return result;
+        if (current == count - 1 && dir < 0) return afterLastSlot(current, result);
+        return result >= 0 && result < count ? result : clamped;
     }
 
-    private static int scrollToolSlot(int current, int dir, IntSupplier original) throws Throwable {
-        if (dir >= 0 || (boolean) flightSpeed.invokeExact()) {
-            return original.getAsInt(); // to the left: Axiom goes back to slot 9 or the tool uses the wheel
-        }
-        // to the right: stay in Axiom's slot; the tool still gets the wheel step
+    private static void scrollTool(int dir) throws Throwable {
         Object tool = toolForIndex.invoke((int) toolSlotSelected.invokeExact());
         if (tool != null) toolScroll.invoke(tool, dir);
-        return current;
     }
 
-    private static int scrollHotbar(int current, int dir, int count, IntSupplier original, int clamped) throws Throwable {
-        if (current == count - 1 && dir < 0) {
-            int r = original.getAsInt(); // Axiom opens its slot here when it can
-            return (boolean) toolSlotActive.invokeExact() ? r : current;
+    private static int afterLastSlot(int current, int result) {
+        try {
+            return (boolean) toolSlotActive.invokeExact() ? result : current;
+        } catch (Throwable failure) {
+            return fallback(failure, current);
         }
-        if (current == 0 && dir > 0 && !(boolean) flightSpeed.invokeExact()) {
-            return 0; // Axiom would open its slot from the left: stop at slot 1
+    }
+
+    private static int fallback(Throwable failure, int slot) {
+        // MethodHandle declares Throwable. Recover from broken optional APIs, never fatal JVM errors.
+        if (failure instanceof Error error && !(error instanceof LinkageError) && !(error instanceof AssertionError)) {
+            throw error;
         }
-        int r = original.getAsInt(); // in between: the same as vanilla, or Axiom's flight speed
-        return r >= 0 && r < count ? r : clamped;
+        LoggerFactory.getLogger("Convenience Tweaks").warn("Axiom could not scroll its builder tool slot", failure);
+        return slot;
     }
 
     private static boolean axiom() {

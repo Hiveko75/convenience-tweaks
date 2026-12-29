@@ -14,15 +14,26 @@
 - **Recipes for missing items** looks for recipes that fit the open crafting grid. A mouse button bound
   to Back now works even while the recipe search field has focus. You can still edit the search with the
   keyboard and click normally while holding an item on the cursor.
+- **Hotbar scroll stops** falls back to the normal hotbar limits if Convenience Tweaks cannot read
+  or scroll Axiom’s builder tool slot. The next wheel step tries again.
+- **Walking speed on scroll** no longer applies your speed multiplier twice after respawning.
+  A new speed set by the server still takes effect.
 - **Hit through plants** respects your block reach when targeting the block behind a plant.
+  On 1.21.1 you can also reach the block when a mob behind the plant is too far away to hit.
 - **Open behind signs** corrects clicks near the edges of standing banners so the server receives a hit
-  on the face of the supporting block.
+  on the face of the supporting block. In worlds opened to LAN, the mod also checks whether the
+  player may interact with the block behind the sign, banner or item frame.
 
 #### Search, labels and settings
 
+- **Locator on XP bar** uses the camera view for compass directions, including in front-facing
+  third person. **Locator markers** updates compass markers when an inventory slot changes directly.
+- **Show previous searches** keeps the recipe search field ready for typing after you right-click
+  to clear it on 26.4.
 - **Search in statistics** keeps text entered while waiting for the server. Minecraft checks which tabs
   have entries before filtering, so a search can no longer hide a whole tab. Resizing keeps the filter.
-  Item searches use the name shown for the item, including water bottles.
+  Item searches use the name shown for the item, including water bottles. The item list keeps
+  its column headings while you filter the results.
 - Translated hotbar key labels and statistics search names refresh when you change languages or reload
   a resource pack, even if the pack has the same name.
 - If the settings file becomes unreadable, the mod keeps the last working settings and holds your edits
@@ -70,6 +81,8 @@ See the [full compatibility list](https://github.com/Hiveko75/convenience-tweaks
 - Simplified settings, key handling, Axiom scrolling, locator updates, item tracking, recipe matching,
   flight controls and elytra recovery. Narrowed code analysis exceptions to verified game callbacks
   and shared state, and synchronised translation cache updates.
+- Automated checks now cover all six Minecraft versions and verify that SonarQube sees each
+  version’s source files. Shared code handles hotbar labels, recipe searches and inventory highlights.
 - Manual releases now queue and verify the tag's target commit. Replacing an existing release requires
   an explicit request. The Minecraft 26.4 build script restores the original Gradle wrapper settings
   and works with both GNU and BSD tools.
