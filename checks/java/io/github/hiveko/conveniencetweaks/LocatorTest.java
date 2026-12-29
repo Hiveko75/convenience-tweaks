@@ -172,4 +172,50 @@ class LocatorTest extends ClientFixture {
                     .filter(i -> i.getMethod().getName().equals("blit")).count());
         }
     }
+
+    @Test
+    void inventoryEventsOnlyRefreshLocalMarkers() throws Exception {
+        var type = io.github.hiveko.conveniencetweaks.mixin.locatormarkers.InventoryChangedMixin.class;
+        var observer = mock(type, CALLS_REAL_METHODS);
+        var tracking = io.github.hiveko.conveniencetweaks.mixin.locatormarkers.EntityTrackingMixin.class;
+        var listener = mock(tracking, CALLS_REAL_METHODS);
+        var raider = mock(Raider.class);
+        try (var markers = mockStatic(LocatorMarkers.class)) {
+            var changes = new java.util.ArrayList<String>();
+            markers.when(LocatorMarkers::inventoryChanged).thenAnswer(i -> changes.add("inventory"));
+            markers.when(() -> LocatorMarkers.entityTracked(eq(raider), anyBoolean()))
+                    .thenAnswer(i -> changes.add(i.getArgument(1, Boolean.class) ? "start" : "end"));
+            invoke(type, observer, "convenienceTweaks$changed", (Object) null);
+            invoke(type, observer, "convenienceTweaks$dropped", true, null);
+            assertTrue(changes.isEmpty());
+            field(type, "player").set(observer, player);
+            invoke(tracking, listener, "convenienceTweaks$start", raider, null);
+            invoke(type, observer, "convenienceTweaks$changed", (Object) null);
+            invoke(type, observer, "convenienceTweaks$dropped", true, null);
+            invoke(tracking, listener, "convenienceTweaks$end", raider, null);
+            assertEquals(List.of("start", "inventory", "inventory", "end"), changes);
+        }
+    }
+
+    @Test
+    void lateOrDeadRaidersDoNotProduceStaleHeads() {
+        Raider raider = mock(Raider.class);
+        when(raider.level()).thenReturn(world);
+        when(raider.isAlive()).thenReturn(false, true, false);
+        when(raider.blockPosition()).thenReturn(BlockPos.ZERO);
+        when(raider.getUUID()).thenReturn(UUID.randomUUID());
+        LerpingBossEvent boss = mock(LerpingBossEvent.class);
+        when(boss.getName()).thenReturn(Component.translatable("event.minecraft.raid"));
+        try (var compat = mockStatic(GameCompat.class)) {
+            compat.when(() -> GameCompat.bossEvents(mc)).thenReturn(List.of(boss));
+            LocatorMarkers.entityTracked(raider, true);
+            LocatorMarkers.tick(mc);
+            verifyNoInteractions(manager);
+            LocatorMarkers.tick(mc);
+            LocatorMarkers.tick(mc);
+            verify(manager).trackWaypoint(any());
+            verify(manager).untrackWaypoint(any());
+        }
+    }
+
 }

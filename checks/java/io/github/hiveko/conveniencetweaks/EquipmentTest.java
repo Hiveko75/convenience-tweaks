@@ -200,4 +200,42 @@ class EquipmentTest extends ClientFixture {
         assertNull(get(SWAP, "swappedFor"));
         assertEquals(1, mockingDetails(mc.gameMode).getInvocations().size());
     }
+
+    @Test
+    void interruptedFlightsDropPendingResumeAndNeverSwapOnDisconnect() throws Exception {
+        when(player.isAlive()).thenReturn(false, true);
+        when(player.isSpectator()).thenReturn(true, false);
+        when(player.onGround()).thenReturn(true, false);
+        when(player.isInLiquid()).thenReturn(true, false);
+        when(player.isPassenger()).thenReturn(true, false);
+        for (int i = 0; i < 5; i++) assertEquals(true, call(SWAP, "flightEnded", player));
+        abilities.flying = true;
+        assertEquals(true, call(SWAP, "flightEnded", player));
+        abilities.flying = false;
+        assertEquals(false, call(SWAP, "flightEnded", player));
+        set(SWAP, "swappedFor", player);
+        set(SWAP, "glidedFor", player);
+        mc.player = null;
+        ElytraSwap.tick(mc);
+        assertNull(get(SWAP, "glidedFor"));
+        assertNull(get(SWAP, "swappedFor"));
+        verifyNoInteractions(mc.gameMode);
+    }
+
+    @Test
+    void unusableWingsAndOpenContainersNeverReplaceEquipment() throws Exception {
+        slots[1] = wings(30);
+        when(player.getEquipmentSlotForItem(slots[1])).thenReturn(EquipmentSlot.HEAD);
+        assertEquals(-1, bestWings(2));
+        when(slots[1].isDamageableItem()).thenReturn(false);
+        assertEquals(Integer.MAX_VALUE, call(SWAP, "pointsLeft", slots[1]));
+        player.containerMenu = mock(InventoryMenu.class);
+        assertEquals(false, call(SWAP, "canClick", player));
+        Tweaks.set(Tweaks.ELYTRA_SWAP, false);
+        ElytraSwap.onJumpInAir(player);
+        ElytraSwap.tick(mc);
+        assertNull(get(SWAP, "swappedFor"));
+        verifyNoInteractions(mc.gameMode);
+    }
+
 }

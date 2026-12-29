@@ -602,4 +602,64 @@ class PlatformTest {
         }
     }
 
+
+    @Test
+    void creativeSearchLeavesHiddenAndUnrelatedClicksAlone() throws Exception {
+        Class<?> type = mixin("clienttweaks.CreativeSearchClick" + (GameCompat.LOCATOR_BAR ? "" : "121") + "Mixin");
+        Object menu = mock(type, CALLS_REAL_METHODS);
+        Method clear = callback(type, "rightClickClears");
+        Field search = type.getDeclaredField("searchBox");
+        search.setAccessible(true);
+        var box = mock(net.minecraft.client.gui.components.EditBox.class);
+        var result = new org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean>("mouseClicked", true);
+        int right = com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT;
+        try (var settings = mockStatic(Tweaks.class)) {
+            for (int step = 0; step < 5; step++) {
+                int button = step == 1 ? right + 1 : right;
+                if (step == 1) settings.when(Tweaks::keepSearches).thenReturn(true);
+                if (step == 3) search.set(menu, box);
+                if (step == 4) when(box.isVisible()).thenReturn(true);
+                if (clear.getParameterCount() == 4) {
+                    clear.invoke(menu, 1D, 2D, button, result);
+                } else {
+                    Object event = mock(clear.getParameterTypes()[0]);
+                    when(event.getClass().getMethod("button").invoke(event)).thenReturn(button);
+                    clear.invoke(menu, event, false, result);
+                }
+            }
+            assertFalse(result.isCancelled());
+            verify(box, never()).setValue(anyString());
+        }
+    }
+
+    @Test
+    void vanillaScrollingIsPreservedWhenWrappingIsAllowed() throws Exception {
+        boolean modern = GameCompat.LOCATOR_BAR;
+        Class<?> type = mixin("hotbar.HotbarNoWrap" + (modern ? "" : "121") + "Mixin");
+        Object hook = mock(type, CALLS_REAL_METHODS);
+        Method stop = callback(type, "stopAtEnds");
+        try (var settings = mockStatic(Tweaks.class)) {
+            if (modern) {
+                com.llamalad7.mixinextras.injector.wrapoperation.Operation<Integer> wrap = args -> 8;
+                assertEquals(8, stop.invoke(hook, 1D, 0, 9, wrap));
+                settings.when(Tweaks::noHotbarWrap).thenReturn(true);
+                assertEquals(8, stop.invoke(hook, 1D, 0, 0, wrap));
+                assertEquals(0, stop.invoke(hook, 1D, 0, 9, wrap));
+            } else {
+                Inventory inventory = mock(Inventory.class);
+                Field selected = Inventory.class.getField("selected");
+                List<Double> wheel = new ArrayList<>();
+                com.llamalad7.mixinextras.injector.wrapoperation.Operation<Void> wrap = args -> {
+                    wheel.add((Double) args[1]);
+                    return null;
+                };
+                stop.invoke(hook, inventory, 1D, wrap);
+                settings.when(Tweaks::noHotbarWrap).thenReturn(true);
+                stop.invoke(hook, inventory, 1D, wrap);
+                assertEquals(0, selected.getInt(inventory));
+                assertEquals(List.of(1D), wheel);
+            }
+        }
+    }
+
 }

@@ -123,4 +123,45 @@ class BindingTest extends ClientFixture {
         verify(box).setValue("");
     }
 
+
+    @Test
+    void deferredFeaturesHaveNoDuplicateControlsAndKeepTheSavedSwitch() throws Exception {
+        clearMappings();
+        Tweaks.set(Tweaks.ELYTRA_SWAP, true);
+        try (var conflicts = mockStatic(Overlaps.class); var compat = mockStatic(GameCompat.class)) {
+            conflicts.when(() -> Overlaps.installed(anyString())).thenReturn("owner");
+            compat.when(() -> GameCompat.key(anyString(), anyInt())).thenAnswer(i -> mock(KeyMapping.class));
+            var keys = KeyBinds.mappings();
+            for (String name : List.of("nextTrack", "elytraSwap", "openBehind", "seeInTheDark")) {
+                assertNull(get(KeyBinds.class, name), name);
+            }
+            assertNull(get(FlySpeed.class, "key"));
+            assertNull(get(WalkSpeed.class, "key"));
+            assertTrue(keys.contains(KeyBinds.ghostBack()));
+            KeyBinds.tick(mc);
+            mc.player = null;
+            KeyBinds.tick(mc);
+            assertTrue(Tweaks.elytraSwap());
+        }
+    }
+
+    @Test
+    void nightVisionRequiresBothASwitchAndAPress() throws Exception {
+        clearMappings();
+        try (var compat = mockStatic(GameCompat.class)) {
+            compat.when(() -> GameCompat.key(anyString(), anyInt())).thenAnswer(i -> mock(KeyMapping.class));
+            KeyBinds.mappings();
+            var toggle = (KeyMapping) get(KeyBinds.class, "seeInTheDark");
+            when(toggle.consumeClick()).thenReturn(true, false, true, false, true, false);
+            KeyBinds.tick(mc);
+            assertFalse(SeeInTheDark.activeFor(player));
+            Tweaks.set(Tweaks.SEE_IN_THE_DARK, true);
+            KeyBinds.tick(mc);
+            assertTrue(SeeInTheDark.activeFor(player));
+            assertFalse(SeeInTheDark.activeFor(null));
+            KeyBinds.tick(mc);
+            assertFalse(SeeInTheDark.activeFor(player));
+        }
+    }
+
 }

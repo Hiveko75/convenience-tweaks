@@ -129,4 +129,60 @@ class MovementTest extends ClientFixture {
         verify(speed).setBaseValue(WalkSpeed.NORMAL);
         verify(server, times(2)).execute(any(Runnable.class));
     }
+
+    @Test
+    void menusMissingBindingsAndDisconnectLeaveTheWheelFree() throws Exception {
+        resetSession();
+        WalkSpeed.tick(mc);
+        WalkSpeed.playerTick(player);
+        WalkSpeed.beforeAttributeCopy();
+        FlySpeed.tick(mc);
+        assertFalse(WalkSpeed.scroll(mc, 1));
+        assertFalse(FlySpeed.scroll(mc, 1));
+        FlySpeed.setKey(key);
+        WalkSpeed.setKey(key);
+        mc.player = null;
+        assertFalse(WalkSpeed.scroll(mc, 1));
+        assertFalse(FlySpeed.scroll(mc, 1));
+        mc.player = player;
+        var menu = mock(net.minecraft.client.gui.screens.Screen.class);
+        when(mc.gui.screen()).thenReturn(menu);
+        assertFalse(WalkSpeed.scroll(mc, -1));
+        assertFalse(FlySpeed.scroll(mc, -1));
+        WalkSpeed.tick(mc);
+        FlySpeed.tick(mc);
+        when(mc.gui.screen()).thenReturn(null);
+        when(key.isDown()).thenReturn(false);
+        WalkSpeed.tick(mc);
+        WalkSpeed.playerTick(player);
+        WalkSpeed.beforeAttributeCopy();
+        assertFalse(WalkSpeed.scroll(mc, -1));
+        abilities.flying = true;
+        abilities.mayfly = true;
+        assertFalse(FlySpeed.scroll(mc, -1));
+        assertEquals(FlySpeed.NORMAL, abilities.getFlyingSpeed());
+    }
+
+    @Test
+    void scrollHooksConsumeOnlyHandledVerticalInput() throws Exception {
+        for (String kind : java.util.List.of("FlySpeed", "WalkSpeed")) {
+            boolean flying = kind.equals("FlySpeed");
+            abilities.flying = flying;
+            abilities.mayfly = flying;
+            Class<?> type = Class.forName("io.github.hiveko.conveniencetweaks.mixin." +
+                    kind.toLowerCase(java.util.Locale.ROOT) + "." + kind + "ScrollMixin");
+            Object handler = mock(type, CALLS_REAL_METHODS);
+            field(type, "minecraft").set(handler, mc);
+            String name = flying ? "convenienceTweaks$flySpeed" : "convenienceTweaks$walkSpeed";
+            var result = new org.spongepowered.asm.mixin.injection.callback.CallbackInfo("scroll", true);
+            invoke(type, handler, name, 1L, 1D, 0D, result);
+            assertFalse(result.isCancelled());
+            when(key.isDown()).thenReturn(false, true);
+            invoke(type, handler, name, 1L, 0D, -1D, result);
+            assertFalse(result.isCancelled());
+            invoke(type, handler, name, 1L, 0D, -1D, result);
+            assertTrue(result.isCancelled());
+        }
+    }
+
 }
