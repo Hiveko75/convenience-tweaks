@@ -1,5 +1,8 @@
 package io.github.hiveko.conveniencetweaks;
 
+import java.io.IOException;
+import java.lang.invoke.MethodHandles;
+import java.lang.invoke.MethodType;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.nio.file.Files;
@@ -11,15 +14,22 @@ import java.util.Properties;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
+
 import io.github.hiveko.conveniencetweaks.mixin.chat.CommandLimitMixin;
+import io.github.hiveko.conveniencetweaks.mixin.clienttweaks.RecipeSearch264Mixin;
+import io.github.hiveko.conveniencetweaks.mixin.clienttweaks.RecipeSearchMixin;
 import io.github.hiveko.conveniencetweaks.mixin.elytra.ElytraInventoryMixin;
 import io.github.hiveko.conveniencetweaks.mixin.elytra.ElytraUseMixin;
 import io.github.hiveko.conveniencetweaks.mixin.walkspeed.WalkSpeedRespawnMixin;
 import io.github.hiveko.conveniencetweaks.screen.TweaksScreen;
+
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Options;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -34,12 +44,16 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.inventory.RecipeBookMenu;
+import net.minecraft.world.inventory.RecipeBookType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
+
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -304,5 +318,129 @@ class RegressionTest {
         TweaksSettings.set(Tweaks.NAME_TAGS_HIDDEN, "true");
         Tweaks.reload();
         assertFalse(NameTags.show(null, true));
+    }
+
+    @Test
+    void bothRecipeScreensKeepSearchTextPerBook() throws Exception {
+        RecipeSearchMixin earlier = new RecipeSearchMixin() {
+            @Override
+            public boolean isVisible() {
+                return true;
+            }
+        };
+        var current = new RecipeSearch264Mixin() {};
+        checkBook(RecipeSearchMixin.class, earlier);
+        checkBook(RecipeSearch264Mixin.class, current);
+    }
+
+    private static void checkBook(Class<?> type, Object screen) throws Exception {
+        RecipeBookMenu menu = mock(RecipeBookMenu.class);
+        EditBox box = mock(EditBox.class);
+        Field input = field(type, "searchBox");
+        Field book = field(type, "menu");
+        String restore = "convenienceTweaks$restore";
+        String save = "convenienceTweaks$save";
+        CallbackInfo callback = new CallbackInfo("initVisuals", false);
+        Object[] args = type == RecipeSearchMixin.class ? new Object[]{callback} : new Object[]{"iron", callback};
+        Tweaks.RECIPE_SEARCHES.clear();
+        try {
+            invoke(type, screen, restore, callback);
+            invoke(type, screen, save, args);
+            input.set(screen, box);
+            invoke(type, screen, restore, callback);
+            invoke(type, screen, save, args);
+            assertTrue(Tweaks.RECIPE_SEARCHES.isEmpty());
+            book.set(screen, menu);
+            when(menu.getRecipeBookType()).thenReturn(RecipeBookType.CRAFTING);
+            when(box.getValue()).thenReturn("iron");
+            invoke(type, screen, save, args);
+            assertEquals("iron", Tweaks.RECIPE_SEARCHES.get(RecipeBookType.CRAFTING));
+            invoke(type, screen, restore, callback);
+            verify(box, never()).setValue(anyString());
+            TweaksSettings.set(Tweaks.KEEP_SEARCHES, "false");
+            Tweaks.reload();
+            invoke(type, screen, restore, callback);
+            invoke(type, screen, save, args);
+            assertTrue(Tweaks.RECIPE_SEARCHES.isEmpty());
+        } finally {
+            TweaksSettings.set(Tweaks.KEEP_SEARCHES, "true");
+            Tweaks.reload();
+            Tweaks.RECIPE_SEARCHES.clear();
+        }
+    }
+
+    @Test
+    void hotbarRecomputesOnKeyAndLanguageChanges() throws Exception {
+        Minecraft client = mock(Minecraft.class);
+        Options options = mock(Options.class);
+        KeyMapping key = mock(KeyMapping.class);
+        field(Minecraft.class, "options").set(client, options);
+        field(Options.class, "keyHotbarSlots").set(options, new KeyMapping[]{key});
+        when(key.saveString()).thenReturn("key.keyboard.f8", "key.keyboard.f8", "key.mouse.5");
+        Language language = Language.getInstance();
+        try {
+            assertEquals("F8", HotbarKeyLabels.label(client, 0));
+            assertEquals("F8", HotbarKeyLabels.label(client, 0));
+            verify(key, times(1)).isUnbound();
+            assertEquals("M5", HotbarKeyLabels.label(client, 0));
+            Language.inject(mock(Language.class));
+            when(key.isUnbound()).thenReturn(true);
+            assertEquals("", HotbarKeyLabels.label(client, 0));
+        } finally {
+            Language.inject(language);
+        }
+    }
+
+    @Test
+    void scrollErrorsDoNotDisableTheNextWheelStep() throws Exception {
+        Field looked = field(HotbarScroll.class, "looked");
+        Field active = field(HotbarScroll.class, "toolSlotActive");
+        try {
+            when(LOADER.isModLoaded("axiom")).thenReturn(true);
+            assertEquals(8, HotbarScroll.next(8, -1, 9, () -> 0));
+            active.set(null, MethodHandles.constant(boolean.class, true));
+            IllegalStateException failure = new IllegalStateException("game scroll");
+            assertSame(failure, assertThrows(IllegalStateException.class,
+                    () -> HotbarScroll.next(8, 1, 9, () -> { throw failure; })));
+            assertEquals(7, HotbarScroll.next(8, 1, 9, () -> 7));
+            active.set(null, MethodHandles.throwException(boolean.class, IOException.class)
+                    .bindTo(new IOException("tool temporarily unavailable")));
+            assertEquals(8, HotbarScroll.next(8, -1, 9, () -> 0));
+            assertNotNull(active.get(null));
+        } finally {
+            looked.setBoolean(null, false);
+            active.set(null, null);
+        }
+    }
+
+    @Test
+    void jumpChecksAndAutomaticSwapPreserveTheOriginalChest() throws Exception {
+        Minecraft client = mock(Minecraft.class);
+        LocalPlayer player = mock(LocalPlayer.class);
+        field(Player.class, "inventoryMenu").set(player, mock(InventoryMenu.class));
+        Field pending = field(ElytraSwap.class, "swappedFor");
+        Field automatic = field(ElytraSwap.class, "automaticClick");
+        try (var game = mockStatic(Minecraft.class); var actions = mockStatic(GameCompat.class)) {
+            game.when(Minecraft::getInstance).thenReturn(client);
+            when(player.onGround()).thenReturn(true, false);
+            ElytraSwap.onJumpInAir(player);
+            ElytraSwap.onJumpInAir(player);
+            verify(player, never()).getItemBySlot(EquipmentSlot.CHEST);
+            pending.set(null, player);
+            actions.when(() -> GameCompat.click(eq(client), eq(player), anyInt(), anyInt(), eq(3), eq(true)))
+                    .thenAnswer(call -> {
+                        assertTrue(automatic.getBoolean(null));
+                        ElytraSwap.afterInput(player, ItemStack.EMPTY);
+                        return null;
+                    });
+            invoke(ElytraSwap.class, null, "swap", client, player, 3);
+            assertFalse(automatic.getBoolean(null));
+            assertSame(player, pending.get(null));
+            ElytraSwap.afterInput(mock(Player.class), ItemStack.EMPTY);
+            ElytraSwap.afterInput(mock(LocalPlayer.class), ItemStack.EMPTY);
+            assertSame(player, pending.get(null));
+        } finally {
+            pending.set(null, null);
+        }
     }
 }

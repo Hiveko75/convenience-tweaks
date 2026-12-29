@@ -62,7 +62,7 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/sonar-tests"
           source "$RUNNER_TEMP/sonar-tests/bin/activate"
-          python -m pip install coverage==7.10.7
+          python -m pip install --only-binary :all: coverage==7.10.7
           python -m coverage run --source=.github/sonar -m unittest discover -s checks/python
           python -m coverage xml -o build/sonar/python.xml
       - name: Map source roots to version-specific bytecode
