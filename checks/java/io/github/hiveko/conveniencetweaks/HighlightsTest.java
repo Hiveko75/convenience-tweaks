@@ -170,4 +170,22 @@ class HighlightsTest extends ClientFixture {
         pool[1] = 2;
         assertFalse(ItemHighlights.hasConstant(pool, "AB"));
     }
+
+    @Test
+    void unreadableRulesRecoverOnNextCheckAndScrollingIsDetected() throws Exception {
+        set(ItemHighlights.class, "rules", List.of());
+        set(ItemHighlights.class, "fileEnabled", true);
+        Files.createDirectory(file);
+        ItemStack oak = named("oak_planks");
+        assertEquals(-1, ItemHighlights.colourOf(oak));
+        assertTrue(Files.isDirectory(file));
+        Files.delete(file);
+        update("{\"rules\":[{\"type\":\"ALWAYS\",\"color\":7}]}");
+        assertEquals(7, ItemHighlights.colourOf(oak));
+        for (int i = 0; i < 20; i++) ItemHighlights.tick();
+        assertEquals(7, ItemHighlights.colourOf(oak));
+        when(loader.isModLoaded("smoothscroll")).thenReturn(true);
+        assertEquals(true, call(ItemHighlights.class, "smoothScrollingDrawsOutsideSlots"));
+    }
+
 }

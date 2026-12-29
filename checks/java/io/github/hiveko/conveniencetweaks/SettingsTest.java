@@ -87,4 +87,22 @@ class SettingsTest extends ClientFixture {
         assertTrue(call(screen,"label",Tweaks.GHAST_BOOST).toString().contains("2.5"));
     }
 
+
+    @Test
+    void settingsScreenBuildsEveryGroupAndButtonChangesPersist() throws Exception {
+        var list = mock(net.minecraft.client.gui.components.OptionsList.class);
+        var screen = new io.github.hiveko.conveniencetweaks.screen.TweaksScreen(null);
+        field(net.minecraft.client.gui.screens.options.OptionsSubScreen.class, "list").set(screen, list);
+        invoke(screen.getClass(), screen, "addOptions");
+        verify(list, times(5)).addHeader(any());
+        verify(list, times(5)).addSmall(anyList());
+        var button = (net.minecraft.client.gui.components.Button) call(screen.getClass(), "button", Tweaks.DOUBLE_DOORS);
+        assertTrue(Tweaks.doubleDoors());
+        button.onPress(null);
+        Tweaks.reload();
+        assertFalse(Tweaks.doubleDoors());
+        button.onPress(null);
+        assertTrue(Tweaks.doubleDoors());
+    }
+
 }

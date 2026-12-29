@@ -16,6 +16,7 @@ import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 
 import io.github.hiveko.conveniencetweaks.mixin.chat.CommandLimitMixin;
 import io.github.hiveko.conveniencetweaks.mixin.clienttweaks.RecipeSearch264Mixin;
+import io.github.hiveko.conveniencetweaks.mixin.clienttweaks.RecipeSearchMemoryMixin;
 import io.github.hiveko.conveniencetweaks.mixin.clienttweaks.RecipeSearchMixin;
 import io.github.hiveko.conveniencetweaks.mixin.elytra.ElytraInventoryMixin;
 import io.github.hiveko.conveniencetweaks.mixin.elytra.ElytraUseMixin;
@@ -336,34 +337,39 @@ class RegressionTest {
         checkBook(RecipeSearch264Mixin.class, current);
     }
 
-    private static void checkBook(Class<?> type, Object screen) throws Exception {
+    private static void checkBook(Class<?> type, RecipeSearch.Book screen) throws Exception {
         RecipeBookMenu menu = mock(RecipeBookMenu.class);
         EditBox box = mock(EditBox.class);
-        Field input = field(type, "searchBox");
+        class Memory extends RecipeSearchMemoryMixin implements RecipeSearch.Book {
+            public RecipeBookType convenienceTweaks$type() { return screen.convenienceTweaks$type(); }
+            public void convenienceTweaks$refresh() { screen.convenienceTweaks$refresh(); }
+        }
+        Memory memory = new Memory();
+        Class<?> hooks = RecipeSearchMemoryMixin.class;
+        Field input = field(hooks, "searchBox");
         Field book = field(type, "menu");
         String restore = "convenienceTweaks$restore";
         String save = "convenienceTweaks$save";
         CallbackInfo callback = new CallbackInfo("initVisuals", false);
-        Object[] args = type == RecipeSearchMixin.class ? new Object[]{callback} : new Object[]{"iron", callback};
         Tweaks.RECIPE_SEARCHES.clear();
         try {
-            invoke(type, screen, restore, callback);
-            invoke(type, screen, save, args);
-            input.set(screen, box);
-            invoke(type, screen, restore, callback);
-            invoke(type, screen, save, args);
+            invoke(hooks, memory, restore, callback);
+            invoke(hooks, memory, save, callback);
+            input.set(memory, box);
+            invoke(hooks, memory, restore, callback);
+            invoke(hooks, memory, save, callback);
             assertTrue(Tweaks.RECIPE_SEARCHES.isEmpty());
             book.set(screen, menu);
             when(menu.getRecipeBookType()).thenReturn(RecipeBookType.CRAFTING);
             when(box.getValue()).thenReturn("iron");
-            invoke(type, screen, save, args);
+            invoke(hooks, memory, save, callback);
             assertEquals("iron", Tweaks.RECIPE_SEARCHES.get(RecipeBookType.CRAFTING));
-            invoke(type, screen, restore, callback);
+            invoke(hooks, memory, restore, callback);
             verify(box, never()).setValue(anyString());
             TweaksSettings.set(Tweaks.KEEP_SEARCHES, "false");
             Tweaks.reload();
-            invoke(type, screen, restore, callback);
-            invoke(type, screen, save, args);
+            invoke(hooks, memory, restore, callback);
+            invoke(hooks, memory, save, callback);
             assertTrue(Tweaks.RECIPE_SEARCHES.isEmpty());
         } finally {
             TweaksSettings.set(Tweaks.KEEP_SEARCHES, "true");

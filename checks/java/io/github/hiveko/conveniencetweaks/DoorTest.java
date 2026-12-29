@@ -68,4 +68,27 @@ class DoorTest extends ClientFixture {
             assertNotNull(DoubleDoors.before(player,hit));
         }
     }
+
+    @Test
+    void perpendicularDoorsRespectWallsAndCopperWeathering() {
+        Level world = mock(Level.class);
+        BlockPos pos = BlockPos.ZERO;
+        BlockState open = Blocks.OAK_DOOR.defaultBlockState().setValue(DoorBlock.FACING, Direction.NORTH)
+                .setValue(DoorBlock.HINGE, DoorHingeSide.LEFT).setValue(DoorBlock.OPEN, true);
+        BlockState other = open.setValue(DoorBlock.FACING, Direction.EAST).setValue(DoorBlock.OPEN, false);
+        when(world.getBlockState(any())).thenReturn(Blocks.AIR.defaultBlockState());
+        when(world.getBlockState(pos.north())).thenReturn(other);
+        assertEquals(pos.north(), DoubleDoors.partner(world, pos, open));
+        when(world.getBlockState(pos.north().west())).thenReturn(Blocks.STONE.defaultBlockState());
+        assertNull(DoubleDoors.partner(world, pos, open));
+        when(world.getBlockState(pos.west())).thenReturn(Blocks.STONE.defaultBlockState());
+        assertNull(DoubleDoors.partner(world, pos, open));
+        var copper = Blocks.COPPER_DOOR.asList().getFirst().defaultBlockState().setValue(DoorBlock.FACING, Direction.NORTH)
+                .setValue(DoorBlock.HINGE, DoorHingeSide.LEFT);
+        var aged = Blocks.COPPER_DOOR.asList().get(2).defaultBlockState().setValue(DoorBlock.FACING, Direction.NORTH)
+                .setValue(DoorBlock.HINGE, DoorHingeSide.RIGHT);
+        when(world.getBlockState(pos.east())).thenReturn(aged);
+        assertEquals(pos.east(), DoubleDoors.partner(world, pos, copper));
+    }
+
 }

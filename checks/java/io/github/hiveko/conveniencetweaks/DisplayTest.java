@@ -139,4 +139,43 @@ class DisplayTest extends ClientFixture {
         }
     }
 
+
+    @Test
+    void statsFooterMaintainsDoneAndResetsBetweenScreens() throws Exception {
+        var type = io.github.hiveko.conveniencetweaks.mixin.stats.StatsScreenSearchMixin.class;
+        var screen = mock(type, CALLS_REAL_METHODS);
+        var font = mock(net.minecraft.client.gui.Font.class);
+        field(net.minecraft.client.gui.screens.Screen.class, "font").set(screen, font);
+        var layout = mock(net.minecraft.client.gui.layouts.HeaderAndFooterLayout.class);
+        var done = mock(net.minecraft.client.gui.components.Button.class);
+        var added = new java.util.ArrayList<net.minecraft.client.gui.layouts.LayoutElement>();
+        com.llamalad7.mixinextras.injector.wrapoperation.Operation<net.minecraft.client.gui.layouts.LayoutElement>
+                original = args -> {
+                    var child = (net.minecraft.client.gui.layouts.LayoutElement) args[1];
+                    added.add(child);
+                    return child;
+                };
+        String hook = "convenienceTweaks$addSearchBox";
+        StatsSearch.setQuery("previous");
+        invoke(type, screen, "convenienceTweaks$newSearch", (Object) null);
+        assertEquals("", StatsSearch.query());
+        Tweaks.set(Tweaks.STATS_SEARCH, false);
+        assertSame(done, invoke(type, screen, hook, layout, done, original));
+        assertSame(done, added.getFirst());
+        Tweaks.set(Tweaks.STATS_SEARCH, true);
+        assertSame(done, invoke(type, screen, hook, layout, done, original));
+        verify(done).setWidth(150);
+        assertInstanceOf(net.minecraft.client.gui.layouts.LinearLayout.class, added.getLast());
+        var changes = new java.util.ArrayList<String>();
+        StatsSearch.SearchableList listener = changes::add;
+        StatsSearch.register(listener);
+        try {
+            StatsSearch.setQuery("ore");
+            invoke(type, screen, "convenienceTweaks$filterLists", (Object) null);
+            assertEquals(List.of("ore", "ore"), changes);
+        } finally {
+            StatsSearch.reset();
+        }
+    }
+
 }
