@@ -2,10 +2,79 @@
 
 ## 1.0.0
 
-- Expanded compatibility checks for locator bars and markers, hotbar labels, item highlights, screenshots,
-  double doors, Elytra swaps, flight, Happy Ghasts, brightness keys and interactions through blocks. Earlier Quick Elytra
-  releases now count. Item Highlighter and the rule-based Highlighter mods each disable just their own setting.
-  Saved choices are preserved. See [Together with other mods](README.md#together-with-other-mods).
+### Changes since the 27 December 2026 release
+
+#### Gameplay and inventory
+
+- **Auto swap elytra** no longer equips wings when you jump from the ground. If you change your chest
+  equipment by hand after an automatic swap, landing or using PvP mode respects your choice. Automatic
+  replacement of worn wings still lets you get your chestplate back.
+- **Mark new items** clears the mark on the slot you actually click, even if the pointer has moved since
+  the last frame. Marks follow moved stacks when you pick up another item in the same slot at the same time.
+- **Recipes for missing items** looks for recipes that fit the open crafting grid. A mouse button bound
+  to Back now works even while the recipe search field has focus. You can still edit the search with the
+  keyboard and click normally while holding an item on the cursor.
+- **Hit through plants** respects your block reach when targeting the block behind a plant.
+- **Open behind signs** corrects clicks near the edges of standing banners so the server receives a hit
+  on the face of the supporting block.
+
+#### Search, labels and settings
+
+- **Search in statistics** keeps text entered while waiting for the server. Minecraft checks which tabs
+  have entries before filtering, so a search can no longer hide a whole tab. Resizing keeps the filter.
+  Item searches use the name shown for the item, including water bottles.
+- Translated hotbar key labels and statistics search names refresh when you change languages or reload
+  a resource pack, even if the pack has the same name.
+- If the settings file becomes unreadable, the mod keeps the last working settings and holds your edits
+  in memory. Once it can read the file again, it merges only the options you changed. Save hand-edited
+  files as UTF-8. An invalid encoding leaves the file untouched.
+- Settings are written to a temporary file before replacing the original. Saving preserves leading spaces,
+  line breaks and special characters in property values and checks for changes made by another editor.
+- **Highlight items** keeps the last working rules after a failed read and retries even if the file's
+  modification time has not changed.
+
+#### Compatibility with other mods
+
+Compatibility checks now cover 106 Fabric mod IDs in 27 groups. When another mod takes over a setting,
+the greyed-out button names it in the tooltip. Duplicate key bindings disappear. Removing the other mod
+and restarting restores your saved choice.
+
+- **Locator on XP bar** gives way to competing overlays, player heads and direction letters. Locator
+  Heads, Face Bar and Locator Bar Skins also leave raiders as ordinary dots. **Locator markers** stays
+  independent. Locator Lodestones or Raid Bar takes over the whole compass and raid marker setting.
+- **Happy Ghast** flight controls and forward boost stay available with Happy Ghast Parking. Happy Ghast
+  Control leaves Prevent roaming available. Better Happy Ghast Controls takes over both groups.
+- **Mark new items** gives way to Item Highlighter and PickupHighlight. **Highlight items** gives way
+  to item border and rule-based highlighting mods. The two Highlighter families share a Fabric ID, so
+  the mod checks which one is installed.
+- **Show previous searches** leaves creative search to older versions of Persistent Inventory Search
+  and both searches and right-click clearing to version 3.0. Keep Recipe Search takes over recipe book
+  text alone. The tooltip explains which searches the other mod remembers.
+- **Longer chat history** respects the limit set in Chat Patches, even below 1,000 messages.
+- With Extended Command History or CommandHistoryContext, **More saved commands** becomes **Filter login
+  commands**. The other mod sets the limit. The switch keeps its previous value and, when on, still
+  filters login commands from Minecraft's command history.
+- Toggle Nametags takes over both name tag keys. Third Person Nametags, SelfNametag and My Name Tag
+  take over **Show own name tag** only, leaving **Hide name tags** available.
+- More mods are recognised for double doors, automatic elytra swaps, hotbar labels, flying speed,
+  brightness shortcuts, plant targeting and clicks through signs and frames. This includes earlier
+  Quick Elytra releases under Quick Hotkeys. CopyPic keeps the screenshot message it needs for its Copy button.
+- Checks distinguish Reworked Locator from Locator Menu GUI and identify the conflicting FullBright and
+  Attack Through Grass implementations when unrelated mods use the same ID.
+
+See the [full compatibility list](https://github.com/Hiveko75/convenience-tweaks#together-with-other-mods).
+
+#### Maintenance
+
+- Updated the settings labels and tooltips for shared features in all 17 languages.
+- Simplified settings, key handling, Axiom scrolling, locator updates, item tracking, recipe matching,
+  flight controls and elytra recovery. Narrowed code analysis exceptions to verified game callbacks
+  and shared state, and synchronised translation cache updates.
+- Manual releases now queue and verify the tag's target commit. Replacing an existing release requires
+  an explicit request. The Minecraft 26.4 build script restores the original Gradle wrapper settings
+  and works with both GNU and BSD tools.
+
+### Earlier 1.0.0 changes through 27 December 2026
 
 - **Next music track** key (27 Dec, not tried in the game in this mod): stops the background music and starts a new
   track at once, picked by the game from the music that fits the moment. No key at first. It was in Modpack Patches
