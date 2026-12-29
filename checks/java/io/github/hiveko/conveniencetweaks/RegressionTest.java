@@ -35,7 +35,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -123,6 +122,8 @@ class RegressionTest {
         when(LOADER.isModLoaded("extended-command-history")).thenReturn(true);
         assertFalse(plugin.shouldApplyMixin("", "a.mixin.chat.CommandLimitMixin"));
         assertTrue(plugin.shouldApplyMixin("", "a.mixin.chat.CommandHistoryMixin"));
+        assertTrue(Tweaks.isLoginCommand("/auth:login example"));
+        assertFalse(Tweaks.isLoginCommand("/logininfo"));
         String key = Tweaks.LONGER_COMMAND_HISTORY;
         assertTrue(invoke(TweaksScreen.class, null, "label", key).toString().contains("filter_login_commands"));
         assertTrue(invoke(TweaksScreen.class, null, "tooltip", key, null).toString().contains("extended-command-history"));
@@ -272,7 +273,7 @@ class RegressionTest {
     void localEquipmentChangesCancelOnlyThePendingRestoration() throws Exception {
         LocalPlayer player = mock(LocalPlayer.class);
         Field pending = field(ElytraSwap.class, "swappedFor");
-        ItemStack before = new ItemStack(Items.ELYTRA);
+        ItemStack before = mock(ItemStack.class);
         when(player.getItemBySlot(EquipmentSlot.CHEST)).thenReturn(before);
         ElytraInventoryMixin hook = new ElytraInventoryMixin() {};
         LocalRef<ItemStack> chest = mock(LocalRef.class);

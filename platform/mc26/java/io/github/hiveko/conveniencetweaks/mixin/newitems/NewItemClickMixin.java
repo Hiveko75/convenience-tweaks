@@ -15,6 +15,7 @@ public abstract class NewItemClickMixin {
     // Use the slot resolved by this click, even when the pointer moved since the last frame.
     @ModifyExpressionValue(method = "mouseClicked", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;getHoveredSlot(DD)Lnet/minecraft/world/inventory/Slot;"))
+    // MixinExtras calls this at the hovered-slot lookup in mouseClicked. skipcq: JAVA-W0324
     private Slot convenienceTweaks$clearNewItemMark(Slot slot, @Local(argsOnly = true) MouseButtonEvent event) {
         if (event.button() <= 1) NewItemMarks.clicked(slot);
         return slot;
