@@ -87,6 +87,8 @@ class InteractionsTest extends ClientFixture {
             assertEquals(8,HotbarScroll.next(9,1,9,() -> 8));
             flight.set(true);
             assertEquals(9,HotbarScroll.next(9,-1,9,() -> 9));
+            tool.set(false);
+            assertEquals(2, HotbarScroll.next(0, 1, 9, () -> 2));
         } finally {
             set(type,"looked",previous);
             set(type,"toolSlotActive",active);
@@ -151,6 +153,12 @@ class InteractionsTest extends ClientFixture {
             var broken = MethodHandles.throwException(boolean.class, Throwable.class);
             set(type, "toolSlotActive", broken.bindTo(new IllegalStateException("builder not ready")));
             assertEquals(5, HotbarScroll.next(4, -1, 9, () -> fail("unexpected scroll")));
+
+            set(type, "toolSlotActive", broken.bindTo(new AssertionError("invalid tool state")));
+            assertEquals(0, HotbarScroll.next(0, 1, 9, () -> fail("unexpected scroll")));
+            var fatal = new InternalError("simulated JVM failure");
+            set(type, "toolSlotActive", broken.bindTo(fatal));
+            assertSame(fatal, assertThrows(InternalError.class, () -> HotbarScroll.next(4, -1, 9, () -> 5)));
 
             AtomicBoolean scrolled = new AtomicBoolean();
             java.util.function.BooleanSupplier probe = () -> {

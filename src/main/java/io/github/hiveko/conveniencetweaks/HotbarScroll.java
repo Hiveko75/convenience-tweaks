@@ -44,13 +44,7 @@ public final class HotbarScroll {
         boolean active;
         try {
             active = (boolean) toolSlotActive.invokeExact();
-            if (active && dir < 0 && !(boolean) flightSpeed.invokeExact()) {
-                scrollTool(dir);
-                return current;
-            }
-            if (!active && current == 0 && dir > 0 && !(boolean) flightSpeed.invokeExact()) {
-                return 0; // Do not open the builder slot from the left.
-            }
+            if (keepSelection(active, current, dir)) return current;
         } catch (Throwable failure) {
             return fallback(failure, clamped);
         }
@@ -62,9 +56,16 @@ public final class HotbarScroll {
         return result >= 0 && result < count ? result : clamped;
     }
 
-    private static void scrollTool(int dir) throws Throwable {
+    private static boolean keepSelection(boolean active, int current, int dir) throws Throwable {
+        if (!active) {
+            // Do not open the builder slot from the left.
+            return current == 0 && dir > 0 && !(boolean) flightSpeed.invokeExact();
+        }
+        if (dir >= 0 || (boolean) flightSpeed.invokeExact()) return false;
+        // A rightward step belongs to the active tool, without wrapping to slot 1.
         Object tool = toolForIndex.invoke((int) toolSlotSelected.invokeExact());
         if (tool != null) toolScroll.invoke(tool, dir);
+        return true;
     }
 
     private static int afterLastSlot(int current, int result) {
