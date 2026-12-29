@@ -315,10 +315,11 @@ class PlatformTest {
         overlay.set(bar,locator);
         draw.invoke(bar,args);
         draw.invoke(bar,args);
-        current.set(bar,com.mojang.datafixers.util.Pair.of("locator",locator));
+        Method pair = current.getType().getMethod("of",Object.class,Object.class);
+        current.set(bar,pair.invoke(null,"locator",locator));
         draw.invoke(bar,args);
         verifyNoInteractions(locator);
-        current.set(bar,com.mojang.datafixers.util.Pair.of("xp",new Object()));
+        current.set(bar,pair.invoke(null,"xp",new Object()));
         draw.invoke(bar,args);
         var calls = mockingDetails(locator).getInvocations();
         assertEquals(1,calls.size());
@@ -341,6 +342,126 @@ class PlatformTest {
         head.invoke(layer,graphics,null,null,1,2,9,8,3,original,null);
         assertEquals(List.of(Arrays.asList(graphics,null,null,1,2,8,9,3),
                 Arrays.asList(graphics,null,null,1,2,9,8,3)),calls);
+    }
+
+
+    @Test
+    void recipeBookCallbacksRestoreAndSavePerMenu() throws Exception {
+        String suffix = !GameCompat.LOCATOR_BAR ? "121" :
+                "";
+        Class<?> type;
+        try {
+            type = mixin("clienttweaks.RecipeSearch" + suffix + "Mixin");
+        } catch (ClassNotFoundException newer) {
+            type = mixin("clienttweaks.RecipeSearch264Mixin");
+        }
+        Object book = mock(type,CALLS_REAL_METHODS);
+        Method restore = callback(type,"restore");
+        Method save = callback(type,"save");
+        Field menu = type.getDeclaredField("menu");
+        menu.setAccessible(true);
+        var inventory = mock(net.minecraft.world.inventory.RecipeBookMenu.class);
+        var kind = net.minecraft.world.inventory.RecipeBookType.values()[0];
+        when(inventory.getRecipeBookType()).thenReturn(kind);
+        Field box = type.getDeclaredField("searchBox");
+        box.setAccessible(true);
+        var search = mock(net.minecraft.client.gui.components.EditBox.class);
+        when(search.getValue()).thenReturn("oak");
+        try (var settings = mockStatic(Tweaks.class)) {
+            settings.when(Tweaks::keepRecipeSearches).thenReturn(true);
+            restore.invoke(book,new Object[]{null});
+            menu.set(book,inventory);
+            box.set(book,search);
+            save.invoke(book,new Object[save.getParameterCount()]);
+            assertEquals("oak",Tweaks.RECIPE_SEARCHES.get(kind));
+            restore.invoke(book,new Object[]{null});
+            verify(search,never()).setValue(anyString());
+            Method clear = callback(type,"rightClickClears");
+            var result = new org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean>("mouseClicked",true);
+            if (clear.getParameterCount() == 4) clear.invoke(book,0D,0D,1,result);
+            else clear.invoke(book,null,false,result);
+            assertFalse(result.isCancelled());
+        } finally {
+            Tweaks.RECIPE_SEARCHES.clear();
+        }
+    }
+
+    @Test
+    void screenshotsOnlySuppressSuccessAndScheduleTheClick() {
+        Minecraft client = mock(Minecraft.class);
+        List<Component> messages = new ArrayList<>();
+        try (var game = mockStatic(Minecraft.class)) {
+            game.when(Minecraft::getInstance).thenReturn(client);
+            var sink = SilentScreenshots.wrap(messages::add);
+            Component failed = Component.translatable("screenshot.failure");
+            Component literal = Component.literal("screenshot.success");
+            sink.accept(literal);
+            sink.accept(failed);
+            sink.accept(Component.translatable("screenshot.success","file"));
+            assertEquals(List.of(literal,failed),messages);
+            verify(client).execute(any(Runnable.class));
+        }
+    }
+
+    @Test
+    void emptyStacksCannotStripBlocksOrContainCompasses() {
+        var world = mock(net.minecraft.world.level.Level.class);
+        assertFalse(AxeStrip.wouldStrip(ItemStack.EMPTY,null,BlockPos.ZERO));
+        assertFalse(AxeStrip.wouldStrip(ItemStack.EMPTY,world,null));
+        assertFalse(AxeStrip.wouldStrip(ItemStack.EMPTY,world,BlockPos.ZERO));
+        if (GameCompat.LOCATOR_BAR) {
+            try {
+                Iterable<?> contents = (Iterable<?>) GameCompat.class.getMethod("bundleItems",ItemStack.class)
+                        .invoke(null,ItemStack.EMPTY);
+                assertFalse(contents.iterator().hasNext());
+            } catch (ReflectiveOperationException error) {
+                fail(error);
+            }
+        }
+    }
+
+
+    @Test
+    void hardcoreAndVisionSettingsOnlyOverrideTheirOwnDecisions() throws Exception {
+        if (!ScreenCompat.HARDCORE_COMMANDS_LOCKED) return;
+        Class<?> type = mixin("hardcore.HardcoreCommandsMixin");
+        Object menu = mock(type,CALLS_REAL_METHODS);
+        Method allow = callback(type,"allowInHardcore");
+        try (var settings = mockStatic(Tweaks.class)) {
+            assertEquals(true,allow.invoke(menu,true));
+            assertEquals(false,allow.invoke(menu,false));
+            settings.when(Tweaks::commandsInHardcore).thenReturn(true);
+            assertEquals(false,allow.invoke(menu,true));
+        }
+        Method night = callback(mixin("seeinthedark.NightVisionScaleLateMixin"),"fullNightVision");
+        LocalPlayer local = mock(LocalPlayer.class);
+        var result = new org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Float>("scale",true,0.2F);
+        try (var vision = mockStatic(SeeInTheDark.class)) {
+            vision.when(() -> SeeInTheDark.activeFor(local)).thenReturn(true);
+            night.invoke(null,null,0F,result);
+            assertFalse(result.isCancelled());
+            night.invoke(null,local,0F,result);
+            assertEquals(1F,result.getReturnValue().floatValue());
+        }
+    }
+
+    @Test
+    void keyRegistrationIsIdempotent() throws Exception {
+        Class<?> type = mixin("keys.OptionsKeysMixin");
+        Object options = mock(type,CALLS_REAL_METHODS);
+        Method append = callback(type,"addKeys");
+        Field bindings = type.getField("keyMappings");
+        var old = mock(net.minecraft.client.KeyMapping.class);
+        var extra = mock(net.minecraft.client.KeyMapping.class);
+        bindings.set(options,new net.minecraft.client.KeyMapping[]{old});
+        try (var keys = mockStatic(KeyBinds.class)) {
+            keys.when(KeyBinds::mappings).thenReturn(List.of(old,extra));
+            append.invoke(options,new Object[]{null});
+            Object first = bindings.get(options);
+            assertArrayEquals(new Object[]{old,extra},(Object[]) first);
+            append.invoke(options,new Object[]{null});
+            assertSame(first,bindings.get(options));
+        }
     }
 
 }

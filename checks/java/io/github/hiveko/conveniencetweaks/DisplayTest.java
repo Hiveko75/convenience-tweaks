@@ -43,7 +43,17 @@ class DisplayTest extends ClientFixture {
         var rows = new java.util.ArrayList<>(List.of("a","b"));
         when(list.children()).thenReturn(rows);
         List<Object> snapshot = StatsRows.snapshot(owner);
+        rows.add("apple");
+        var search = new StatsRows(owner);
         rows.clear();
+        try {
+            assertEquals(List.of("a","apple"),search.filter("A",String.class,false,Component::literal));
+            assertEquals(List.of("a","b","apple"),search.filter("",String.class,false,Component::literal));
+            assertTrue(search.filter("x",Integer.class,false,i -> Component.literal(i.toString())).isEmpty());
+            assertEquals(3,search.filter("x",Integer.class,true,i -> Component.literal(i.toString())).size());
+        } finally {
+            StatsSearch.reset();
+        }
         assertEquals(List.of("a","b"),snapshot);
         StatsRows.show(owner,snapshot);
         verify(list).replaceEntries(snapshot);

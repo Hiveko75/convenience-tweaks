@@ -1,8 +1,6 @@
 package io.github.hiveko.conveniencetweaks.mixin.stats;
 
-import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.List;
 
 import io.github.hiveko.conveniencetweaks.StatsSearch;
 import io.github.hiveko.conveniencetweaks.StatsRows;
@@ -36,30 +34,17 @@ public abstract class ItemListSearchMixin implements StatsSearch.SearchableList 
     protected abstract void sortItems(Comparator comparator);
 
     @Unique
-    private List<Object> convenienceTweaks$allRows = List.of();
-
-    @Unique
-    private final StatsSearch.RowNames convenienceTweaks$names = new StatsSearch.RowNames();
+    private StatsRows convenienceTweaks$rows;
 
     @Inject(method = "<init>", at = @At("RETURN"))
     private void convenienceTweaks$keepRows(CallbackInfo ci) {
-        convenienceTweaks$allRows = StatsRows.snapshot(this);
-        StatsSearch.register(this);
+        convenienceTweaks$rows = new StatsRows(this);
     }
 
     @Override
     public void convenienceTweaks$applySearch(String query) {
-        List<Object> shown = new ArrayList<>();
-        for (Object row : convenienceTweaks$allRows) {
-            if (!(row instanceof ItemRowAccessor item) || StatsSearch.isBlank(query)) {
-                shown.add(row); // the column header, or every row when there is no search text
-                continue;
-            }
-            String name = convenienceTweaks$names.get(row,
-                    () -> item.convenienceTweaks$item().getDefaultInstance().getHoverName());
-            if (StatsSearch.matches(name, query)) shown.add(row);
-        }
-        StatsRows.show(this, shown);
+        StatsRows.show(this, convenienceTweaks$rows.filter(query, ItemRowAccessor.class, true,
+                item -> item.convenienceTweaks$item().getDefaultInstance().getHoverName()));
         if (sortColumn != null) sortItems(itemStatSorter);
     }
 }

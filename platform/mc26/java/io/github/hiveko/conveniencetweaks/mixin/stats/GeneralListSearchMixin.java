@@ -1,8 +1,5 @@
 package io.github.hiveko.conveniencetweaks.mixin.stats;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import io.github.hiveko.conveniencetweaks.StatsSearch;
 import io.github.hiveko.conveniencetweaks.StatsRows;
 import org.spongepowered.asm.mixin.Mixin;
@@ -19,29 +16,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(targets = "net.minecraft.client.gui.screens.achievement.StatsScreen$GeneralStatisticsList")
 public abstract class GeneralListSearchMixin implements StatsSearch.SearchableList {
     @Unique
-    private List<Object> convenienceTweaks$allRows = List.of();
-
-    @Unique
-    private final StatsSearch.RowNames convenienceTweaks$names = new StatsSearch.RowNames();
+    private StatsRows convenienceTweaks$rows;
 
     @Inject(method = "<init>", at = @At("RETURN"))
     private void convenienceTweaks$keepRows(CallbackInfo ci) {
-        convenienceTweaks$allRows = StatsRows.snapshot(this);
-        StatsSearch.register(this);
+        convenienceTweaks$rows = new StatsRows(this);
     }
 
     @Override
     public void convenienceTweaks$applySearch(String query) {
-        List<Object> shown = new ArrayList<>();
-        for (Object row : convenienceTweaks$allRows) {
-            if (!(row instanceof GeneralEntryAccessor entry)) continue;
-            if (StatsSearch.isBlank(query)) {
-                shown.add(row);
-                continue;
-            }
-            String name = convenienceTweaks$names.get(row, entry::convenienceTweaks$statDisplay);
-            if (StatsSearch.matches(name, query)) shown.add(row);
-        }
-        StatsRows.show(this, shown);
+        StatsRows.show(this, convenienceTweaks$rows.filter(query, GeneralEntryAccessor.class, false,
+                GeneralEntryAccessor::convenienceTweaks$statDisplay));
     }
 }
