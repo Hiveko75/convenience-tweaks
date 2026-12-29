@@ -1,0 +1,72 @@
+package io.github.hiveko.conveniencetweaks;
+
+import java.util.List;
+import net.minecraft.world.inventory.RecipeBookType;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+class SettingsTest extends ClientFixture {
+    @Test
+    void switchesRoundTripIndependentlyAndPreserveStoredState() {
+        for (String key : Tweaks.KEYS) {
+            if (Tweaks.isChoice(key)) continue;
+            boolean original = Tweaks.isOn(key);
+            assertEquals(Tweaks.defaultValue(key), Tweaks.value(key),key);
+            Tweaks.cycle(key);
+            assertEquals(!original,Tweaks.isOn(key),key);
+            Tweaks.reload();
+            assertEquals(!original,Tweaks.isOn(key),key);
+            Tweaks.set(key, original);
+        }
+        assertFalse(Tweaks.isOn("unknown"));
+        assertTrue(Tweaks.keepUnusedOptions());
+        for (String key : Tweaks.STATES) {
+            Tweaks.set(key,true);
+            assertTrue(Tweaks.isOn(key),key);
+            Tweaks.set(key,false);
+            assertFalse(Tweaks.isOn(key),key);
+        }
+    }
+
+    @Test
+    void choicesCycleThroughDocumentedValues() {
+        cycle(Tweaks.KEY_OVERLAY, "top_right", "off", "top_left");
+        cycle(Tweaks.GHAST_BOOST, "4.0", "5.0", "1.0", "2.0", "3.0");
+        cycle(Tweaks.LOCATOR_MARKERS, "off", "compasses", "compasses_and_raids");
+        cycle(Tweaks.HOTBAR_SCROLL, "off", "hotbar");
+        when(loader.isModLoaded("axiom")).thenReturn(true);
+        cycle(Tweaks.HOTBAR_SCROLL, "axiom", "off", "hotbar");
+        TweaksSettings.set(Tweaks.KEY_OVERLAY, "false");
+        TweaksSettings.set(Tweaks.LOCATOR_MARKERS, "false");
+        for (String invalid : List.of("nan!", "Infinity", "NaN")) {
+            TweaksSettings.set(Tweaks.GHAST_BOOST, invalid);
+            Tweaks.reload();
+            assertEquals(3.0,Tweaks.happyGhastBoost());
+        }
+        assertEquals("off",Tweaks.keyOverlay());
+        assertEquals("off",Tweaks.locatorMarkers());
+    }
+
+    private static void cycle(String key,String... values) {
+        assertTrue(Tweaks.isChoice(key));
+        for (String expected : values) {
+            Tweaks.cycle(key);
+            assertEquals(expected,Tweaks.value(key));
+        }
+    }
+
+    @Test
+    void forgettingSearchesClearsBothCaches() {
+        Tweaks.setCreativeSearch(null);
+        assertEquals("",Tweaks.creativeSearch());
+        Tweaks.setCreativeSearch("stone");
+        Tweaks.RECIPE_SEARCHES.put(RecipeBookType.values()[0],"oak");
+        Tweaks.reload();
+        assertEquals("stone",Tweaks.creativeSearch());
+        Tweaks.set(Tweaks.KEEP_SEARCHES,false);
+        assertEquals("",Tweaks.creativeSearch());
+        assertTrue(Tweaks.RECIPE_SEARCHES.isEmpty());
+    }
+}

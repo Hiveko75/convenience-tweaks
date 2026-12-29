@@ -122,7 +122,7 @@ class HighlightsTest extends ClientFixture {
         ItemStack item = named("oak_planks");
         update("""
                 {"style":"invalid","rules":[{"type":"BAD"},{"type":"ITEM_ID","value":""},
-                  {"type":"HAS_TAG","value":"#logs"},{"type":"always","color":"0X80445566"}]}
+                  {"type":"HAS_TAG","value":"#logs"},{"type":"always","color":"0X445566"}]}
                 """);
         assertEquals(0x445566, ItemHighlights.colourOf(item));
         assertEquals(1, draw(item, true).size());

@@ -172,4 +172,127 @@ class PlatformTest {
             }
         }
     }
+
+    @Test
+    void armourBarsKeepVanillaSpacingAndDurabilityColour() throws Exception {
+        Minecraft client = mock(Minecraft.class);
+        Class<?> type = mixin("armorbars.ArmorBarsMixin");
+        Method hook = callback(type,"drawArmorBars");
+        Object graphics = graphics(hook);
+        try (var game = mockStatic(Minecraft.class); var settings = mockStatic(Tweaks.class)) {
+            game.when(Minecraft::getInstance).thenReturn(client);
+            settings.when(Tweaks::armorBars).thenReturn(true);
+            draw(type,hook,graphics);
+            client.player = mock(LocalPlayer.class);
+            client.gameMode = mock(MultiPlayerGameMode.class);
+            when(client.gameMode.canHurtPlayer()).thenReturn(true);
+            ItemStack boots = mock(ItemStack.class);
+            when(boots.isDamageableItem()).thenReturn(true);
+            when(boots.getBarWidth()).thenReturn(6);
+            when(boots.getBarColor()).thenReturn(0x123456);
+            when(client.player.getItemBySlot(any())).thenReturn(ItemStack.EMPTY);
+            when(client.player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.FEET)).thenReturn(boots);
+            client.player.experienceLevel = 1;
+            List<List<Integer>> bars = new ArrayList<>();
+            ArmorBars.draw(320,200,(a,b,c,d,e) -> bars.add(List.of(a,b,c,d,e)));
+            assertEquals(List.of(List.of(153,161,166,163,0xff000000),List.of(153,161,159,162,0xff123456)),bars);
+            draw(type,hook,graphics);
+            verify(boots,times(2)).getBarWidth();
+        }
+    }
+
+    @Test
+    void griefAndLightSwitchesPreserveVanillaWhenOff() throws Exception {
+        Class<?> grief = mixin("enderman.EndermanGriefMixin");
+        Object enderman = mock(grief,CALLS_REAL_METHODS);
+        var decision = new org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean>("canUse",true,true);
+        Class<?> light = mixin("seeinthedark." + (hasLightState() ? "LightmapStateMixin" : "LightTextureMixin"));
+        Object renderer = mock(light,CALLS_REAL_METHODS);
+        Method gamma = callback(light,"brightness");
+        Method vision = callback(light,"nightVision");
+        try (var settings = mockStatic(Tweaks.class)) {
+            callback(grief,"noGrief").invoke(enderman,decision);
+            assertFalse(decision.isCancelled());
+            assertEquals(0.2F,gamma.invoke(renderer,0.2F));
+            settings.when(Tweaks::noEndermanGrief).thenReturn(true);
+            settings.when(Tweaks::seeInTheDark).thenReturn(true);
+            settings.when(Tweaks::seeingInTheDark).thenReturn(true);
+            callback(grief,"noGrief").invoke(enderman,decision);
+            assertEquals(false,decision.getReturnValue());
+            assertEquals(1F,gamma.invoke(renderer,0.2F));
+            assertEquals(1.2F,gamma.invoke(renderer,1.2F));
+            if (vision.getParameterCount() == 1) {
+                assertEquals(true,vision.invoke(renderer,false));
+            } else {
+                Class<?> stateType = vision.getParameterTypes()[0];
+                Object state = mock(stateType);
+                vision.invoke(renderer,state,0F,null);
+                assertEquals(1F,stateType.getField("nightVisionEffectIntensity").getFloat(state));
+            }
+        }
+    }
+
+    private static boolean hasLightState() {
+        try {
+            mixin("seeinthedark.LightmapStateMixin");
+            return true;
+        } catch (ClassNotFoundException legacy) {
+            return false;
+        }
+    }
+
+    @Test
+    void frameClickRedirectsOnlyForLocalPlayersWithATarget() throws Exception {
+        Class<?> type = mixin("openbehind.OpenBehindFrameMixin");
+        Method frame = callback(type,"frameBehind");
+        Object handler = mock(type,CALLS_REAL_METHODS);
+        MultiPlayerGameMode mode = mock(MultiPlayerGameMode.class);
+        LocalPlayer local = mock(LocalPlayer.class);
+        var hand = net.minecraft.world.InteractionHand.MAIN_HAND;
+        var hit = mock(net.minecraft.world.phys.BlockHitResult.class);
+        var pass = net.minecraft.world.InteractionResult.PASS;
+        var success = net.minecraft.world.InteractionResult.SUCCESS;
+        com.llamalad7.mixinextras.injector.wrapoperation.Operation<net.minecraft.world.InteractionResult> original =
+                args -> pass;
+        try (var behind = mockStatic(OpenBehind.class)) {
+            assertSame(pass,frame.invoke(handler,mode,null,null,null,hand,original));
+            assertSame(pass,frame.invoke(handler,mode,local,null,null,hand,original));
+            behind.when(() -> OpenBehind.entity(local,hand,null)).thenReturn(hit);
+            when(mode.useItemOn(local,hand,hit)).thenReturn(success);
+            assertSame(success,frame.invoke(handler,mode,local,null,null,hand,original));
+            verify(mode).useItemOn(local,hand,hit);
+        }
+    }
+
+
+    @Test
+    void highlightsForwardEachItemExactlyOnce() throws Exception {
+        Class<?> hotbar = mixin("highlights.HighlightHotbarMixin");
+        Class<?> slots = mixin("highlights.HighlightSlotMixin");
+        Object window = mock(slots,CALLS_REAL_METHODS);
+        Method drawItem = callback(hotbar,"highlightHotbarItem");
+        Object graphics = graphics(drawItem);
+        List<List<Object>> calls = new ArrayList<>();
+        com.llamalad7.mixinextras.injector.wrapoperation.Operation<Void> original = args -> {
+            calls.add(Arrays.asList(args));
+            return null;
+        };
+        ItemStack stack = ItemStack.EMPTY;
+        FabricLoader loader = mock(FabricLoader.class);
+        try (var fabric = mockStatic(FabricLoader.class); var settings = mockStatic(Tweaks.class)) {
+            fabric.when(FabricLoader::getInstance).thenReturn(loader);
+            settings.when(Tweaks::itemHighlights).thenReturn(false);
+            drawItem.invoke(mock(hotbar,CALLS_REAL_METHODS),graphics,null,stack,4,5,6,original);
+            assertEquals(List.of(Arrays.asList(graphics,null,stack,4,5,6)),calls);
+            for (String name : List.of("highlightItem","highlightFakeItem")) {
+                Method hook = callback(slots,name);
+                Object[] args = Arrays.copyOf(new Object[]{graphics,stack,7,8,9,original},hook.getParameterCount());
+                hook.invoke(window,args);
+            }
+            assertEquals(3,calls.size());
+            assertEquals(List.of(graphics,stack,7,8,9),calls.get(1));
+            assertEquals(calls.get(1),calls.get(2));
+        }
+    }
+
 }

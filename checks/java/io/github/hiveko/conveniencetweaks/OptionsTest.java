@@ -6,7 +6,6 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Predicate;
 
 import net.minecraft.client.Options;
 import net.minecraft.resources.Identifier;
@@ -54,9 +53,9 @@ class OptionsTest extends ClientFixture {
         when(pack.open()).thenAnswer(i -> new ByteArrayInputStream("{\"test\":\"rouge\"}".getBytes(StandardCharsets.UTF_8)));
         var id = Identifier.withDefaultNamespace("lang/fr_fr.json");
         when(manager.listResourceStacks(eq("lang"),any())).thenAnswer(i -> {
-            Predicate<Identifier> filter = i.getArgument(1);
-            assertTrue(filter.test(id));
-            assertFalse(filter.test(Identifier.withDefaultNamespace("lang/en_us.json")));
+            ResourceManager.Selector filter = i.getArgument(1);
+            assertTrue(filter.isIncluded(id));
+            assertFalse(filter.isIncluded(Identifier.withDefaultNamespace("lang/en_us.json")));
             return Map.of(id,List.of(broken,pack));
         });
         SearchLanguages.recheck();
