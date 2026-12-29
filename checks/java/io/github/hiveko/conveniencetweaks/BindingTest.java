@@ -1,0 +1,78 @@
+package io.github.hiveko.conveniencetweaks;
+
+import java.util.List;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.sounds.MusicManager;
+import net.minecraft.sounds.Music;
+import net.minecraft.world.inventory.RecipeBookType;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+class BindingTest extends ClientFixture {
+    @AfterEach
+    void clearMappings() throws Exception {
+        for (String name : List.of("all", "hideNameTags", "ownNameTag", "elytraSwap",
+                "seeInTheDark", "openBehind", "ghostBack", "nextTrack")) set(KeyBinds.class, name, null);
+        FlySpeed.setKey(null);
+        WalkSpeed.setKey(null);
+        Tweaks.RECIPE_SEARCHES.clear();
+    }
+
+    @Test
+    void onePressTogglesOnceEvenWithRepeats() throws Exception {
+        clearMappings();
+        KeyBinds.tick(mc);
+        Tweaks.set(Tweaks.SEE_IN_THE_DARK, true);
+        boolean before = Tweaks.isOn(Tweaks.ELYTRA_SWAP);
+        MusicManager manager = mock(MusicManager.class);
+        Music music = mock(Music.class);
+        when(mc.getMusicManager()).thenReturn(manager);
+        when(mc.getSituationalMusic()).thenReturn(music, (Music) null);
+        try (var compat = mockStatic(GameCompat.class)) {
+            compat.when(() -> GameCompat.key(anyString(), anyInt())).thenAnswer(i -> mock(KeyMapping.class));
+            List<KeyMapping> keys = KeyBinds.mappings();
+            assertSame(keys, KeyBinds.mappings());
+            assertTrue(keys.contains(KeyBinds.ghostBack()));
+            KeyMapping swap = (KeyMapping) get(KeyBinds.class, "elytraSwap");
+            KeyMapping next = (KeyMapping) get(KeyBinds.class, "nextTrack");
+            when(swap.consumeClick()).thenReturn(true, true, false);
+            when(next.consumeClick()).thenReturn(true, false, true, false);
+            KeyBinds.tick(mc);
+            KeyBinds.tick(mc);
+            assertNotEquals(before, Tweaks.isOn(Tweaks.ELYTRA_SWAP));
+            verify(manager, times(2)).stopPlaying();
+            verify(manager).startPlaying(music);
+        }
+    }
+
+    @Test
+    void sharedKeyRespectsUnboundState() throws Exception {
+        KeyMapping a = mock(KeyMapping.class);
+        KeyMapping b = mock(KeyMapping.class);
+        set(KeyBinds.class, "all", List.of(a,b));
+        when(b.same(a)).thenReturn(true);
+        assertFalse(KeyBinds.down(a));
+        when(b.isDown()).thenReturn(true);
+        assertTrue(KeyBinds.down(a));
+        when(a.isUnbound()).thenReturn(true);
+        assertFalse(KeyBinds.down(a));
+    }
+
+    @Test
+    void recipeBookRestoresOnlyChangedTextForTheSameMenu() {
+        EditBox box = mock(EditBox.class);
+        RecipeBookType type = RecipeBookType.values()[0];
+        when(box.getValue()).thenReturn("oak", "oak", "");
+        RecipeSearch.save(type, box);
+        assertFalse(RecipeSearch.restore(type, box));
+        assertTrue(RecipeSearch.restore(type, box));
+        verify(box).setValue("oak");
+        assertFalse(RecipeSearch.restore(null, box));
+        assertFalse(RecipeSearch.restore(type, null));
+        assertFalse(RecipeSearch.restore(RecipeBookType.values()[1], box));
+    }
+}

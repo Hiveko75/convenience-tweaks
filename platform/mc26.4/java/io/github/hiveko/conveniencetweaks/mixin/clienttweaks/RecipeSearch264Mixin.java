@@ -1,6 +1,7 @@
 package io.github.hiveko.conveniencetweaks.mixin.clienttweaks;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import io.github.hiveko.conveniencetweaks.RecipeSearch;
 import io.github.hiveko.conveniencetweaks.Tweaks;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -30,22 +31,12 @@ public abstract class RecipeSearch264Mixin {
 
     @Inject(method = "initVisuals", at = @At("TAIL"))
     private void convenienceTweaks$restore(CallbackInfo ci) {
-        RecipeBookType type = convenienceTweaks$type();
-        if (!Tweaks.keepRecipeSearches() || searchBox == null || type == null) {
-            return;
-        }
-        String kept = Tweaks.RECIPE_SEARCHES.get(type);
-        if (kept != null && !kept.equals(searchBox.getValue())) {
-            searchBox.setValue(kept); // the responder updates the recipe list
-        }
+        RecipeSearch.restore(convenienceTweaks$type(), searchBox);
     }
 
     @Inject(method = "checkSearchStringUpdate", at = @At("TAIL"))
     private void convenienceTweaks$save(String text, CallbackInfo ci) {
-        RecipeBookType type = convenienceTweaks$type();
-        if (Tweaks.keepRecipeSearches() && searchBox != null && type != null) {
-            Tweaks.RECIPE_SEARCHES.put(type, searchBox.getValue());
-        }
+        RecipeSearch.save(convenienceTweaks$type(), searchBox);
     }
 
     @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)

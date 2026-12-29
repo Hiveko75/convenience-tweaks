@@ -1,11 +1,10 @@
 package io.github.hiveko.conveniencetweaks.mixin.stats;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 
 import io.github.hiveko.conveniencetweaks.StatsSearch;
-import net.minecraft.client.gui.components.AbstractSelectionList;
+import io.github.hiveko.conveniencetweaks.StatsRows;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -27,7 +26,7 @@ public abstract class MobListSearchMixin implements StatsSearch.SearchableList {
 
     @Inject(method = "<init>", at = @At("RETURN"))
     private void convenienceTweaks$keepRows(CallbackInfo ci) {
-        convenienceTweaks$allRows = new ArrayList<>(((AbstractSelectionList<?>) (Object) this).children());
+        convenienceTweaks$allRows = StatsRows.snapshot(this);
         StatsSearch.register(this);
     }
 
@@ -43,14 +42,6 @@ public abstract class MobListSearchMixin implements StatsSearch.SearchableList {
             String name = convenienceTweaks$names.get(row, mob::convenienceTweaks$mobName);
             if (StatsSearch.matches(name, query)) shown.add(row);
         }
-        convenienceTweaks$show(shown);
-    }
-
-    @Unique
-    @SuppressWarnings({"unchecked", "rawtypes"})
-    private void convenienceTweaks$show(List<Object> rows) {
-        AbstractSelectionList list = (AbstractSelectionList) (Object) this;
-        list.replaceEntries((Collection) rows);
-        list.setScrollAmount(0);
+        StatsRows.show(this, shown);
     }
 }

@@ -1,0 +1,130 @@
+package io.github.hiveko.conveniencetweaks;
+
+import java.util.UUID;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.server.IntegratedServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Abilities;
+import org.junit.jupiter.api.*;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+class MovementTest extends ClientFixture {
+    private final Abilities abilities = new Abilities();
+    private final KeyMapping key = mock(KeyMapping.class);
+
+    @BeforeEach
+    void prepare() {
+        resetSession();
+        FlySpeed.setKey(key);
+        WalkSpeed.setKey(key);
+        when(player.getAbilities()).thenReturn(abilities);
+        when(key.isDown()).thenReturn(true);
+        abilities.setFlyingSpeed(FlySpeed.NORMAL);
+    }
+
+    @AfterEach
+    void resetSession() {
+        mc.player = null;
+        FlySpeed.tick(mc);
+        WalkSpeed.tick(mc);
+        FlySpeed.setKey(null);
+        WalkSpeed.setKey(null);
+        mc.player = player;
+    }
+
+    @Test
+    void fractionalScrollCrossesNormalAndRestoresOriginal() {
+        assertFalse(FlySpeed.scroll(mc, 1));
+        abilities.flying = true;
+        assertFalse(FlySpeed.scroll(mc, 1));
+        abilities.mayfly = true;
+        assertFalse(WalkSpeed.scroll(mc, 1));
+        FlySpeed.tick(mc);
+        assertTrue(FlySpeed.scroll(mc, 0.5));
+        assertEquals(0.05F, abilities.getFlyingSpeed());
+        assertTrue(FlySpeed.scroll(mc, 0.5));
+        assertEquals(0.075F, abilities.getFlyingSpeed(), 1e-6);
+        FlySpeed.scroll(mc, -2);
+        assertEquals(0.0475F, abilities.getFlyingSpeed(), 1e-6);
+        FlySpeed.scroll(mc, 100);
+        assertEquals(1F, abilities.getFlyingSpeed());
+        abilities.setFlyingSpeed(0.2F);
+        FlySpeed.tick(mc);
+        assertEquals(1F, abilities.getFlyingSpeed());
+        FlySpeed.scroll(mc, -100);
+        assertEquals(0.0025F, abilities.getFlyingSpeed(), 1e-6);
+        Tweaks.set(Tweaks.FLY_SPEED_SCROLL, false);
+        assertFalse(FlySpeed.scroll(mc, 1));
+        FlySpeed.tick(mc);
+        assertEquals(FlySpeed.NORMAL, abilities.getFlyingSpeed());
+    }
+
+    @Test
+    void spectatorWheelTakesOverAfterReleasingModifier() {
+        abilities.flying = abilities.mayfly = true;
+        FlySpeed.scroll(mc, 1);
+        when(player.isSpectator()).thenReturn(true);
+        when(key.isDown()).thenReturn(false);
+        assertFalse(FlySpeed.scroll(mc, 1));
+        abilities.setFlyingSpeed(0.12F);
+        FlySpeed.tick(mc);
+        FlySpeed.tick(mc);
+        assertEquals(0.12F, abilities.getFlyingSpeed(), 1e-6);
+        when(key.isDown()).thenReturn(true);
+        FlySpeed.tick(mc);
+        FlySpeed.scroll(mc, 1);
+        assertEquals(0.125F, abilities.getFlyingSpeed(), 1e-6);
+    }
+
+    @Test
+    void walkingEasesToLimitAndRecoversExternalBase() {
+        WalkSpeed.tick(mc);
+        assertTrue(WalkSpeed.scroll(mc, -0.5));
+        assertTrue(WalkSpeed.scroll(mc, -9.5));
+        WalkSpeed.playerTick(player);
+        AttributeInstance speed = new AttributeInstance(Attributes.MOVEMENT_SPEED, ignored -> {});
+        speed.setBaseValue(0.1);
+        when(player.getAttribute(Attributes.MOVEMENT_SPEED)).thenReturn(speed);
+        for (int i = 0; i < 100; i++) WalkSpeed.playerTick(player);
+        assertEquals(0.04, speed.getBaseValue(), 1e-6);
+        speed.setBaseValue(0.2);
+        WalkSpeed.playerTick(player);
+        assertEquals(0.08, speed.getBaseValue(), 1e-6);
+        WalkSpeed.beforeAttributeCopy();
+        assertEquals(0.2, speed.getBaseValue());
+        WalkSpeed.playerTick(player);
+        Tweaks.set(Tweaks.WALK_SPEED_SCROLL, false);
+        assertFalse(WalkSpeed.scroll(mc, 1));
+        for (int i = 0; i < 100; i++) WalkSpeed.playerTick(player);
+        assertEquals(0.2, speed.getBaseValue());
+    }
+
+    @Test
+    void repairsSavedSpeedsOncePerSession() {
+        IntegratedServer server = mock(IntegratedServer.class, RETURNS_DEEP_STUBS);
+        when(mc.getSingleplayerServer()).thenReturn(server);
+        UUID id = UUID.randomUUID();
+        when(player.getUUID()).thenReturn(id);
+        ServerPlayer saved = mock(ServerPlayer.class);
+        when(server.getPlayerList().getPlayer(id)).thenReturn(saved);
+        when(saved.getAbilities()).thenReturn(abilities);
+        abilities.setFlyingSpeed(0.5F);
+        AttributeInstance speed = mock(AttributeInstance.class);
+        when(saved.getAttribute(Attributes.MOVEMENT_SPEED)).thenReturn(speed);
+        when(speed.getBaseValue()).thenReturn(0.04);
+        doAnswer(i -> { i.getArgument(0, Runnable.class).run(); return null; })
+                .when(server).execute(any(Runnable.class));
+        FlySpeed.tick(mc);
+        WalkSpeed.tick(mc);
+        FlySpeed.tick(mc);
+        WalkSpeed.tick(mc);
+        assertEquals(FlySpeed.NORMAL, abilities.getFlyingSpeed());
+        verify(saved).onUpdateAbilities();
+        verify(speed).setBaseValue(WalkSpeed.NORMAL);
+        verify(server, times(2)).execute(any(Runnable.class));
+    }
+}
