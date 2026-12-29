@@ -31,6 +31,8 @@ class ScannerTest(unittest.TestCase):
 
     def test_versioned_sources_and_reports(self):
         Path("src/main").mkdir(parents=True)
+        Path("shared/slots/java").mkdir(parents=True)
+        Path("shared/versions.json").write_text('{"slots": ["26.1.2", "26.2", "26.3"]}')
         for version in ("1.21.1", "1.21.11", "26", "26.1.2", "26.2", "26.3", "26.4"):
             folder = Path("platform/mc" + version)
             (folder / "java").mkdir(parents=True)
@@ -44,7 +46,8 @@ class ScannerTest(unittest.TestCase):
         with patch.object(analysis, "api", return_value={"analyses": [{"key": "prior"}]}):
             analysis.configure()
         props = dict(line.split("=", 1) for line in Path("sonar-project.properties").read_text().splitlines())
-        self.assertEqual(len(props["sonar.modules"].split(",")), 8)
+        self.assertEqual(len(props["sonar.modules"].split(",")), 9)
+        self.assertEqual(props["slots.sonar.java.libraries"], "26.3.jar")
         self.assertEqual(props["mc26.sonar.sources"], "java")
         self.assertEqual(props["mc1_21_11.sonar.sources"], "java,resources")
         self.assertEqual(props["src.sonar.sources"], "main")
@@ -54,7 +57,11 @@ class ScannerTest(unittest.TestCase):
         self.assertEqual(props["mc26_3.sonar.java.libraries"], "26.3.jar")
         self.assertEqual((analysis.OUTPUT / "previous").read_text(), "prior")
         reports = {key.split(".")[0] for key in props if key.endswith("jacoco.xmlReportPaths")}
-        self.assertEqual(reports, {"src", "mc26", "mc26_4"})
+        self.assertEqual(reports, set(props["sonar.modules"].split(",")))
+        for module in reports:
+            version = props[module + ".sonar.java.libraries"].removesuffix(".jar")
+            report = Path(props[module + ".sonar.coverage.jacoco.xmlReportPaths"])
+            self.assertEqual(report, (analysis.OUTPUT / version / "jacoco.xml").resolve())
         (analysis.OUTPUT / "26.4/main/Example.class").unlink()
         with self.assertRaisesRegex(SystemExit, "Missing bytecode"):
             analysis.configure()

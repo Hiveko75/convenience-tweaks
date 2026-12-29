@@ -41,6 +41,10 @@ def modules():
         yield folder.parent, version, "21" if version.startswith("1.21.") else "25"
 
 
+    for name, targets in json.loads(Path("shared/versions.json").read_text()).items():
+        yield Path("shared") / name, targets[-1], "25"
+
+
 def configure():
     settings = {
         "sonar.projectKey": PROJECT,
@@ -71,8 +75,7 @@ def configure():
         settings[prefix + "java.binaries"] = str(out / "main")
         settings[prefix + "java.libraries"] = libs
         # Identically named classes in other targets are different bytecode.
-        if version == "26.4":
-            settings[prefix + "coverage.jacoco.xmlReportPaths"] = str(out / "jacoco.xml")
+        settings[prefix + "coverage.jacoco.xmlReportPaths"] = str(out / "jacoco.xml")
         print(f"{folder} uses Minecraft {version}, Java {java}")
     settings["sonar.modules"] = ",".join(names)
     Path("sonar-project.properties").write_text("".join(f"{k}={v}\n" for k, v in settings.items()))

@@ -78,6 +78,7 @@
     "walkspeed.WalkSpeedRespawnMixin",
     "walkspeed.WalkSpeedScrollMixin",
     "walkspeed.WalkSpeedTickMixin",
+    "xpbar.LocatorVisibilityMixin",
     "xpbar.LocatorOnXpBarMixin"
   ],
   "injectors": {

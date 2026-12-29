@@ -1,6 +1,7 @@
 package io.github.hiveko.conveniencetweaks.mixin.newitems;
 
 import io.github.hiveko.conveniencetweaks.NewItemMarks;
+import io.github.hiveko.conveniencetweaks.HudDrawing;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -19,14 +20,6 @@ public abstract class NewItemHotbarMixin {
     @Inject(method = "extractItemHotbar", at = @At("TAIL"))
     private void convenienceTweaks$drawNewItemMarks(GuiGraphicsExtractor graphics, DeltaTracker delta,
             CallbackInfo ci) {
-        for (int slot = 0; slot < 9; slot++) {
-            if (!NewItemMarks.isMarked(slot)) continue;
-            // the hotbar is 182 wide and centred, the first item 3 in from its edge, 20 apart, 19 above the bottom
-            int x = (graphics.guiWidth() - 182) / 2 + 3 + slot * 20, y = graphics.guiHeight() - 19;
-            graphics.pose().pushMatrix();
-            graphics.pose().translate(x, y);
-            NewItemMarks.drawMark(graphics::fill, NewItemMarks.markedItem(slot));
-            graphics.pose().popMatrix();
-        }
+        HudDrawing.marks(graphics);
     }
 }

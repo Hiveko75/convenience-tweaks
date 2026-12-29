@@ -24,8 +24,8 @@ gradle.rootProject { project ->
                         from resolved
                         into new File(output, 'tools')
                     }
-                    new File(output, 'classpath').setText(main.get().classpath.asPath, 'UTF-8')
                 }
+                new File(output, 'classpath').setText(main.get().classpath.asPath, 'UTF-8')
             }
         }
     }

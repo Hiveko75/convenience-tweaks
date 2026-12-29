@@ -14,7 +14,12 @@ base {
 }
 
 // src/main/java for every version, platform/mc26/java for all 26.x, platform/mc<version>/ for this one.
+def shared = file('shared')
+def sourceGroups = new groovy.json.JsonSlurper().parse(new File(shared, 'versions.json'))
 sourceSets.main {
+    sourceGroups.each { folder, targets ->
+        if (targets.contains(mc)) java.srcDir(new File(shared, "$folder/java"))
+    }
     java.srcDirs += ['platform/mc26/java', "platform/mc${mc}/java"]
     resources.srcDirs += ["platform/mc${mc}/resources"]
 }

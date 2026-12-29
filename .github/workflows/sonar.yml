@@ -46,18 +46,26 @@ jobs:
             fi
             echo "::endgroup::"
           done
-      - name: Run Java regression checks on the shared and 26.4 classes
+      - name: Measure Java regression checks against each target's own bytecode
         run: |
-          out=build/sonar/26.4
-          cp="$out/main:$out/tools/*:$(cat "$out/classpath")"
-          mkdir -p "$out/tests"
-          find checks/java -name '*.java' -print0 | xargs -0 javac -proc:none -cp "$cp" -d "$out/tests"
-          java -javaagent:"$out/tools/mockito-core-5.20.0.jar" \
-            -javaagent:"$out/tools/org.jacoco.agent-0.8.14-runtime.jar=destfile=$out/tests.exec,includes=io.github.hiveko.conveniencetweaks.*" \
-            -cp "$out/tests:$cp" org.junit.platform.console.ConsoleLauncher execute \
-            --scan-class-path="$out/tests" --fail-if-no-tests --details=tree
-          java -jar "$out/tools/org.jacoco.cli-0.8.14-nodeps.jar" report "$out/tests.exec" \
-            --classfiles "$out/main" --xml "$out/jacoco.xml"
+          tools=build/sonar/26.4/tools
+          for out in build/sonar/*; do
+            echo "::group::Tests for ${out##*/}"
+            java_home=$JAVA_HOME_25_X64
+            sources=(checks/compat)
+            if [[ "$out" == */1.21.* ]]; then java_home=$JAVA_HOME_21_X64; fi
+            if [[ "$out" == */26.4 ]]; then sources+=(checks/java); fi
+            cp="$out/main:$tools/*:$(cat "$out/classpath")"
+            mkdir -p "$out/tests"
+            find "${sources[@]}" -name '*.java' -print0 | xargs -0 "$java_home/bin/javac" -proc:none -cp "$cp" -d "$out/tests"
+            "$java_home/bin/java" -javaagent:"$tools/mockito-core-5.20.0.jar" \
+              -javaagent:"$tools/org.jacoco.agent-0.8.14-runtime.jar=destfile=$out/tests.exec,includes=io.github.hiveko.conveniencetweaks.*" \
+              -cp "$out/tests:$cp" org.junit.platform.console.ConsoleLauncher execute \
+              --scan-class-path="$out/tests" --fail-if-no-tests --details=tree
+            java -jar "$tools/org.jacoco.cli-0.8.14-nodeps.jar" report "$out/tests.exec" \
+              --classfiles "$out/main" --xml "$out/jacoco.xml"
+            echo "::endgroup::"
+          done
       - name: Run scanner configuration and inventory checks
         run: |
           python3 -m venv "$RUNNER_TEMP/sonar-tests"
