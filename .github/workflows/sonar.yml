@@ -46,6 +46,25 @@ jobs:
             fi
             echo "::endgroup::"
           done
+      - name: Run Java regression checks on the shared and 26.4 classes
+        run: |
+          out=build/sonar/26.4
+          cp="$out/main:$out/tools/*:$(cat "$out/classpath")"
+          mkdir -p "$out/tests"
+          find checks/java -name '*.java' -print0 | xargs -0 javac -proc:none -cp "$cp" -d "$out/tests"
+          java -javaagent:"$out/tools/mockito-core-5.20.0.jar" \
+            -javaagent:"$out/tools/org.jacoco.agent-0.8.14-runtime.jar=destfile=$out/tests.exec,includes=io.github.hiveko.conveniencetweaks.*" \
+            -cp "$out/tests:$cp" org.junit.platform.console.ConsoleLauncher execute \
+            --scan-class-path="$out/tests" --fail-if-no-tests --details=tree
+          java -jar "$out/tools/org.jacoco.cli-0.8.14-nodeps.jar" report "$out/tests.exec" \
+            --classfiles "$out/main" --xml "$out/jacoco.xml"
+      - name: Run scanner configuration and inventory checks
+        run: |
+          python3 -m venv "$RUNNER_TEMP/sonar-tests"
+          source "$RUNNER_TEMP/sonar-tests/bin/activate"
+          python -m pip install coverage==7.10.7
+          python -m coverage run --source=.github/sonar -m unittest discover -s checks/python
+          python -m coverage xml -o build/sonar/python.xml
       - name: Map source roots to version-specific bytecode
         run: python3 .github/sonar/analysis.py configure
       - uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2.0

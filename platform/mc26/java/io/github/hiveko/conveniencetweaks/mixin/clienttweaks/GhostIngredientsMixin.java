@@ -6,6 +6,7 @@ import java.util.List;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import io.github.hiveko.conveniencetweaks.GhostIngredients;
+import io.github.hiveko.conveniencetweaks.GhostRecipeAccess;
 import io.github.hiveko.conveniencetweaks.KeyBinds;
 import io.github.hiveko.conveniencetweaks.Tweaks;
 import net.minecraft.client.KeyMapping;
@@ -24,11 +25,11 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * Ghost ingredient recipes (1.21.11 to 26.3): a left click on a missing ingredient in the crafting grid places that
+ * Ghost ingredient recipes: a left click on a missing ingredient in the crafting grid places that
  * ingredient's recipe, the same as clicking it in the recipe book (Shift places as many as possible). The "back" key
  * ({@code KeyBinds.ghostBack}, Backspace at first, changeable in Controls) goes back to the recipe before, while the
  * recipe book's search field is not being typed in. A mouse binding also works while the search field has focus.
- * History starts empty each time a crafting screen opens. 26.4 has its own version.
+ * History starts empty each time a crafting screen opens.
  */
 @Mixin(AbstractRecipeBookScreen.class)
 public abstract class GhostIngredientsMixin {
@@ -56,7 +57,7 @@ public abstract class GhostIngredientsMixin {
         RecipeBookComponent<?> book = convenienceTweaks$book();
         if (book == null) return false;
         List<ItemStack> ghost = GhostIngredients.ghostItemsIn(book,
-                ((HoveredSlotAccessor) this).convenienceTweaks$hoveredSlot(event.x(), event.y()));
+                ((GhostRecipeAccess) this).convenienceTweaks$ingredientSlot(event));
         if (ghost.isEmpty()) return false;
         GhostIngredients.Found found = GhostIngredients.recipeFor(book, ghost, mc.level);
         if (found == null) {
@@ -66,7 +67,7 @@ public abstract class GhostIngredientsMixin {
         if (current != null && !current.equals(found.id())) {
             convenienceTweaks$history.push(current);
         }
-        ((RecipePlaceInvoker) book).convenienceTweaks$tryPlaceRecipe(found.collection(), found.id(), event.hasShiftDown());
+        ((GhostRecipeAccess) this).convenienceTweaks$placeIngredient(book, found, event.hasShiftDown());
         return true;
     }
 
@@ -89,7 +90,7 @@ public abstract class GhostIngredientsMixin {
         }
         GhostIngredients.Found previous = GhostIngredients.find(book, convenienceTweaks$history.pop());
         if (previous == null) return false;
-        ((RecipePlaceInvoker) book).convenienceTweaks$tryPlaceRecipe(previous.collection(), previous.id(), false);
+        ((GhostRecipeAccess) this).convenienceTweaks$placeIngredient(book, previous, false);
         return true;
     }
 

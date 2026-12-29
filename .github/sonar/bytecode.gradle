@@ -11,6 +11,21 @@ gradle.rootProject { project ->
             doLast {
                 def libs = main.get().classpath.files.findAll { it.exists() }
                 new File(output, 'libraries').setText(libs.join(','), 'UTF-8')
+                if (output.name == '26.4') {
+                    // Resolve test tools only for analysis. Never add them to the mod or run the jar task.
+                    def tools = [
+                        'org.junit.platform:junit-platform-console-standalone:1.12.2',
+                        'org.mockito:mockito-core:5.20.0',
+                        'org.jacoco:org.jacoco.agent:0.8.14:runtime',
+                        'org.jacoco:org.jacoco.cli:0.8.14:nodeps'
+                    ].collect { project.dependencies.create(it) }
+                    def resolved = project.configurations.detachedConfiguration(*tools)
+                    project.copy {
+                        from resolved
+                        into new File(output, 'tools')
+                    }
+                    new File(output, 'classpath').setText(main.get().classpath.asPath, 'UTF-8')
+                }
             }
         }
     }
