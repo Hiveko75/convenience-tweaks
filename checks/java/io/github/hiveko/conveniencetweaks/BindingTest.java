@@ -98,8 +98,9 @@ class BindingTest extends ClientFixture {
 
     @Test
     void keyCategoryIsReusable() {
-        var key = GameCompat.key("key.convenience-tweaks.test_one",-1);
+        int none = com.mojang.blaze3d.platform.InputConstants.UNKNOWN.getValue();
+        var key = GameCompat.key("key.convenience-tweaks.test_one",none);
         assertTrue(key.isUnbound());
-        assertNotSame(key,GameCompat.key("key.convenience-tweaks.test_two",-1));
+        assertNotSame(key,GameCompat.key("key.convenience-tweaks.test_two",none));
     }
 }

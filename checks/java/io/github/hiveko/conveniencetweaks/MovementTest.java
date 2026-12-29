@@ -66,7 +66,8 @@ class MovementTest extends ClientFixture {
 
     @Test
     void spectatorWheelTakesOverAfterReleasingModifier() {
-        abilities.flying = abilities.mayfly = true;
+        abilities.flying = true;
+        abilities.mayfly = true;
         FlySpeed.scroll(mc, 1);
         when(player.isSpectator()).thenReturn(true);
         when(key.isDown()).thenReturn(false);

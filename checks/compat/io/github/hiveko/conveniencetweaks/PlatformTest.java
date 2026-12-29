@@ -347,13 +347,12 @@ class PlatformTest {
 
     @Test
     void recipeBookCallbacksRestoreAndSavePerMenu() throws Exception {
-        String suffix = !GameCompat.LOCATOR_BAR ? "121" :
-                "";
         Class<?> type;
         try {
-            type = mixin("clienttweaks.RecipeSearch" + suffix + "Mixin");
-        } catch (ClassNotFoundException newer) {
             type = mixin("clienttweaks.RecipeSearch264Mixin");
+        } catch (ClassNotFoundException legacy) {
+            type = mixin(GameCompat.LOCATOR_BAR ? "clienttweaks.RecipeSearchMixin"
+                    : "clienttweaks.RecipeSearch121Mixin");
         }
         Object book = mock(type,CALLS_REAL_METHODS);
         Method restore = callback(type,"restore");
@@ -537,6 +536,46 @@ class PlatformTest {
                 ScreenCompat.addHeader(options,Component.literal("test"),mock(Font.class));
                 assertFalse(mockingDetails(options).getInvocations().isEmpty());
             }
+        }
+    }
+
+
+    @Test
+    void markerHeadsReplaceOnlyRecognizedWaypoints() throws Exception {
+        if (!GameCompat.LOCATOR_BAR) return;
+        Class<?> type = mixin("locatorheads.LocatorHeadsMixin");
+        Object layer = mock(type,CALLS_REAL_METHODS);
+        Method head = callback(type,"head");
+        Object graphics = graphics(head);
+        Object marker = head.getParameterTypes()[9].getMethod("empty",java.util.UUID.class)
+                .invoke(null,java.util.UUID.randomUUID());
+        Class<?> heads = Class.forName("io.github.hiveko.conveniencetweaks.LocatorHeads");
+        Object player = mock(net.minecraft.client.multiplayer.PlayerInfo.class);
+        Class<?> face = Class.forName("net.minecraft.client.gui.components.PlayerFace" +
+                (head.getParameterTypes()[0].getSimpleName().equals("GuiGraphics") ? "Renderer" : "Extractor"));
+        List<Object> vanilla = new ArrayList<>();
+        com.llamalad7.mixinextras.injector.wrapoperation.Operation<Void> original = args -> {
+            vanilla.add(args[0]);
+            return null;
+        };
+        var mode = new java.util.concurrent.atomic.AtomicInteger();
+        try (var faces = mockStatic(face); var lookup = mockStatic(heads, invocation ->
+                switch (invocation.getMethod().getName()) {
+                    case "player" -> mode.get() == 1 ? player : null;
+                    case "raider" -> mode.get() == 2;
+                    case "box" -> 9;
+                    case "scale" -> 2;
+                    case "skin" -> heads.getField("PILLAGER").get(null);
+                    default -> invocation.callRealMethod();
+                })) {
+            for (int i = 0; i < 3; i++) {
+                mode.set(i);
+                head.invoke(layer,graphics,null,null,1,2,9,9,3,original,marker);
+            }
+            assertEquals(List.of(graphics),vanilla);
+            var calls = mockingDetails(graphics).getInvocations();
+            assertEquals(2,calls.stream().filter(i -> i.getMethod().getName().equals("blit")).count());
+            assertEquals(2,calls.stream().filter(i -> i.getMethod().getName().equals("fill")).count());
         }
     }
 

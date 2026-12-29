@@ -117,4 +117,26 @@ class DisplayTest extends ClientFixture {
             assertEquals(i < 6,result.getReturnValue());
         }
     }
+
+    @Test
+    void allThreeStatTabsRestoreTheirRowsOnClearingTheQuery() throws Exception {
+        for (String tab : List.of("General","Mob","Item")) {
+            Class<?> type = Class.forName("io.github.hiveko.conveniencetweaks.mixin.stats."+tab+"ListSearchMixin");
+            Object screen = mock(type,CALLS_REAL_METHODS);
+            String name = tab.equals("General") ? "GeneralEntry" : tab+"Row";
+            var row = mock(Class.forName("io.github.hiveko.conveniencetweaks.mixin.stats."+name+"Accessor"));
+            try (var rows = mockStatic(StatsRows.class)) {
+                rows.when(() -> StatsRows.snapshot((StatsSearch.SearchableList)screen)).thenReturn(List.of(row));
+                List<List<Object>> updates = new java.util.ArrayList<>();
+                rows.when(() -> StatsRows.show(eq((StatsSearch.SearchableList)screen),anyList()))
+                        .thenAnswer(i -> { updates.add(i.getArgument(1)); return null; });
+                invoke(type,screen,"convenienceTweaks$keepRows",(Object)null);
+                ((StatsSearch.SearchableList)screen).convenienceTweaks$applySearch("");
+                assertEquals(List.of(List.of(row)),updates,tab);
+            } finally {
+                StatsSearch.reset();
+            }
+        }
+    }
+
 }

@@ -4,9 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 
-import net.minecraft.network.chat.Component;
-
 import net.minecraft.client.gui.components.AbstractSelectionList;
+import net.minecraft.network.chat.Component;
 
 /** Keep the full set of statistics even when only some rows are visible. */
 public final class StatsRows {
