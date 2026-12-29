@@ -9,10 +9,15 @@ mc="$1"; shift
 prop() { grep "^$1=" gradle.properties | cut -d= -f2; }
 if [ "$mc" = "26.4" ]; then
   wrapper=gradle/wrapper/gradle-wrapper.properties
-  cp "$wrapper" "$wrapper.keep"
-  trap 'mv "$wrapper.keep" "$wrapper"' EXIT
-  sed -i "s/gradle-[0-9.]*-bin\.zip/gradle-$(prop gradle_version_mc26_4)-bin.zip/" "$wrapper"
-  ./gradlew "$@" -Ploom_version="$(prop loom_version_mc26_4)"
+  gradle_version=$(prop gradle_version_mc26_4)
+  loom_version=$(prop loom_version_mc26_4)
+  backup=$(mktemp "$wrapper.XXXXXX")
+  cp -p "$wrapper" "$backup"
+  trap 'mv -f "$backup" "$wrapper"' EXIT
+  # Read from the backup so both BSD and GNU sed can write to stdout.
+  sed "s/gradle-[0-9.]*-bin\.zip/gradle-$gradle_version-bin.zip/" "$backup" > "$wrapper"
+  grep -Fq "gradle-$gradle_version-bin.zip" "$wrapper" || { echo "Gradle wrapper version not set" >&2; exit 1; }
+  ./gradlew "$@" -Ploom_version="$loom_version"
 else
   ./gradlew "$@"
 fi

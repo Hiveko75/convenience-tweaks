@@ -15,6 +15,9 @@ on:
         type: boolean
         default: false
 
+# Serialize manual releases so two runs cannot replace the same tag concurrently.
+concurrency: convenience-tweaks-release
+
 permissions:
   contents: write
 
@@ -45,17 +48,43 @@ jobs:
           done
           ls -l dist
       - name: Create release
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
+          REPLACE: ${{ inputs.replace }}
         run: |
+          set -u
           VERSION=$(grep '^mod_version=' gradle.properties | cut -d= -f2)
-          TAG="${{ inputs.tag }}"
-          [ -n "$TAG" ] || TAG="$VERSION"
+          TAG=${RELEASE_TAG:-$VERSION}
+          ref="refs/tags/$TAG"
+          if [[ "$TAG" == -* ]] || ! git check-ref-format "$ref"; then
+            echo "Invalid release tag" >&2
+            exit 1
+          fi
           # Notes: the "## <version>" section of CHANGELOG.md
           awk -v v="$VERSION" '/^## /{f = (index($0, "## " v " ") == 1 || $0 == "## " v)} f' CHANGELOG.md | tail -n +2 > notes.md
           [ -s notes.md ] || { echo "No CHANGELOG section for $VERSION"; exit 1; }
+
+          # The checkout is shallow. For annotated tags compare the peeled commit.
+          refs=$(git ls-remote --tags origin "$ref" "$ref^{}")
+          commit=$(awk -v ref="$ref" '
+            $2 == ref       { direct = $1 }
+            $2 == ref "^{}" { peeled = $1 }
+            END { print (peeled ? peeled : direct) }
+          ' <<< "$refs")
+
+          # Only an explicit replacement of an existing release may retire its tag.
           if gh release view "$TAG" >/dev/null 2>&1; then
-            if [ "${{ inputs.replace }}" != "true" ]; then echo "release $TAG exists"; exit 1; fi
+            if [[ "$REPLACE" != true ]]; then echo "release $TAG exists"; exit 1; fi
             gh release delete "$TAG" --yes --cleanup-tag
+            commit=
           fi
-          gh release create "$TAG" dist/*.jar --target "$GITHUB_SHA" --title "Convenience Tweaks $TAG" --notes-file notes.md
+          if [[ -z "$commit" ]]; then
+            # A non-forced push fails if a different tag appeared meanwhile.
+            git push origin "$GITHUB_SHA:$ref"
+          elif [[ "$commit" != "$GITHUB_SHA" ]]; then
+            echo "Tag $TAG points to $commit, expected $GITHUB_SHA" >&2
+            exit 1
+          fi
+          gh release create "$TAG" dist/*.jar --verify-tag --title "Convenience Tweaks $TAG" --notes-file notes.md
