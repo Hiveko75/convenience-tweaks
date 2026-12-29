@@ -185,4 +185,31 @@ class MovementTest extends ClientFixture {
         }
     }
 
+
+    @Test
+    void savedSpeedsAreLeftAloneForMissingPlayersAndUnrelatedValues() {
+        var server = mock(IntegratedServer.class, RETURNS_DEEP_STUBS);
+        when(mc.getSingleplayerServer()).thenReturn(server);
+        UUID id = UUID.randomUUID();
+        when(player.getUUID()).thenReturn(id);
+        var saved = mock(ServerPlayer.class);
+        when(server.getPlayerList().getPlayer(id)).thenReturn(null, saved);
+        when(saved.getAbilities()).thenReturn(abilities);
+        var speed = mock(AttributeInstance.class);
+        when(saved.getAttribute(Attributes.MOVEMENT_SPEED)).thenReturn(null, speed);
+        when(speed.getBaseValue()).thenReturn(0D, WalkSpeed.NORMAL, 0.4);
+        doAnswer(i -> { i.getArgument(0, Runnable.class).run(); return null; })
+                .when(server).execute(any(Runnable.class));
+        for (int i = 0; i < 5; i++) {
+            resetSession();
+            WalkSpeed.setKey(key);
+            FlySpeed.setKey(key);
+            WalkSpeed.tick(mc);
+            FlySpeed.tick(mc);
+        }
+        verify(speed, never()).setBaseValue(anyDouble());
+        verify(saved, never()).onUpdateAbilities();
+        verify(speed, times(3)).getBaseValue();
+    }
+
 }

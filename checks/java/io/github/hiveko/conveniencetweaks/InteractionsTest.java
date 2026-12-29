@@ -93,4 +93,77 @@ class InteractionsTest extends ClientFixture {
             set(type,"flightSpeed",speed);
         }
     }
+
+    @Test
+    void signFacingAndAccessArePreservedForLocalAndGuestClicks() throws Exception {
+        var world = mock(Level.class);
+        var guest = mock(net.minecraft.server.level.ServerPlayer.class);
+        var serverWorld = mock(net.minecraft.server.level.ServerLevel.class);
+        when(guest.level()).thenReturn(serverWorld);
+        when(player.level()).thenReturn(world);
+        var hand = InteractionHand.MAIN_HAND;
+        var hit = new BlockHitResult(Vec3.ZERO, Direction.UP, BlockPos.ZERO, false);
+        var sign = mock(BlockState.class);
+        when(sign.is(net.minecraft.tags.BlockTags.WALL_SIGNS)).thenReturn(true);
+        var facing = net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING;
+        doReturn(java.util.List.of(facing)).when(sign).getProperties();
+        when(sign.getValue(facing)).thenReturn(Direction.WEST);
+        var held = stack(1);
+        when(player.getItemInHand(hand)).thenReturn(held);
+        when(guest.getItemInHand(hand)).thenReturn(held);
+        var chest = mock(BlockState.class);
+        var behind = BlockPos.ZERO.east();
+        var provider = mock(net.minecraft.world.MenuProvider.class);
+        for (Level level : java.util.List.of(world, serverWorld)) {
+            when(level.getBlockState(BlockPos.ZERO)).thenReturn(sign);
+            when(level.getBlockState(behind)).thenReturn(chest);
+            when(chest.getMenuProvider(level, behind)).thenReturn(provider);
+            when(level.mayInteract(any(), eq(behind))).thenReturn(true);
+        }
+        var remote = io.github.hiveko.conveniencetweaks.mixin.openbehind.OpenBehindGuestBlockMixin.class;
+        var handler = mock(remote, CALLS_REAL_METHODS);
+        var local = io.github.hiveko.conveniencetweaks.mixin.openbehind.OpenBehindBlockMixin.class;
+        var client = mock(local, CALLS_REAL_METHODS);
+        var clicks = new java.util.ArrayList<BlockPos>();
+        com.llamalad7.mixinextras.injector.wrapoperation.Operation<net.minecraft.world.InteractionResult> click =
+                args -> {
+                    clicks.add(((BlockHitResult) args[3]).getBlockPos());
+                    return net.minecraft.world.InteractionResult.SUCCESS;
+                };
+        String hook = "convenienceTweaks$blockBehind";
+        for (boolean enabled : new boolean[]{true, false}) {
+            Tweaks.set(Tweaks.OPEN_BEHIND_SIGNS, enabled);
+            var expected = enabled ? behind : BlockPos.ZERO;
+            invoke(local, client, hook, null, player, hand, hit, click);
+            var result = (BlockHitResult) invoke(remote, handler, hook, hit, guest, serverWorld, held, hand);
+            assertEquals(expected, result.getBlockPos());
+            assertEquals(expected, clicks.getLast());
+        }
+    }
+
+    @Test
+    void builderToolConsumesOnlyRightwardScrollWhenActive() throws Exception {
+        Class<?> type = HotbarScroll.class;
+        String[] fields = {"looked", "toolSlotActive", "flightSpeed", "toolSlotSelected", "toolForIndex", "toolScroll"};
+        var previous = new java.util.HashMap<String,Object>();
+        for (String field : fields) previous.put(field, get(type,field));
+        var events = new java.util.ArrayList<Integer>();
+        try {
+            set(type, "looked", true);
+            set(type, "toolSlotActive", MethodHandles.constant(boolean.class, true));
+            set(type, "flightSpeed", MethodHandles.constant(boolean.class, false));
+            set(type, "toolSlotSelected", MethodHandles.constant(int.class, 1));
+            set(type, "toolForIndex", MethodHandles.dropArguments(MethodHandles.constant(Object.class, events), 0, int.class));
+            set(type, "toolScroll", MethodHandles.lookup().findVirtual(java.util.ArrayList.class,
+                    "add", MethodType.methodType(boolean.class, Object.class)));
+            assertEquals(9, HotbarScroll.next(9, -1, 9, () -> 0));
+            assertEquals(java.util.List.of(-1), events);
+            set(type, "toolForIndex", MethodHandles.dropArguments(MethodHandles.constant(Object.class, null), 0, int.class));
+            assertEquals(9, HotbarScroll.next(9, -1, 9, () -> 0));
+            assertEquals(1, events.size());
+        } finally {
+            for (String field : fields) set(type, field, previous.get(field));
+        }
+    }
+
 }

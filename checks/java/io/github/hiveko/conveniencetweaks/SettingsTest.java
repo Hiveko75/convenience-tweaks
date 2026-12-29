@@ -105,4 +105,29 @@ class SettingsTest extends ClientFixture {
         assertTrue(Tweaks.doubleDoors());
     }
 
+
+    @Test
+    void choicesExposeTheirOffValuesAndConflictsExplainDisabledButtons() throws Exception {
+        set(Tweaks.class, "loaded", false);
+        assertTrue(Tweaks.keepSearches());
+        assertFalse(Tweaks.isLoginCommand(null));
+        assertFalse(Tweaks.isLoginCommand("login"));
+        TweaksSettings.set(Tweaks.KEY_OVERLAY, "off");
+        TweaksSettings.set(Tweaks.LOCATOR_MARKERS, "off");
+        TweaksSettings.set(Tweaks.GHAST_BOOST, "1.0");
+        Tweaks.reload();
+        for (String key : List.of(Tweaks.KEY_OVERLAY, Tweaks.LOCATOR_MARKERS, Tweaks.GHAST_BOOST)) {
+            assertFalse(Tweaks.isOn(key));
+            assertNotNull(call(io.github.hiveko.conveniencetweaks.screen.TweaksScreen.class, "label", key));
+        }
+        try (var conflicts = mockStatic(Overlaps.class)) {
+            conflicts.when(() -> Overlaps.installedName(Tweaks.DOUBLE_DOORS)).thenReturn("Other Doors");
+            var button = (net.minecraft.client.gui.components.Button) call(
+                    io.github.hiveko.conveniencetweaks.screen.TweaksScreen.class, "button", Tweaks.DOUBLE_DOORS);
+            assertFalse(button.active);
+            assertTrue(Tweaks.unavailable(Tweaks.DOUBLE_DOORS).toString().contains("Other Doors"));
+            assertTrue(Tweaks.doubleDoors());
+        }
+    }
+
 }

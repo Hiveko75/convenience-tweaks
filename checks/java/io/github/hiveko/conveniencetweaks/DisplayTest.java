@@ -145,6 +145,8 @@ class DisplayTest extends ClientFixture {
         var type = io.github.hiveko.conveniencetweaks.mixin.stats.StatsScreenSearchMixin.class;
         var screen = mock(type, CALLS_REAL_METHODS);
         var font = mock(net.minecraft.client.gui.Font.class);
+        when(font.plainSubstrByWidth(anyString(), anyInt())).thenAnswer(i -> i.getArgument(0));
+        when(font.plainSubstrByWidth(anyString(), anyInt(), anyBoolean())).thenAnswer(i -> i.getArgument(0));
         field(net.minecraft.client.gui.screens.Screen.class, "font").set(screen, font);
         var layout = mock(net.minecraft.client.gui.layouts.HeaderAndFooterLayout.class);
         var done = mock(net.minecraft.client.gui.components.Button.class);

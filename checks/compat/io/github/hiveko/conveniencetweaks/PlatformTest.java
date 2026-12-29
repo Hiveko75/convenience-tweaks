@@ -671,4 +671,55 @@ class PlatformTest {
         }
     }
 
+
+    @Test
+    void unsupportedFeaturesExplainVersionDifferences() {
+        var loader = mock(FabricLoader.class);
+        try (var fabric = mockStatic(FabricLoader.class)) {
+            fabric.when(FabricLoader::getInstance).thenReturn(loader);
+            if (!GameCompat.LOCATOR_BAR) {
+                assertTrue(Tweaks.unavailable(Tweaks.LOCATOR_ON_XP_BAR).toString().contains("version"));
+                assertTrue(Tweaks.unavailable(Tweaks.GHOST_INGREDIENT_RECIPES).toString().contains("version"));
+            } else {
+                assertNull(Tweaks.unavailable(Tweaks.LOCATOR_ON_XP_BAR));
+            }
+            if (!ScreenCompat.HARDCORE_COMMANDS_LOCKED) {
+                assertTrue(Tweaks.unavailable(Tweaks.COMMANDS_IN_HARDCORE).toString().contains("not_needed"));
+            } else {
+                assertNull(Tweaks.unavailable(Tweaks.COMMANDS_IN_HARDCORE));
+            }
+            var client = mock(Minecraft.class);
+            GameCompat.locatorTick(client);
+            assertNotNull(GameCompat.itemHolder(ItemStack.EMPTY));
+        }
+    }
+
+    @Test
+    void lanCommandsDoNotOverrideVanillaWithoutAHardcoreServer() throws Exception {
+        Class<?> type;
+        try {
+            type = mixin("hardcore.HardcoreCommandsLanMixin");
+        } catch (ClassNotFoundException otherTarget) {
+            return;
+        }
+        var menu = mock(type, CALLS_REAL_METHODS);
+        var allow = callback(type, "allowInHardcore");
+        var lock = callback(type, "keepGameModeLocked");
+        var client = mock(Minecraft.class);
+        var server = mock(net.minecraft.client.server.IntegratedServer.class);
+        try (var game = mockStatic(Minecraft.class); var settings = mockStatic(Tweaks.class)) {
+            game.when(Minecraft::getInstance).thenReturn(client);
+            lock.invoke(menu, new Object[]{null});
+            when(client.getSingleplayerServer()).thenReturn(server);
+            when(server.isHardcore()).thenReturn(false, true);
+            lock.invoke(menu, new Object[]{null});
+            lock.invoke(menu, new Object[]{null});
+            verify(server, times(2)).isHardcore();
+            assertEquals(true, allow.invoke(menu, true));
+            assertEquals(false, allow.invoke(menu, false));
+            settings.when(Tweaks::commandsInHardcore).thenReturn(true);
+            assertEquals(false, allow.invoke(menu, true));
+        }
+    }
+
 }
