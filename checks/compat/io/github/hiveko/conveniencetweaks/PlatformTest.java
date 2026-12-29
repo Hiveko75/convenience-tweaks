@@ -87,7 +87,7 @@ class PlatformTest {
     void contextualBarResetsBetweenFrames() throws Exception {
         if (!GameCompat.LOCATOR_BAR) return;
         Class<?> type = mixin("xpbar.LocatorVisibilityMixin");
-        Object bar = mock(type, CALLS_REAL_METHODS);
+        Object bar = mock(type, withSettings().useConstructor().defaultAnswer(CALLS_REAL_METHODS));
         Method reset = callback(type, "resetLocator");
         Method wanted = callback(type, "drawWaypoints");
         Method always = callback(type, "alwaysLocator");

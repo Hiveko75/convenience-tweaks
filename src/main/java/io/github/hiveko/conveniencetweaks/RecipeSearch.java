@@ -1,5 +1,9 @@
 package io.github.hiveko.conveniencetweaks;
 
+import java.util.function.BooleanSupplier;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.world.inventory.RecipeBookType;
 
@@ -19,5 +23,16 @@ public final class RecipeSearch {
         if (Tweaks.keepRecipeSearches() && box != null && type != null) {
             Tweaks.RECIPE_SEARCHES.put(type, box.getValue());
         }
+    }
+
+    /** Leave focus and refresh to the version-specific recipe book. */
+    public static boolean clear(EditBox box, int button, double x, double y, BooleanSupplier visible) {
+        if (button != InputConstants.MOUSE_BUTTON_RIGHT || !visible.getAsBoolean()) return false;
+        var player = Minecraft.getInstance().player;
+        if (player == null || player.isSpectator() || box == null || !box.isVisible() || !box.isMouseOver(x, y)) {
+            return false;
+        }
+        box.setValue("");
+        return true;
     }
 }

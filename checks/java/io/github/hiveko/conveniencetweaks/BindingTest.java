@@ -103,4 +103,24 @@ class BindingTest extends ClientFixture {
         assertTrue(key.isUnbound());
         assertNotSame(key,GameCompat.key("key.convenience-tweaks.test_two",none));
     }
+
+    @Test
+    void clearRecipeSearchOnlyForVisibleHoveredBoxAndNonSpectator() {
+        var box = mock(EditBox.class);
+        int right = com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT;
+        assertFalse(RecipeSearch.clear(box, right + 1, 1, 2, () -> true));
+        assertFalse(RecipeSearch.clear(box, right, 1, 2, () -> false));
+        assertFalse(RecipeSearch.clear(null, right, 1, 2, () -> true));
+        assertFalse(RecipeSearch.clear(box, right, 1, 2, () -> true));
+        when(box.isVisible()).thenReturn(true);
+        assertFalse(RecipeSearch.clear(box, right, 1, 2, () -> true));
+        when(box.isMouseOver(1, 2)).thenReturn(true);
+        when(player.isSpectator()).thenReturn(true, false);
+        assertFalse(RecipeSearch.clear(box, right, 1, 2, () -> true));
+        assertTrue(RecipeSearch.clear(box, right, 1, 2, () -> true));
+        mc.player = null;
+        assertFalse(RecipeSearch.clear(box, right, 1, 2, () -> true));
+        verify(box).setValue("");
+    }
+
 }

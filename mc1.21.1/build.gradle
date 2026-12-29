@@ -14,8 +14,13 @@ base {
 }
 
 // src/main/java plus platform/mc1.21.1/ (1.21.1's recipe book, mouse events and hotbar scroll differ from 26.x).
+def shared = new File(root, 'shared')
+def sourceGroups = new groovy.json.JsonSlurper().parse(new File(shared, 'versions.json'))
 sourceSets.main {
     java.srcDirs = [new File(root, 'src/main/java'), new File(root, 'platform/mc1.21.1/java')]
+    sourceGroups.each { folder, targets ->
+        if (targets.contains('1.21.1')) java.srcDir(new File(shared, "$folder/java"))
+    }
     resources.srcDirs = [new File(root, 'src/main/resources'), new File(root, 'platform/mc1.21.1/resources')]
 }
 

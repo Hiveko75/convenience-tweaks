@@ -2,7 +2,6 @@ package io.github.hiveko.conveniencetweaks.mixin.xpbar;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import io.github.hiveko.conveniencetweaks.LocatorVisibility;
-import io.github.hiveko.conveniencetweaks.Tweaks;
 import net.minecraft.client.gui.Gui;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -27,11 +26,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Gui.class)
 public abstract class LocatorVisibilityMixin implements LocatorVisibility {
     @Unique
-    private boolean convenienceTweaks$locatorWanted;
+    private final LocatorVisibility.Selection convenienceTweaks$selection = new LocatorVisibility.Selection();
 
     @Inject(method = "nextContextualInfoState", at = @At("HEAD"))
     private void convenienceTweaks$resetLocator(CallbackInfoReturnable<?> cir) {
-        convenienceTweaks$locatorWanted = false;
+        convenienceTweaks$selection.reset();
     }
 
     /**
@@ -41,26 +40,23 @@ public abstract class LocatorVisibilityMixin implements LocatorVisibility {
     @ModifyExpressionValue(method = "nextContextualInfoState", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/waypoints/ClientWaypointManager;hasWaypoints()Z"))
     private boolean convenienceTweaks$alwaysLocator(boolean original) {
-        return original || Tweaks.locatorOnXpBar();
+        return convenienceTweaks$selection.hasWaypoints(original);
     }
 
     @ModifyExpressionValue(method = "nextContextualInfoState",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Gui;willPrioritizeJumpInfo()Z"))
     private boolean convenienceTweaks$jumpWithLocator(boolean original) {
-        if (Tweaks.locatorOnXpBar()) convenienceTweaks$locatorWanted = true;
-        return original;
+        return convenienceTweaks$selection.prioritizeJump(original);
     }
 
     @ModifyExpressionValue(method = "nextContextualInfoState",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Gui;willPrioritizeExperienceInfo()Z"))
     private boolean convenienceTweaks$preferXp(boolean original) {
-        if (!Tweaks.locatorOnXpBar()) return original;
-        convenienceTweaks$locatorWanted = true;
-        return true;
+        return convenienceTweaks$selection.prioritizeExperience(original);
     }
 
     @Override
     public boolean convenienceTweaks$drawWaypoints() {
-        return convenienceTweaks$locatorWanted && Tweaks.locatorOnXpBar();
+        return convenienceTweaks$selection.draw();
     }
 }

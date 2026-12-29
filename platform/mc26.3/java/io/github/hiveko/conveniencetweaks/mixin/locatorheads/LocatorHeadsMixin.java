@@ -7,7 +7,6 @@ import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import io.github.hiveko.conveniencetweaks.LocatorHeads;
 import io.github.hiveko.conveniencetweaks.HudDrawing;
 import net.minecraft.client.DeltaTracker;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.contextualbar.LocatorBar;
 import net.minecraft.resources.Identifier;
@@ -31,10 +30,6 @@ public abstract class LocatorHeadsMixin {
 
     @Inject(method = "extractRenderState", at = @At("TAIL"))
     private void convenienceTweaks$letters(GuiGraphicsExtractor graphics, DeltaTracker delta, CallbackInfo ci) {
-        if (!LocatorHeads.lettersShown()) return;
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.getCameraEntity() == null) return;
-        float yaw = mc.gameRenderer.mainCamera().yaw();
-        HudDrawing.letters(graphics, mc, yaw);
+        HudDrawing.letters(graphics, mc -> mc.gameRenderer.mainCamera().yaw());
     }
 }

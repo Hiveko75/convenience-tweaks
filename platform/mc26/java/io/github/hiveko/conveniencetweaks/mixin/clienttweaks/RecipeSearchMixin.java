@@ -1,9 +1,7 @@
 package io.github.hiveko.conveniencetweaks.mixin.clienttweaks;
 
-import com.mojang.blaze3d.platform.InputConstants;
 import io.github.hiveko.conveniencetweaks.RecipeSearch;
 import io.github.hiveko.conveniencetweaks.Tweaks;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -48,11 +46,8 @@ public abstract class RecipeSearchMixin {
     @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
     private void convenienceTweaks$rightClickClears(MouseButtonEvent event, boolean doubleClick,
                                                CallbackInfoReturnable<Boolean> cir) {
-        Minecraft mc = Minecraft.getInstance();
-        if (Tweaks.keepSearches() && event.button() == InputConstants.MOUSE_BUTTON_RIGHT && isVisible()
-                && mc.player != null && !mc.player.isSpectator() && searchBox != null && searchBox.isVisible()
-                && searchBox.isMouseOver(event.x(), event.y())) {
-            searchBox.setValue("");
+        if (Tweaks.keepSearches() && RecipeSearch.clear(searchBox, event.button(), event.x(), event.y(),
+                () -> isVisible())) {
             searchBox.setFocused(true);
             checkSearchStringUpdate();
             cir.setReturnValue(true);

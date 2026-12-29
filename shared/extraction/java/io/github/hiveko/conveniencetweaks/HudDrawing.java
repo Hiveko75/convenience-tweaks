@@ -41,7 +41,11 @@ public final class HudDrawing {
         return true;
     }
 
-    public static void letters(GuiGraphicsExtractor graphics, Minecraft mc, float yaw) {
+    public static void letters(GuiGraphicsExtractor graphics, java.util.function.ToDoubleFunction<Minecraft> yawOf) {
+        if (!LocatorHeads.lettersShown()) return;
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.getCameraEntity() == null) return;
+        float yaw = (float) yawOf.applyAsDouble(mc);
         int top = graphics.guiHeight() - 24 - 5;
         int middle = Mth.ceil((graphics.guiWidth() - 9) / 2.0F);
         for (int i = 0; i < LocatorHeads.letterCount(); i++) {
@@ -53,22 +57,13 @@ public final class HudDrawing {
     }
 
     public static void keys(GuiGraphicsExtractor graphics) {
-        if ("off".equals(Tweaks.keyOverlay())) return;
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null) return;
-        boolean right = HotbarKeyLabels.right();
-        int y = HotbarKeyLabels.y(graphics.guiHeight());
-        for (int slot = 0; slot < 9; slot++) {
-            String label = HotbarKeyLabels.label(mc, slot);
-            if (label.isEmpty()) continue;
-            int width = (int) (mc.font.width(label) * HotbarKeyLabels.SCALE);
-            int x = HotbarKeyLabels.x(graphics.guiWidth(), slot, width, right);
+        HotbarLayout.draw(graphics.guiWidth(), graphics.guiHeight(), (font, label, x, y) -> {
             graphics.pose().pushMatrix();
             graphics.pose().translate(x, y);
             graphics.pose().scale(HotbarKeyLabels.SCALE, HotbarKeyLabels.SCALE);
-            graphics.text(mc.font, label, 0, 0, HotbarKeyLabels.COLOUR, false);
+            graphics.text(font, label, 0, 0, HotbarKeyLabels.COLOUR, false);
             graphics.pose().popMatrix();
-        }
+        });
     }
 
     public static void marks(GuiGraphicsExtractor graphics) {

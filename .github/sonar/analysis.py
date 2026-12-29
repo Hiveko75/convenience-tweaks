@@ -42,7 +42,7 @@ def modules():
 
 
     for name, targets in json.loads(Path("shared/versions.json").read_text()).items():
-        yield Path("shared") / name, targets[-1], "25"
+        yield Path("shared") / name, targets[-1], "21" if targets[-1].startswith("1.21.") else "25"
 
 
 def configure():

@@ -1,9 +1,8 @@
 package io.github.hiveko.conveniencetweaks.mixin.keyoverlay;
 
 import io.github.hiveko.conveniencetweaks.HotbarKeyLabels;
-import io.github.hiveko.conveniencetweaks.Tweaks;
+import io.github.hiveko.conveniencetweaks.HotbarLayout;
 import net.minecraft.client.DeltaTracker;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphics;
 import org.spongepowered.asm.mixin.Mixin;
@@ -21,22 +20,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class HotbarKeysMixin {
     @Inject(method = "renderItemHotbar", at = @At("TAIL"))
     private void convenienceTweaks$drawHotbarKeys(GuiGraphics graphics, DeltaTracker delta, CallbackInfo ci) {
-        if ("off".equals(Tweaks.keyOverlay())) return;
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null) return;
-        boolean right = HotbarKeyLabels.right();
-        int y = HotbarKeyLabels.y(graphics.guiHeight());
-        for (int slot = 0; slot < 9; slot++) {
-            String label = HotbarKeyLabels.label(mc, slot);
-            if (label.isEmpty()) continue;
-            int width = (int) (mc.font.width(label) * HotbarKeyLabels.SCALE);
-            int x = HotbarKeyLabels.x(graphics.guiWidth(), slot, width, right);
+        HotbarLayout.draw(graphics.guiWidth(), graphics.guiHeight(), (font, label, x, y) -> {
             graphics.pose().pushPose();
             // depth 200, as the stack count: this GUI still uses depth, and the items are drawn raised
             graphics.pose().translate((float) x, (float) y, 200.0F);
             graphics.pose().scale(HotbarKeyLabels.SCALE, HotbarKeyLabels.SCALE, 1.0F);
-            graphics.drawString(mc.font, label, 0, 0, HotbarKeyLabels.COLOUR, false);
+            graphics.drawString(font, label, 0, 0, HotbarKeyLabels.COLOUR, false);
             graphics.pose().popPose();
-        }
+        });
     }
 }

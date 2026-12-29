@@ -32,7 +32,9 @@ class ScannerTest(unittest.TestCase):
     def test_versioned_sources_and_reports(self):
         Path("src/main").mkdir(parents=True)
         Path("shared/slots/java").mkdir(parents=True)
-        Path("shared/versions.json").write_text('{"slots": ["26.1.2", "26.2", "26.3"]}')
+        Path("shared/legacy/java").mkdir(parents=True)
+        Path("shared/versions.json").write_text(
+            '{"slots": ["26.1.2", "26.2", "26.3"], "legacy": ["1.21.1", "1.21.11"]}')
         for version in ("1.21.1", "1.21.11", "26", "26.1.2", "26.2", "26.3", "26.4"):
             folder = Path("platform/mc" + version)
             (folder / "java").mkdir(parents=True)
@@ -46,7 +48,9 @@ class ScannerTest(unittest.TestCase):
         with patch.object(analysis, "api", return_value={"analyses": [{"key": "prior"}]}):
             analysis.configure()
         props = dict(line.split("=", 1) for line in Path("sonar-project.properties").read_text().splitlines())
-        self.assertEqual(len(props["sonar.modules"].split(",")), 9)
+        self.assertEqual(len(props["sonar.modules"].split(",")), 10)
+        self.assertEqual(props["legacy.sonar.java.jdkHome"], "/jdk21")
+        self.assertEqual(props["legacy.sonar.java.libraries"], "1.21.11.jar")
         self.assertEqual(props["slots.sonar.java.libraries"], "26.3.jar")
         self.assertEqual(props["mc26.sonar.sources"], "java")
         self.assertEqual(props["mc1_21_11.sonar.sources"], "java,resources")
