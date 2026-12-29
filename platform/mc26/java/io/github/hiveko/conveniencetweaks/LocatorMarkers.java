@@ -54,10 +54,12 @@ import net.minecraft.world.waypoints.WaypointStyleAssets;
  * <p>
  * Raiders are kept in a list as the client starts and stops tracking them ({@link #entityTracked}), so nothing
  * searches the world; their markers move when the raider moves to another block. When the setting is switched off or
- * the raid ends, the markers are taken off again. Locator Lodestones or Raid Bar alongside only put their own markers
- * on the same spots.
+ * the raid ends, the markers are taken off again. Leave the waypoint manager alone if another mod supplies them.
  */
 public final class LocatorMarkers {
+    // GameCompat calls tick independently of the mixins that track entities and expose the boss bars.
+    private static final boolean ELSEWHERE = Overlaps.installed(Overlaps.MARKERS) != null;
+
     public static final ResourceKey<WaypointStyleAsset> LODESTONE_STYLE = style("lodestone");
     public static final ResourceKey<WaypointStyleAsset> DEATH_STYLE = style("death");
     /** The recovery compass's marker colour, as in Locator Lodestones. Lodestones get the game's colour from the id. */
@@ -109,6 +111,7 @@ public final class LocatorMarkers {
 
     /** Once per client tick. */
     public static void tick(Minecraft mc) {
+        if (ELSEWHERE) return;
         LocalPlayer self = mc.player;
         ClientPacketListener connection = mc.getConnection();
         if (self == null || connection == null) {

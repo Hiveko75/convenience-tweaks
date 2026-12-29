@@ -80,11 +80,7 @@ import net.minecraft.world.inventory.RecipeBookType;
  * Three states are switched with keys and kept in the same file, all off at first: {@code name_tags_hidden} (no
  * name tags at all), {@code own_name_tag_shown} (your own name tag in third person) and {@code seeing_in_the_dark}
  * (what the key of {@code see_in_the_dark} switches) ({@link KeyBinds}).
- * The switches are read once and kept in memory, so the checks in the game cost one field read. Double doors, the
- * elytra swap, locator on XP bar, key overlay, new item marks, item highlights, search in statistics, backup
- * before upgrade, silent screenshots, the flying speed scroll, the walking speed scroll and see in the dark are left
- * off while a mod that clashes with them is installed
- * ({@link Overlaps}); the other tweaks run whatever else is installed.
+ * The switches are read once and kept in memory. {@link Overlaps} identifies the settings handled by other mods.
  */
 public final class Tweaks {
     public static final String KEEP_SEARCHES = "keep_searches";
@@ -533,7 +529,7 @@ public final class Tweaks {
      */
     public static Component unavailable(String key) {
         // PvP mode is part of the elytra swap and is off with the same mods
-        String overlap = (GHAST_BOOST.equals(key) || GHAST_PARK.equals(key)) ? GHAST_CONTROLS : key;
+        String overlap = GHAST_BOOST.equals(key) ? GHAST_CONTROLS : key;
         String other = Overlaps.installedName(PVP_MODE.equals(key) ? ELYTRA_SWAP : overlap);
         if (other != null) return Component.translatable("convenience-tweaks.unavailable.other_mod", other);
         if (supportedByGame(key)) return null;

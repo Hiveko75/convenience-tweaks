@@ -2,6 +2,11 @@
 
 ## 1.0.0
 
+- Expanded compatibility checks for locator bars and markers, hotbar labels, item highlights, screenshots,
+  double doors, Elytra swaps, flight, Happy Ghasts, brightness keys and interactions through blocks. Earlier Quick Elytra
+  releases now count. Item Highlighter and the rule-based Highlighter mods each disable just their own setting.
+  Saved choices are preserved. See [Together with other mods](README.md#together-with-other-mods).
+
 - **Next music track** key (27 Dec, not tried in the game in this mod): stops the background music and starts a new
   track at once, picked by the game from the music that fits the moment. No key at first. It was in Modpack Patches
   until now, with the same code and the same names in all 17 languages; a key you had set there has to be set again

@@ -19,7 +19,7 @@ import net.minecraft.world.entity.LivingEntity;
  * The player does not get the effect: no icon, and the game's own fog and sky colours, which it brightens only for a
  * player who really has Night Vision, stay as they are. The Darkness effect still darkens the view.
  * <p>
- * Left out while Lumina or Gamma Utils is installed ({@link Overlaps#SEE_IN_THE_DARK}).
+ * Left out with competing brightness controls ({@link Overlaps#SEE_IN_THE_DARK}).
  */
 public final class SeeInTheDark {
     private SeeInTheDark() {}

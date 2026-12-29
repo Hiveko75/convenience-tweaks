@@ -37,9 +37,8 @@ import net.minecraft.world.waypoints.TrackedWaypoint;
  * The player face part is taken from Head Locator (HeadTracker) by Kartonekk (MIT licence, see licenses/ in the jar):
  * the dot swap for waypoints whose id is a player in the player list, the face drawn by the game's own face drawing
  * with the hat layer if that player shows it, and the letters with the game's angle to screen position. Player
- * faces and letters are off while a mod that clashes with locator on XP bar is installed; the whole face drawing is
- * left out with Locator Heads ({@link Overlaps}). With Head Locator both hooks chain: the first one that draws a face
- * stops there, and the two sets of letters land on the same spot.
+ * faces and letters follow the XP setting. Raider heads can still be drawn unless another mod redirects the
+ * waypoint sprite call itself ({@link Overlaps#LOCATOR_HEADS}).
  */
 public final class LocatorHeads {
     /** The language keys of the letters, and below the direction each one faces, as a camera yaw. */

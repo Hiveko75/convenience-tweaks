@@ -8,23 +8,21 @@ import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
 /**
- * Leaves a tweak's mixins out when a mod that clashes with it is installed ({@link Overlaps}): double doors, the
- * elytra swap, locator on XP bar, key overlay, new item marks, item highlights, search in statistics, backup
- * before upgrade with Cherished Worlds, silent screenshots with Essential, and the flying speed scroll with another
- * flying speed mod (Axiom among them), the walking speed scroll with Scroll Walk, see in the dark with Lumina or
- * Gamma Utils, the armor bars with a
- * microDurability mod, and the locator bar's face drawing with Locator Heads, which replaces the same drawing call
- * outright. Every other tweak is applied whatever else is installed.
+ * Skip the affected mixins before they can replace another mod's input or rendering hooks.
+ * The settings screen and key registration use the same rules in {@link Overlaps}.
  */
 public class MixinPlugin implements IMixinConfigPlugin {
     private record Conflict(String packagePart, String tweak) {}
 
     /** Check packages in order and ask the loader only about the first match. */
     private static final List<Conflict> CONFLICTS = List.of(
+            // The roaming goal is independent of steering. Match it before the rest of the package.
+            new Conflict(".mixin.ghast.GhastRoamingMixin", Overlaps.GHAST_PARK),
             new Conflict(".mixin.ghast.", Overlaps.GHAST),
             new Conflict(".mixin.doors.", Overlaps.DOORS),
             new Conflict(".mixin.elytra.", Overlaps.ELYTRA),
             new Conflict(".mixin.xpbar.", Overlaps.XP_BAR),
+            new Conflict(".mixin.locatormarkers.", Overlaps.MARKERS),
             new Conflict(".mixin.keyoverlay.", Overlaps.KEYS),
             new Conflict(".mixin.newitems.", Overlaps.NEW_ITEMS),
             new Conflict(".mixin.highlights.", Overlaps.HIGHLIGHTS),

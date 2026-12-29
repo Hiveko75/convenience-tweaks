@@ -20,7 +20,7 @@ import net.minecraft.world.phys.Vec3;
  * breaking and using plants works as always. A mob that has just died is no target ({@link #alive}). Only the target
  * on the player's own side is chosen differently, so it works on servers too.
  * <p>
- * Left out while Cut Through is installed ({@link Overlaps#HIT_THROUGH}).
+ * Left out with competing targeting rules ({@link Overlaps#HIT_THROUGH}).
  */
 public final class HitThroughPlants {
     private HitThroughPlants() {}

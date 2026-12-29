@@ -31,7 +31,7 @@ import net.minecraft.world.phys.Vec3;
  * While sneaking, or with nothing to open behind it, the click stays on the sign, banner or frame. Dye, ink, glow ink
  * and honeycomb stay on a sign without sneaking too: while sneaking, the game doesn't use an item on a sign.
  * <p>
- * Left out while Reach Behind is installed ({@link Overlaps#OPEN_BEHIND}).
+ * Left out with competing click handlers ({@link Overlaps#OPEN_BEHIND}).
  */
 public final class OpenBehind {
     /** Compared by id: the class these types are kept in differs between Minecraft versions. */
