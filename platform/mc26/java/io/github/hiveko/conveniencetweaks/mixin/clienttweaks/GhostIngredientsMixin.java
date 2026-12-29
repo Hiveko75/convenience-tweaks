@@ -27,8 +27,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * Ghost ingredient recipes (1.21.11 to 26.3): a left click on a missing ingredient in the crafting grid places that
  * ingredient's recipe, the same as clicking it in the recipe book (Shift places as many as possible). The "back" key
  * ({@code KeyBinds.ghostBack}, Backspace at first, changeable in Controls) goes back to the recipe before, while the
- * recipe book's search field is not being typed in. The way back is kept per screen, so it starts empty each time a
- * crafting screen opens. 26.4 has its own version.
+ * recipe book's search field is not being typed in. A mouse binding also works while the search field has focus.
+ * History starts empty each time a crafting screen opens. 26.4 has its own version.
  */
 @Mixin(AbstractRecipeBookScreen.class)
 public abstract class GhostIngredientsMixin {
@@ -42,7 +42,7 @@ public abstract class GhostIngredientsMixin {
             return; // an item on the cursor goes into the slot as usual
         }
         KeyMapping back = KeyBinds.ghostBack();
-        if (back != null && back.matchesMouse(event) && convenienceTweaks$goBack()) {
+        if (back != null && back.matchesMouse(event) && convenienceTweaks$goBack(false)) {
             cir.setReturnValue(true);
             return;
         }
@@ -73,19 +73,19 @@ public abstract class GhostIngredientsMixin {
     @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
     private void convenienceTweaks$back(KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
         KeyMapping back = KeyBinds.ghostBack();
-        if (Tweaks.ghostIngredientRecipes() && back != null && back.matches(event) && convenienceTweaks$goBack()) {
+        if (Tweaks.ghostIngredientRecipes() && back != null && back.matches(event) && convenienceTweaks$goBack(true)) {
             cir.setReturnValue(true);
         }
     }
 
     @Unique
-    private boolean convenienceTweaks$goBack() {
+    private boolean convenienceTweaks$goBack(boolean keyboardInput) {
         if (convenienceTweaks$history.isEmpty()) return false;
         RecipeBookComponent<?> book = convenienceTweaks$book();
         if (book == null) return false;
-        EditBox search = ((RecipeBookComponentAccessor) book).convenienceTweaks$searchBox();
-        if (search != null && search.isFocused()) {
-            return false; // leave text editing to the search box
+        if (keyboardInput) {
+            EditBox search = ((RecipeBookComponentAccessor) book).convenienceTweaks$searchBox();
+            if (search != null && search.isFocused()) return false; // Backspace edits the search text
         }
         GhostIngredients.Found previous = GhostIngredients.find(book, convenienceTweaks$history.pop());
         if (previous == null) return false;

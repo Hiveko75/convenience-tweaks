@@ -40,7 +40,7 @@ public abstract class GhostIngredients264Mixin {
             return; // an item on the cursor goes into the slot as usual
         }
         KeyMapping back = KeyBinds.ghostBack();
-        if (back != null && back.matchesMouse(event) && convenienceTweaks$goBack()) {
+        if (back != null && back.matchesMouse(event) && convenienceTweaks$goBack(false)) {
             cir.setReturnValue(true);
             return;
         }
@@ -71,19 +71,19 @@ public abstract class GhostIngredients264Mixin {
     @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
     private void convenienceTweaks$back(KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
         KeyMapping back = KeyBinds.ghostBack();
-        if (Tweaks.ghostIngredientRecipes() && back != null && back.matches(event) && convenienceTweaks$goBack()) {
+        if (Tweaks.ghostIngredientRecipes() && back != null && back.matches(event) && convenienceTweaks$goBack(true)) {
             cir.setReturnValue(true);
         }
     }
 
     @Unique
-    private boolean convenienceTweaks$goBack() {
+    private boolean convenienceTweaks$goBack(boolean keyboardInput) {
         if (convenienceTweaks$history.isEmpty()) return false;
         RecipeBookComponent<?> book = convenienceTweaks$book();
         if (book == null) return false;
-        EditBox search = ((RecipeBookComponentAccessor) book).convenienceTweaks$searchBox();
-        if (search != null && search.isFocused()) {
-            return false; // leave text editing to the search box
+        if (keyboardInput) {
+            EditBox search = ((RecipeBookComponentAccessor) book).convenienceTweaks$searchBox();
+            if (search != null && search.isFocused()) return false; // Backspace edits the search text
         }
         GhostIngredients.Found previous = GhostIngredients.find(book, convenienceTweaks$history.pop());
         if (previous == null) return false;
