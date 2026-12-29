@@ -55,7 +55,7 @@ jobs:
             sources=(checks/compat)
             if [[ "$out" == */1.21.* ]]; then java_home=$JAVA_HOME_21_X64; fi
             if [[ "$out" == */26.4 ]]; then sources+=(checks/java); fi
-            cp="$out/main:$tools/*:$(cat "$out/classpath")"
+            cp="$out/main:src/main/resources:$tools/*:$(cat "$out/classpath")"
             mkdir -p "$out/tests"
             find "${sources[@]}" -name '*.java' -print0 | xargs -0 "$java_home/bin/javac" -proc:none -cp "$cp" -d "$out/tests"
             "$java_home/bin/java" -javaagent:"$tools/mockito-core-5.20.0.jar" \
