@@ -17,7 +17,8 @@ class MovementTest extends ClientFixture {
     private final KeyMapping key = mock(KeyMapping.class);
 
     @BeforeEach
-    void prepare() {
+    void prepare() throws Exception {
+        field(net.minecraft.client.Minecraft.class, "gui").set(mc, mock(net.minecraft.client.gui.Gui.class));
         resetSession();
         FlySpeed.setKey(key);
         WalkSpeed.setKey(key);

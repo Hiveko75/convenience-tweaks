@@ -1,0 +1,158 @@
+package io.github.hiveko.conveniencetweaks;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+import net.minecraft.client.gui.components.LerpingBossEvent;
+import net.minecraft.client.multiplayer.ClientPacketListener;
+import net.minecraft.client.multiplayer.PlayerInfo;
+import net.minecraft.client.resources.WaypointStyle;
+import net.minecraft.client.waypoints.ClientWaypointManager;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.raid.Raider;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.LodestoneTracker;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.waypoints.TrackedWaypoint;
+import org.junit.jupiter.api.*;
+import org.mockito.ArgumentCaptor;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+class LocatorTest extends ClientFixture {
+    private final ClientWaypointManager manager = mock(ClientWaypointManager.class);
+    private final ClientPacketListener connection = mock(ClientPacketListener.class);
+    private final Level world = mock(Level.class);
+    private final NonNullList<ItemStack> contents = NonNullList.create();
+
+    @BeforeEach
+    void join() {
+        when(mc.getConnection()).thenReturn(connection);
+        when(connection.getWaypointManager()).thenReturn(manager);
+        when(player.level()).thenReturn(world);
+        when(world.dimension()).thenReturn(Level.OVERWORLD);
+        Inventory inventory = mock(Inventory.class);
+        when(player.getInventory()).thenReturn(inventory);
+        when(inventory.getNonEquipmentItems()).thenReturn(contents);
+        when(player.getOffhandItem()).thenReturn(ItemStack.EMPTY);
+    }
+
+    @AfterEach
+    void leave() {
+        mc.player = null;
+        LocatorMarkers.tick(mc);
+    }
+
+    @Test
+    void compassesDeduplicateAndRespectDimensionAndColour() {
+        GlobalPos target = GlobalPos.of(Level.OVERWORLD, BlockPos.ZERO);
+        ItemStack compass = stack(1);
+        when(compass.get(DataComponents.LODESTONE_TRACKER)).thenReturn(new LodestoneTracker(Optional.of(target), true));
+        when(compass.get(DataComponents.CUSTOM_NAME)).thenReturn(Component.literal("base #123abc"));
+        ItemStack recovery = stack(1);
+        when(recovery.is(Items.RECOVERY_COMPASS)).thenReturn(true);
+        when(recovery.get(DataComponents.ITEM_NAME)).thenReturn(Component.literal("&aHome"));
+        when(player.getLastDeathLocation()).thenReturn(Optional.of(target));
+        contents.add(compass);
+        contents.add(recovery);
+        when(player.getOffhandItem()).thenReturn(compass);
+        try (var compat = mockStatic(GameCompat.class)) {
+            LocatorMarkers.tick(mc);
+            LocatorMarkers.inventoryChanged();
+            LocatorMarkers.tick(mc);
+            var markers = ArgumentCaptor.forClass(TrackedWaypoint.class);
+            verify(manager, times(2)).trackWaypoint(markers.capture());
+            var colours = markers.getAllValues().stream().map(m -> m.icon().color.orElseThrow()).toList();
+            assertTrue(colours.containsAll(List.of(0xff123abc, 0xff55ff55)));
+            when(world.dimension()).thenReturn(Level.NETHER);
+            LocatorMarkers.inventoryChanged();
+            LocatorMarkers.tick(mc);
+            verify(manager, times(2)).untrackWaypoint(any());
+        }
+    }
+
+    @Test
+    void nestedTargetsDisappearWhenTurnedOff() {
+        ItemStack bundle = stack(1);
+        ItemStack inside = stack(1);
+        when(inside.is(Items.RECOVERY_COMPASS)).thenReturn(true);
+        when(player.getLastDeathLocation()).thenReturn(Optional.of(GlobalPos.of(Level.OVERWORLD, BlockPos.ZERO)));
+        contents.add(bundle);
+        try (var compat = mockStatic(GameCompat.class)) {
+            compat.when(() -> GameCompat.bundleItems(bundle)).thenReturn(List.of(inside));
+            compat.when(() -> GameCompat.bundleItems(inside)).thenReturn(List.of());
+            LocatorMarkers.tick(mc);
+            verify(manager).trackWaypoint(any());
+            Tweaks.cycle(Tweaks.LOCATOR_MARKERS);
+            assertEquals("off", Tweaks.locatorMarkers());
+            LocatorMarkers.tick(mc);
+            verify(manager).untrackWaypoint(any());
+        }
+    }
+
+    @Test
+    void raiderIdentitySurvivesMovementUntilRemoval() {
+        Raider raider = mock(Raider.class);
+        when(raider.getUUID()).thenReturn(UUID.randomUUID());
+        when(raider.isAlive()).thenReturn(true);
+        when(raider.level()).thenReturn(world);
+        when(raider.blockPosition()).thenReturn(BlockPos.ZERO, BlockPos.ZERO, BlockPos.ZERO.above());
+        LerpingBossEvent raid = mock(LerpingBossEvent.class);
+        when(raid.getName()).thenReturn(Component.translatable("event.minecraft.raid"));
+        try (var compat = mockStatic(GameCompat.class)) {
+            compat.when(() -> GameCompat.bossEvents(mc)).thenReturn(List.of(raid));
+            LocatorMarkers.entityTracked(player, true);
+            LocatorMarkers.entityTracked(raider, true);
+            for (int i = 0; i < 3; i++) LocatorMarkers.tick(mc);
+            var markers = ArgumentCaptor.forClass(TrackedWaypoint.class);
+            verify(manager, times(2)).trackWaypoint(markers.capture());
+            TrackedWaypoint marker = markers.getValue();
+            assertTrue(LocatorHeads.raider(marker));
+            assertEquals(markers.getAllValues().getFirst().id(), marker.id());
+            LocatorMarkers.entityTracked(raider, false);
+            LocatorMarkers.tick(mc);
+            assertFalse(LocatorHeads.raider(marker));
+            verify(manager).untrackWaypoint(any());
+            LocatorMarkers.entityTracked(raider, true);
+            LocatorMarkers.tick(mc);
+            when(raid.getName()).thenReturn(Component.literal("other"));
+            LocatorMarkers.tick(mc);
+            verify(manager, times(2)).untrackWaypoint(any());
+        }
+    }
+
+    @Test
+    void faceBoxesAndCompassAnglesRespectEdges() {
+        UUID id = UUID.randomUUID();
+        PlayerInfo info = mock(PlayerInfo.class);
+        when(connection.getPlayerInfo(id)).thenReturn(info);
+        TrackedWaypoint waypoint = TrackedWaypoint.empty(id);
+        assertSame(info, LocatorHeads.player(waypoint));
+        assertTrue(LocatorHeads.lettersShown());
+        assertEquals(4, LocatorHeads.letterCount());
+        assertEquals(0, LocatorHeads.letterOffset(0, -180));
+        assertEquals(LocatorHeads.HIDDEN, LocatorHeads.letterOffset(2, 60));
+        assertEquals(86, LocatorHeads.letterOffset(2, -60));
+        assertArrayEquals(new int[]{0,0,9,9,1,1,7}, LocatorHeads.playerLayout(0,0,9,1));
+        assertArrayEquals(new int[]{4,4,14,14,5,5,8}, LocatorHeads.playerLayout(0,0,5,2));
+        assertArrayEquals(new int[]{0,0,8,8,3,5,5,9}, LocatorHeads.raiderLayout(0,0,9,1));
+        WaypointStyle style = mock(WaypointStyle.class);
+        var first = LocatorHeads.PILLAGER;
+        var middle = first.withSuffix("_medium");
+        var last = first.withSuffix("_far");
+        when(style.spriteLocations()).thenReturn(List.of(first,middle,last));
+        try (var compat = mockStatic(GameCompat.class)) {
+            compat.when(() -> GameCompat.waypointStyle(any())).thenReturn(style);
+            assertEquals(9, LocatorHeads.box(waypoint, first));
+            assertEquals(7, LocatorHeads.box(waypoint, middle));
+            assertEquals(5, LocatorHeads.box(waypoint, last));
+        }
+    }
+}

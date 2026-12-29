@@ -46,7 +46,7 @@ class HighlightsTest extends ClientFixture {
     private static ItemStack named(String name) {
         ItemStack stack = stack(1);
         Item item = mock(Item.class);
-        Holder<Item> holder = mock(Holder.class);
+        Holder<Item> holder = mock(Holder.Reference.class);
         when(stack.getItem()).thenReturn(item);
         when(stack.typeHolder()).thenReturn(holder);
         when(holder.getRegisteredName()).thenReturn("minecraft:" + name);
@@ -147,7 +147,7 @@ class HighlightsTest extends ClientFixture {
         ItemStack item = named("enchanted_book");
         assertEquals(-1, ItemHighlights.colourOf(item));
         ItemEnchantments enchants = mock(ItemEnchantments.class);
-        Holder<Enchantment> mending = mock(Holder.class);
+        Holder<Enchantment> mending = mock(Holder.Reference.class);
         when(mending.getRegisteredName()).thenReturn("minecraft:mending");
         var entries = new Object2IntOpenHashMap<Holder<Enchantment>>();
         entries.put(mending, 1);
