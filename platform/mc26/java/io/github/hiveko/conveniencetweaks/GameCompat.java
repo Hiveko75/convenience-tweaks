@@ -113,7 +113,7 @@ public final class GameCompat {
 
     /** The items in a bundle, or none for any other item (locator markers: compasses in bundles). */
     public static Iterable<ItemStack> bundleItems(ItemStack stack) {
-        return ItemEvents.bundleItems(stack);
+        return BundleItems.copies(stack);
     }
 
     /** A waypoint style as the game loaded it (player faces and the pillager head: which size step), or null. */

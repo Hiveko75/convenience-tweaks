@@ -69,4 +69,22 @@ class SettingsTest extends ClientFixture {
         assertEquals("",Tweaks.creativeSearch());
         assertTrue(Tweaks.RECIPE_SEARCHES.isEmpty());
     }
+
+    @Test
+    void buttonsReflectAvailabilityAndCycleTheirOwnValue() throws Exception {
+        Class<?> screen = io.github.hiveko.conveniencetweaks.screen.TweaksScreen.class;
+        for (String key : Tweaks.KEYS) {
+            var button = (net.minecraft.client.gui.components.Button) call(screen,"button",key);
+            assertEquals(Tweaks.unavailable(key) == null,button.active,key);
+            assertEquals(155,button.getWidth());
+        }
+        var boost = (net.minecraft.client.gui.components.Button) call(screen,"button",Tweaks.GHAST_BOOST);
+        boost.onPress(null);
+        assertEquals(4,Tweaks.happyGhastBoost());
+        assertTrue(boost.getMessage().toString().contains("4"));
+        TweaksSettings.set(Tweaks.GHAST_BOOST,"2.5");
+        Tweaks.reload();
+        assertTrue(call(screen,"label",Tweaks.GHAST_BOOST).toString().contains("2.5"));
+    }
+
 }

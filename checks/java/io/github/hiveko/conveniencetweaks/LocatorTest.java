@@ -155,4 +155,21 @@ class LocatorTest extends ClientFixture {
             assertEquals(5, LocatorHeads.box(waypoint, last));
         }
     }
+
+    @Test
+    void raiderRenderingBalancesThePoseAndDrawsFaceAndNose() throws Exception {
+        var graphics = mock(net.minecraft.client.gui.GuiGraphicsExtractor.class, RETURNS_DEEP_STUBS);
+        var waypoint = TrackedWaypoint.empty(UUID.randomUUID());
+        try (var heads = mockStatic(LocatorHeads.class)) {
+            heads.when(() -> LocatorHeads.raider(waypoint)).thenReturn(true);
+            heads.when(LocatorHeads::scale).thenReturn(2);
+            heads.when(() -> LocatorHeads.box(waypoint,LocatorHeads.PILLAGER)).thenReturn(9);
+            heads.when(() -> LocatorHeads.raiderLayout(2,3,9,2)).thenCallRealMethod();
+            assertTrue(HudDrawing.drawHead(graphics,LocatorHeads.PILLAGER,2,3,9,9,0,waypoint));
+            verify(graphics.pose()).pushMatrix();
+            verify(graphics.pose()).popMatrix();
+            assertEquals(2,mockingDetails(graphics).getInvocations().stream()
+                    .filter(i -> i.getMethod().getName().equals("blit")).count());
+        }
+    }
 }

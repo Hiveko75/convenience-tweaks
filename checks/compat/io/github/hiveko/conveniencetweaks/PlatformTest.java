@@ -295,4 +295,52 @@ class PlatformTest {
         }
     }
 
+
+    @Test
+    void locatorOverlayNeverDrawsTwice() throws Exception {
+        if (!GameCompat.LOCATOR_BAR) return;
+        Class<?> type = mixin("xpbar.LocatorOnXpBarMixin");
+        Class<?> visibility = Class.forName("io.github.hiveko.conveniencetweaks.LocatorVisibility");
+        Object bar = mock(type,withSettings().extraInterfaces(visibility));
+        Method wanted = visibility.getMethod("convenienceTweaks$drawWaypoints");
+        when(wanted.invoke(bar)).thenReturn(false,true);
+        Method draw = callback(type,"drawLocator");
+        Object[] args = new Object[draw.getParameterCount()];
+        args[0] = graphics(draw);
+        Field current = type.getDeclaredField("contextualInfoBar");
+        current.setAccessible(true);
+        Field overlay = type.getDeclaredField("convenienceTweaks$locator");
+        overlay.setAccessible(true);
+        Object locator = mock(overlay.getType());
+        overlay.set(bar,locator);
+        draw.invoke(bar,args);
+        draw.invoke(bar,args);
+        current.set(bar,com.mojang.datafixers.util.Pair.of("locator",locator));
+        draw.invoke(bar,args);
+        verifyNoInteractions(locator);
+        current.set(bar,com.mojang.datafixers.util.Pair.of("xp",new Object()));
+        draw.invoke(bar,args);
+        var calls = mockingDetails(locator).getInvocations();
+        assertEquals(1,calls.size());
+        assertSame(args[0],calls.iterator().next().getArgument(0));
+    }
+
+    @Test
+    void nonMarkerSpritesRetainVanillaDrawing() throws Exception {
+        if (!GameCompat.LOCATOR_BAR) return;
+        Class<?> type = mixin("locatorheads.LocatorHeadsMixin");
+        Object layer = mock(type,CALLS_REAL_METHODS);
+        Method head = callback(type,"head");
+        Object graphics = graphics(head);
+        List<List<Object>> calls = new ArrayList<>();
+        com.llamalad7.mixinextras.injector.wrapoperation.Operation<Void> original = args -> {
+            calls.add(Arrays.asList(args));
+            return null;
+        };
+        head.invoke(layer,graphics,null,null,1,2,8,9,3,original,null);
+        head.invoke(layer,graphics,null,null,1,2,9,8,3,original,null);
+        assertEquals(List.of(Arrays.asList(graphics,null,null,1,2,8,9,3),
+                Arrays.asList(graphics,null,null,1,2,9,8,3)),calls);
+    }
+
 }
