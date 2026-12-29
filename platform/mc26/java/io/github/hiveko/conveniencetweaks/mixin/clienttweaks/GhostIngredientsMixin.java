@@ -36,55 +36,61 @@ public abstract class GhostIngredientsMixin {
 
     @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
     private void convenienceTweaks$clickGhost(MouseButtonEvent event, boolean doubleClick, CallbackInfoReturnable<Boolean> cir) {
-        if (!Tweaks.ghostIngredientRecipes() || event.button() != InputConstants.MOUSE_BUTTON_LEFT) {
-            return;
-        }
-        RecipeBookComponent<?> book = convenienceTweaks$book();
-        if (book == null) {
-            return;
-        }
+        if (!Tweaks.ghostIngredientRecipes()) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null && !mc.player.containerMenu.getCarried().isEmpty()) {
             return; // an item on the cursor goes into the slot as usual
         }
-        List<ItemStack> ghost = GhostIngredients.ghostItemsIn(book,
-                ((HoveredSlotAccessor) this).convenienceTweaks$hoveredSlot(event.x(), event.y()));
-        if (ghost.isEmpty()) {
+        KeyMapping back = KeyBinds.ghostBack();
+        if (back != null && back.matchesMouse(event) && convenienceTweaks$goBack()) {
+            cir.setReturnValue(true);
             return;
         }
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && convenienceTweaks$openIngredient(mc, event)) {
+            cir.setReturnValue(true);
+        }
+    }
+
+    @Unique
+    private boolean convenienceTweaks$openIngredient(Minecraft mc, MouseButtonEvent event) {
+        RecipeBookComponent<?> book = convenienceTweaks$book();
+        if (book == null) return false;
+        List<ItemStack> ghost = GhostIngredients.ghostItemsIn(book,
+                ((HoveredSlotAccessor) this).convenienceTweaks$hoveredSlot(event.x(), event.y()));
+        if (ghost.isEmpty()) return false;
         GhostIngredients.Found found = GhostIngredients.recipeFor(book, ghost, mc.level);
         if (found == null) {
-            cir.setReturnValue(true); // no crafting recipe for it (a smelted item, say): the ghost recipe stays
-            return;
+            return true; // no crafting recipe for it (a smelted item, say): the ghost recipe stays
         }
         RecipeDisplayId current = ((RecipeBookComponentAccessor) book).convenienceTweaks$lastPlacedRecipe();
         if (current != null && !current.equals(found.id())) {
             convenienceTweaks$history.push(current);
         }
         ((RecipePlaceInvoker) book).convenienceTweaks$tryPlaceRecipe(found.collection(), found.id(), event.hasShiftDown());
-        cir.setReturnValue(true);
+        return true;
     }
 
     @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
     private void convenienceTweaks$back(KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
         KeyMapping back = KeyBinds.ghostBack();
-        if (!Tweaks.ghostIngredientRecipes() || back == null || !back.matches(event)
-                || convenienceTweaks$history.isEmpty()) {
-            return;
-        }
-        RecipeBookComponent<?> book = convenienceTweaks$book();
-        if (book == null) {
-            return;
-        }
-        EditBox search = ((RecipeBookComponentAccessor) book).convenienceTweaks$searchBox();
-        if (search != null && search.isFocused()) {
-            return; // the key (Backspace at first) edits the search text
-        }
-        GhostIngredients.Found previous = GhostIngredients.find(book, convenienceTweaks$history.pop());
-        if (previous != null) {
-            ((RecipePlaceInvoker) book).convenienceTweaks$tryPlaceRecipe(previous.collection(), previous.id(), false);
+        if (Tweaks.ghostIngredientRecipes() && back != null && back.matches(event) && convenienceTweaks$goBack()) {
             cir.setReturnValue(true);
         }
+    }
+
+    @Unique
+    private boolean convenienceTweaks$goBack() {
+        if (convenienceTweaks$history.isEmpty()) return false;
+        RecipeBookComponent<?> book = convenienceTweaks$book();
+        if (book == null) return false;
+        EditBox search = ((RecipeBookComponentAccessor) book).convenienceTweaks$searchBox();
+        if (search != null && search.isFocused()) {
+            return false; // leave text editing to the search box
+        }
+        GhostIngredients.Found previous = GhostIngredients.find(book, convenienceTweaks$history.pop());
+        if (previous == null) return false;
+        ((RecipePlaceInvoker) book).convenienceTweaks$tryPlaceRecipe(previous.collection(), previous.id(), false);
+        return true;
     }
 
     /** The recipe book of this screen when it is open and usable, else null. */

@@ -35,6 +35,7 @@ import org.slf4j.LoggerFactory;
 final class SearchLanguages {
     private static final Logger LOGGER = LoggerFactory.getLogger("Convenience Tweaks");
 
+    private static Language language = null;
     private static boolean checked = false;
     private static List<String> codes = List.of();
     private static List<String> loadedFor = null;
@@ -49,6 +50,14 @@ final class SearchLanguages {
 
     /** The translations of each other selected language, in Language Reload's order; empty when there are none. */
     static List<Map<String, String>> others() {
+        // A resource reload can change translations without changing a single pack ID.
+        Language current = Language.getInstance();
+        if (language != current) {
+            language = current;
+            loadedFor = null;
+            loaded = List.of();
+            recheck();
+        }
         if (!checked) {
             checked = true;
             codes = readFallbacks();

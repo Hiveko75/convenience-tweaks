@@ -35,6 +35,13 @@ public abstract class StatsScreenSearchMixin extends Screen {
         StatsSearch.reset();
     }
 
+    // Vanilla has set tab availability from the full lists and is about to lay them out.
+    @Inject(method = "onStatsUpdated", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/gui/screens/achievement/StatsScreen;repositionElements()V"))
+    private void convenienceTweaks$filterLists(CallbackInfo ci) {
+        if (Tweaks.statsSearch()) StatsSearch.listsReady();
+    }
+
     @WrapOperation(method = "init", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/gui/layouts/HeaderAndFooterLayout;addToFooter(Lnet/minecraft/client/gui/layouts/LayoutElement;)Lnet/minecraft/client/gui/layouts/LayoutElement;"))
     // Called by Mixin. skipcq: JAVA-W0324

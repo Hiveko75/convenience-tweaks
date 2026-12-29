@@ -3,14 +3,11 @@ package io.github.hiveko.conveniencetweaks.mixin.stats;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
-import java.util.IdentityHashMap;
 import java.util.List;
-import java.util.Map;
 
 import io.github.hiveko.conveniencetweaks.StatsSearch;
 import net.minecraft.client.gui.components.AbstractSelectionList;
 import net.minecraft.stats.StatType;
-import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -43,7 +40,7 @@ public abstract class ItemListSearchMixin implements StatsSearch.SearchableList 
     private List<Object> convenienceTweaks$allRows = List.of();
 
     @Unique
-    private final Map<Object, String> convenienceTweaks$names = new IdentityHashMap<>();
+    private final StatsSearch.RowNames convenienceTweaks$names = new StatsSearch.RowNames();
 
     @Inject(method = "<init>", at = @At("RETURN"))
     private void convenienceTweaks$keepRows(CallbackInfo ci) {
@@ -59,8 +56,8 @@ public abstract class ItemListSearchMixin implements StatsSearch.SearchableList 
                 shown.add(row); // the column header, or every row when there is no search text
                 continue;
             }
-            String name = convenienceTweaks$names.computeIfAbsent(row,
-                    r -> StatsSearch.searchText(new ItemStack(item.convenienceTweaks$item()).getHoverName()));
+            String name = convenienceTweaks$names.get(row,
+                    () -> item.convenienceTweaks$item().getDefaultInstance().getHoverName());
             if (StatsSearch.matches(name, query)) shown.add(row);
         }
         convenienceTweaks$show(shown);

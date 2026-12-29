@@ -1,10 +1,13 @@
 package io.github.hiveko.conveniencetweaks;
 
 import java.lang.ref.WeakReference;
+import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.function.Supplier;
 
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 
@@ -21,6 +24,26 @@ public final class StatsSearch {
     /** A statistics list that can show only the rows whose name contains the search text. */
     public interface SearchableList {
         void convenienceTweaks$applySearch(String query);
+    }
+
+    /** The search text for one list, valid until the game next loads translations. */
+    public static final class RowNames {
+        private final Map<Object, String> names = new IdentityHashMap<>();
+        private Language language = Language.getInstance();
+
+        public String get(Object row, Supplier<Component> displayName) {
+            Language current = Language.getInstance();
+            if (current != language) {
+                names.clear();
+                language = current;
+            }
+            String name = names.get(row);
+            if (name == null) {
+                name = searchText(displayName.get());
+                names.put(row, name);
+            }
+            return name;
+        }
     }
 
     private static String query = "";
@@ -40,15 +63,23 @@ public final class StatsSearch {
         return query;
     }
 
-    /** A list the game has just built: remembered, and filtered at once if there is search text. */
+    /** Leave new lists intact until the game has checked which tabs contain statistics. */
     public static void register(SearchableList list) {
         LISTS.put(list.getClass(), new WeakReference<>(list));
-        if (!query.isEmpty()) list.convenienceTweaks$applySearch(query);
+    }
+
+    /** Restore a search entered while waiting for the server or before a screen rebuild. */
+    public static void listsReady() {
+        if (!isBlank(query)) applyQuery();
     }
 
     /** The search box changed. */
     public static void setQuery(String text) {
         query = text == null ? "" : text;
+        applyQuery();
+    }
+
+    private static void applyQuery() {
         for (WeakReference<SearchableList> ref : LISTS.values()) {
             SearchableList list = ref.get();
             if (list != null) list.convenienceTweaks$applySearch(query);

@@ -2,9 +2,7 @@ package io.github.hiveko.conveniencetweaks.mixin.stats;
 
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.IdentityHashMap;
 import java.util.List;
-import java.util.Map;
 
 import io.github.hiveko.conveniencetweaks.StatsSearch;
 import net.minecraft.client.gui.components.AbstractSelectionList;
@@ -25,7 +23,7 @@ public abstract class GeneralListSearchMixin implements StatsSearch.SearchableLi
     private List<Object> convenienceTweaks$allRows = List.of();
 
     @Unique
-    private final Map<Object, String> convenienceTweaks$names = new IdentityHashMap<>();
+    private final StatsSearch.RowNames convenienceTweaks$names = new StatsSearch.RowNames();
 
     @Inject(method = "<init>", at = @At("RETURN"))
     private void convenienceTweaks$keepRows(CallbackInfo ci) {
@@ -42,8 +40,7 @@ public abstract class GeneralListSearchMixin implements StatsSearch.SearchableLi
                 shown.add(row);
                 continue;
             }
-            String name = convenienceTweaks$names.computeIfAbsent(row,
-                    r -> StatsSearch.searchText(entry.convenienceTweaks$statDisplay()));
+            String name = convenienceTweaks$names.get(row, entry::convenienceTweaks$statDisplay);
             if (StatsSearch.matches(name, query)) shown.add(row);
         }
         convenienceTweaks$show(shown);

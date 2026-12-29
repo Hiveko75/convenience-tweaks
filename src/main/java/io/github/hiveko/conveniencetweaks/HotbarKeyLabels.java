@@ -5,6 +5,7 @@ import java.util.Map;
 
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.locale.Language;
 
 /**
  * Key overlay ({@code key_overlay}): each hotbar slot shows the key that selects it, small, in its top left or top
@@ -12,12 +13,12 @@ import net.minecraft.client.Minecraft;
  * shadow, no background, scale 0.7, two pixels outside the item on the chosen side and one pixel above it, on every
  * slot including the selected one. A top right label ends where a top left one starts, mirrored around the item.
  * <p>
- * The labels come from the key itself, not from its translated name, so they are the same in every language: Space
- * is SPC, the left and right Shift, Ctrl and Alt are LSH, RSH, LCT, RCT, LAL and RAL, Enter ENT, Escape ESC, Tab TAB,
+ * Common keys have fixed abbreviations in every language. Space is SPC, the left and right Shift, Ctrl and Alt
+ * are LSH, RSH, LCT, RCT, LAL and RAL, Enter ENT, Escape ESC, Tab TAB,
  * Caps Lock CAP, Backspace BSP, F keys F1 and so on, number pad keys their number, mouse buttons LMB, RMB, MMB or M4
- * and up. Other keys show the game's name for them, cut to three characters. A label is made again only when the key
- * of that slot changes ({@code KeyMapping.saveString}), so drawing costs nine short text draws per frame. Each
- * version's {@code mixin.keyoverlay} hook draws them after the hotbar's items.
+ * and up. Other keys show the game's translated name, cut to three characters. A label is refreshed when the slot's
+ * binding changes or the game reloads its translations. Each version's {@code mixin.keyoverlay} hook draws
+ * the labels after the hotbar's items.
  */
 public final class HotbarKeyLabels {
     public static final int COLOUR = 0xFFCCCCCC;
@@ -41,6 +42,7 @@ public final class HotbarKeyLabels {
             Map.entry("key.mouse.right", "RMB"),
             Map.entry("key.mouse.middle", "MMB"));
 
+    private static final Language[] LANGUAGES = new Language[9];
     private static final String[] KEYS = new String[9];
     private static final String[] LABELS = new String[9];
 
@@ -50,9 +52,11 @@ public final class HotbarKeyLabels {
     public static String label(Minecraft mc, int slot) {
         KeyMapping key = mc.options.keyHotbarSlots[slot];
         String saved = key.saveString();
-        if (!saved.equals(KEYS[slot])) {
-            KEYS[slot] = saved;
+        Language language = Language.getInstance();
+        if (language != LANGUAGES[slot] || !saved.equals(KEYS[slot])) {
             LABELS[slot] = make(key, saved);
+            KEYS[slot] = saved;
+            LANGUAGES[slot] = language;
         }
         return LABELS[slot];
     }
