@@ -4,6 +4,8 @@
 
 ### Changes since the 27 December 2026 release
 
+These changes cover Minecraft 1.21.1, 1.21.11, 26.1.2, 26.2, 26.3 and 26.4.
+
 #### Gameplay and inventory
 
 - **Auto swap elytra** no longer equips wings when you jump from the ground. If you change your chest
@@ -47,9 +49,10 @@
 
 #### Compatibility with other mods
 
-Compatibility checks now cover 106 Fabric mod IDs in 27 groups. When another mod takes over a setting,
-the greyed-out button names it in the tooltip. Duplicate key bindings disappear. Removing the other mod
-and restarting restores your saved choice.
+Compatibility checks now cover 106 Fabric mod IDs in 27 groups. When another mod takes over a feature,
+its own switch controls that feature even when turned off. Convenience Tweaks greys out the affected
+setting, names the mod in the tooltip and hides duplicate key bindings. Removing the other mod and
+restarting restores your saved choice.
 
 - **Locator on XP bar** gives way to competing overlays, player heads and direction letters. Locator
   Heads, Face Bar and Locator Bar Skins also leave raiders as ordinary dots. **Locator markers** stays
@@ -61,11 +64,13 @@ and restarting restores your saved choice.
   the mod checks which one is installed.
 - **Show previous searches** leaves creative search to older versions of Persistent Inventory Search
   and both searches and right-click clearing to version 3.0. Keep Recipe Search takes over recipe book
-  text alone. The tooltip explains which searches the other mod remembers.
+  text alone. You can still right-click to clear a search when another mod only remembers the text.
+  The tooltip explains which searches the other mod remembers.
 - **Longer chat history** respects the limit set in Chat Patches, even below 1,000 messages.
 - With Extended Command History or CommandHistoryContext, **More saved commands** becomes **Filter login
-  commands**. The other mod sets the limit. The switch keeps its previous value and, when on, still
-  filters login commands from Minecraft's command history.
+  commands**. The other mod sets the limit. The switch keeps its previous value. When enabled, it
+  keeps new login commands out of Minecraft's history and removes any loaded from Minecraft's history
+  file. Other mods' private history files stay untouched.
 - Toggle Nametags takes over both name tag keys. Third Person Nametags, SelfNametag and My Name Tag
   take over **Show own name tag** only, leaving **Hide name tags** available.
 - More mods are recognised for double doors, automatic elytra swaps, hotbar labels, flying speed,
@@ -82,8 +87,11 @@ See the [full compatibility list](https://github.com/Hiveko75/convenience-tweaks
 - Simplified settings, key handling, Axiom scrolling, locator updates, item tracking, recipe matching,
   flight controls and elytra recovery. Narrowed code analysis exceptions to verified game callbacks
   and shared state, and synchronised translation cache updates.
-- Automated checks now cover all six Minecraft versions and verify that SonarQube sees each
-  version’s source files. Shared code handles hotbar labels, recipe searches and inventory highlights.
+- Shared code now handles hotbar labels, recipe searches and inventory highlights across versions.
+- Automated tests cover all six Minecraft versions. They check saved settings, mod conflicts, key
+  bindings, screen and inventory interactions, movement, equipment swaps and locator markers.
+- SonarQube now measures test coverage for each Minecraft version and checks that every version's
+  source files are indexed. You can also run the analysis manually on `main` without starting a mod build.
 - Manual releases now queue and verify the tag's target commit. Replacing an existing release requires
   an explicit request. The Minecraft 26.4 build script restores the original Gradle wrapper settings
   and works with both GNU and BSD tools.
