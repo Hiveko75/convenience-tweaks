@@ -16,7 +16,7 @@
   "convenience-tweaks.option.keep_searches": "保留上次搜尋",
   "convenience-tweaks.option.keep_searches.tooltip": "創造模式物品欄和每本配方書的搜尋欄會保留文字，直到關閉遊戲。右鍵點擊搜尋欄可將其清空。",
   "convenience-tweaks.option.strip_logs_only_with_shift": "僅按Shift剝皮",
-  "convenience-tweaks.option.strip_logs_only_with_shift.tooltip": "只有按住Shift時，斧頭才會為原木、木頭、蕈柄、菌絲或竹方塊剝皮。刮銅和除蠟不受影響。",
+  "convenience-tweaks.option.strip_logs_only_with_shift.tooltip": "只有按住Shift時，斧頭才會為原木、木頭、蕈柄、菌絲體或竹方塊剝皮。刮銅和除蠟不受影響。",
   "convenience-tweaks.option.double_doors": "雙開門同開",
   "convenience-tweaks.option.double_doors.tooltip": "用手打開或關上成對的門中的一扇時，另一扇也會跟著打開或關上。遊戲會為它送出一次普通的第二次點擊，所以在沒有此模組的伺服器上也能用，紅石永遠不會觸發它。銅門無論氧化程度或是否上蠟都能配對。少數裝有反作弊外掛或規則嚴格的伺服器可能不接受這次額外點擊。",
   "convenience-tweaks.option.open_behind_signs": "打開告示牌後的方塊",

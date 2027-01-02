@@ -39,6 +39,8 @@ These changes cover Minecraft 1.21.1, 1.21.11, 26.1.2, 26.2, 26.3 and 26.4.
   its column headings while you filter the results.
 - Translated hotbar key labels and statistics search names refresh when you change languages or reload
   a resource pack, even if the pack has the same name.
+- Setting descriptions in 14 languages now use Minecraft's own words in more places, such as the names of
+  the game menu and the Done button.
 - If the settings file becomes unreadable, the mod keeps the last working settings and holds your edits
   in memory. Once it can read the file again, it merges only the options you changed. Save hand-edited
   files as UTF-8. An invalid encoding leaves the file untouched.

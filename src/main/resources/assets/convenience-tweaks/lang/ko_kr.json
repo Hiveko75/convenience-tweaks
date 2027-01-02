@@ -16,7 +16,7 @@
   "convenience-tweaks.option.keep_searches": "이전 검색 유지",
   "convenience-tweaks.option.keep_searches.tooltip": "크리에이티브 보관함와 각 레시피 책의 검색창이 게임을 닫을 때까지 글자를 기억합니다. 검색창을 우클릭하면 비워집니다.",
   "convenience-tweaks.option.strip_logs_only_with_shift": "Shift로만 껍질 벗기기",
-  "convenience-tweaks.option.strip_logs_only_with_shift.tooltip": "도끼는 Shift를 누르고 있을 때만 원목, 나무, 줄기, 균사, 대나무 블록의 껍질을 벗깁니다. 구리를 긁거나 밀랍을 벗기는 것은 그대로입니다.",
+  "convenience-tweaks.option.strip_logs_only_with_shift.tooltip": "도끼는 Shift를 누르고 있을 때만 원목, 나무, 자루, 균사, 대나무 블록의 껍질을 벗깁니다. 구리를 긁거나 밀랍을 벗기는 것은 그대로입니다.",
   "convenience-tweaks.option.double_doors": "양쪽 문 함께",
   "convenience-tweaks.option.double_doors.tooltip": "짝을 이룬 문 하나를 손으로 열거나 닫으면 다른 문도 함께 움직입니다. 게임이 다른 문에 평범한 두 번째 클릭을 보내므로 이 모드가 없는 서버에서도 작동하며, 레드스톤으로는 절대 작동하지 않습니다. 구리 문은 산화나 밀랍 칠과 상관없이 짝이 됩니다. 안티치트 플러그인이나 엄격한 규칙이 있는 일부 서버는 추가 클릭을 좋아하지 않을 수 있습니다.",
   "convenience-tweaks.option.open_behind_signs": "표지판 뒤 열기",
